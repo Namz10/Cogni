@@ -1,0 +1,1086 @@
+{
+ "pages": [
+  {
+   "name": "01_meditations_en",
+   "outcome": "done",
+   "seconds": 30.3,
+   "proposed": 5,
+   "accepted": 3,
+   "rejected": {
+    "support": 2
+   },
+   "retake": null,
+   "keyterms": [
+    "co-operation",
+    "nature",
+    "providence",
+    "fortune",
+    "books"
+   ],
+   "ideas": [
+    {
+     "text": "Human beings are naturally designed to cooperate with one another, just as body parts work together.",
+     "quote": "we are made for co-operation, like feet, like hands, like eyelids, like the rows of the upper and lower teeth",
+     "page_no": 41,
+     "kind": "claim",
+     "importance": 3,
+     "in_queue": true,
+     "cue": "According to the text, what is the natural relationship between people, illustrated by body parts?",
+     "answer_terms": [
+      "co-operation",
+      "feet",
+      "hands",
+      "eyelids",
+      "teeth"
+     ],
+     "verify_score": 100.0
+    },
+    {
+     "text": "Everything originates from divine providence and is interwoven with nature, including what comes from fortune.",
+     "quote": "All that is from the gods is full of providence. That which is from fortune is not separated from nature",
+     "page_no": 41,
+     "kind": "claim",
+     "importance": 3,
+     "in_queue": true,
+     "cue": "What else mattered in that part?",
+     "answer_terms": [
+      "providence",
+      "fortune",
+      "nature"
+     ],
+     "verify_score": 100.0
+    },
+    {
+     "text": "One should abandon the craving for books so that death can be met cheerfully and with gratitude rather than murmuring.",
+     "quote": "cast away the thirst after books, that thou mayest not die murmuring, but cheerfully, truly, and from thy heart thankful to the gods",
+     "page_no": 41,
+     "kind": "claim",
+     "importance": 2,
+     "in_queue": false,
+     "cue": "What does the text advise regarding books in order to face death properly?",
+     "answer_terms": [
+      "thirst after books",
+      "die murmuring",
+      "thankful to the gods"
+     ],
+     "verify_score": 100.0
+    }
+   ],
+   "steps": [
+    "1 propose_ideas: proposed 5, accepted 3, rejected {'support': 2}"
+   ],
+   "parse_seconds": 7.7
+  },
+  {
+   "name": "02_walden_en",
+   "outcome": "done",
+   "seconds": 94.8,
+   "proposed": 10,
+   "accepted": 3,
+   "rejected": {
+    "span": 4,
+    "support": 2,
+    "over_limit": 1
+   },
+   "retake": null,
+   "keyterms": [],
+   "ideas": [
+    {
+     "text": "The narrator went to the woods because he wished to live deliberately.",
+     "quote": "I went to the woods because I wished to live deliberately",
+     "page_no": 90,
+     "kind": "claim",
+     "importance": 3,
+     "in_queue": true,
+     "cue": "What else mattered in that part?",
+     "answer_terms": [
+      "live deliberately"
+     ],
+     "verify_score": 100.0
+    },
+    {
+     "text": "The narrator did not wish to live what was not life because living is so dear.",
+     "quote": "I did not wish to live what was not life, living is so dear",
+     "page_no": 90,
+     "kind": "claim",
+     "importance": 2,
+     "in_queue": false,
+     "cue": "What did the narrator refuse to live?",
+     "answer_terms": [
+      "live what was not life"
+     ],
+     "verify_score": 100.0
+    },
+    {
+     "text": "The narrator did not wish to practise resignation unless it was quite necessary.",
+     "quote": "nor did I wish to practise resignation, unless it was quite necessary",
+     "page_no": 90,
+     "kind": "claim",
+     "importance": 2,
+     "in_queue": false,
+     "cue": "Under what condition did the narrator accept resignation?",
+     "answer_terms": [
+      "practise resignation"
+     ],
+     "verify_score": 100.0
+    }
+   ],
+   "steps": [
+    "1 propose_ideas: proposed 5, accepted 0, rejected {'span': 4, 'support': 1}",
+    "2 propose_ideas: proposed 5, accepted 3, rejected {'over_limit': 1, 'support': 1}"
+   ],
+   "parse_seconds": 9.8
+  },
+  {
+   "name": "04_on_liberty_en",
+   "outcome": "done",
+   "seconds": 102.0,
+   "proposed": 10,
+   "accepted": 3,
+   "rejected": {
+    "support": 1,
+    "span": 3,
+    "duplicate": 2,
+    "over_limit": 1
+   },
+   "retake": null,
+   "keyterms": [
+    "silencing the expression of an opinion",
+    "error",
+    "truth",
+    "liberty of the press",
+    "tyrannical government"
+   ],
+   "ideas": [
+    {
+     "text": "Silencing an opinion harms the entire human race and future generations by withholding ideas from collective consideration.",
+     "quote": "the peculiar evil of silencing the expression of an opinion is, that it is robbing the human race; posterity as well as the existing generation",
+     "page_no": 18,
+     "kind": "reason",
+     "importance": 2,
+     "in_queue": false,
+     "cue": "What broader group does the author say suffers when an opinion is suppressed?",
+     "answer_terms": [
+      "robbing the human race",
+      "posterity",
+      "existing generation"
+     ],
+     "verify_score": 100.0
+    },
+    {
+     "text": "Even a false opinion helps the truth by forcing it to confront error and become more vivid.",
+     "quote": "if wrong, they lose, what is almost as great a benefit, the clearer perception and livelier impression of truth, produced by its collision with error",
+     "page_no": 18,
+     "kind": "reason",
+     "importance": 2,
+     "in_queue": false,
+     "cue": "How does the author say a false opinion still benefits those who hold the true view?",
+     "answer_terms": [
+      "clearer perception",
+      "livelier impression of truth",
+      "collision with error"
+     ],
+     "verify_score": 100.0
+    },
+    {
+     "text": "The power itself is illegitimate, and the best government has no more title to it than the worst.",
+     "quote": "The power itself is illegitimate. The best government has no more title to it than the worst",
+     "page_no": 18,
+     "kind": "claim",
+     "importance": 3,
+     "in_queue": true,
+     "cue": "Why does the author say even a virtuous government lacks authority over speech?",
+     "answer_terms": [
+      "power itself is illegitimate",
+      "best government",
+      "no more title"
+     ],
+     "verify_score": 100.0
+    }
+   ],
+   "steps": [
+    "1 propose_ideas: proposed 5, accepted 2, rejected {'support': 1, 'span': 2}",
+    "2 propose_ideas: proposed 5, accepted 1, rejected {'span': 1, 'duplicate': 2, 'over_limit': 1}"
+   ],
+   "parse_seconds": 10.1
+  },
+  {
+   "name": "05_hindi_essay_hi",
+   "outcome": "done",
+   "seconds": 62.5,
+   "proposed": 5,
+   "accepted": 3,
+   "rejected": {
+    "over_limit": 2
+   },
+   "retake": null,
+   "keyterms": [
+    "पढ़ना",
+    "याद रखना",
+    "भूलना",
+    "असफलता",
+    "रेखांकित करना"
+   ],
+   "ideas": [
+    {
+     "text": "Reading and remembering are two separate tasks.",
+     "quote": "पढ़ना और याद रखना दो अलग काम हैं।",
+     "page_no": 7,
+     "kind": "claim",
+     "importance": 3,
+     "in_queue": true,
+     "cue": "What is the fundamental distinction the author makes between engaging with text and retaining it?",
+     "answer_terms": [
+      "reading",
+      "remembering",
+      "separate tasks"
+     ],
+     "verify_score": 100.0
+    },
+    {
+     "text": "Forgetting is not failure; it only indicates where one must return.",
+     "quote": "भूलना असफलता नहीं है, वह केवल यह बताता है कि कहाँ लौटना है।",
+     "page_no": 7,
+     "kind": "claim",
+     "importance": 3,
+     "in_queue": true,
+     "cue": "How does the author reframe the experience of forgetting what one has read?",
+     "answer_terms": [
+      "भूलना",
+      "असफलता",
+      "लौटना"
+     ],
+     "verify_score": 100.0
+    },
+    {
+     "text": "Underlining is easy, so it deceives us.",
+     "quote": "रेखांकित करना आसान है, इसलिए वह हमें धोखा देता है।",
+     "page_no": 7,
+     "kind": "claim",
+     "importance": 2,
+     "in_queue": false,
+     "cue": "Why does the author warn against relying on underlining as a study method?",
+     "answer_terms": [
+      "रेखांकित करना",
+      "धोखा"
+     ],
+     "verify_score": 100.0
+    }
+   ],
+   "steps": [
+    "1 propose_ideas: proposed 5, accepted 3, rejected {'over_limit': 2}"
+   ],
+   "parse_seconds": 10.2
+  }
+ ],
+ "lens_checks": [
+  {
+   "name": "hunt, on topic",
+   "outcome": "done",
+   "seconds": 111.2,
+   "proposed": 12,
+   "accepted": 3,
+   "rejected": {
+    "off_question": 5,
+    "support": 4
+   },
+   "retake": null,
+   "keyterms": [],
+   "ideas": [
+    {
+     "text": "One should stop being driven like a puppet into unsocial reactions.",
+     "quote": "no longer be pulled by the strings like a puppet to unsocial movements",
+     "page_no": 41,
+     "kind": "reason",
+     "importance": 2,
+     "in_queue": false,
+     "cue": "What else mattered in that part?",
+     "answer_terms": [
+      "ruling part",
+      "puppet",
+      "unsocial movements"
+     ],
+     "verify_score": 100.0
+    },
+    {
+     "text": "No one can make the speaker ugly or injure him by their rude behavior.",
+     "quote": "I can neither be injured by any of them, for no one can fix on me what is ugly",
+     "page_no": 41,
+     "kind": "claim",
+     "importance": 3,
+     "in_queue": true,
+     "cue": "Why can another person not truly injure the speaker?",
+     "answer_terms": [
+      "injured",
+      "ugly"
+     ],
+     "verify_score": 100.0
+    },
+    {
+     "text": "The speaker will not be angry with or hate the person who wrongs him.",
+     "quote": "nor can I be angry with my kinsman, nor hate him",
+     "page_no": 41,
+     "kind": "claim",
+     "importance": 3,
+     "in_queue": true,
+     "cue": "What else mattered in that part?",
+     "answer_terms": [
+      "angry",
+      "hate",
+      "kinsman"
+     ],
+     "verify_score": 100.0
+    }
+   ],
+   "steps": [
+    "1 propose_ideas: proposed 5, accepted 1, rejected {'off_question': 3, 'support': 1}",
+    "2 propose_ideas: proposed 4, accepted 1, rejected {'support': 2, 'off_question': 1}",
+    "3 propose_ideas: proposed 3, accepted 1, rejected {'off_question': 1, 'support': 1}"
+   ]
+  },
+  {
+   "name": "hunt, off topic",
+   "outcome": "done",
+   "seconds": 89.9,
+   "proposed": 6,
+   "accepted": 0,
+   "rejected": {
+    "off_question": 6
+   },
+   "retake": null,
+   "keyterms": [],
+   "ideas": [],
+   "steps": [
+    "1 get_book_terms: 0 terms",
+    "2 propose_ideas: proposed 6, accepted 0, rejected {'off_question': 6}",
+    "3 commit_ideas: committed 0"
+   ]
+  },
+  {
+   "name": "story",
+   "outcome": "done",
+   "seconds": 51.0,
+   "proposed": 5,
+   "accepted": 3,
+   "rejected": {
+    "over_limit": 2
+   },
+   "retake": null,
+   "keyterms": [
+    "busybody",
+    "ungrateful",
+    "ruling part",
+    "co-operation",
+    "nature",
+    "flesh"
+   ],
+   "ideas": [
+    {
+     "text": "The speaker expects to encounter people who are busybody, ungrateful, arrogant, deceitful, envious, and unsocial.",
+     "quote": "I shall meet with the busybody, the ungrateful, arrogant, deceitful, envious, unsocial",
+     "page_no": 41,
+     "kind": "claim",
+     "importance": 3,
+     "in_queue": true,
+     "cue": "What kinds of people does the speaker anticipate meeting in the morning?",
+     "answer_terms": [
+      "busybody",
+      "ungrateful",
+      "arrogant",
+      "deceitful",
+      "envious",
+      "unsocial"
+     ],
+     "verify_score": 100.0
+    },
+    {
+     "text": "Humans are created to cooperate with one another, just as body parts like feet, hands, eyelids, and teeth work together.",
+     "quote": "we are made for co-operation, like feet, like hands, like eyelids, like the rows of the upper and lower teeth",
+     "page_no": 41,
+     "kind": "claim",
+     "importance": 3,
+     "in_queue": true,
+     "cue": "According to the text, why is acting against one another contrary to nature?",
+     "answer_terms": [
+      "co-operation",
+      "feet",
+      "hands",
+      "eyelids",
+      "teeth"
+     ],
+     "verify_score": 100.0
+    },
+    {
+     "text": "The flesh is described as merely blood, bones, and a network of nerves, veins, and arteries.",
+     "quote": "it is blood and bones and network, a contexture of nerves, veins, and arteries",
+     "page_no": 41,
+     "kind": "claim",
+     "importance": 2,
+     "in_queue": false,
+     "cue": "How does the text characterize the physical body when one is dying?",
+     "answer_terms": [
+      "flesh",
+      "blood",
+      "bones",
+      "nerves",
+      "veins",
+      "arteries"
+     ],
+     "verify_score": 100.0
+    }
+   ],
+   "steps": [
+    "1 propose_ideas: proposed 5, accepted 3, rejected {'over_limit': 2}"
+   ]
+  }
+ ],
+ "api_calls": [
+  {
+   "purpose": "archivist",
+   "calls": 13,
+   "est_inr": 0.4164,
+   "median_ms": 1602,
+   "statuses": [
+    200
+   ]
+  },
+  {
+   "purpose": "hunt_relevance",
+   "calls": 14,
+   "est_inr": 0.00342,
+   "median_ms": 57,
+   "statuses": [
+    200
+   ]
+  },
+  {
+   "purpose": "leak_check",
+   "calls": 37,
+   "est_inr": 0.01025,
+   "median_ms": 57,
+   "statuses": [
+    200
+   ]
+  },
+  {
+   "purpose": "quote_support",
+   "calls": 46,
+   "est_inr": 0.01356,
+   "median_ms": 58,
+   "statuses": [
+    200
+   ]
+  },
+  {
+   "purpose": "read_pages",
+   "calls": 4,
+   "est_inr": 2.0,
+   "median_ms": 218,
+   "statuses": [
+    200
+   ]
+  },
+  {
+   "purpose": "read_pages_result",
+   "calls": 4,
+   "est_inr": 0.0,
+   "median_ms": 50,
+   "statuses": [
+    200
+   ]
+  },
+  {
+   "purpose": "read_pages_status",
+   "calls": 4,
+   "est_inr": 0.0,
+   "median_ms": 39,
+   "statuses": [
+    200
+   ]
+  }
+ ],
+ "prism_scores": [
+  {
+   "check": "quote_support_noul",
+   "input": "I shall meet with the busybody, the ungrateful, arrogant, deceitful, envious, unsocial",
+   "about": "The morning should begin with the expectation of encountering difficult and unsocial people.",
+   "noul": 0.779
+  },
+  {
+   "check": "quote_support_noul",
+   "input": "we are made for co-operation, like feet, like hands, like eyelids, like the rows of the upper and lower teeth",
+   "about": "Human beings are naturally designed to cooperate with one another, just as body parts work together.",
+   "noul": 0.968
+  },
+  {
+   "check": "quote_support_noul",
+   "input": "it is blood and bones and network, a contexture of nerves, veins, and arteries",
+   "about": "The physical body is merely a temporary combination of flesh, blood, bones, and vascular and nervous structures.",
+   "noul": 0.597
+  },
+  {
+   "check": "quote_support_noul",
+   "input": "All that is from the gods is full of providence. That which is from fortune is not separated from nature",
+   "about": "Everything originates from divine providence and is interwoven with nature, including what comes from fortune.",
+   "noul": 0.968
+  },
+  {
+   "check": "quote_support_noul",
+   "input": "cast away the thirst after books, that thou mayest not die murmuring, but cheerfully, truly, and from thy heart thankful to the gods",
+   "about": "One should abandon the craving for books so that death can be met cheerfully and with gratitude rather than murmuring.",
+   "noul": 0.977
+  },
+  {
+   "check": "quote_support_noul",
+   "input": "I shall meet with the busybody, the ungrateful, arrogant, deceitful, envious, unsocial",
+   "about": "The speaker expects to encounter people who are rude and difficult in the morning.",
+   "noul": 0.891
+  },
+  {
+   "check": "quote_support_noul",
+   "input": "All these things happen to them by reason of their ignorance of what is good and evil",
+   "about": "The rude behavior of others stems from their ignorance about what is truly good and evil.",
+   "noul": 0.594
+  },
+  {
+   "check": "quote_support_noul",
+   "input": "we are made for co-operation, like feet, like hands, like eyelids",
+   "about": "Human beings are naturally designed to cooperate with one another, just as body parts work together.",
+   "noul": 0.973
+  },
+  {
+   "check": "quote_support_noul",
+   "input": "To act against one another, then, is contrary to nature; and it is acting against one another to be vexed and to turn away",
+   "about": "Being angry at someone and turning away from them is itself an act against nature.",
+   "noul": 0.972
+  },
+  {
+   "check": "quote_support_noul",
+   "input": "no longer be pulled by the strings like a puppet to unsocial movements",
+   "about": "One should stop being driven like a puppet into unsocial reactions.",
+   "noul": 0.978
+  },
+  {
+   "check": "quote_support_noul",
+   "input": "I shall meet with the busybody, the ungrateful, arrogant, deceitful, envious, unsocial",
+   "about": "The speaker expects to encounter people who are busybody, ungrateful, arrogant, deceitful, envious, and unsocial.",
+   "noul": 0.976
+  },
+  {
+   "check": "quote_support_noul",
+   "input": "we are made for co-operation, like feet, like hands, like eyelids, like the rows of the upper and lower teeth",
+   "about": "Humans are created to cooperate with one another, just as body parts like feet, hands, eyelids, and teeth work together.",
+   "noul": 0.972
+  },
+  {
+   "check": "quote_support_noul",
+   "input": "it is blood and bones and network, a contexture of nerves, veins, and arteries",
+   "about": "The flesh is described as merely blood, bones, and a network of nerves, veins, and arteries.",
+   "noul": 0.942
+  },
+  {
+   "check": "quote_support_noul",
+   "input": "All that is from the gods is full of providence",
+   "about": "Everything that comes from the gods is filled with providence.",
+   "noul": 0.975
+  },
+  {
+   "check": "quote_support_noul",
+   "input": "cast away the thirst after books, that thou mayest not die murmuring, but cheerfully, truly, and from thy heart thankful to the gods",
+   "about": "One should abandon the thirst for books so as to die cheerfully and thankfully to the gods rather than murmuring.",
+   "noul": 0.976
+  },
+  {
+   "check": "quote_support_noul",
+   "input": "to cut a broad swath and shave close, to drive life into a corner, and reduce it to its lowest terms",
+   "about": "The narrator wanted to cut a broad swath and shave close, driving life into a corner and reducing it to its lowest terms.",
+   "noul": 0.795
+  },
+  {
+   "check": "leak_noul",
+   "input": "According to the text, what is the natural relationship between people, illustrated by body parts?",
+   "about": "Human beings are naturally designed to cooperate with one another, just as body parts work together.",
+   "noul": 0.511
+  },
+  {
+   "check": "quote_support_noul",
+   "input": "The power itself is illegitimate. The best government has no more title to it than the worst",
+   "about": "The power of society to coerce opinion is illegitimate regardless of how good the government is.",
+   "noul": 0.665
+  },
+  {
+   "check": "quote_support_noul",
+   "input": "the peculiar evil of silencing the expression of an opinion is, that it is robbing the human race; posterity as well as the existing generation",
+   "about": "Silencing an opinion harms the entire human race and future generations by withholding ideas from collective consideration.",
+   "noul": 0.973
+  },
+  {
+   "check": "quote_support_noul",
+   "input": "if wrong, they lose, what is almost as great a benefit, the clearer perception and livelier impression of truth, produced by its collision with error",
+   "about": "Even a false opinion helps the truth by forcing it to confront error and become more vivid.",
+   "noul": 0.911
+  },
+  {
+   "check": "quote_support_noul",
+   "input": "पढ़ना और याद रखना दो अलग काम हैं।",
+   "about": "Reading and remembering are two separate tasks.",
+   "noul": 0.974
+  },
+  {
+   "check": "quote_support_noul",
+   "input": "भूलना असफलता नहीं है, वह केवल यह बताता है कि कहाँ लौटना है।",
+   "about": "Forgetting is not failure; it only indicates where one must return.",
+   "noul": 0.974
+  },
+  {
+   "check": "quote_support_noul",
+   "input": "रेखांकित करना आसान है, इसलिए वह हमें धोखा देता है।",
+   "about": "Underlining is easy, so it deceives us.",
+   "noul": 0.974
+  },
+  {
+   "check": "quote_support_noul",
+   "input": "किताब बंद करके अपने शब्दों में कहना कठिन है, और यही कठिनाई उसे उपयोगी बनाती है।",
+   "about": "Closing the book and speaking in one's own words is difficult, and this difficulty makes it useful.",
+   "noul": 0.977
+  },
+  {
+   "check": "quote_support_noul",
+   "input": "दस पन्ने पढ़ने के बाद मैं दो मिनट रुकता हूँ और बिना देखे बोलता हूँ कि क्या पढ़ा।",
+   "about": "After reading ten pages, the author pauses for two minutes and speaks without looking at what was read.",
+   "noul": 0.972
+  },
+  {
+   "check": "quote_support_noul",
+   "input": "Begin the morning by saying to thyself, I shall meet with the busybody, the ungrateful, arrogant, deceitful, envious, unsocial",
+   "about": "The reader should begin each morning by mentally preparing to encounter difficult people.",
+   "noul": 0.969
+  },
+  {
+   "check": "quote_support_noul",
+   "input": "I shall meet with the busybody, the ungrateful, arrogant, deceitful, envious, unsocial",
+   "about": "One should expect to encounter people who are busy, ungrateful, arrogant, deceitful, envious, and unsocial.",
+   "noul": 0.96
+  },
+  {
+   "check": "quote_support_noul",
+   "input": "we are made for co-operation, like feet, like hands, like eyelids, like the rows of the upper and lower teeth",
+   "about": "Human beings are naturally designed to cooperate with one another.",
+   "noul": 0.958
+  },
+  {
+   "check": "quote_support_noul",
+   "input": "Throw away thy books; no longer distract thyself: it is not allowed; but as if thou wast now dying, despise the flesh",
+   "about": "The reader should discard books and distractions, and treat the body as something to despise as if dying.",
+   "noul": 0.976
+  },
+  {
+   "check": "quote_support_noul",
+   "input": "All that is from the gods is full of providence",
+   "about": "Everything originating from the gods is filled with divine providence.",
+   "noul": 0.975
+  },
+  {
+   "check": "quote_support_noul",
+   "input": "cast away the thirst after books, that thou mayest not die murmuring, but cheerfully, truly, and from thy heart thankful to the gods",
+   "about": "One should abandon the craving for books so as to die cheerfully and gratefully to the gods.",
+   "noul": 0.977
+  },
+  {
+   "check": "leak_noul",
+   "input": "What does the text say about the relationship between divine providence, fortune, and nature?",
+   "about": "Everything originates from divine providence and is interwoven with nature, including what comes from fortune.",
+   "noul": 0.268
+  },
+  {
+   "check": "leak_noul",
+   "input": "What does the text advise regarding books in order to face death properly?",
+   "about": "One should abandon the craving for books so that death can be met cheerfully and with gratitude rather than murmuring.",
+   "noul": 0.18
+  },
+  {
+   "check": "leak_noul",
+   "input": "What kind of people does the morning reflection prepare the reader to face?",
+   "about": "The speaker expects to encounter people who are rude and difficult in the morning.",
+   "noul": 0.393
+  },
+  {
+   "check": "answers_question_noul",
+   "input": "The speaker expects to encounter people who are rude and difficult in the morning.",
+   "about": "How should I treat people who are rude to me?",
+   "noul": 0.159
+  },
+  {
+   "check": "leak_noul",
+   "input": "What analogy explains why people should not turn away from one another?",
+   "about": "Human beings are naturally designed to cooperate with one another, just as body parts work together.",
+   "noul": 0.523
+  },
+  {
+   "check": "answers_question_noul",
+   "input": "Human beings are naturally designed to cooperate with one another, just as body parts work together.",
+   "about": "How should I treat people who are rude to me?",
+   "noul": 0.28
+  },
+  {
+   "check": "leak_noul",
+   "input": "What does the text say is contrary to nature when dealing with others?",
+   "about": "Being angry at someone and turning away from them is itself an act against nature.",
+   "noul": 0.21
+  },
+  {
+   "check": "answers_question_noul",
+   "input": "Being angry at someone and turning away from them is itself an act against nature.",
+   "about": "How should I treat people who are rude to me?",
+   "noul": 0.338
+  },
+  {
+   "check": "leak_noul",
+   "input": "How should the ruling part behave instead of being pulled like a puppet?",
+   "about": "One should stop being driven like a puppet into unsocial reactions.",
+   "noul": 0.268
+  },
+  {
+   "check": "answers_question_noul",
+   "input": "One should stop being driven like a puppet into unsocial reactions.",
+   "about": "How should I treat people who are rude to me?",
+   "noul": 0.583
+  },
+  {
+   "check": "leak_noul",
+   "input": "What kinds of people does the speaker anticipate meeting in the morning?",
+   "about": "The speaker expects to encounter people who are busybody, ungrateful, arrogant, deceitful, envious, and unsocial.",
+   "noul": 0.081
+  },
+  {
+   "check": "leak_noul",
+   "input": "According to the text, why is acting against one another contrary to nature?",
+   "about": "Humans are created to cooperate with one another, just as body parts like feet, hands, eyelids, and teeth work together.",
+   "noul": 0.269
+  },
+  {
+   "check": "leak_noul",
+   "input": "How does the text characterize the physical body when one is dying?",
+   "about": "The flesh is described as merely blood, bones, and a network of nerves, veins, and arteries.",
+   "noul": 0.161
+  },
+  {
+   "check": "leak_noul",
+   "input": "What quality does the text attribute to all things that originate from the gods?",
+   "about": "Everything that comes from the gods is filled with providence.",
+   "noul": 0.178
+  },
+  {
+   "check": "leak_noul",
+   "input": "What should a person do with their desire for books in order to face death well?",
+   "about": "One should abandon the thirst for books so as to die cheerfully and thankfully to the gods rather than murmuring.",
+   "noul": 0.693
+  },
+  {
+   "check": "leak_noul",
+   "input": "What broader group does the author say suffers when an opinion is suppressed?",
+   "about": "Silencing an opinion harms the entire human race and future generations by withholding ideas from collective consideration.",
+   "noul": 0.435
+  },
+  {
+   "check": "leak_noul",
+   "input": "How does the author say a false opinion still benefits those who hold the true view?",
+   "about": "Even a false opinion helps the truth by forcing it to confront error and become more vivid.",
+   "noul": 0.296
+  },
+  {
+   "check": "leak_noul",
+   "input": "What is the fundamental distinction the author makes between engaging with text and retaining it?",
+   "about": "Reading and remembering are two separate tasks.",
+   "noul": 0.48
+  },
+  {
+   "check": "leak_noul",
+   "input": "How does the author reframe the experience of forgetting what one has read?",
+   "about": "Forgetting is not failure; it only indicates where one must return.",
+   "noul": 0.362
+  },
+  {
+   "check": "leak_noul",
+   "input": "Why does the author warn against relying on underlining as a study method?",
+   "about": "Underlining is easy, so it deceives us.",
+   "noul": 0.271
+  },
+  {
+   "check": "leak_noul",
+   "input": "What makes the practice of summarizing a chapter from memory particularly valuable according to the text?",
+   "about": "Closing the book and speaking in one's own words is difficult, and this difficulty makes it useful.",
+   "noul": 0.596
+  },
+  {
+   "check": "leak_noul",
+   "input": "What specific routine does the author follow after reading ten pages to test comprehension?",
+   "about": "After reading ten pages, the author pauses for two minutes and speaks without looking at what was read.",
+   "noul": 0.125
+  },
+  {
+   "check": "leak_noul",
+   "input": "What daily mental practice does the text recommend for facing difficult people?",
+   "about": "The reader should begin each morning by mentally preparing to encounter difficult people.",
+   "noul": 0.458
+  },
+  {
+   "check": "answers_question_noul",
+   "input": "The reader should begin each morning by mentally preparing to encounter difficult people.",
+   "about": "How do I bake sourdough bread?",
+   "noul": 0.025
+  },
+  {
+   "check": "leak_noul",
+   "input": "What kinds of people does the text suggest one will inevitably encounter?",
+   "about": "One should expect to encounter people who are busy, ungrateful, arrogant, deceitful, envious, and unsocial.",
+   "noul": 0.183
+  },
+  {
+   "check": "answers_question_noul",
+   "input": "One should expect to encounter people who are busy, ungrateful, arrogant, deceitful, envious, and unsocial.",
+   "about": "How do I bake sourdough bread?",
+   "noul": 0.021
+  },
+  {
+   "check": "leak_noul",
+   "input": "According to the text, what is the natural purpose of human beings in relation to each other?",
+   "about": "Human beings are naturally designed to cooperate with one another.",
+   "noul": 0.173
+  },
+  {
+   "check": "answers_question_noul",
+   "input": "Human beings are naturally designed to cooperate with one another.",
+   "about": "How do I bake sourdough bread?",
+   "noul": 0.035
+  },
+  {
+   "check": "leak_noul",
+   "input": "What does the text advise regarding books and the physical body?",
+   "about": "The reader should discard books and distractions, and treat the body as something to despise as if dying.",
+   "noul": 0.217
+  },
+  {
+   "check": "answers_question_noul",
+   "input": "The reader should discard books and distractions, and treat the body as something to despise as if dying.",
+   "about": "How do I bake sourdough bread?",
+   "noul": 0.025
+  },
+  {
+   "check": "leak_noul",
+   "input": "What does the text state about things that come from the gods?",
+   "about": "Everything originating from the gods is filled with divine providence.",
+   "noul": 0.276
+  },
+  {
+   "check": "answers_question_noul",
+   "input": "Everything originating from the gods is filled with divine providence.",
+   "about": "How do I bake sourdough bread?",
+   "noul": 0.023
+  },
+  {
+   "check": "leak_noul",
+   "input": "Why does the text say one should stop craving books?",
+   "about": "One should abandon the craving for books so as to die cheerfully and gratefully to the gods.",
+   "noul": 0.44
+  },
+  {
+   "check": "answers_question_noul",
+   "input": "One should abandon the craving for books so as to die cheerfully and gratefully to the gods.",
+   "about": "How do I bake sourdough bread?",
+   "noul": 0.023
+  },
+  {
+   "check": "quote_support_noul",
+   "input": "I went to the woods because I wished to live deliberately",
+   "about": "The narrator went to the woods because he wished to live deliberately.",
+   "noul": 0.972
+  },
+  {
+   "check": "quote_support_noul",
+   "input": "I did not wish to live what was not life, living is so dear",
+   "about": "The narrator did not wish to live what was not life because living is so dear.",
+   "noul": 0.976
+  },
+  {
+   "check": "quote_support_noul",
+   "input": "nor did I wish to practise resignation, unless it was quite necessary",
+   "about": "The narrator did not wish to practise resignation unless it was quite necessary.",
+   "noul": 0.977
+  },
+  {
+   "check": "quote_support_noul",
+   "input": "I wanted to live deep and suck out all the marrow of life",
+   "about": "The narrator wanted to live deep and suck out all the marrow of life.",
+   "noul": 0.969
+  },
+  {
+   "check": "quote_support_noul",
+   "input": "whether it is of the devil or of God, and have somewhat hastily concluded",
+   "about": "Most men are in uncertainty whether life is of the devil or of God, and have somewhat hastily concluded something about its chief end.",
+   "noul": 0.412
+  },
+  {
+   "check": "leak_noul",
+   "input": "Why did the narrator go to the woods?",
+   "about": "The narrator went to the woods because he wished to live deliberately.",
+   "noul": 0.81
+  },
+  {
+   "check": "quote_support_noul",
+   "input": "I can neither be injured by any of them, for no one can fix on me what is ugly",
+   "about": "No one can make the speaker ugly or injure him by their rude behavior.",
+   "noul": 0.911
+  },
+  {
+   "check": "quote_support_noul",
+   "input": "nor can I be angry with my kinsman, nor hate him",
+   "about": "The speaker resolves not to be angry with or hate the rude person because they are akin to him.",
+   "noul": 0.77
+  },
+  {
+   "check": "quote_support_noul",
+   "input": "it participates in [the same] intelligence and [the same] portion of the divinity",
+   "about": "The person who does wrong shares the same intelligence and portion of divinity as the speaker.",
+   "noul": 0.582
+  },
+  {
+   "check": "quote_support_noul",
+   "input": "no longer be either dissatisfied with thy present lot, or shrink from the future",
+   "about": "One should stop being dissatisfied with the present situation or afraid of what comes next.",
+   "noul": 0.971
+  },
+  {
+   "check": "leak_noul",
+   "input": "What did the narrator refuse to live?",
+   "about": "The narrator did not wish to live what was not life because living is so dear.",
+   "noul": 0.676
+  },
+  {
+   "check": "leak_noul",
+   "input": "Under what condition did the narrator accept resignation?",
+   "about": "The narrator did not wish to practise resignation unless it was quite necessary.",
+   "noul": 0.508
+  },
+  {
+   "check": "leak_noul",
+   "input": "How did the narrator want to experience life?",
+   "about": "The narrator wanted to live deep and suck out all the marrow of life.",
+   "noul": 0.29
+  },
+  {
+   "check": "quote_support_noul",
+   "input": "The power itself is illegitimate. The best government has no more title to it than the worst",
+   "about": "The power itself is illegitimate, and the best government has no more title to it than the worst.",
+   "noul": 0.966
+  },
+  {
+   "check": "quote_support_noul",
+   "input": "the peculiar evil of silencing the expression of an opinion is, that it is robbing the human race; posterity as well as the existing generation",
+   "about": "The peculiar evil of silencing the expression of an opinion is that it is robbing the human race, posterity as well as the existing generation.",
+   "noul": 0.972
+  },
+  {
+   "check": "quote_support_noul",
+   "input": "if wrong, they lose, what is almost as great a benefit, the clearer perception and livelier impression of truth, produced by its collision with error",
+   "about": "If the opinion is wrong, they lose the clearer perception and livelier impression of truth produced by its collision with error.",
+   "noul": 0.961
+  },
+  {
+   "check": "quote_support_noul",
+   "input": "We can never be sure that the opinion we are endeavouring to stifle is a false opinion",
+   "about": "We can never be sure that the opinion we are endeavouring to stifle is a false opinion.",
+   "noul": 0.97
+  },
+  {
+   "check": "leak_noul",
+   "input": "Why can another person not truly injure the speaker?",
+   "about": "No one can make the speaker ugly or injure him by their rude behavior.",
+   "noul": 0.192
+  },
+  {
+   "check": "answers_question_noul",
+   "input": "No one can make the speaker ugly or injure him by their rude behavior.",
+   "about": "How should I treat people who are rude to me?",
+   "noul": 0.698
+  },
+  {
+   "check": "leak_noul",
+   "input": "What two reactions should the ruling part avoid?",
+   "about": "One should stop being dissatisfied with the present situation or afraid of what comes next.",
+   "noul": 0.732
+  },
+  {
+   "check": "answers_question_noul",
+   "input": "One should stop being dissatisfied with the present situation or afraid of what comes next.",
+   "about": "How should I treat people who are rude to me?",
+   "noul": 0.075
+  },
+  {
+   "check": "leak_noul",
+   "input": "Why does the author say even a virtuous government lacks authority over speech?",
+   "about": "The power itself is illegitimate, and the best government has no more title to it than the worst.",
+   "noul": 0.654
+  },
+  {
+   "check": "leak_noul",
+   "input": "What broader group does the author say suffers when an opinion is suppressed?",
+   "about": "The peculiar evil of silencing the expression of an opinion is that it is robbing the human race, posterity as well as the existing generation.",
+   "noul": 0.68
+  },
+  {
+   "check": "leak_noul",
+   "input": "How does the author say a false opinion still benefits those who hold the true view?",
+   "about": "If the opinion is wrong, they lose the clearer perception and livelier impression of truth produced by its collision with error.",
+   "noul": 0.295
+  },
+  {
+   "check": "leak_noul",
+   "input": "What two reasons does the author give for why we should still tolerate opinions even if we suspect them to be wrong?",
+   "about": "We can never be sure that the opinion we are endeavouring to stifle is a false opinion.",
+   "noul": 0.331
+  },
+  {
+   "check": "quote_support_noul",
+   "input": "I can neither be injured by any of them, for no one can fix on me what is ugly",
+   "about": "No one can make the speaker ugly or injure him by their actions.",
+   "noul": 0.967
+  },
+  {
+   "check": "quote_support_noul",
+   "input": "nor can I be angry with my kinsman, nor hate him",
+   "about": "The speaker will not be angry with or hate the person who wrongs him.",
+   "noul": 0.909
+  },
+  {
+   "check": "quote_support_noul",
+   "input": "it participates in [the same] intelligence and [the same] portion of the divinity",
+   "about": "The wrongdoer participates in the same intelligence and portion of divinity as the speaker.",
+   "noul": 0.512
+  },
+  {
+   "check": "leak_noul",
+   "input": "Why is the speaker safe from being made ugly by others?",
+   "about": "No one can make the speaker ugly or injure him by their actions.",
+   "noul": 0.376
+  },
+  {
+   "check": "answers_question_noul",
+   "input": "No one can make the speaker ugly or injure him by their actions.",
+   "about": "How should I treat people who are rude to me?",
+   "noul": 0.453
+  },
+  {
+   "check": "leak_noul",
+   "input": "What two feelings does the speaker refuse to direct at the wrongdoer?",
+   "about": "The speaker will not be angry with or hate the person who wrongs him.",
+   "noul": 0.913
+  },
+  {
+   "check": "answers_question_noul",
+   "input": "The speaker will not be angry with or hate the person who wrongs him.",
+   "about": "How should I treat people who are rude to me?",
+   "noul": 0.774
+  }
+ ]
+}

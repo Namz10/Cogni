@@ -1419,6 +1419,12 @@ Length and format are not yet announced. Plan for about 2 minutes 30. Use *Medit
 | D22 | **Marcus Aurelius *Meditations* (PD) + 6-passage EN/Indic/self-note eval** | *Atomic Habits* in demo | Zero copyright risk, unseen self-note tests N1 honestly |
 | D23 | **2 h AudioWorklet spike + `MediaRecorder` fallback; Android+Desktop priority** | Block on iOS AudioWorklet | Removes biggest solo mobile time sink |
 | D24 | **Auto-route `ml-IN`/`od-IN` → `bulbul:v3`; Coach demoted to code; P2 cuts** | 4 agents, Relay/Quit in v1 | Ships 3 sharp, real agents + P0 loop reliably by Mon 28 |
+| D25 | **Archivist uses `reasoning_effort="none"`** (supersedes `low` in §9.2) | `low` | Live test 25 Dec: `low` called a tool in 2 of 4 runs at 5–11 s; `none` 4 of 4 at 0.7 s |
+| D26 | **Student replies through a forced tool call** (§9.4) | strict `json_schema` | Live test 25 Dec: forced tool 12 of 12 valid; strict schema 0 of 12 |
+| D27 | **Do not send a Document AI `model`** (supersedes `sarvam-vision` in §10.3 and §25 rule 2) | `sarvam-vision` | The API rejects `sarvam-vision` with 400; its default is `sarvam-vision-v1` |
+| D28 | **Archivist gets page text from the pipeline** (no `parse_pages` tool), proposes 2 more ideas than the cap, stops after 3 rounds; repeats are dropped in code (§9.2) | 6 free steps | Live test 25 Dec: the model re-sent rejected ideas until the step limit |
+| D29 | **Hunt ideas also pass a Prism relevance check (≥ 0.5, untuned)**; retake reasons come from a fixed list | Prompt only | Off-topic question: 0 of 6 saved; a page can't put its own words in front of the reader |
+| D30 | **Each deployment migrates its own database at build time** | Migrate by hand | Vercel's database is not the one in the local `.env`; the first Preview had no tables |
 
 ---
 

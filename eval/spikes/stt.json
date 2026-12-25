@@ -1,0 +1,95 @@
+{
+  "spike": "stt",
+  "checks": {
+    "all_calls_ok": true,
+    "mixed_script_output": true,
+    "unknown_detects_hindi": true
+  },
+  "source": "synthetic bulbul speech, not a real recording",
+  "wav": {
+    "rate": 16000,
+    "channels": 1,
+    "seconds": 12.24
+  },
+  "results": {
+    "codemix_unknown": {
+      "ms": 947,
+      "language_code": "hi-IN",
+      "language_probability": 1.0,
+      "transcript": "Marcus Aurelius कहता है कि सुबह उठते ही खुद को बोलो, \"आज मुझे ungrateful और arrogant लोग मिलेंगे, लेकिन वो मुझे hurt नहीं कर सकते, क्योंकि हम cooperation के लिए बने हैं।\""
+    },
+    "codemix_unknown_keyterms": {
+      "ms": 865,
+      "language_code": "hi-IN",
+      "language_probability": 1.0,
+      "transcript": "Marcus Aurelius कहता है कि सुबह उठते ही खुद को बोलो, \"आज मुझे ungrateful और arrogant लोग मिलेंगे, लेकिन वो मुझे hurt नहीं कर सकते, क्योंकि हम cooperation के लिए बने हैं।\""
+    },
+    "codemix_hi_keyterms": {
+      "ms": 910,
+      "language_code": "hi-IN",
+      "language_probability": null,
+      "transcript": "Marcus Aurelius कहता है कि सुबह उठते ही खुद को बोलो, \"आज मुझे ungrateful और arrogant लोग मिलेंगे, लेकिन वो मुझे hurt नहीं कर सकते, क्योंकि हम cooperation के लिए बने हैं।\""
+    },
+    "english_unknown": {
+      "ms": 861,
+      "language_code": "en-IN",
+      "language_probability": 0.987,
+      "transcript": "Begin the morning by saying to yourself, \"I shall meet with the busybody, the ungrateful, the arrogant.\""
+    },
+    "format_mp3": {
+      "ms": 923,
+      "language_code": "hi-IN",
+      "language_probability": 1.0,
+      "transcript": "Marcus Aurelius कहता है कि सुबह उठते ही खुद को बोलो, \"आज मुझे ungrateful और arrogant लोग मिलेंगे, लेकिन वो मुझे hurt नहीं कर सकते, क्योंकि हम cooperation के लिए बने हैं।\""
+    },
+    "format_aac": {
+      "ms": 624,
+      "language_code": "hi-IN",
+      "language_probability": 1.0,
+      "transcript": "Marcus Aurelius कहता है कि सुबह उठते ही खुद को बोलो, \"आज मुझे ungrateful और arrogant लोग मिलेंगे, लेकिन वो मुझे hurt नहीं कर सकते, क्योंकि हम cooperation के लिए बने हैं।\""
+    },
+    "ml_v4_roundtrip": {
+      "ms": 142,
+      "language_code": "ml-IN",
+      "language_probability": 1.0,
+      "transcript": "നിങ്ങൾ ഇന്ന് എന്താണ് വായിച്ചത്?"
+    },
+    "od_v4_roundtrip": {
+      "ms": 140,
+      "language_code": "od-IN",
+      "language_probability": 1.0,
+      "transcript": "ଆପଣ ଆଜି କ'ଣ ପଢ଼ିଲେ?"
+    },
+    "ml_v3_roundtrip": {
+      "ms": 117,
+      "language_code": "ml-IN",
+      "language_probability": 1.0,
+      "transcript": "നിങ്ങൾ ഇന്ന് എന്താണ് വായിച്ചത്?"
+    },
+    "od_v3_roundtrip": {
+      "ms": 155,
+      "language_code": "od-IN",
+      "language_probability": 1.0,
+      "transcript": "ଆପଣ ଆଜି କ'ଣ ପଢ଼ିଲେ?"
+    },
+    "browser_recorder_mp4": {
+      "ms": 364,
+      "language_code": "hi-IN",
+      "language_probability": 1.0,
+      "transcript": "Marcus Aurelius कहता है कि सुबह उठते ही खुद को बोलो, \"आज मुझे ungrateful और arrogant लोग मिलेंगे, लेकिन वो मुझे hurt नहीं कर सकते, क्योंकि हम cooperation के लिए बने हैं।\""
+    },
+    "browser_recorder_webm": {
+      "ms": 441,
+      "language_code": "hi-IN",
+      "language_probability": 1.0,
+      "transcript": "Marcus Aurelius कहता है कि सुबह उठते ही खुद को बोलो, \"आज मुझे ungrateful और arrogant लोग मिलेंगे, लेकिन वो मुझे hurt नहीं कर सकते, क्योंकि हम cooperation के लिए बने हैं।\""
+    },
+    "browser_worklet_wav": {
+      "ms": 332,
+      "language_code": "hi-IN",
+      "language_probability": 1.0,
+      "transcript": "Marcus Aurelius कहता है कि सुबह उठते ही खुद को बोलो, \"आज मुझे ungrateful और arrogant लोग मिलेंगे, लेकिन वो मुझे hurt नहीं कर सकते, क्योंकि हम cooperation के लिए बने हैं।\""
+    }
+  },
+  "est_inr": 0.55
+}

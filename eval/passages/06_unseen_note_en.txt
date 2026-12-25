@@ -1,0 +1,7 @@
+The repair shop on Tilak Road keeps two ledgers. The blue one records what customers say is wrong with their radios. The green one records what was actually wrong. Mr. Desai, who started the green ledger in 1987, says the gap between the two books taught him more than any manual did.
+
+Over eleven years he counted 640 repairs. In only 212 of them did the customer's complaint name the real fault. People described the last thing they noticed, not the first thing that failed. A radio that "went silent after the rains" usually had a cracked solder joint that was there before the rains began.
+
+From this he drew a rule for his apprentices: never open the case until you can say what you expect to find. The guess is not meant to be right. It is meant to be written down, because a wrong guess that was written down can be corrected, and a vague one cannot.
+
+He does not claim the rule makes repairs faster. In the first month it makes them slower. What it changes, he says, is that apprentices stop blaming the most recent part they touched.

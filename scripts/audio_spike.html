@@ -1,0 +1,71 @@
+<!doctype html>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Audio spike</title>
+<h1>AudioWorklet WAV vs MediaRecorder</h1>
+<button id="file">Use sample speech</button> <button id="mic">Use microphone (12 s)</button>
+<pre id="out">idle</pre>
+<script type="module">
+  // Averages input frames down to 16 kHz mono 16-bit PCM.
+  const WORKLET = `class Pcm extends AudioWorkletProcessor {
+    constructor() { super(); this.pos = 0; this.sum = 0; this.n = 0; }
+    process([input]) {
+      const ch = input[0]; if (!ch) return true;
+      const out = [], step = sampleRate / 16000;
+      for (const s of ch) {
+        this.sum += s; this.n++; this.pos++;
+        if (this.pos >= step) { out.push(this.sum / this.n); this.pos -= step; this.sum = 0; this.n = 0; }
+      }
+      const pcm = Int16Array.from(out, (v) => Math.max(-1, Math.min(1, v)) * 32767);
+      this.port.postMessage(pcm, [pcm.buffer]);
+      return true;
+    }
+  }
+  registerProcessor("pcm", Pcm);`;
+
+  function wav(chunks) {
+    const n = chunks.reduce((a, c) => a + c.length, 0), view = new DataView(new ArrayBuffer(44 + n * 2));
+    const str = (at, s) => [...s].forEach((c, i) => view.setUint8(at + i, c.charCodeAt(0)));
+    str(0, "RIFF"); view.setUint32(4, 36 + n * 2, true); str(8, "WAVEfmt "); view.setUint32(16, 16, true);
+    view.setUint16(20, 1, true); view.setUint16(22, 1, true); view.setUint32(24, 16000, true); view.setUint32(28, 32000, true);
+    view.setUint16(32, 2, true); view.setUint16(34, 16, true); str(36, "data"); view.setUint32(40, n * 2, true);
+    let at = 44; for (const c of chunks) for (const s of c) { view.setInt16(at, s, true); at += 2; }
+    return new Blob([view], { type: "audio/wav" });
+  }
+
+  async function run(useMic) {
+    const out = document.getElementById("out"), result = { userAgent: navigator.userAgent };
+    out.textContent = "recording…";
+    const ctx = new AudioContext(); await ctx.resume();
+    await ctx.audioWorklet.addModule(URL.createObjectURL(new Blob([WORKLET], { type: "text/javascript" })));
+    let source, seconds = 12, stream;
+    if (useMic) { stream = await navigator.mediaDevices.getUserMedia({ audio: { channelCount: 1 } }); source = ctx.createMediaStreamSource(stream); }
+    else {
+      source = ctx.createBufferSource();
+      source.buffer = await ctx.decodeAudioData(await (await fetch("/speech.wav")).arrayBuffer());
+      seconds = source.buffer.duration + 0.3;
+    }
+    const chunks = [], node = new AudioWorkletNode(ctx, "pcm"), dest = ctx.createMediaStreamDestination();
+    node.port.onmessage = (e) => chunks.push(e.data);
+    source.connect(node); source.connect(dest);
+    const types = ["audio/webm;codecs=opus", "audio/mp4"].filter((t) => MediaRecorder.isTypeSupported(t));
+    const recorders = types.map((mimeType) => {
+      const r = new MediaRecorder(dest.stream, { mimeType }), parts = [];
+      r.ondataavailable = (e) => parts.push(e.data);
+      const done = new Promise((ok) => (r.onstop = () => ok(new Blob(parts, { type: mimeType }))));
+      r.start(); return { r, done, ext: mimeType.includes("webm") ? "webm" : "mp4" };
+    });
+    if (!useMic) source.start();
+    await new Promise((ok) => setTimeout(ok, seconds * 1000));
+    recorders.forEach(({ r }) => r.stop()); source.disconnect();
+    const files = [["browser_worklet.wav", wav(chunks)]];
+    for (const { done, ext } of recorders) files.push([`browser_recorder.${ext}`, await done]);
+    result.contextRate = ctx.sampleRate; result.seconds = seconds; result.recorderTypes = types; result.bytes = {};
+    for (const [name, blob] of files) { result.bytes[name] = blob.size; await fetch("/" + name, { method: "PUT", body: blob }); }
+    stream?.getTracks().forEach((t) => t.stop()); await ctx.close();
+    out.textContent = "done " + JSON.stringify(result, null, 2);
+  }
+  const start = (mic) => run(mic).catch((e) => (document.getElementById("out").textContent = "failed " + e));
+  document.getElementById("file").onclick = () => start(false);
+  document.getElementById("mic").onclick = () => start(true);
+</script>

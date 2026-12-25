@@ -1,0 +1,97 @@
+{
+  "spike": "chat",
+  "checks": {
+    "tool_call_made": true,
+    "ideas_returned": true,
+    "tool_result_round_trip": true,
+    "low_effort_answers": true
+  },
+  "parallel_tool_calls_seen": true,
+  "tools": {
+    "ms": 743,
+    "finish": "tool_calls",
+    "tokens_in": 791,
+    "tokens_out": 224,
+    "reasoning_chars": 0,
+    "content": "",
+    "tool_calls": [
+      "get_book_terms",
+      "propose_ideas"
+    ]
+  },
+  "ideas": [
+    {
+      "text": "We are made for co-operation, like feet, like hands, like eyelids, like the rows of the upper and lower teeth.",
+      "quote": "We are made for co-operation, like feet, like hands, like eyelids, like the rows of the upper and lower teeth.",
+      "page": 41
+    },
+    {
+      "text": "Throw away thy books; no longer distract thyself: it is not allowed; but as if thou wast now dying, despise the flesh",
+      "quote": "Throw away thy books; no longer distract thyself: it is not allowed; but as if thou wast now dying, despise the flesh",
+      "page": 41
+    },
+    {
+      "text": "All that is from the gods is full of providence. That which is from fortune is not separated from nature",
+      "quote": "All that is from the gods is full of providence. That which is from fortune is not separated from nature",
+      "page": 41
+    }
+  ],
+  "exact_quotes": "2/3",
+  "after_tool_results": {
+    "ms": 388,
+    "finish": "stop",
+    "tokens_in": 1044,
+    "tokens_out": 126,
+    "reasoning_chars": 0,
+    "content": "Both tools returned successfully. Here are the 3 proposed ideas from page 41:\n\n1. **On human cooperation and kinship:** We are made for co-operation, like feet, like hands, like eyelids, like the rows",
+    "tool_calls": []
+  },
+  "reasoning_effort": {
+    "low": {
+      "ms": 106,
+      "finish": "stop",
+      "tokens_in": 17,
+      "tokens_out": 31,
+      "reasoning_chars": 109,
+      "content": "\nready",
+      "tool_calls": []
+    },
+    "none": {
+      "ms": 62,
+      "finish": "stop",
+      "tokens_in": 21,
+      "tokens_out": 2,
+      "reasoning_chars": 0,
+      "content": "ready",
+      "tool_calls": []
+    },
+    "None": {
+      "ms": 287,
+      "finish": "stop",
+      "tokens_in": 17,
+      "tokens_out": 87,
+      "reasoning_chars": 341,
+      "content": "\nready",
+      "tool_calls": []
+    }
+  },
+  "called_a_tool": {
+    "low": "2/4",
+    "none": "4/4"
+  },
+  "ms": {
+    "low": [
+      4723,
+      11081,
+      9439,
+      8511
+    ],
+    "none": [
+      691,
+      696,
+      628,
+      729
+    ]
+  },
+  "est_inr": 0.43387
+}

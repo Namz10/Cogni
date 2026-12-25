@@ -34,22 +34,25 @@
 ### Day 1 — Fri 25 Dec (after Phase 1.3 passes)
 - **Registered Luma Email:** `<your-luma-email>`
 - **Stage:** `Started`
-- **Public Repo URL:** `<https://github.com/you/cogni>`
-- **Live Link / Clip:** `<vercel-preview-url>`
+- **Public Repo URL:** https://github.com/Namz10/Cogni
+- **Live Link / Clip:** none yet (the Preview is behind Vercel's login)
 - **Copy-paste update:**
 
 ```text
 Day 1 building Cogni (Resolution 01 — Read More Books).
 
-Shipped today:
-- <fill from Phase 1.1–1.3 report: Vercel + Neon Postgres spine live, pure domain core (streak with 04:00 cutoff, rest days, FSRS scheduler, span verifier), proof-carrying extraction pipeline live on English + Hindi pages>
+Working today:
+- Send an image of an English or Hindi page, and Cogni finds the ideas worth keeping, each with an exact quote from the page. (Tested on typeset pages so far; real phone photos are next.)
+- Our code checks every quote against the page, then Prism checks that the quote alone supports the idea. In a small live test on 4 pages, it saved 12 of 30 proposed ideas and refused 12 for weak or wrong quotes.
+- Reading streaks with a 4 am cutoff and earned rest days, plus a review scheduler. Logging pages keeps working if AI is down.
+- Running on a private Vercel Preview with Neon Postgres and spending caps on every Sarvam call.
 
-Sarvam products wired so far:
-- sarvam-vision (Document AI Parse)
-- sarvam-105b (Archivist agent)
-- sarvam-prism (quote-only semantic support check)
+Sarvam products in the code so far:
+- Document AI (reads the page photo)
+- sarvam-105b (Archivist agent, finds ideas)
+- sarvam-prism (checks that a quote supports its idea)
 
-Next (Day 2): deferred keyterm-biased Saaras v4 code-mix STT, Prism grading report, Source-Blind Student firewall, Bulbul TTS, and live Vercel UI.
+Next: say what you remember in any mix of languages, see what you kept, and a student who asks questions without having seen the book.
 ```
 
 ---
