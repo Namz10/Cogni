@@ -22,24 +22,23 @@
 
 ## 1. Hackathon facts
 
-Checked against the official Sarvam Year-End Hackathon page on 23–24 December 2026. Re-check on 25 December and in Discord.
+Checked against the official Sarvam Year-End Hackathon page and FAQ on 25 December 2026, 10 pm IST. The scoring changed since our 24 December reading. Full table: `build_plan.md` §5.
 
 | Item | What the page says | What Cogni does about it |
 |---|---|---|
-| Dates | Kickoff 25 Dec, submissions close 30 Dec | Build plan in §21 |
+| Dates | 12 AM IST 25 Dec to **12 AM IST 30 Dec**. 29 Dec is the last working day | Build plan in `build_plan.md` §6 |
 | Team | Solo or up to 4 | Solo |
-| Progress stages | Started 5 pts (public repo + ≥1 Sarvam API call), Building 15 pts (core feature live/clip), Shipped 25 pts (README + setup + live link/video) | Submit all three stages via the update form |
-| Sarvam products | 10 pts per product actually used in the public repo, **capped at 3 products (30 pts max)** | Max out 30 pts easily; use >3 products *only* where indispensable for the 90% judge review (§10) |
-| Build streak | 3 pts per commit day, **capped at 5 days (15 pts max)** | Commit meaningful progress every day |
-| Social | 10 pts per post on X, LinkedIn or Instagram tagging `@SarvamAI` and `@SarvamForDevs`, **capped at 2 posts (20 pts max)** | Post daily for visibility; guarantee the 2 highest-signal posts are submitted through the form |
-| Product feedback | **10 pts** once for submitting the official Sarvam product feedback form using the registered Luma email | Log real API friction in `FEEDBACK.md` while building, then **submit it via the official form** (the file alone earns 0 pts) |
+| Progress stages | Started 10, Building 30, Shipped 50. The latest stage counts | One update a day through the form |
+| Sarvam products | 10 each for the first 3, 5 for each one after, if a feature really uses it | Six, each with a real job (§10) |
+| Build streak | 5 per commit day, +15 for all 5 days | Commit real progress every day |
+| Social | 4 per post, up to 5 posts a day, tagging `@SarvamAI` and `@SarvamForDevs` | Five different posts a day, each link submitted |
+| Product feedback | 10 once, through the official form | Keep `FEEDBACK.md` honest, then submit it |
+| Also scored | Project score 0–50, 2 per working Indian language (max 10), live link 10, demo video 10, README 5 | §14 for polish, `eval/languages.py` for languages |
 | Winners | One winner per track, no 2nd or 3rd | Optimise for Resolution 01 only |
 | Scoring | Leaderboard 10%, judges' full review 90% | Product quality first, points by habit |
 | Repo | Public; scanned for Sarvam products used and number of commit days | Commit every day, call Sarvam from committed code |
-| Submission format | To be shared on Discord before 30 Dec | **Unknown. Watch Discord** |
-| Judging criteria | Not published on the page | **Unknown.** §22 assumes: does it work, is it useful, is Sarvam used well |
-
-**Actions before 25 Dec (no product code):** register, join Discord, create the API key, note your dashboard rate limits, and ask in Discord whether code written before kickoff is allowed. Until answered, keep the public repo empty (spec-only).
+| Submission format | To be shared on Discord before 30 Dec. The update form is not the submission | **Unknown. Watch Discord** |
+| Judging criteria | Not published for the final review. The leaderboard's project score asks: does it work, Sarvam depth, usefulness, originality, polish | Treat those five as the best available guide |
 
 ---
 
@@ -556,9 +555,9 @@ Honest limit: the underlying model may know a famous book from training. The pro
 | Sarvam 105B | `sarvam-105b`, `sarvam-105b-conversations` | Archivist, alignment, Student, recap stitch, cross-book spark | Agentic & reasoning core |
 | **Sarvam Prism** | `POST /v2/systemone` | Calibrated recall, quote-support, leak & cross-script Seal checks | The heart of N1, N2 & N4 |
 | Text to speech | `bulbul:v4-flash` (auto-routes `ml-IN`/`od-IN` → `bulbul:v3`) | Student voice, "previously" | Makes it a conversation |
-| Translation *(P2)* | Mayura / Sarvam-Translate | Relay listener's language | Real family and friends |
+| Translation | `sarvam-translate:v1` | Shows ideas in the reader's language | A Hindi reader gets a Hindi report |
 
-Core three for leaderboard (30/30 pts max) and if anything is cut: **Saaras, Prism, Document AI**, on top of 105B.
+If anything is cut, keep **Saaras, Prism, Document AI** and 105B.
 
 ### 10.1 Speech to text (N5 timing fix + mixed-script awareness)
 
@@ -689,37 +688,9 @@ if p < τ[top]:                       verdict = UNSURE
 else:                                verdict = top
 ```
 
-Initial values, to be replaced by leave-one-passage-out CV in §17.1: τ_recalled 0.80, τ_partial 0.70, τ_contradicted **0.90**, τ_absent 0.80. Telling someone they are wrong needs the most certainty.
+Values since 25 Dec 2026: τ = 0.55, and **0.70** for `contradicted` and `still_contradicted`, because telling someone they are wrong needs the most certainty. They come from leave-one-passage-out CV on 61 labels and are deliberately a little stricter than the best fit (`eval/tune.py`). Phase 3.1 checks them again on more data.
 
-**Post-probe re-grading (when reader answers a Student question for `idea`):**
-
-```python
-resp = client.decisions.create(
-    model="sarvam-prism",
-    state={
-        "initial_retelling": initial_transcript,
-        "student_question_context_only": student_question,  # NOT reader evidence
-        "reader_probe_answer": reader_answer,               # PRIMARY reader evidence
-    },
-    questions={
-        f"probe_{idea.id}": {
-            "type": "choice",
-            "instructions": (
-                f"Idea: {idea.text} (Source quote: \"{idea.quote}\"). "
-                "Credit ONLY concepts the reader explicitly states in "
-                "initial_retelling or reader_probe_answer. NEVER credit words "
-                "that appear only in student_question_context_only."
-            ),
-            "criteria": {
-                "recalled_after_cue": "Now clearly explains this idea",
-                "partial":            "States part of it or stays vague",
-                "still_contradicted": "Still states something that conflicts with the quote",
-                "could_not_answer":   "Says they don't remember, guesses wildly, or misses it",
-            },
-        }
-    },
-)
-```
+**Post-probe re-grading (when the reader answers a Student question for `idea`):** Prism sees only `question` and `reader_answer`, and is told that the question is context whose words are not the reader's. Its options are `explained`, `partial`, `conflicts` and `no_answer`; code maps them to `recalled_after_cue`, `partial`, `still_contradicted` and `could_not_answer`. The first retelling is left out on purpose: with it, a mistake the reader had just corrected still counted against them (D37).
 
 | Situation | FSRS rating | Why |
 |---|---|---|
@@ -1063,8 +1034,8 @@ Ink on paper, one highlighter colour that only ever means **this came from the p
 |---|---|---|---|
 | `--paper` | `#F6F3EC` | `#14161A` | Background |
 | `--ink` | `#1B1D22` | `#ECE8DF` | Text |
-| `--pencil` | `#6B6F76` | `#9AA0A8` | Secondary |
-| `--mark` | `#F2D45C` | `#8A7420` | Source quotes only |
+| `--pencil` | `#62666D` | `#9AA0A8` | Secondary |
+| `--mark` | `#F2D45C` | `#5C4D12` | Source quotes only |
 | `--kept` | `#2F6B4F` | `#7CC4A0` | Recalled |
 | `--mixed` | `#A23B2A` | `#E8907F` | Contradicted |
 
@@ -1425,6 +1396,19 @@ Length and format are not yet announced. Plan for about 2 minutes 30. Use *Medit
 | D28 | **Archivist gets page text from the pipeline** (no `parse_pages` tool), proposes 2 more ideas than the cap, stops after 3 rounds; repeats are dropped in code (§9.2) | 6 free steps | Live test 25 Dec: the model re-sent rejected ideas until the step limit |
 | D29 | **Hunt ideas also pass a Prism relevance check (≥ 0.5, untuned)**; retake reasons come from a fixed list | Prompt only | Off-topic question: 0 of 6 saved; a page can't put its own words in front of the reader |
 | D30 | **Each deployment migrates its own database at build time** | Migrate by hand | Vercel's database is not the one in the local `.env`; the first Preview had no tables |
+| D31 | **Retelling audio waits in Postgres, not Blob**, and is deleted in the transaction that saves its transcript | Vercel Blob | No orphan files, no second service that can fail; a clip is under 1 MB |
+| D32 | **While the student is asking, the report hides the idea being asked about** (§7.3) | Show the full report first | Reading the answer first would make the student's question worthless as evidence |
+| D33 | **The student has no `done` flag** (§9.4). Code decides when it ends | Model decides | The model could end before the ideas that need evidence were asked about |
+| D34 | **In no-source sessions, only the takeaway becomes a reviewable idea** (§7.3); its question is written by code | Split the retelling into ideas with a model | Works with Sarvam down, and nothing unproven is presented as a fact about the book |
+| D35 | **Ideas are translated into the reader's language** with Sarvam Translate and stored beside the English | English only | Someone who reads and speaks Hindi shouldn't get their report in English |
+| D36 | **Post-probe `unsure` changes nothing** (§11.3) | Overwrite the first verdict | Doubt is not evidence, so it must not erase evidence |
+| D37 | **An answer to the student is judged without the first retelling** (§11.3) | Judge both together | On 22 labelled answers, 9 of 17 decided verdicts were right before and 17 of 17 after; 12 of 13 on 14 fresh ones (`eval/probes.py`) |
+| D38 | **A leaking review question gets one rewrite** before falling back to the generic one | Fall back at once | 7 of 15 questions were too vague to answer days later; now 1 of 14 (`eval/cues.py`) |
+| D39 | **A vague cue becomes the reader's own sentence** ("What did you mean by …?"), and a word the reader already said is not a leak | Always the generic cue | A better question, and still nothing the reader didn't say (N1) |
+| D40 | **Excerpts are copied by the model and found by code** in the retelling | Sentence numbers | Speech often has no sentence breaks, and the numbers were wrong |
+| D41 | **The sample opens its two pages first** | Start at the microphone | Nobody can retell pages they haven't read |
+| D42 | **No router, state or data-fetching library** | React Router, TanStack Query | Six screens; the whole app is 87 KB of JavaScript, gzipped |
+| D43 | **Dark `--mark` is `#5C4D12`, light `--pencil` is `#62666D`** | §14.1's first values | The first dark `--mark` failed WCAG AA for text (3.73, needs 4.5), and the first `--pencil` only just passed (4.55) (`scripts/check_contrast.py`) |
 
 ---
 
@@ -1433,7 +1417,7 @@ Length and format are not yet announced. Plan for about 2 minutes 30. Use *Medit
 Paste this section into your coding tool's instruction file.
 
 1. `cogni_spec_v2.md` is the truth. If code must differ, change the spec first and add a decision.
-2. Check Sarvam calls against current docs; do not guess model names or parameters. `sarvam-m`, `sarvam-30b` and `saarika` are removed or deprecated. Use `sarvam-vision` (not `sarvam-vision-v1`) and route `ml-IN`/`od-IN` TTS to `bulbul:v3`.
+2. Check Sarvam calls against current docs; do not guess model names or parameters. `sarvam-m`, `sarvam-30b` and `saarika` are removed or deprecated. Document AI picks its own model: send none (D27). Route `ml-IN`/`od-IN` TTS to `bulbul:v3`.
 3. No Sarvam call outside `backend/app/sarvam/`.
 4. No network call inside a database transaction.
 5. Every query is scoped by `user_id`.

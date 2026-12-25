@@ -6,10 +6,10 @@
 |---|---|
 | Source of truth | [`cogni_spec_v2.md`](cogni_spec_v2.md) (features, algorithms, copy, N1–N5 bets) |
 | **Deployment override** | **Vercel (frontend + backend)** — see §1 for the exact infra delta from v2.0 |
-| Duration | **3 build days (Dec 25–27, 3 phases/day = 9 phases)** + **2 days (Dec 28–29) for docs, demo video & submission polish** + **Dec 30 buffer** |
-| Leaderboard files | [`progress_updates.md`](progress_updates.md) (daily copy-paste updates + 2 X posts), `FEEDBACK.md` (honest Sarvam feedback), `README.md` (updated every phase) |
+| Duration | **3 build days (Dec 25–27, 3 phases/day = 9 phases)** + **2 days (Dec 28–29) for docs, demo video & submission**. **Everything closes at 12 AM IST on Dec 30, so there is no Dec 30 buffer** |
+| Leaderboard files | [`progress_updates.md`](progress_updates.md) (points tracker, daily updates and posts), `FEEDBACK.md` (honest Sarvam feedback), `README.md` (updated every phase) |
 | UI quality gate | **Impeccable skill** (`github.com/pbakaus/impeccable`), installed **project-local only** |
-| Status | Plan only. No code written yet |
+| Status | Days 1 and 2 are built. Left from Phase 2.3: the production deploy and its checks on the live URL. Progress is in [`eval/log.md`](eval/log.md) |
 
 > **Golden Rule of This Build:** No phase is complete until (1) its tests pass from a clean state, (2) data-flow & leak checks pass, (3) real Sarvam API calls are verified and logged in `api_calls`, (4) the eval log is updated (where applicable), (5) **`FEEDBACK.md` and `README.md` are updated**, and (6) the **Phase Report (§7)** is emitted (plus **`progress_updates.md` at the end of every Phase X.3**). **Never start Phase N+1 with a failing gate in Phase N.**
 
@@ -122,9 +122,9 @@ Do **not** leave evaluation, docs, or Sarvam feedback to the end. Maintain these
 | **Firewall (N1)** | `pytest test_firewall.py` | Phase 2.2, 3.1, 3.3 | Canary token leak = **0** across all turns; paraphrase/cross-lingual leak catch rate |
 | **API contract check** | Pydantic v2 response models + `test_contracts.py` | Every phase from 1.2 | Every endpoint returns expected HTTP status (`200`/`201`/`401`/`402`/`409`), exact error shape `{"error":{"code","message","retryable"}}`, and exact JSON schema consumed by the next step & frontend |
 | **Security & data flow** | `pytest test_isolation.py test_uploads.py` | Every phase from 1.2 | Cross-user read/write blocked (403/404), key absent from frontend `dist/` bundle, caps block spend, image/audio purged |
-| **Honest Sarvam feedback (+10 pts)** | **`FEEDBACK.md`** | **Every phase** | Real wins, doc mismatches, SDK bugs, latency/cost observations, feature wishes — brutal honesty, zero fluff. Submitted via the official feedback form on Day 4–5 using registered Luma email |
+| **Honest Sarvam feedback (+10 pts)** | **`FEEDBACK.md`** | **Every phase** | Real wins, doc mismatches, SDK bugs, latency/cost observations, feature wishes — brutal honesty, zero fluff. Submitted via the official feedback form after Phase 2.3, using the registered Luma email |
 | **Living README** | **`README.md`** | **Every phase** | Incremental updates only: status badge, wired Sarvam products, updated architecture/endpoints, live Vercel URL, latest eval snapshot, setup deltas. Final polish & GIF happen on Day 4–5 |
-| **Daily leaderboard update** | **`progress_updates.md`** | **End of every day** (after P1.3, P2.3, P3.3, Day 4, Day 5) | Ready-to-copy-paste blurb for Sarvam's "Send an update" form + 2 scheduled X posts (29 Dec & 30 Dec) |
+| **Daily leaderboard update** | **`progress_updates.md`** | **End of every day** (after P1.3, P2.3, P3.3, Day 4, Day 5) | The day's "Send an update" text and five posts |
 
 > **6-passage corpus (prep text files in Phase 1.1, don't wait):**
 > 1–4. English public-domain: *Meditations* (Marcus Aurelius), *Walden* (Thoreau), *The Art of War* (Sun Tzu), *On Liberty* (Mill)
@@ -133,22 +133,35 @@ Do **not** leave evaluation, docs, or Sarvam feedback to the end. Maintain these
 
 ---
 
-## 5. Sarvam Hackathon Leaderboard Gameplan (100 / 100 pts)
+## 5. Leaderboard gameplan
 
-Checked against `sarvam.ai/year-end-hackathon`. All points are tracked & copy-pasted from [`progress_updates.md`](progress_updates.md) using your **registered Luma email** (must match the leaderboard):
+Re-read on [the hackathon page](https://www.sarvam.ai/year-end-hackathon) and its [FAQ](https://www.sarvam.ai/year-end-hackathon/faq) on 25 Dec 2026, 10 pm IST. **The rules changed since 24 Dec: there is no 100-point ceiling any more.** The live tracker is [`progress_updates.md`](progress_updates.md).
 
-| Category | Max pts | Exact rule | When Cogni locks it |
+| Category | Points | Rule | Cogni's target |
 |---|---|---|---|
-| **Progress: Started** | 5 | Public repo exists + committed code calls ≥1 Sarvam API | **Day 1 — 25 Dec** (after P1.3) |
-| **Progress: Building** | 15 | Core feature works (live Vercel link or clip) | **Day 2 — 26 Dec** (after P2.3 live deploy!) |
-| **Progress: Shipped** | 25 | README with setup steps + working link or demo video | **Day 4–5 — 28/29 Dec** (confirm final on **30 Dec**) |
-| **Build with Sarvam** | **30** | 10 pts/product actually used in public repo (**capped at 3**) | **Day 1–2** (`sarvam-vision`, `saaras:v4`, `sarvam-prism` + `105b`, `bulbul`) |
-| **Build Streak (commits)** | **15** | 3 pts per distinct commit day (**capped at 5 days**) | **All 5 days:** 25, 26, 27 (code) + 28, 29 (docs, GIF, video notes, `FEEDBACK.md`, README polish) |
-| **Social posts (X)** | **20** | 10 pts/post tagging `@SarvamAI` + `@SarvamForDevs` (**capped at 2**; submit links via update form) | **Post 1: 29 Dec** · **Post 2: 30 Dec** (drafts in `progress_updates.md`) |
-| **Product Feedback** | **10** | Official feedback form once, using registered Luma email | **Day 5 — 29 Dec** (pasted from honest `FEEDBACK.md` accumulated Days 1–4) |
-| **Total** | **100 / 100** | *10% of final score; remaining 90% is judges' full review* | Lock every point cleanly with zero last-hour panic |
+| **Progress** | 10 / 30 / 50 | Started / Building / Shipped. You hold the points of your latest stage, not the sum | Building on 26 Dec, Shipped once the final submission is in |
+| **Sarvam products** | 10 each for the first 3, then 5 each | A feature in the code really uses it. No cap is stated | 6 products: 45 |
+| **Build streak** | 5 a day, +15 for all 5 days | Days with a commit to the public repo | 25, 26, 27, 28, 29 Dec: 40 |
+| **Project score** | up to 50 | 0 to 10 each: works, Sarvam depth, usefulness, originality, polish | Product quality. This is the main job |
+| **Indian languages** | 2 each, up to 10 languages | The language works in the app | 10 languages: 20 |
+| **Live link** | 10 | Anyone can open and use it | Public production URL, no Vercel login |
+| **Demo video** | 10 | Shows the project working | 28 Dec |
+| **README** | 5 | Clear setup steps | Every phase |
+| **Social posts** | 4 each, up to 5 a day | Resets at 12 AM IST. Tag `@SarvamAI` and `@SarvamForDevs`, add `#SarvamYearEndHackathon`, submit each link | 5 a day for 5 days: 100 |
+| **Product feedback** | 10 | The official form, once, with the Luma email | As soon as Phase 2.3 is done |
 
-> **Remember:** The "Send an update" form tracks **leaderboard points only** — watch Discord for the separate **final project submission form** announced before **30 Dec**.
+That is **340** if every line lands. 50 of it is the reviewers' opinion, so it is a target and not a forecast.
+
+**Rules that are easy to miss**
+
+- **Updates, posts and the hackathon itself close at 12 AM IST on 30 Dec.** 29 Dec is the last day for everything.
+- Reviews take about 3 hours and stop from 12 AM to 8 AM. Send the last update by 8 PM on 29 Dec.
+- Ties go to whoever sent their first update or post earlier.
+- The "Send an update" form is **not** the final submission. Those details come on Discord before 30 Dec.
+- The leaderboard is 10% of the final score. The other 90% is the judges' review.
+- Posts count on X, LinkedIn, Instagram, Threads, YouTube, Facebook, Bluesky, Reddit, Medium, DEV and Hashnode.
+
+**What we will not do for points:** add a Sarvam product that no feature needs, claim a language we haven't run end to end, or post the same text twice.
 
 ---
 
@@ -165,8 +178,8 @@ flowchart LR
   subgraph D3["Day 3 · 27 Dec: Rigor, QA & Freeze"]
     P31["P3.1 Final LOPO-CV Eval + Spark"] --> P32["P3.2 Audit, Phone QA & Playwright"] --> P33["P3.3 Code Freeze & Handoff"]
   end
-  subgraph D45["Days 4–5 · 28–29 Dec + 30 Dec Buffer"]
-    DOC["Day 4 (28 Dec): Docs, README, GIF & Script"] --> VID["Day 5 (29 Dec): Demo Video, Feedback Form & X Post 1"] --> SUB["30 Dec: Final Polish, X Post 2 & Submit"]
+  subgraph D45["Days 4–5 · 28–29 Dec"]
+    DOC["Day 4 (28 Dec): README, GIF, demo video"] --> SUB["Day 5 (29 Dec): final checks, submit by 8 PM IST"]
   end
   P13 --> P21
   P23 --> P31
@@ -277,7 +290,7 @@ flowchart LR
 - **Eval log & living docs (Extraction v1 + Day 1 update):**
   - Run `eval/extraction.py` across 4 sample pages (3 EN + 1 HI) → log proposed / span-rejected / `noul`-rejected / hand-checked accuracy in `eval/log.md`.
   - Append honest `sarvam-vision` OCR (EN + HI) & `sarvam-105b` tool-calling notes to `FEEDBACK.md`; update `README.md` (Doc AI + N4 section).
-  - **End-of-Day 1:** Populate **Day 1 (25 Dec)** in [`progress_updates.md`](progress_updates.md) (`Stage: Started`, **+5 pts** + **Commit Day 1** + **3+ Sarvam products** preview) and send via the hackathon update form!
+  - **End-of-Day 1:** Populate **Day 1 (25 Dec)** in [`progress_updates.md`](progress_updates.md) (`Started`, commit day 1, products used) and send via the hackathon update form!
 - **Exit gate:** Real English + Hindi pages extract cleanly into proof-carrying Neon rows + N4 tests green + Day 1 committed/pushed to GitHub + `progress_updates.md` filled & ready + **Phase Report emitted**.
 
 ---
@@ -387,7 +400,7 @@ flowchart LR
 - **Live API check:**
   - Verify live prod URL hits real Sarvam APIs smoothly (no `504`, no `413`, no cold-start DB pool exhaustion across 5 rapid refreshes!).
 - **Eval log & living docs (Day 2 update):** Log real end-to-end prod latencies (cold + warm Vercel function) & JS gzipped size in `eval/log.md`. Update `FEEDBACK.md` (real browser/latency UX notes) & `README.md` (live Production Vercel URL + Demo Sandbox instructions).
-  - **End-of-Day 2:** Populate **Day 2 (26 Dec)** in [`progress_updates.md`](progress_updates.md) (`Stage: Building`, **+15 pts** total + **Commit Day 2** + live Vercel link) and send via the hackathon update form!
+  - **End-of-Day 2:** Populate **Day 2 (26 Dec)** in [`progress_updates.md`](progress_updates.md) (`Building`, commit day 2, live link, all 6 products, languages) and send via the hackathon update form!
 - **Exit gate:** Working, zero-slop app live on real Vercel HTTPS URL + Day 2 committed/pushed to GitHub + `progress_updates.md` filled & ready + **Phase Report emitted**.
 
 ---
@@ -455,34 +468,26 @@ flowchart LR
   1. Final full regression check on **live Vercel Production URL** (both **Try 90-second sample** and a real registered account end-to-end in incognito).
   2. Verify Vercel prod env vars, Neon connection health, Blob bucket clean (0 lingering temp files), and `api_calls` credit spend (confirm sufficient ₹ reserve + `GLOBAL_DAILY_CAP_INR` active for post-30 Dec judge reviews!).
   3. Confirm `README.md` has accurate technical setup steps + final eval tables + Dec 31 2026 pricing note (copy/GIF polish waits for Day 4).
-  4. Finalize engineering notes in `FEEDBACK.md` (ready for official form submission on Day 5).
-  5. **End-of-Day 3:** Populate **Day 3 (27 Dec)** in [`progress_updates.md`](progress_updates.md) (`Stage: Building` or `Shipped` once README setup steps are complete, **Commit Day 3**!) and send via the hackathon update form.
+  4. Finalize engineering notes in `FEEDBACK.md` (already submitted after Phase 2.3; add anything new to the file only).
+  5. **End-of-Day 3:** Populate **Day 3 (27 Dec)** in [`progress_updates.md`](progress_updates.md) (commit day 3) and send via the hackathon update form.
 - **Exit gate:** Clean engineering freeze, live prod green, Day 3 committed/pushed + `progress_updates.md` filled & ready + **Phase 3.3 Final Engineering Report emitted**.
 
 ---
 
-### DAYS 4–5 (28–29 Dec) + 30 Dec Buffer — Documentation, Demo Video, Feedback Form & X Posts
+### DAYS 4–5 (28–29 Dec) — Documentation, demo video and submission
 
-*(Deliberately separated from the 3 build days so engineering stays pure and submission quality stays peak. **Commit something real on both 28 Dec and 29 Dec** to lock all **5/5 commit days = 15/15 leaderboard pts!**)*
+Commit something real on both days. Missing either one costs 5 points plus the 15-point bonus.
 
-#### Day 4 (28 Dec) — Documentation, README Polish, GIF & Video Script
-- Polish `README.md`: final narrative, crisp **GIF** of live app, **live Vercel URL** (highlighting **Try 90-second sample** first!), architecture mermaid diagram, Sarvam products table, LOPO-CV + STT + Extraction tables (with exact sample sizes & honest limits), 31 Dec 2026 pricing note, Windows setup (`vercel dev` + PowerShell).
-- Shot-list & rehearse the **~2:30 demo video** following `cogni_spec_v2.md` §22 (real *Meditations* footage, real code-mixed transcript, live Student + `StudentContext` JSON trace drawer, `"Previously"` cliffhanger, CV table, 1-click sandbox). Zero staged mock output.
-- Push doc/asset updates (**Commit Day 4** → 4/5 days).
-- **End-of-Day 4:** Populate **Day 4 (28 Dec)** in [`progress_updates.md`](progress_updates.md) and send via the hackathon update form!
+#### Day 4 (28 Dec) — README, GIF and the demo video
+- Polish `README.md`: a GIF of the live app, the live URL with the 90-second sample first, architecture diagram, products table, evaluation tables with sample sizes and limits, the 31 Dec 2026 pricing note, setup steps.
+- Record the **~2:30 demo video** following `cogni_spec_v2.md` §22. Real output only. Upload it publicly and link it in the README. Recording today leaves a day to fix it.
+- Send the day's update with the video link (+10). Post 5 times.
 
-#### Day 5 (29 Dec) — Demo Video Shoot, Official Feedback Form & X Post #1
-- Record & edit the **~2:30 demo video**, verify audio clarity & captions, upload publicly (YouTube/Loom/etc. as requested by Discord instructions), link inside `README.md`.
-- Review `FEEDBACK.md` (honest, specific, constructive) → **submit via the official Sarvam product feedback form using your registered Luma email (+10 pts!)**.
-- Publish **X Post #1 (29 Dec)** from [`progress_updates.md`](progress_updates.md) — tag **`@SarvamAI`** and **`@SarvamForDevs`** + `#SarvamYearEndHackathon`, attach GIF/trace screenshot, and **submit the post link via the update form (+10 pts!)**.
-- Push final README video link + `FEEDBACK.md` (**Commit Day 5** → **5/5 commit days = 15/15 pts!**).
-- **End-of-Day 5:** Populate **Day 5 (29 Dec)** in [`progress_updates.md`](progress_updates.md) (`Stage: Shipped`, **25/25 stage pts!**) and send via the hackathon update form!
-
-#### Buffer / Submission Day (30 Dec) — Final Check, X Post #2 & Early Submit
-- Fresh-browser incognito smoke test on Vercel live URL, video playback, public GitHub repo visibility, and exact Discord final submission requirements.
-- Publish **X Post #2 (30 Dec)** from [`progress_updates.md`](progress_updates.md) — demo video launch post tagging **`@SarvamAI`** and **`@SarvamForDevs`** + `#SarvamYearEndHackathon`, and **submit the post link via the update form (+10 pts → 20/20 social pts!)**.
-- Verify **100 / 100 leaderboard points** checklist in [`progress_updates.md`](progress_updates.md).
-- **Submit final project early** via the Discord-announced submission form, with hours to spare!
+#### Day 5 (29 Dec) — Submit early
+- **Morning:** fresh incognito run of the live URL on a phone and a laptop. Check the video plays and the repo is public.
+- **By 2 PM:** complete the **final submission form from Discord**.
+- **By 8 PM:** last "Send an update" with `Shipped`, so the 3-hour review finishes before midnight. Post 5 times and submit every link.
+- **12 AM:** closed. Nothing counts after this.
 
 ---
 

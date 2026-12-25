@@ -1,205 +1,360 @@
-# Cogni — Leaderboard Progress Updates & X Posts
+# Points tracker, updates and posts
 
-**Sarvam Year-End Hackathon (25–30 December 2026) · Resolution 01: Read More Books**
+The rules behind this are in [build_plan.md §5](build_plan.md#5-leaderboard-gameplan), read on 25 Dec 2026.
+**Everything closes at midnight at the end of Tue 29 Dec.** Scores shown on the leaderboard are the only real ones: "Target" is a plan.
 
-> **How this file works:** After the final phase of each day passes (`P1.3`, `P2.3`, `P3.3`, `Day 4`, `Day 5`), the builder/coding agent updates that day's block below with **real, verified facts only** (zero invented claims, zero staged numbers). Copy and paste directly into the **"Send an update"** form on [sarvam.ai/year-end-hackathon](https://www.sarvam.ai/year-end-hackathon) using your **registered Luma email**.
->
-> **Important:** The "Send an update" form tracks **leaderboard points only (10% of score)**. Final project submission is a separate form announced on Discord before **30 Dec**.
+## Tracker
 
----
+| Category | Target | Done so far | Still to do |
+|---|---|---|---|
+| Progress stage | 50 | Started: 10 | Pick **Building** in the 26 Dec update. Pick **Shipped** once the final submission is in |
+| Sarvam products | 45 | Six in the code: 105B, Prism, Saaras, Bulbul, Document AI, Translate | Push, then tick all six in the update |
+| Build streak | 40 | 25 Dec | A real commit pushed on **26, 27, 28 and 29 Dec**. Missing one day loses 5 plus the bonus 15 |
+| Project score | up to 50 | Core loop and web app built | Real phone test, polish |
+| Indian languages | 20 | Whole loop run in all ten ([results](eval/languages.json)) | Name all ten in the update |
+| Live link | 10 | | Production deploy that opens without a Vercel login |
+| Demo video | 10 | | 28 Dec |
+| README | 5 | Setup steps written | Add the live link |
+| Social posts | 100 | 0 of 25 | Five a day. An unused day can't be made up |
+| Product feedback form | 10 | | [Send it](https://tally.so/r/EqK2bo) once, from [FEEDBACK.md](FEEDBACK.md) |
 
-## 100 / 100 Leaderboard Scorecard
+## Every day
 
-| Points | Category | Rule | Target Date | Status |
-|---|---|---|---|---|
-| 5 / 5 | Progress: **Started** | Public repo + ≥1 Sarvam API call in committed code | 25 Dec (after P1.3) | [ ] |
-| 15 / 15 | Progress: **Building** | Core feature works (live Vercel link or demo clip) | 26 Dec (after P2.3) | [ ] |
-| 25 / 25 | Progress: **Shipped** | README with setup steps + working link or demo video | 28–29 Dec (Day 4–5) | [ ] |
-| 30 / 30 | **Build with Sarvam** (max 3 × 10) | Verified from public repo (`sarvam-vision`, `saaras:v4`, `sarvam-prism` + `105b`, `bulbul`) | 25–26 Dec | [ ] |
-| 3 / 3 | Commit Day 1 | Meaningful commit on public repo | 25 Dec | [ ] |
-| 3 / 3 | Commit Day 2 | Meaningful commit on public repo | 26 Dec | [ ] |
-| 3 / 3 | Commit Day 3 | Meaningful commit on public repo | 27 Dec | [ ] |
-| 3 / 3 | Commit Day 4 | Meaningful commit on public repo | 28 Dec | [ ] |
-| 3 / 3 | Commit Day 5 | Meaningful commit on public repo | 29 Dec | [ ] |
-| 10 / 10 | **X Post #1** | Tag `@SarvamAI` + `@SarvamForDevs`, submit link in update form | **29 Dec** | [ ] |
-| 10 / 10 | **X Post #2** | Tag `@SarvamAI` + `@SarvamForDevs`, submit link in update form | **30 Dec** | [ ] |
-| 10 / 10 | **Product Feedback Form** | Official form once, registered Luma email (from honest `FEEDBACK.md`) | **29 Dec** | [ ] |
+1. Push one real commit.
+2. Post five times. X takes these as they are; LinkedIn, Threads, Bluesky, Instagram, Facebook, Reddit, Medium, DEV, Hashnode and YouTube count too. Tag **both** accounts and keep the hashtag.
+3. Submit each link with "Add a social post" on the [hackathon page](https://www.sarvam.ai/year-end-hackathon), before midnight.
+4. Send the day's update by 8 pm. Reviews take about 3 hours and stop from midnight to 8 am.
+5. Once: the feedback form. Before 29 Dec: read Discord for the **final submission**, which is separate from updates.
 
-**Total tracked:** `0 / 100` *(update manually after each submission)*
+## Updates to paste
 
----
+### Sat 26 Dec, stage: Building
 
-## Daily "Send an update" Blocks (All 5 Days + Final Check)
-
-### Day 1 — Fri 25 Dec (after Phase 1.3 passes)
-- **Registered Luma Email:** `<your-luma-email>`
-- **Stage:** `Started`
-- **Public Repo URL:** https://github.com/Namz10/Cogni
-- **Live Link / Clip:** none yet (the Preview is behind Vercel's login)
-- **Copy-paste update:**
+Sarvam products to tick: Sarvam 105B, Prism, Saaras, Bulbul, Mayura/Translate, Document AI.
 
 ```text
-Day 1 building Cogni (Resolution 01 — Read More Books).
+Cogni's full loop now works, on the web and on a phone screen.
 
-Working today:
-- Send an image of an English or Hindi page, and Cogni finds the ideas worth keeping, each with an exact quote from the page. (Tested on typeset pages so far; real phone photos are next.)
-- Our code checks every quote against the page, then Prism checks that the quote alone supports the idea. In a small live test on 4 pages, it saved 12 of 30 proposed ideas and refused 12 for weak or wrong quotes.
-- Reading streaks with a 4 am cutoff and earned rest days, plus a review scheduler. Logging pages keeps working if AI is down.
-- Running on a private Vercel Preview with Neon Postgres and spending caps on every Sarvam call.
+Read, close the book, and say what stayed in any mix of languages. Cogni puts your words next to the sentence on the page: kept, partly, didn't come up, or the page differs. Then a student who has never seen the book asks up to three questions, and you finish with one sentence of your own. Ideas come back later as questions.
 
-Sarvam products in the code so far:
-- Document AI (reads the page photo)
-- sarvam-105b (Archivist agent, finds ideas)
-- sarvam-prism (checks that a quote supports its idea)
+Try it without signing up: LIVE_LINK
 
-Next: say what you remember in any mix of languages, see what you kept, and a student who asks questions without having seen the book.
+How it uses Sarvam:
+- Document AI reads page photos
+- Sarvam 105B finds ideas, each with a quote that code checks against the page, and plays the student
+- Saaras v4 transcribes mixed speech, helped by names from the page
+- Prism judges every verdict and checks that questions don't give the answer away
+- Bulbul reads the questions and recap aloud
+- Sarvam Translate puts ideas in the reader's language
+
+Languages run through the whole loop: English, Hindi, Bengali, Gujarati, Kannada, Malayalam, Marathi, Odia, Punjabi, Tamil, Telugu.
+
+Measured, on small sets labelled by us: Prism's top choice matched 58 of 61 labels. Numbers and limits are in eval/log.md.
 ```
 
----
+### Sun 27 Dec, stage: Building
 
-### Day 2 — Sat 26 Dec (after Phase 2.3 passes)
-- **Registered Luma Email:** `<your-luma-email>`
-- **Stage:** `Building`
-- **Public Repo URL:** `<https://github.com/you/cogni>`
-- **Live Link / Clip:** `<vercel-prod-url>`
-- **Copy-paste update:**
+Write it from that day's commits: real phone photos, human voices, the final evaluation. Add the live link again.
+
+### Mon 28 Dec, stage: Building
+
+Add the demo video link. Mention the README and the feedback form if they are done.
+
+### Tue 29 Dec, by 8 pm, stage: Shipped
+
+Only after the final submission is in. Include the live link, video, repo and the six products.
+
+## Posts
+
+Replace `LIVE_LINK` and `VIDEO` before posting. A screen recording or screenshot helps most on the first post of each day. Drafts from 27 Dec on use results from 25 Dec: replace any number that has changed.
+
+### Fri 25 Dec, before midnight
+
+1. [ ]
 
 ```text
-Day 2 building Cogni (Resolution 01 — Read More Books) — core loop is LIVE!
+Finish a book, forget it in a month. I want to fix that.
 
-Try the 90-second sandbox (no signup, no book needed): <vercel-prod-url>
+For the @SarvamAI Year-End Hackathon I'm building Cogni: close the book, say what stayed with you, and see what you kept, with quotes from the page as proof.
 
-Shipped today:
-- <fill from Phase 2.1–2.3 report: deferred parallel saaras:v4 codemix STT with book keyterms, quote-context sarvam-prism verdicts, Source-Blind Student (information firewall shown live in "Show the working"), Bulbul TTS, Seal + "Previously, in your words" cliffhanger, full desktop + mobile PWA>
-
-Sarvam products wired:
-- sarvam-vision, saaras:v4, sarvam-prism, sarvam-105b, sarvam-105b-conversations, bulbul:v4-flash (+ bulbul:v3 for ml-IN/od-IN)
-
-Next (Day 3): leave-one-passage-out CV eval (oracle vs end-to-end), real-phone QA, Playwright E2E, and code freeze.
+Day 1 done.
+@SarvamForDevs #SarvamYearEndHackathon
 ```
 
----
-
-### Day 3 — Sun 27 Dec (after Phase 3.3 passes)
-- **Registered Luma Email:** `<your-luma-email>`
-- **Stage:** `Building` *(flip to `Shipped` once README GIF & final demo link are live on Day 4–5)*
-- **Public Repo URL:** `<https://github.com/you/cogni>`
-- **Live Link / Clip:** `<vercel-prod-url>`
-- **Copy-paste update:**
+2. [ ]
 
 ```text
-Day 3 building Cogni (Resolution 01 — Read More Books) — engineering frozen & prod-verified!
+Sarvam 105B proposed 30 ideas from 4 book pages. Cogni kept 12.
 
-Live app: <vercel-prod-url>
+12 failed: the quote was wrong or didn't back the idea. 6 were repeats or extras.
 
-Shipped today:
-- <fill from Phase 3.1–3.3 report: final LOPO-CV eval on N labelled ideas across 6 passages (EN + Indic + unseen self-note), STT keyterm recall delta, extraction precision, Impeccable audit/polish, real Android QA, Playwright E2E, failure-mode drills>
+Code finds the quote on the page, then Prism checks that it supports the idea.
 
-Honest numbers (oracle vs end-to-end):
-- <paste exact headline numbers from eval/results.md — never round up!>
-
-Next (Days 4–5): README polish + GIF, ~2:30 demo video, official Sarvam product feedback form, and final submission.
+@SarvamAI @SarvamForDevs #SarvamYearEndHackathon
 ```
 
----
-
-### Day 4 — Mon 28 Dec (Documentation & Polish Day 1)
-- **Registered Luma Email:** `<your-luma-email>`
-- **Stage:** `Building` *(or `Shipped` if README setup steps + live link are finalized today)*
-- **Public Repo URL:** `<https://github.com/you/cogni>`
-- **Live Link / Clip:** `<vercel-prod-url>`
-- **Copy-paste update:**
+3. [ ]
 
 ```text
-Day 4 on Cogni (Resolution 01 — Read More Books) — documentation & demo prep!
+Reading at 1 am should count for the day you're still awake in.
 
-Updated today:
-- <fill: polished README with live GIF, architecture diagram, LOPO-CV eval tables, Windows + Vercel setup steps, and honest limits; rehearsed demo video flow>
+In Cogni, the day ends at 4 am. Five days of reading earn a rest day. And logging pages still works when the AI is down.
 
-Try the 90-second sandbox: <vercel-prod-url>
-Repo: <https://github.com/you/cogni>
-
-Tomorrow (Day 5): shooting & uploading the demo video, submitting honest Sarvam product feedback from FEEDBACK.md, and sharing our first build post on X!
+Building it for the @SarvamAI hackathon. @SarvamForDevs #SarvamYearEndHackathon
 ```
 
----
-
-### Day 5 — Tue 29 Dec (Demo Video, Feedback Form & X Post #1)
-- **Registered Luma Email:** `<your-luma-email>`
-- **Stage:** `Shipped`
-- **Public Repo URL:** `<https://github.com/you/cogni>`
-- **Live Link / Clip:** `<demo-video-url>` (and `<vercel-prod-url>`)
-- **X Post #1 URL:** `<paste-published-x-post-1-url>`
-- **Copy-paste update:**
+4. [ ]
 
 ```text
-Day 5 on Cogni (Resolution 01 — Read More Books) — SHIPPED!
+Tip for tool calling with Sarvam 105B, from a small test today:
 
-What's live:
-- Live app (+ 90-second zero-signup sandbox): <vercel-prod-url>
-- Demo video: <demo-video-url>
-- Public repo + full README + LOPO-CV eval results: <https://github.com/you/cogni>
-- Honest Sarvam product feedback submitted via the official form (full log in FEEDBACK.md)
-- X Post #1 live: <paste-published-x-post-1-url>
+reasoning_effort "low": called the tool in 2 of 4 runs, 5 to 11 s
+reasoning_effort "none": 4 of 4, under 1 s
 
-Tomorrow (30 Dec): final incognito check, launch post #2 on X, and final submission.
+Try "none" first for extraction.
+
+@SarvamAI @SarvamForDevs #SarvamYearEndHackathon
 ```
 
----
-
-### Optional Final Confirmation — Wed 30 Dec
-- **Registered Luma Email:** `<your-luma-email>`
-- **Stage:** `Shipped`
-- **X Post #2 URL:** `<paste-published-x-post-2-url>`
-- **Notes:** Submit X Post #2 link in the update form so both social posts count (**20/20 pts**). Complete the **separate Discord final submission form** early!
-
----
-
-## X Posts (Scheduled: 29 Dec & 30 Dec)
-
-> **Rules to earn 20/20 social pts:** Tag **both `@SarvamAI` and `@SarvamForDevs`** on every post, include `#SarvamYearEndHackathon`, publish on **X**, and paste each post's URL into the **"Send an update"** form!
-
-### X Post #1 — Tue 29 Dec (The Engineering Hook + Visual Proof)
-**Attach:** Screen recording GIF or crisp screenshot of the **"Show the working"** drawer showing the rejected invented quote + live `StudentContext` JSON firewall payload (zero page text, zero quotes!).
+5. [ ]
 
 ```text
-Most "AI reading apps" summarize the book for you or grade you from memory.
+Cogni can now read a Hindi page, pick out the ideas, and prove each one with a quote in Hindi.
 
-For @SarvamAI's Year-End Hackathon (Resolution 01: Read More Books), I built Cogni — and one rule drove every line of code:
+So far I've tested clean printed pages. Real phone photos are next, then retelling a book in Hinglish.
 
-Models propose. Code decides.
-
-Three things under the hood:
-1. Every extracted idea must quote the page — verified deterministically + a quote-only sarvam-prism check (rejects invented or flipped quotes)
-2. A Source-Blind Student agent (sarvam-105b-conversations) that structurally CANNOT read the book — proven live in the trace drawer
-3. Read in English or Hindi, retell in code-mixed speech (saaras:v4 + keyterms), graded with calibrated probabilities instead of harsh red marks
-
-Measured on <N> labelled ideas via leave-one-passage-out CV — not vibes.
-
-Full demo drops tomorrow. Built with @SarvamForDevs #SarvamYearEndHackathon
+@SarvamAI @SarvamForDevs #SarvamYearEndHackathon
 ```
 
----
+### Sat 26 Dec
 
-### X Post #2 — Wed 30 Dec (Ship / Launch Post + Try-It Link)
-**Attach:** The **~2:30 demo video** (uploaded directly to X or clipped to the best 60–90 s highlight with link to full video).
+1. [ ]
 
 ```text
-"I read this book. Ask me what it said."
+Cogni is live. Read two pages of Meditations, close the book, and say what you remember.
 
-I shipped Cogni for Resolution 01 (Read More Books) in the @SarvamAI Year-End Hackathon.
+It shows what you kept, what you mixed up, and the exact sentence that proves it. No sign-up.
 
-Close the book, explain it in your own mix of languages (English, Hindi, Hinglish), get quoted proof of what stuck vs what you mixed up, teach a Student who has never seen the book, and come back tomorrow to an open question that pulls you to the next page.
+LIVE_LINK
 
-Powered end-to-end by @SarvamForDevs:
-• sarvam-vision (EN + Indic page parse)
-• saaras:v4 (code-mix STT + keyterms)
-• sarvam-prism (calibrated verdicts, quote & leak checks)
-• sarvam-105b & 105b-conversations (Archivist + Student)
-• bulbul TTS
-
-Try the 90-second sandbox (no signup, no book needed): <vercel-prod-url>
-Repo + eval numbers: <https://github.com/you/cogni>
-
-#SarvamYearEndHackathon
+@SarvamAI @SarvamForDevs #SarvamYearEndHackathon
 ```
+
+2. [ ]
+
+```text
+The student in my reading app has never read the book.
+
+It gets your words, the title and one cue. No page text, no quotes. So it can ask a real question without giving the answer away.
+
+You can open the exact JSON it was sent.
+
+@SarvamAI @SarvamForDevs #SarvamYearEndHackathon
+```
+
+3. [ ]
+
+```text
+I told my own app "I got that backwards" and explained it properly. It said it couldn't tell.
+
+I graded 22 answers. 9 of 17 verdicts were right. I changed what Prism is shown: 17 of 17. Then 12 of 13 on fresh ones.
+
+@SarvamAI @SarvamForDevs #SarvamYearEndHackathon
+```
+
+4. [ ]
+
+```text
+Spaced repetition is only as good as the question.
+
+7 of my 15 review questions were "What else mattered in that part?" Useless a week later.
+
+Now each question gets a second try that can't leak the answer. 1 of 14 is vague.
+
+@SarvamAI @SarvamForDevs #SarvamYearEndHackathon
+```
+
+5. [ ]
+
+```text
+"God से जो कुछ भी आता है उसमें कोई providence नहीं होती"
+
+Cogni compared that Hinglish line with an English page from 1862 and found the one thing I'd got backwards.
+
+Saaras wrote it down. Prism judged it.
+
+@SarvamAI @SarvamForDevs #SarvamYearEndHackathon
+```
+
+### Sun 27 Dec
+
+1. [ ]
+
+```text
+If you don't mention an idea, did you forget it? Not necessarily.
+
+Cogni says "Didn't come up", never "You missed this". Silence doesn't lower your score. Only an answer to a direct question does.
+
+@SarvamAI @SarvamForDevs #SarvamYearEndHackathon
+```
+
+2. [ ]
+
+```text
+I graded 61 labelled pairs of book ideas and retellings in English, Hindi and a mix.
+
+Prism's top choice was right 58 times. Sarvam 105B, asked to do the same job, 50.
+
+Small set, my own labels. Enough to pick the judge.
+
+@SarvamAI @SarvamForDevs #SarvamYearEndHackathon
+```
+
+3. [ ]
+
+```text
+Give speech recognition the book's own names.
+
+Without them, Therien in Walden came back as "Thalian". With Saaras keyterms, it was right.
+
+Cogni takes the terms from your page photo before it transcribes you.
+
+@SarvamAI @SarvamForDevs #SarvamYearEndHackathon
+```
+
+4. [ ]
+
+```text
+To finish a session, you write one sentence to keep.
+
+Paste the author's sentence and Cogni answers: "That is the book's sentence. How would you say it?"
+
+My favourite error message so far.
+
+@SarvamAI @SarvamForDevs #SarvamYearEndHackathon
+```
+
+5. [ ]
+
+```text
+Next time you open the book, Cogni starts with "Previously, in your words": your last takeaway, read aloud by Bulbul, and the question you left open.
+
+Like a series recap, except you wrote it.
+
+@SarvamAI @SarvamForDevs #SarvamYearEndHackathon
+```
+
+### Mon 28 Dec
+
+1. [ ]
+
+```text
+Two minutes of Cogni, start to finish: read, close the book, retell it in Hinglish, get caught on one mistake, fix it for a student.
+
+VIDEO
+
+@SarvamAI @SarvamForDevs #SarvamYearEndHackathon
+```
+
+2. [ ]
+
+```text
+What does one full reading session cost in AI calls?
+
+One I measured: 19 calls to Sarvam, about ₹0.79. Speech, judging, a student with three questions, and a voice.
+
+The voice was the biggest part, at ₹0.51.
+
+@SarvamAI @SarvamForDevs #SarvamYearEndHackathon
+```
+
+3. [ ]
+
+```text
+"Trust me, it's AI" isn't good enough when an app says you remembered something wrong.
+
+So Cogni has a "Show the working" button: every score, the bar it had to clear, what got thrown away, time and cost.
+
+@SarvamAI @SarvamForDevs #SarvamYearEndHackathon
+```
+
+4. [ ]
+
+```text
+Found while building with sarvam-105b-conversations: strict json_schema gave me no valid JSON in 12 of 12 calls at 300 max tokens.
+
+A forced tool call: 12 of 12 worked. Hope it saves someone an evening.
+
+@SarvamAI @SarvamForDevs #SarvamYearEndHackathon
+```
+
+5. [ ]
+
+```text
+Your reading notes shouldn't be locked in an app.
+
+Cogni exports everything as Markdown, opens your saved ideas offline, and deletes it all in two taps. Page photos are deleted once they're read.
+
+@SarvamAI @SarvamForDevs #SarvamYearEndHackathon
+```
+
+### Tue 29 Dec, all five before 8 pm
+
+1. [ ]
+
+```text
+Five days, one reading app.
+
+Cogni: close the book, say what stayed in any mix of languages, and see it next to the page. Then explain it to a student who hasn't read it.
+
+Try it without signing up: LIVE_LINK
+
+@SarvamAI @SarvamForDevs #SarvamYearEndHackathon
+```
+
+2. [ ]
+
+```text
+What Cogni can't do yet, honestly:
+
+- It checks up to 6 pages at a time, not a whole book
+- My test sets are small and mostly synthetic voices
+- Sometimes it says "Can't tell". I prefer that to a wrong verdict
+
+@SarvamAI @SarvamForDevs #SarvamYearEndHackathon
+```
+
+3. [ ]
+
+```text
+Best design rule I followed this week: models propose, code decides.
+
+The model suggests a quote, code finds it on the page. The model copies your words, code checks you said them. Prism gives a score, code sets the bar.
+
+@SarvamAI @SarvamForDevs #SarvamYearEndHackathon
+```
+
+4. [ ]
+
+```text
+"एक सवाल पूछूँ?"
+
+In Cogni you choose the language the student asks in. I ran the whole loop in English and ten Indian languages: speak, transcribe, judge, ask.
+
+No wrong verdicts. A cautious "can't tell" in five.
+
+@SarvamAI @SarvamForDevs #SarvamYearEndHackathon
+```
+
+5. [ ]
+
+```text
+The part of reading I always skipped was the two minutes after closing the book.
+
+Cogni is those two minutes. Code, test results and everything that went wrong:
+
+github.com/Namz10/Cogni
+
+@SarvamAI @SarvamForDevs #SarvamYearEndHackathon
+```
+

@@ -5,30 +5,40 @@
 Close the book, say what stayed with you in any mix of languages, and see what you kept, with quotes from the page as proof.
 Built for the Sarvam Year-End Hackathon 2026, Resolution 01: Read More Books.
 
-> **Status, 25 Dec 2026:** Day 1. The API can create accounts, log pages, keep streaks, and turn a photo of an English or Hindi page into ideas backed by checked quotes. Speaking, grading and the web app come next: the site is still an empty shell, and there is no public link yet.
+> **Status, 25 Dec 2026:** the full loop works on the web, in desktop and phone sizes. There is no public link yet. Real phones, human voices and phone photos are not tested yet.
+
+## What it does
+
+1. **Read**, then log your pages. That alone keeps your streak.
+2. **Close the book and say what stayed**, in English, any of ten Indian languages, or a mix. Typing works too.
+3. **See your words beside the page.** Each idea is kept, partly kept, different from the page, or simply didn't come up, with the sentence that proves it.
+4. **Explain it to a student who hasn't read the book.** It gets your words, the title and one cue. Never the page.
+5. **Keep one sentence of your own.** It is read back to you next time, and the ideas return later as questions.
+
+To try it without a book or a microphone, choose **Try a 90-second sample**, close the book, then **Use the sample retelling**. That voice is synthetic and gets one idea wrong on purpose. Everything after it runs live. **Show the working** has every score, threshold, cost, and the exact JSON the student was sent.
 
 ## Sarvam products
 
-| Product | Planned job | Status |
-|---|---|---|
-| Document AI (`sarvam-vision-v1`) | Turn page photos into text | In the app |
-| `saaras:v4` | Transcribe code-mixed retellings | Tested live |
-| `sarvam-prism` | Check quotes; judge recall | Quote checks in the app; judging tested live |
-| `sarvam-105b` | Find ideas on a page | In the app |
-| `sarvam-105b-conversations` | Play the student | Tested live |
-| `bulbul:v4-flash` | Speak the student's questions | Tested live |
+| Product | Job in Cogni |
+|---|---|
+| Document AI | Reads page photos |
+| `saaras:v4` | Writes down mixed-language speech, helped by names from the page |
+| `sarvam-prism` | Judges every verdict, checks quotes, and stops questions that give the answer away |
+| `sarvam-105b` | Finds ideas and their quotes |
+| `sarvam-105b-conversations` | Plays the student |
+| `bulbul:v4-flash`, and `v3` for Malayalam and Odia | Reads questions and your recap aloud |
+| `sarvam-translate:v1` | Shows ideas in your language |
 
-Measurements are in [eval/log.md](eval/log.md). Problems we hit are in [FEEDBACK.md](FEEDBACK.md).
+## Models propose, code decides
 
-## How a page becomes ideas
+- A quote must be on the page, word for word or nearly. Invented quotes, changed numbers and a dropped "not" are refused.
+- Prism then sees only the quote and must be at least 85% sure that it supports the idea.
+- A verdict counts only above a set score. Otherwise Cogni says it can't tell.
+- Not mentioning an idea is never treated as forgetting it.
 
-1. Document AI reads the photo.
-2. `sarvam-105b` proposes ideas, each with an exact quote and page number.
-3. Our code looks for the quote on the page. Invented quotes, changed numbers and a dropped "not" are refused.
-4. Prism sees only the quote, never the page, and must be at least 85% sure that it supports the idea.
-5. What passes is saved. The photo is deleted once read, and the page text after 24 hours. Only quotes of 25 words or fewer stay.
+On our small, self-labelled test sets, Prism's top choice was right for 58 of 61 ideas, and 12 of 13 decided verdicts on answers to the student were right. Every number, and what we haven't tested, is in [eval/log.md](eval/log.md). Problems we hit are in [FEEDBACK.md](FEEDBACK.md).
 
-In our small live test on 4 typeset pages, 12 of 30 proposed ideas were saved. Real phone photos are not tested yet. Details and limits are in [eval/log.md](eval/log.md).
+**Your data:** Cogni deletes its copy of a photo once it is read, recordings once they are written down, and page text when you finish the session, or after 24 hours. Quotes of 25 words or fewer stay. Sarvam handles what it receives under its own terms.
 
 ## Stack
 
@@ -38,9 +48,11 @@ React and Vite, FastAPI on Python 3.12, Neon Postgres, deployed as two [Vercel S
 
 - `backend/app/domain/`: streaks, page counting, quote checking and scheduling, with no database or network code.
 - `backend/app/sarvam/`: the only place that calls Sarvam. Limits: ₹10 a day per demo, ₹15 per reader, ₹100 overall.
-- `backend/app/agents/`: a small tool-calling loop and the Archivist, which finds ideas.
+- `backend/app/agents/`: the Archivist (finds ideas), the Examiner (compares), the Student (asks) and the recap.
 - `backend/app/db/`: SQL migrations and queries. Queries on a reader's data are limited to that reader.
 - `backend/app/api/` and `services/`: routes, sign-in and uploads.
+
+- `frontend/src/`: `lib/` has the API client, recorder and uploads; `session/` and `screens/` have the interface.
 
 Logging pages never depends on Sarvam, so a streak survives an AI outage.
 
@@ -73,10 +85,11 @@ npm --prefix frontend run dev
 ## Tests
 
 ```powershell
-Set-Location backend; ..\.venv\Scripts\python -m pytest
+Set-Location backend; ..\.venv\Scripts\python -m pytest; Set-Location ..
+npm --prefix frontend test
 ```
 
 The tests start their own local Postgres and never call Sarvam. To run them on Neon instead, which is slower, set
 `$env:COGNI_TEST_DB = "neon"`; they use temporary schemas that they drop afterwards.
 
-These spend a few rupees on live calls: `eval\extraction.py`, `scripts\e2e_capture.py` and the `scripts\spike_*.py` experiments. Run `scripts\spike_tts.py` before `scripts\spike_stt.py`, which uses its audio.
+These spend a few rupees on live calls: the scripts in `eval\`, `scripts\make_demo.py`, `scripts\e2e_capture.py` and the `scripts\spike_*.py` experiments. Run `scripts\spike_tts.py` before `scripts\spike_stt.py`, which uses its audio.
