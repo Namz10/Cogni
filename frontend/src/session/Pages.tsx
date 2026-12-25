@@ -1,0 +1,82 @@
+import { useEffect, useRef, useState } from "react";
+import { type Status, api } from "../lib/api";
+import { useAction } from "../lib/hooks";
+import { shrink } from "../lib/photos";
+import { Failure, Field, Icon } from "../ui";
+
+const MAX = 6;
+const REASONS = { blurred: "was blurred", dark: "was too dark", cut_off: "was cut off", no_text: "had no text I could read" };
+interface Shot { image: Blob; url: string; page: number }
+
+/** Adds page photos, so the retelling can be checked against what the page really says. */
+export function Pages({ id, from, to, status, onStatus }: { id: string; from: number; to: number; status: Status; onStatus: (s: Status) => void }) {
+  const retake = status.retake_request;
+  const [shots, setShots] = useState<Shot[]>([]);
+  const [pdf, setPdf] = useState<File>();
+  const [first, setFirst] = useState(1);
+  const [count, setCount] = useState(Math.min(MAX, to - from + 1));
+  const { busy, error, run } = useAction();
+  const urls = useRef<string[]>([]);
+  useEffect(() => () => urls.current.forEach(URL.revokeObjectURL), []);
+
+  const choose = (files: FileList | null) => run(async () => {
+    const picked = [...(files ?? [])];
+    const document = picked.find((f) => f.type === "application/pdf");
+    if (document) {
+      if (document.size > 4_000_000) throw new Error("That PDF is over 4 MB. Take photos of the pages instead.");
+      setShots([]);
+      return setPdf(document);
+    }
+    const room = picked.slice(0, MAX - shots.length);
+    const images = await Promise.all(room.map(shrink));
+    const next = retake ? retake.page_no : Math.max(from - 1, ...shots.map((s) => s.page)) + 1;
+    setPdf(undefined);
+    setShots([...shots, ...images.map((image, i) => {
+      const url = URL.createObjectURL(image);
+      urls.current.push(url);
+      return { image, url, page: Math.min(to, next + i) };
+    })]);
+  });
+
+  const send = () => run(async () => {
+    const pages = pdf ? Array.from({ length: count }, (_, i) => from + i) : shots.map((s) => s.page);
+    if (new Set(pages).size < pages.length) throw new Error("Two photos have the same page number. Each needs its own.");
+    if (pages.some((p) => !(p >= from && p <= to))) throw new Error(`You logged pages ${from} to ${to}. Use page numbers in that range.`);
+    onStatus(await api.sendPages(id, pdf ? [pdf] : shots.map((s) => s.image), pages, pdf && pages.map((_, i) => first + i)));
+    setShots([]);
+    setPdf(undefined);
+  });
+
+  return (
+    <div className="stack wide">
+      {retake && <p><strong>Page {retake.page_no} {REASONS[retake.reason]}.</strong> Take it again?</p>}
+      <div className="row">
+        <span className="button pick"><Icon name="camera" />Take a photo
+          <input type="file" accept="image/*" capture="environment" aria-label="Take a photo of a page" disabled={busy} onChange={(e) => { void choose(e.target.files); e.target.value = ""; }} /></span>
+        <span className="button pick">Choose photos or a PDF
+          <input type="file" accept="image/*,application/pdf" multiple aria-label="Choose page photos or a PDF" disabled={busy} onChange={(e) => { void choose(e.target.files); e.target.value = ""; }} /></span>
+      </div>
+      {shots.length > 0 && (
+        <ul className="row" style={{ alignItems: "end" }}>
+          {shots.map((s, i) => (
+            <li key={s.url} className="field">
+              <img src={s.url} alt={`Photo ${i + 1}`} style={{ height: "9rem", maxWidth: "100%", objectFit: "contain", objectPosition: "left" }} />
+              <Field label="Printed page"><input className="pages" type="number" inputMode="numeric" min={from} max={to} value={s.page || ""}
+                onChange={(e) => setShots(shots.map((x) => (x === s ? { ...s, page: e.target.valueAsNumber } : x)))} /></Field>
+              <button type="button" className="quiet" onClick={() => setShots(shots.filter((x) => x !== s))}>Remove</button>
+            </li>
+          ))}
+        </ul>
+      )}
+      {pdf && (
+        <div className="row">
+          <Field label="First page inside the PDF"><input className="pages" type="number" inputMode="numeric" min={1} value={first || ""} onChange={(e) => setFirst(e.target.valueAsNumber)} /></Field>
+          <Field label="How many pages"><input className="pages" type="number" inputMode="numeric" min={1} max={Math.min(MAX, to - from + 1)} value={count || ""} onChange={(e) => setCount(e.target.valueAsNumber)} /></Field>
+        </div>
+      )}
+      {(shots.length > 0 || pdf) && <button type="button" className="primary" style={{ justifySelf: "start" }} disabled={busy} onClick={send}>{busy ? "Sending…" : "Check these pages"}</button>}
+      <Failure message={error} />
+      <p className="hint">Up to {MAX} pages. Sarvam reads them for Cogni under its own data terms. Cogni deletes its copy of the photos once they are read, and the page text when you finish.</p>
+    </div>
+  );
+}

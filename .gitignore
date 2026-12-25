@@ -15,6 +15,7 @@ downloads/
 eggs/
 .eggs/
 lib/
+!frontend/src/lib/
 lib64/
 parts/
 sdist/
@@ -232,3 +233,8 @@ node_modules/
 /data/
 /scratch/
 backend/tests/cassettes/live/
+
+# Third-party design skill, installed per machine: npx impeccable install
+/.claude/skills/
+/.claude/agents/
+/.impeccable/
