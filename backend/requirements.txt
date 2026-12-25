@@ -1,0 +1,15 @@
+argon2-cffi==25.1.0
+fastapi==0.168.4
+fsrs==6.3.4
+httpx==0.29.0
+img2pdf==0.6.3
+pillow==13.0.0
+psycopg[binary]==3.3.11
+psycopg-pool==3.3.4
+pydantic==2.14.4
+pypdf==7.4.2
+python-dotenv==1.2.4
+python-multipart==0.0.37
+rapidfuzz==4.0.1
+sarvamai==0.1.52
+tzdata==2026.6

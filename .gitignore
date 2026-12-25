@@ -221,3 +221,14 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# --- Cogni ---
+.env.*
+!.env.example
+.vercel/
+node_modules/
+*.tsbuildinfo
+# Never commit reader media, raw recordings, or live API responses
+/data/
+/scratch/
+backend/tests/cassettes/live/

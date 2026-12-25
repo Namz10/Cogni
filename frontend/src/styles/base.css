@@ -1,0 +1,26 @@
+:root {
+  color-scheme: light dark;
+  --paper: #f6f3ec;
+  --ink: #1b1d22;
+  --pencil: #6b6f76;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #14161a;
+    --ink: #ece8df;
+    --pencil: #9aa0a8;
+  }
+}
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 1rem/1.5 system-ui, sans-serif;
+}
+main {
+  max-width: 40rem;
+  padding: 4rem 1.5rem;
+}
+[role="status"] {
+  color: var(--pencil);
+}
