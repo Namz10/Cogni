@@ -5,6 +5,7 @@ from __future__ import annotations
 import io
 import os
 import secrets
+from collections.abc import Set
 from typing import Literal
 
 import img2pdf
@@ -15,7 +16,8 @@ from vercel import blob
 
 from app.errors import AppError
 
-Kind = Literal["jpeg", "png", "pdf", "wav"]
+Kind = Literal["jpeg", "png", "pdf", "wav", "webm", "mp4", "mp3"]
+AUDIO: frozenset[Kind] = frozenset({"wav", "webm", "mp4", "mp3"})
 MAX_TOTAL_BYTES = 4_000_000  # Vercel refuses request bodies over 4.5 MB
 MAX_PIXELS = 40_000_000
 LONG_EDGE = 1400
@@ -31,14 +33,20 @@ def sniff(data: bytes) -> Kind | None:
         return "pdf"
     if data[:4] == b"RIFF" and data[8:12] == b"WAVE":
         return "wav"
+    if data.startswith(b"\x1aE\xdf\xa3"):
+        return "webm"
+    if data[4:8] == b"ftyp":
+        return "mp4"
+    if data.startswith((b"ID3", b"\xff\xfb", b"\xff\xf3", b"\xff\xf2")):
+        return "mp3"
     return None
 
 
-def check(files: list[bytes], allowed: set[Kind]) -> list[Kind]:
+def check(files: list[bytes], allowed: Set[Kind]) -> list[Kind]:
     if not files or any(not f for f in files):
         raise AppError(422, "empty_upload", "That file is empty.")
     if sum(map(len, files)) > MAX_TOTAL_BYTES:
-        raise AppError(413, "upload_too_large", "Those files are over 4 MB together. Send fewer pages.")
+        raise AppError(413, "upload_too_large", "That is over 4 MB. Send less at once.")
     kinds = [sniff(f) for f in files]
     if any(k is None or k not in allowed for k in kinds):
         raise AppError(415, "unsupported_file", f"Use one of these: {', '.join(sorted(allowed))}.")

@@ -18,7 +18,7 @@ from psycopg.errors import UniqueViolation
 
 from app.clock import utcnow
 from app.config import get_settings
-from app.db.repos import books, users
+from app.db.repos import users
 from app.errors import AppError
 
 COOKIE = "cogni_session"
@@ -76,11 +76,9 @@ async def login(conn: AsyncConnection[dict[str, Any]], handle: str, password: st
     return user
 
 
-async def create_demo(conn: AsyncConnection[dict[str, Any]], tz: str) -> dict[str, Any]:
+async def create_demo(conn: AsyncConnection[dict[str, Any]], tz: str, speak_lang: str) -> dict[str, Any]:
     await users.delete_expired(conn)
-    user = await users.create(conn, new_id(), f"demo-{secrets.token_hex(8)}", None, tz, "en-IN", is_demo=True)
-    await books.create(conn, user["id"], new_id(), {
-        "title": "Meditations", "author": "Marcus Aurelius", "total_pages": None, "book_lang": "en-IN", "lens": "absorb", "hunt_question": None})
+    user = await users.create(conn, new_id(), f"demo-{secrets.token_hex(8)}", None, tz, speak_lang, is_demo=True)
     return user
 
 
@@ -95,4 +93,8 @@ async def start_session(conn: AsyncConnection[dict[str, Any]], response: Respons
 async def end_session(conn: AsyncConnection[dict[str, Any]], request: Request, response: Response) -> None:
     if token := request.cookies.get(COOKIE):
         await users.delete_session(conn, keyed_hash("session:" + token))
+    clear_cookie(response)
+
+
+def clear_cookie(response: Response) -> None:
     response.delete_cookie(COOKIE, path="/", httponly=True, samesite="lax", secure=get_settings().is_production)

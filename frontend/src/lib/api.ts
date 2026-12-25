@@ -1,0 +1,165 @@
+// The API contract from backend/app/api/schemas.py, and one way to call it.
+
+export const LANGUAGES = {
+  "en-IN": "English",
+  "hi-IN": "हिन्दी (Hindi)",
+  "bn-IN": "বাংলা (Bengali)",
+  "gu-IN": "ગુજરાતી (Gujarati)",
+  "kn-IN": "ಕನ್ನಡ (Kannada)",
+  "ml-IN": "മലയാളം (Malayalam)",
+  "mr-IN": "मराठी (Marathi)",
+  "od-IN": "ଓଡ଼ିଆ (Odia)",
+  "pa-IN": "ਪੰਜਾਬੀ (Punjabi)",
+  "ta-IN": "தமிழ் (Tamil)",
+  "te-IN": "తెలుగు (Telugu)",
+} as const;
+
+export type Lang = keyof typeof LANGUAGES;
+export type Lens = "absorb" | "hunt" | "story";
+export type BookStatus = "reading" | "finished" | "paused" | "quit";
+export type SessionState = "logged" | "capturing" | "retelling" | "judging" | "probing" | "sealing" | "sealed";
+export type Label =
+  | "recalled" | "partial" | "contradicted" | "absent" | "unsure"
+  | "recalled_after_cue" | "still_contradicted" | "could_not_answer";
+
+export interface Me {
+  id: string; handle: string; tz: string; speak_lang: Lang; day_cutoff_hours: number; floor_pages: number; goal_pages: number;
+  scheduler: "fsrs" | "ladder"; review_cap: number; is_demo: boolean;
+}
+export interface Book {
+  id: string; title: string; author: string | null; total_pages: number | null; book_lang: Lang; lens: Lens; hunt_question: string | null;
+  status: BookStatus; created_at: string;
+}
+export type NewBook = Pick<Book, "title" | "author" | "book_lang" | "lens" | "hunt_question">;
+export interface Today {
+  local_day: string;
+  streak: { days: number; rest_days: number; pages_today: number; floor_met: boolean; goal_met: boolean };
+  floor_pages: number; goal_pages: number; active_book: Book | null; next_page: number | null;
+  due_ideas: { id: string; book_id: string; cue: string }[];
+  due_actions: { session_id: string; book_id: string; action_line: string; local_day: string }[];
+  heat: { day: string; pages: number }[];
+  previously: { session_id: string; text: string; open_question: string | null } | null;
+  open_session: { id: string; book_id: string; page_from: number; page_to: number; state: SessionState } | null;
+}
+export interface Status {
+  state: SessionState;
+  step: "idle" | "reading_pages" | "finding_ideas" | "done" | "no_source" | "transcribing" | "judging" | "student_thinking" | "your_turn"
+    | "say_again" | "no_verdicts" | "sealed";
+  progress_msg: string; ideas_count: number; rejected_count: number; retold: boolean; clips: number;
+  retake_request: { page_no: number; reason: "blurred" | "dark" | "cut_off" | "no_text" } | null;
+}
+export interface ReportItem {
+  verdict_id: string; idea_id: string; label: Label; source: "initial" | "probe" | "override"; excerpt: string | null; note: string | null;
+  text: string; text_local: string | null; quote: string; page_no: number; core: boolean;
+}
+export interface Question { turn: number; question: string; understanding: string | null; answer: string | null }
+export interface Report {
+  id: string; state: SessionState; book_title: string; page_from: number; page_to: number; logged_pages: number; verified_pages: number;
+  hunt_question: string | null; transcript: string | null; items: ReportItem[]; hidden_count: number; questions: Question[];
+  questions_planned: number; suggested_question: string | null; takeaway: string | null; action_line: string | null; open_question: string | null;
+}
+export interface Trace {
+  steps: { agent: string; step: number; tool: string | null; summary: string | null }[];
+  calls: { purpose: string; product: string; calls: number; est_inr: number; median_ms: number | null }[];
+  total_inr: number; rejected_count: number; keyterms: string[];
+  student_contexts: { turn: number; sent: { title: string; reader_utterances: string[]; current_cue: string } | null }[];
+  verdicts: { text: string; label: Label; source: string; probabilities: Record<string, number> | null; threshold: number | null }[];
+}
+export interface DueReview { idea_id: string; book_id: string; book_title: string; origin: "page" | "own_words"; form: string; question: string }
+export interface Reviewed {
+  label: Label | null; needs_self_rating: boolean; next_due_at: string | null; text: string; text_local: string | null; quote: string | null;
+  page_no: number | null; origin: "page" | "own_words"; book_title: string;
+}
+export interface VaultIdea {
+  id: string; book_id: string; book_title: string; text: string; text_local: string | null; quote: string | null; page_no: number | null;
+  origin: "page" | "own_words"; importance: number; in_queue: boolean; due_at: string | null; last_label: Label | null; local_day: string;
+}
+export type SelfRating = "forgot" | "partly" | "kept";
+
+export class ApiError extends Error {
+  constructor(readonly status: number, readonly code: string, message: string, readonly retryable: boolean) {
+    super(message);
+  }
+}
+
+export const OFFLINE = "You're offline, or Cogni can't be reached. Nothing you've sent is lost.";
+
+/** Every failure becomes one ApiError with a sentence a reader can act on. */
+export function toError(status: number, body: unknown): ApiError {
+  const e = (body as { error?: { code?: unknown; message?: unknown; retryable?: unknown } } | null)?.error;
+  if (e && typeof e.code === "string" && typeof e.message === "string") return new ApiError(status, e.code, e.message, e.retryable === true);
+  if (status === 413) return new ApiError(413, "upload_too_large", "That is too big to send. Send less at once.", false);
+  return new ApiError(status, "http_error", "Cogni didn't answer properly. Try again.", status >= 500);
+}
+
+export const BASE = "/api/v1";
+let signedOut = () => {};
+export const onSignedOut = (f: () => void) => { signedOut = f; };
+
+async function call<T>(method: string, path: string, body?: object, key?: string): Promise<T> {
+  const headers: Record<string, string> = method === "GET" ? {} : { "X-Cogni-Request": "1" };
+  const form = body instanceof FormData;
+  if (body && !form) headers["Content-Type"] = "application/json";
+  if (key) headers["Idempotency-Key"] = key;
+  let r: Response;
+  try {
+    r = await fetch(BASE + path, { method, headers, body: form ? body : body && JSON.stringify(body) });
+  } catch {
+    throw new ApiError(0, "offline", OFFLINE, true);
+  }
+  if (r.status === 204) return undefined as T;
+  const data: unknown = await r.json().catch(() => null);
+  if (r.ok) return data as T;
+  const error = toError(r.status, data);
+  if (error.code === "not_signed_in") signedOut();
+  throw error;
+}
+
+function fileForm(file: Blob, name: string, extra: Record<string, string> = {}): FormData {
+  const form = new FormData();
+  form.append("file", file, name);
+  for (const [k, v] of Object.entries(extra)) form.append(k, v);
+  return form;
+}
+
+export const api = {
+  me: () => call<Me>("GET", "/me"),
+  demo: (speak_lang: Lang, tz: string) => call<Me>("POST", "/auth/demo", { speak_lang, tz }),
+  login: (handle: string, password: string) => call<Me>("POST", "/auth/login", { handle, password }),
+  register: (handle: string, password: string, speak_lang: Lang, tz: string) => call<Me>("POST", "/auth/register", { handle, password, speak_lang, tz }),
+  logout: () => call<void>("POST", "/auth/logout"),
+  updateMe: (changes: Partial<Omit<Me, "id" | "handle" | "is_demo">>) => call<Me>("PATCH", "/me", changes),
+  deleteMe: () => call<void>("DELETE", "/me"),
+
+  today: () => call<Today>("GET", "/today"),
+  books: () => call<Book[]>("GET", "/books"),
+  addBook: (book: NewBook) => call<Book>("POST", "/books", book),
+  updateBook: (id: string, changes: Partial<Book>) => call<Book>("PATCH", `/books/${id}`, changes),
+
+  logPages: (book_id: string, page_from: number, page_to: number, key: string) => call<{ id: string }>("POST", "/sessions", { book_id, page_from, page_to }, key),
+  status: (id: string) => call<Status>("GET", `/sessions/${id}/status`),
+  sendPages: (id: string, files: Blob[], pageNos: number[], pdfPages?: number[]) => {
+    const form = new FormData();
+    files.forEach((f, i) => form.append("files", f, `page${i + 1}`));
+    pageNos.forEach((n) => form.append("page_nos", String(n)));
+    pdfPages?.forEach((n) => form.append("pdf_pages", String(n)));
+    return call<Status>("POST", `/sessions/${id}/pages`, form);
+  },
+  sendAudio: (id: string, seq: number, clip: Blob) => call<void>("POST", `/sessions/${id}/audio?seq=${seq}`, fileForm(clip, `clip${seq}`)),
+  retell: (id: string, said: { text: string } | { chunks: number }) => call<Status>("POST", `/sessions/${id}/retell`, said),
+  fixTranscript: (id: string, text: string) => call<Status>("PATCH", `/sessions/${id}/transcript`, { text }),
+  report: (id: string) => call<Report>("GET", `/sessions/${id}/report`),
+  answer: (id: string, turn: number, text: string, input: "voice" | "typed") => call<Status>("POST", `/sessions/${id}/answers`, { turn, text, input }),
+  stopStudent: (id: string) => call<Status>("POST", `/sessions/${id}/student/stop`),
+  override: (verdictId: string, label: Label) => call<Report>("POST", `/verdicts/${verdictId}/override`, { label }),
+  seal: (id: string, takeaway: string, action_line: string | null, open_question: string | null) =>
+    call<Report>("POST", `/sessions/${id}/seal`, { takeaway, action_line, open_question }),
+  trace: (id: string) => call<Trace>("GET", `/sessions/${id}/trace`),
+  listen: (clip: Blob, sessionId?: string) => call<{ text: string; lang: string | null }>("POST", "/speech", fileForm(clip, "clip", sessionId ? { session_id: sessionId } : {})),
+
+  due: () => call<DueReview[]>("GET", "/reviews/due"),
+  review: (ideaId: string, answer: { text?: string; self_rating?: SelfRating }, key: string) => call<Reviewed>("POST", `/reviews/${ideaId}`, answer, key),
+  vault: () => call<VaultIdea[]>("GET", "/vault"),
+  changeIdea: (id: string, changes: { text?: string; in_queue?: boolean }) => call<VaultIdea>("PATCH", `/ideas/${id}`, changes),
+  deleteIdea: (id: string) => call<void>("DELETE", `/ideas/${id}`),
+};

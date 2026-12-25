@@ -25,7 +25,7 @@ from app.services.auth import new_id
 log = logging.getLogger("cogni.capture")
 
 MAX_PAGES = 6
-CAN_ADD_PAGES = frozenset({"logged", "retelling", "sealing"})
+CAN_ADD_PAGES = frozenset({"logged", "retelling", "sealing"})  # sealing: a reader who spoke first can still ask for a check
 LEASE_SECONDS = 280  # must outlast the Archivist's time limit plus one slow call; functions stop at 300
 SUBMIT_GRACE_SECONDS = 90  # after this, an upload with no job id was interrupted
 GIVE_UP_SECONDS = 600
@@ -37,6 +37,12 @@ _NOTES = {
     "unreadable": "I couldn't read those pages. You can still say what stayed with you.",
     "ai_paused": "AI checks are paused. Logging still works.",
     "ai_failed": "The page check didn't finish. You can still say what stayed with you.",
+}
+_RETELL_NOTES = {
+    "speech_failed": "I couldn't write down your recording. It's saved: try again, or type instead.",
+    "no_speech": "I didn't hear any words. Record again, or type instead.",
+    "not_judged": "I couldn't check your retelling this time. Your words are saved.",
+    "ai_paused": "AI checks are paused. You can type, and logging still works.",
 }
 
 
@@ -50,6 +56,14 @@ def _view(s: dict[str, Any], pages: Sequence[dict[str, Any]]) -> dict[str, Any]:
         step = "reading_pages" if waiting else "finding_ideas"
         slow = max((p["age_seconds"] for p in waiting), default=0) > 45
         message = "Finding the ideas worth keeping." if not waiting else "Still reading your pages." if slow else "Reading your pages."
+    elif s["state"] == "judging":
+        step, message = ("judging", "Comparing your words with the page.") if s["has_retelling"] else ("transcribing", "Writing down what you said.")
+    elif s["state"] == "probing":
+        step, message = ("your_turn", "The student has a question.") if s["asked"] > s["answered"] else ("student_thinking", "The student is thinking.")
+    elif s["state"] == "sealed":
+        step, message = "sealed", "Sealed."
+    elif s["retell_note"]:
+        step, message = "no_verdicts" if s["state"] == "sealing" else "say_again", _RETELL_NOTES[s["retell_note"]]
     elif s["ideas_count"]:
         step, message = "done", f"Found {s['ideas_count']} idea{'s' if s['ideas_count'] != 1 else ''}, each with a quote from your pages."
     elif s["capture_note"]:
@@ -58,7 +72,8 @@ def _view(s: dict[str, Any], pages: Sequence[dict[str, Any]]) -> dict[str, Any]:
     else:
         step, message = "idle", "Pages saved. Add photos if you want your retelling checked."
     return {"state": s["state"], "step": step, "progress_msg": message, "ideas_count": s["ideas_count"],
-            "rejected_count": s["rejected_count"], "retake_request": s["retake_request"]}
+            "rejected_count": s["rejected_count"], "retake_request": s["retake_request"],
+            "retold": s["retold"], "clips": s["clips"]}
 
 
 async def view(user: dict[str, Any], session_id: str) -> dict[str, Any]:
@@ -97,6 +112,8 @@ async def upload(user: dict[str, Any], session_id: str, files: list[bytes], page
             return _view(s, existing)  # the same upload sent twice
         if s["state"] not in CAN_ADD_PAGES:
             raise AppError(409, "session_wrong_state", "Pages can't be added right now.")
+        if s["asked"]:
+            raise AppError(409, "session_wrong_state", "The student has already asked about this. Add photos next time.")
         if any(not s["page_from"] <= n <= s["page_to"] for n in page_nos):
             raise AppError(422, "page_outside_session", f"You logged pages {s['page_from']} to {s['page_to']}. Use page numbers in that range.")
         retake = s["retake_request"]
@@ -221,18 +238,18 @@ async def _without_source(user: dict[str, Any], s: dict[str, Any], note: str, re
     """Carry on without the pages. The reader is never blocked by a failed check."""
     async with transaction() as conn:
         pages = [p for p in await repo.pages(conn, user["id"], s["id"]) if p["status"] in ("uploaded", "parsing") or not p["extracted"]]
-        state = _after(s) if s["ideas_count"] else "sealing" if s["has_retelling"] else "logged"
+        state = _after(s) if s["ideas_count"] else "sealing" if s["has_retelling"] else "judging" if s["retold"] else "logged"
         if not await repo.update_session(conn, user["id"], s["id"], s["version"], state=state, capture_note=note, retake_request=retake):
             return
         await repo.mark_failed(conn, user["id"], [p["id"] for p in pages])
-    await _drop_copies(user["id"], pages)
+    await drop_copies(user["id"], pages)
 
 
 def _after(s: dict[str, Any]) -> str:
-    return "judging" if s["has_retelling"] else "retelling"
+    return "judging" if s["retold"] or s["has_retelling"] else "retelling"
 
 
-async def _drop_copies(user_id: str, pages: Sequence[dict[str, Any]]) -> None:
+async def drop_copies(user_id: str, pages: Sequence[dict[str, Any]]) -> None:
     for path in {p["path"] for p in pages if p["path"]}:
         if await _drop_file(path):
             async with transaction() as conn:
@@ -280,7 +297,7 @@ async def _read(user: dict[str, Any], s: dict[str, Any], pages: Sequence[dict[st
             s["retake_request"] = {"page_no": empty[0]["page_no"], "reason": "no_text"}
         if await repo.update_session(conn, uid, s["id"], s["version"], retake_request=s["retake_request"]):
             s["version"] += 1
-    await _drop_copies(uid, pages)
+    await drop_copies(uid, pages)
     if len(empty) == len(pages) and not any(p["status"] == "parsed" and not p["extracted"] for p in everything):
         await _without_source(user, s, "unreadable", s["retake_request"])
 

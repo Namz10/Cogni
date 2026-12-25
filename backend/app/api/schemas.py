@@ -56,6 +56,7 @@ class LoginIn(Request):
 
 class DemoIn(Request):
     tz: TimeZone = "Asia/Kolkata"
+    speak_lang: Lang = "en-IN"
 
 
 class MePatch(Request):
@@ -174,7 +175,16 @@ class HeatDay(BaseModel):
     pages: int
 
 
+class OpenSession(BaseModel):
+    id: str
+    book_id: str
+    page_from: int
+    page_to: int
+    state: SessionState
+
+
 class Previously(BaseModel):
+    session_id: str
     text: str
     open_question: str | None
 
@@ -190,6 +200,7 @@ class Today(BaseModel):
     due_actions: list[DueAction]
     heat: list[HeatDay]
     previously: Previously | None
+    open_session: OpenSession | None
 
 
 class RetakeRequest(BaseModel):
@@ -197,10 +208,192 @@ class RetakeRequest(BaseModel):
     reason: Literal["blurred", "dark", "cut_off", "no_text"]
 
 
-class CaptureStatus(BaseModel):
+class SessionStatus(BaseModel):
     state: SessionState
-    step: Literal["idle", "reading_pages", "finding_ideas", "done", "no_source"]
+    step: Literal["idle", "reading_pages", "finding_ideas", "done", "no_source", "transcribing", "judging", "student_thinking", "your_turn",
+                  "say_again", "no_verdicts", "sealed"]
     progress_msg: str
     ideas_count: int
     rejected_count: int
+    retold: bool  # the reader has finished speaking
+    clips: int  # audio pieces held until they are written down
     retake_request: RetakeRequest | None = None
+
+
+Label = Literal["recalled", "partial", "contradicted", "absent", "unsure", "recalled_after_cue", "still_contradicted", "could_not_answer"]
+Source = Literal["voice", "typed"]
+Said = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=6000)]
+Answer = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=2000)]
+
+
+class RetellIn(Request):
+    """Either typed text, or how many audio chunks were sent."""
+
+    text: Said | None = None
+    chunks: Annotated[int, Field(ge=1, le=12)] | None = None
+
+    @model_validator(mode="after")
+    def _one_of(self) -> RetellIn:
+        if (self.text is None) == (self.chunks is None):
+            raise ValueError("send text or chunks")
+        return self
+
+
+class TranscriptIn(Request):
+    text: Said
+
+
+class AnswerIn(Request):
+    turn: Annotated[int, Field(ge=0, le=2)]
+    text: Answer
+    input: Source = "typed"
+
+
+class OverrideIn(Request):
+    label: Literal["recalled", "partial", "contradicted", "absent"]
+    note: Line | None = None
+
+
+class SealIn(Request):
+    takeaway: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=600)]
+    action_line: Line | None = None
+    open_question: Line | None = None
+
+
+class Heard(BaseModel):
+    text: str
+    lang: str | None
+
+
+class ReportItem(BaseModel):
+    verdict_id: str
+    idea_id: str
+    label: Label
+    source: Literal["initial", "probe", "override"]
+    excerpt: str | None
+    note: str | None
+    text: str
+    text_local: str | None
+    quote: str
+    page_no: int
+    core: bool
+
+
+class Question(BaseModel):
+    turn: int
+    question: str
+    understanding: str | None
+    answer: str | None
+
+
+class Report(BaseModel):
+    id: str
+    state: SessionState
+    book_title: str
+    page_from: int
+    page_to: int
+    logged_pages: int
+    verified_pages: int
+    hunt_question: str | None
+    transcript: str | None
+    items: list[ReportItem]
+    hidden_count: int
+    questions: list[Question]
+    questions_planned: int
+    suggested_question: str | None
+    takeaway: str | None
+    action_line: str | None
+    open_question: str | None
+
+
+class TraceStep(BaseModel):
+    agent: str
+    step: int
+    tool: str | None
+    summary: str | None
+
+
+class TraceCall(BaseModel):
+    purpose: str
+    product: str
+    calls: int
+    est_inr: float
+    median_ms: int | None
+
+
+class SentToStudent(BaseModel):
+    title: str
+    reader_utterances: list[str]
+    current_cue: str
+
+
+class TraceContext(BaseModel):
+    turn: int
+    sent: SentToStudent | None
+
+
+class TraceVerdict(BaseModel):
+    text: str
+    label: Label
+    source: str
+    probabilities: dict[str, float] | None
+    threshold: float | None
+
+
+class TraceOut(BaseModel):
+    steps: list[TraceStep]
+    calls: list[TraceCall]
+    total_inr: float
+    rejected_count: int
+    keyterms: list[str]
+    student_contexts: list[TraceContext]
+    verdicts: list[TraceVerdict]
+
+
+class DueReview(BaseModel):
+    idea_id: str
+    book_id: str
+    book_title: str
+    origin: Literal["page", "own_words"]
+    form: Literal["what", "why", "example", "use"]
+    question: str
+
+
+class ReviewIn(Request):
+    """An answer to check, the reader's own rating, or neither to see the idea and rate it."""
+
+    text: Answer | None = None
+    self_rating: Literal["forgot", "partly", "kept"] | None = None
+
+
+class Reviewed(BaseModel):
+    label: Label | None
+    needs_self_rating: bool
+    next_due_at: datetime | None
+    text: str
+    text_local: str | None
+    quote: str | None
+    page_no: int | None
+    origin: Literal["page", "own_words"]
+    book_title: str
+
+
+class VaultIdea(BaseModel):
+    id: str
+    book_id: str
+    book_title: str
+    text: str
+    text_local: str | None
+    quote: str | None
+    page_no: int | None
+    origin: Literal["page", "own_words"]
+    importance: int
+    in_queue: bool
+    due_at: datetime | None
+    last_label: Label | None
+    local_day: date
+
+
+class IdeaPatch(Request):
+    text: Annotated[str, StringConstraints(strip_whitespace=True, min_length=10, max_length=300)] | None = None
+    in_queue: bool | None = None

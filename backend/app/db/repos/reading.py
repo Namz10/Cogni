@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from datetime import date
 from typing import Any
 
 from psycopg import AsyncConnection
@@ -38,3 +39,10 @@ async def history(conn: Conn, user_id: str) -> list[dict[str, Any]]:
     return await (await conn.execute(
         """SELECT id, book_id, local_day, created_at, page_to, pages_counted, action_line
            FROM reading_sessions WHERE user_id = %s ORDER BY created_at, id""", (user_id,))).fetchall()
+
+
+async def latest_open(conn: Conn, user_id: str, local_day: date) -> dict[str, Any] | None:
+    """Today's unfinished session, so a closed tab can pick it up again."""
+    return await (await conn.execute(
+        """SELECT id, book_id, page_from, page_to, state FROM reading_sessions
+           WHERE user_id = %s AND local_day = %s AND state <> 'sealed' ORDER BY created_at DESC LIMIT 1""", (user_id, local_day))).fetchone()

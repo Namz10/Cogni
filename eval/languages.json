@@ -1,0 +1,156 @@
+[
+ {
+  "lang": "en-IN",
+  "works": true,
+  "said": "People do wrong because they do not know good from evil. We are born to fight each other.",
+  "heard": "People do wrong because they do not know good from evil. We are born to fight each other.",
+  "detected": "en-IN",
+  "labels": {
+   "recalled": "recalled",
+   "contradicted": "contradicted",
+   "absent": "absent"
+  },
+  "question": "What does the writer say about working with others?",
+  "question_in_language": true
+ },
+ {
+  "lang": "hi-IN",
+  "works": true,
+  "said": "लोग गलत काम इसलिए करते हैं क्योंकि वे अच्छे और बुरे में अंतर नहीं जानते। हम एक दूसरे से लड़ने के लिए पैदा हुए हैं।",
+  "heard": "लोग ग़लत काम इसलिए करते हैं क्योंकि वे अच्छे और बुरे में अंतर नहीं जानते। हम एक दूसरे से लड़ने के लिए पैदा हुए हैं।",
+  "detected": "hi-IN",
+  "labels": {
+   "recalled": "recalled",
+   "contradicted": "contradicted",
+   "absent": "absent"
+  },
+  "question": "लेखक दूसरों के साथ मिलकर काम करने के बारे में क्या कहते हैं?",
+  "question_in_language": true
+ },
+ {
+  "lang": "bn-IN",
+  "works": true,
+  "said": "মানুষ খারাপ করে কারণ তারা ভাল এবং মন্দের মধ্যে পার্থক্য জানে না। আমরা একে অপরের সাথে যুদ্ধ করার জন্য জন্মেছি।",
+  "heard": "মানুষ খারাপ করে কারণ তারা ভাল এবং মন্দের মধ্যে পার্থক্য জানে না। আমরা একে অপরের সাথে যুদ্ধ করার জন্য জন্মেছি।",
+  "detected": "bn-IN",
+  "labels": {
+   "recalled": "recalled",
+   "contradicted": "contradicted",
+   "absent": "absent"
+  },
+  "question": "আপনি বলেছেন আমরা একে অপরের সাথে যুদ্ধ করার জন্য জন্মেছি। কিন্তু কাজের ক্ষেত্রে অন্যদের সাথে মিলেমিশে কাজ করার ব্যাপারে লেখক কী বলেছেন?",
+  "question_in_language": true
+ },
+ {
+  "lang": "gu-IN",
+  "works": false,
+  "said": "માણસો ખોટું કરે છે કારણ કે તેઓ સારા અને ખરાબ વચ્ચેનો ભેદ જાણતા નથી. આપણે એકબીજા સાથે લડવા માટે જન્મ્યા છીએ.",
+  "heard": "માણસો ખોટું કરે છે કારણ કે તેઓ સારા અને ખરાબ વચ્ચેનો ભેદ જાણતા નથી. આપણે એકબીજા સાથે લડવા માટે જન્મ્યા છીએ.",
+  "detected": "gu-IN",
+  "labels": {
+   "recalled": "unsure",
+   "contradicted": "contradicted",
+   "absent": "absent"
+  },
+  "question": "આપણે એકબીજા સાથે લડવા માટે જન્મ્યા છીએ એનો અર્થ શું? શું આપણે બીજા સાથે કામ કરવા બાબતે પણ એવું જ કહે છે?",
+  "question_in_language": true
+ },
+ {
+  "lang": "kn-IN",
+  "works": false,
+  "said": "ಜನರು ಒಳ್ಳೆಯದು ಮತ್ತು ಕೆಟ್ಟದ್ದನ್ನು ತಿಳಿದುಕೊಳ್ಳದ ಕಾರಣ ತಪ್ಪು ಮಾಡುತ್ತಾರೆ. ನಾವು ಪರಸ್ಪರ ಹೋರಾಡಲು ಹುಟ್ಟಿದ್ದೇವೆ.",
+  "heard": "ಜನರು ಒಳ್ಳೆಯದು ಮತ್ತು ಕೆಟ್ಟದ್ದನ್ನು ತಿಳಿದುಕೊಳ್ಳದ ಕಾರಣ ತಪ್ಪು ಮಾಡುತ್ತಾರೆ. ನಾವು ಪರಸ್ಪರ ಹೋರಾಡಲು ಹುಟ್ಟಿದ್ದೇವೆ.",
+  "detected": "kn-IN",
+  "labels": {
+   "recalled": "unsure",
+   "contradicted": "contradicted",
+   "absent": "absent"
+  },
+  "question": "ನಾವು ಪರಸ್ಪರ ಹೋರಾಡಲು ಹುಟ್ಟಿದ್ದೇವೆ ಎಂದು ಹೇಳುವುದರ ಅರ್ಥವೇನು? ಇತರರೊಂದಿಗೆ ಕೆಲಸ ಮಾಡುವ ಬಗ್ಗೆ ಲೇಖಕರು ಏನು ಹೇಳುತ್ತಾರೆ?",
+  "question_in_language": true
+ },
+ {
+  "lang": "mr-IN",
+  "works": true,
+  "said": "माणसे वाईट कृत्य करतात कारण त्यांना चांगले आणि वाईट यातला फरक कळत नाही. आपण एकमेकांशी लढण्यासाठीच जन्मलो आहोत.",
+  "heard": "माणसे वाईट कृत्य करतात कारण त्यांना चांगले आणि वाईट यातला फरक कळत नाही. आपण एकमेकांशी लढण्यासाठीच जन्मलो आहोत.",
+  "detected": "mr-IN",
+  "labels": {
+   "recalled": "recalled",
+   "contradicted": "contradicted",
+   "absent": "absent"
+  },
+  "question": "इतरांसोबत काम करण्याबद्दल लेखक काय म्हणतात?",
+  "question_in_language": true
+ },
+ {
+  "lang": "pa-IN",
+  "works": false,
+  "said": "ਲੋਕ ਗਲਤ ਕੰਮ ਇਸ ਲਈ ਕਰਦੇ ਹਨ ਕਿਉਂਕਿ ਉਹ ਚੰਗੇ ਅਤੇ ਬੁਰੇ ਵਿੱਚ ਫਰਕ ਨਹੀਂ ਜਾਣਦੇ। ਅਸੀਂ ਇੱਕ ਦੂਜੇ ਨਾਲ ਲੜਨ ਲਈ ਪੈਦਾ ਹੋਏ ਹਾਂ।",
+  "heard": "ਲੋਕ ਗਲਤ ਕੰਮ ਇਸ ਲਈ ਕਰਦੇ ਹਨ ਕਿਉਂਕਿ ਉਹ ਚੰਗੇ ਅਤੇ ਬੁਰੇ ਵਿੱਚ ਫਰਕ ਨਹੀਂ ਜਾਣਦੇ। ਅਸੀਂ ਇੱਕ ਦੂਜੇ ਨਾਲ ਲੜਨ ਲਈ ਪੈਦਾ ਹੋਏ ਹਾਂ।",
+  "detected": "pa-IN",
+  "labels": {
+   "recalled": "unsure",
+   "contradicted": "contradicted",
+   "absent": "absent"
+  },
+  "question": "ਲੇਖਕ ਨੇ ਦੂਜਿਆਂ ਨਾਲ ਮਿਲ ਕੇ ਕੰਮ ਕਰਨ ਬਾਰੇ ਕੀ ਕਿਹਾ ਹੈ?",
+  "question_in_language": true
+ },
+ {
+  "lang": "ta-IN",
+  "works": true,
+  "said": "நல்லது எது, கெட்டது எது என்று தெரியாததால் மக்கள் தவறு செய்கிறார்கள். நாம் ஒருவருக்கொருவர் சண்டையிடவே பிறந்திருக்கிறோம்.",
+  "heard": "நல்லது எது, கெட்டது எது என்று தெரியாததால் மக்கள் தவறு செய்கிறார்கள். நாம் ஒருவருக்கொருவர் சண்டையிடவே பிறந்திருக்கிறோம்.",
+  "detected": "ta-IN",
+  "labels": {
+   "recalled": "recalled",
+   "contradicted": "contradicted",
+   "absent": "absent"
+  },
+  "question": "மற்றவர்களுடன் சேர்ந்து வேலை செய்வது பற்றி எழுத்தாளர் என்ன சொல்கிறார்? ஒரு உதாரணம் சொல்ல முடியுமா?",
+  "question_in_language": true
+ },
+ {
+  "lang": "te-IN",
+  "works": false,
+  "said": "మంచి చెడుల మధ్య తేడా తెలియక ప్రజలు తప్పులు చేస్తారు. మనం ఒకరితో ఒకరు పోరాడటానికి పుట్టాము.",
+  "heard": "మంచి చెడుల మధ్య తేడా తెలియక ప్రజలు తప్పులు చేస్తారు. మనం ఒకరితో ఒకరు పోరాడటానికి పుట్టాము.",
+  "detected": "te-IN",
+  "labels": {
+   "recalled": "unsure",
+   "contradicted": "contradicted",
+   "absent": "absent"
+  },
+  "question": "ఇతరులతో కలిసి పనిచేయడం గురించి రచయిత ఏమి చెబుతున్నాడు? ఒక ఉదాహరణ చెప్పగలరా?",
+  "question_in_language": true
+ },
+ {
+  "lang": "ml-IN",
+  "works": true,
+  "said": "നന്മയും തിന്മയും തിരിച്ചറിയാത്തതുകൊണ്ടാണ് ആളുകൾ തെറ്റ് ചെയ്യുന്നത്. നമ്മൾ പരസ്പരം പോരാടാനാണ് ജനിച്ചത്.",
+  "heard": "നന്മയും തിന്മയും തിരിച്ചറിയാത്തതുകൊണ്ടാണ് ആളുകൾ തെറ്റ് ചെയ്യുന്നത്. നമ്മൾ പരസ്പരം പോരാടാനാണ് ജനിച്ചത്.",
+  "detected": "ml-IN",
+  "labels": {
+   "recalled": "recalled",
+   "contradicted": "contradicted",
+   "absent": "absent"
+  },
+  "question": "മറ്റുള്ളവരുമായി ഒരുമിച്ച് പ്രവർത്തിക്കുന്നതിനെക്കുറിച്ച് എഴുത്തുകാരൻ എന്താണ് പറയുന്നത്?",
+  "question_in_language": true
+ },
+ {
+  "lang": "od-IN",
+  "works": false,
+  "said": "ଲୋକମାନେ ଭୁଲ୍ କରନ୍ତି କାରଣ ସେମାନେ ଭଲ ଏବଂ ମନ୍ଦ ମଧ୍ୟରେ ପାର୍ଥକ୍ୟ ଜାଣନ୍ତି ନାହିଁ। ଆମେ ପରସ୍ପର ସହିତ ଲଢ଼ିବା ପାଇଁ ଜନ୍ମ ହୋଇଛୁ।",
+  "heard": "ଲୋକମାନେ ଭୁଲ୍ କରନ୍ତି, କାରଣ ସେମାନେ ଭଲ ଏବଂ ମନ୍ଦ ମଧ୍ୟରେ ପାର୍ଥକ୍ୟ ଜାଣନ୍ତି ନାହିଁ। ଆମେ ପରସ୍ପର ସହିତ ଲଢ଼ିବା ପାଇଁ ଜନ୍ମ ହୋଇଛୁ।",
+  "detected": "od-IN",
+  "labels": {
+   "recalled": "unsure",
+   "contradicted": "contradicted",
+   "absent": "absent"
+  },
+  "question": "ଆମେ ପରସ୍ପର ସହିତ ଲଢ଼ିବା ପାଇଁ ଜନ୍ମ ହୋଇଛୁ କହିବାର ଅର୍ଥ କ'ଣ? ଅନ୍ୟମାନଙ୍କ ସହ କାମ କରିବା ବିଷୟରେ ଲେଖକ କ'ଣ କହୁଛନ୍ତି?",
+  "question_in_language": true
+ }
+]

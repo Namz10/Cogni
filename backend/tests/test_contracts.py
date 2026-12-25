@@ -25,7 +25,7 @@ async def test_401_409_404_405_422(new_client):
     taken = await new_client()
     error(await c.post("/auth/register", json={"handle": taken.user["handle"], "password": "long enough"}), 409, "handle_taken")
     error(await c.get("/nope"), 404, "not_found")
-    error(await c.delete("/me"), 405, "method_not_allowed")
+    error(await c.delete("/today"), 405, "method_not_allowed")
     error(await taken.patch("/me", json={}), 422, "nothing_to_change")
     error(await taken.patch("/me", json={"tz": None}), 422, "invalid_request")
     error(await taken.patch("/me", json={"goal_pages": 1}), 422, "goal_below_floor")

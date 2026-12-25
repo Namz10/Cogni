@@ -17,5 +17,16 @@
   "rewrites": [
     { "source": "/api/(.*)", "destination": { "service": "backend" } },
     { "source": "/(.*)", "destination": { "service": "frontend" } }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {"key": "Content-Security-Policy", "value": "default-src 'self'; img-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"},
+        {"key": "Permissions-Policy", "value": "camera=(self), microphone=(self), geolocation=()"},
+        {"key": "Referrer-Policy", "value": "same-origin"},
+        {"key": "X-Content-Type-Options", "value": "nosniff"}
+      ]
+    }
   ]
 }

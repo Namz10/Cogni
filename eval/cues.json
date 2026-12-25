@@ -1,0 +1,164 @@
+{
+ "ideas": 14,
+ "vague": 1,
+ "rows": [
+  {
+   "passage": "01_meditations_en",
+   "ideas": [
+    {
+     "text": "The speaker expects to encounter people who are busy, ungrateful, arrogant, deceitful, envious, and unsocial.",
+     "cue": "What kinds of people does the morning reflection say one should expect to encounter?",
+     "answer_terms": [
+      "busybody",
+      "ungrateful",
+      "arrogant",
+      "deceitful",
+      "envious",
+      "unsocial"
+     ],
+     "vague": false
+    },
+    {
+     "text": "Human beings are made for cooperation, just as body parts like feet, hands, eyelids, and teeth work together.",
+     "cue": "What analogy does the text use to explain why people should cooperate rather than oppose one another?",
+     "answer_terms": [
+      "feet",
+      "hands",
+      "eyelids",
+      "upper and lower teeth"
+     ],
+     "vague": false
+    },
+    {
+     "text": "Everything that comes from the gods is full of providence.",
+     "cue": "What does the text say about the origin of all things in relation to divine care?",
+     "answer_terms": [
+      "providence"
+     ],
+     "vague": false
+    }
+   ]
+  },
+  {
+   "passage": "02_walden_en",
+   "ideas": [
+    {
+     "text": "The narrator went to the woods because he wished to live deliberately.",
+     "cue": "What was the narrator's reason for visiting the woods?",
+     "answer_terms": [
+      "live deliberately"
+     ],
+     "vague": false
+    },
+    {
+     "text": "Most men are in a strange uncertainty about whether life is of the devil or of God.",
+     "cue": "What does the page say about the spiritual doubt most men face?",
+     "answer_terms": [
+      "strange uncertainty",
+      "devil or of God"
+     ],
+     "vague": false
+    },
+    {
+     "text": "The narrator did not wish to practise resignation unless it was quite necessary.",
+     "cue": "Which psychological state did the narrator avoid adopting in the passage?",
+     "answer_terms": [
+      "practise resignation",
+      "quite necessary"
+     ],
+     "vague": false
+    }
+   ]
+  },
+  {
+   "passage": "04_on_liberty_en",
+   "ideas": [
+    {
+     "text": "Silencing an opinion robs both the current generation and future generations of the human race.",
+     "cue": "Why does the author say silencing an opinion is especially harmful beyond the immediate owner?",
+     "answer_terms": [
+      "robbing the human race",
+      "posterity",
+      "existing generation"
+     ],
+     "vague": false
+    },
+    {
+     "text": "The power itself is illegitimate, and the best government has no more title to it than the worst.",
+     "cue": "What does the author say about the legitimacy of governmental coercion of opinion, even when the government is ideal?",
+     "answer_terms": [
+      "illegitimate",
+      "best government",
+      "no more title"
+     ],
+     "vague": false
+    }
+   ]
+  },
+  {
+   "passage": "05_hindi_essay_hi",
+   "ideas": [
+    {
+     "text": "Reading and remembering are two separate tasks.",
+     "cue": "What are the two distinct activities the author distinguishes?",
+     "answer_terms": [
+      "पढ़ना",
+      "याद रखना"
+     ],
+     "vague": false
+    },
+    {
+     "text": "Saying what you read in your own words after closing the book is hard, and that difficulty makes it useful.",
+     "cue": "Why does the summary section rely on the user?",
+     "answer_terms": [
+      "अपने शब्दों में",
+      "कठिन"
+     ],
+     "vague": false
+    },
+    {
+     "text": "The author's grandmother never went to school but still remembered hundreds of stories.",
+     "cue": "What example does the author use to show how memory can be trained without formal schooling?",
+     "answer_terms": [
+      "नानी",
+      "कहानियाँ"
+     ],
+     "vague": false
+    }
+   ]
+  },
+  {
+   "passage": "03_art_of_war_en",
+   "ideas": [
+    {
+     "text": "A commander wins by knowing the right time to engage in battle and the right time to refrain.",
+     "cue": "What is the first of the five essentials for victory regarding timing?",
+     "answer_terms": [
+      "when to fight",
+      "when not to fight"
+     ],
+     "vague": false
+    },
+    {
+     "text": "Knowing both yourself and the enemy means you will not fear the outcome of many battles.",
+     "cue": "What does Sun Tzu say about knowing both yourself and your enemy?",
+     "answer_terms": [
+      "know the enemy",
+      "know yourself",
+      "need not fear"
+     ],
+     "vague": false
+    },
+    {
+     "text": "Knowing only yourself while ignoring the enemy guarantees that each victory will be offset by a defeat.",
+     "cue": "What else mattered in that part?",
+     "answer_terms": [
+      "every victory",
+      "suffer a defeat"
+     ],
+     "vague": true
+    }
+   ]
+  }
+ ]
+}

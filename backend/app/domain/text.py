@@ -5,6 +5,8 @@ from __future__ import annotations
 import re
 import unicodedata
 
+from rapidfuzz import fuzz
+
 # Python's \w excludes Indic vowel signs, which would split words apart. Danda marks stay out.
 _INDIC = "\u0900-\u0963\u0966-\u0DFF"
 WORD = re.compile(rf"(?:[^\W_]|[{_INDIC}]|(?<=\w)'(?=\w))+")
@@ -31,6 +33,26 @@ def normalise(s: str) -> str:
 
 def words(s: str) -> list[str]:
     return WORD.findall(s)
+
+
+def find_span(copy: str, text: str) -> str | None:
+    """The words of `text` that a model copied, forgiving small slips. None if they aren't there."""
+    text, wanted = tidy(text), normalise(copy)
+    if len(words(wanted)) < 2:
+        return None
+    hit = fuzz.partial_ratio_alignment(wanted, fold(text), score_cutoff=90)
+    inside = [m for m in WORD.finditer(text) if hit and m.end() > hit.dest_start + 1 and m.start() < hit.dest_end - 1] if len(wanted) <= len(text) + 5 else []
+    return text[inside[0].start():inside[-1].end()] if inside else None
+
+
+_SCRIPT_LANGUAGE = {"LATIN": "en-IN", "DEVANAGARI": "hi-IN", "BENGALI": "bn-IN", "GUJARATI": "gu-IN", "GURMUKHI": "pa-IN", "KANNADA": "kn-IN",
+                    "MALAYALAM": "ml-IN", "ORIYA": "od-IN", "TAMIL": "ta-IN", "TELUGU": "te-IN"}
+
+
+def spoken_language(s: str, preferred: str) -> str:
+    """The language to read text aloud in. Hindi and Marathi share a script, so the reader's choice settles that."""
+    found = _SCRIPT_LANGUAGE.get(script(s), preferred)
+    return "mr-IN" if found == "hi-IN" and preferred == "mr-IN" else found
 
 
 def script(s: str) -> str:

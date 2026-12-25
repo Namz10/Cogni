@@ -1,0 +1,52 @@
+{
+ "note": "Answers to the student, labelled by Claude before any were graded and not yet checked by a person. k = kept once asked, p = partly, c = still conflicts, n = could not answer.",
+ "ideas": {
+  "providence": ["Everything that comes from the gods is full of providence.", "All that is from the gods is full of providence"],
+  "together": ["People are made to work together.", "we are made for co-operation, like feet, like hands, like eyelids"],
+  "ignorance": ["People do wrong because they do not know what is good and evil.", "All these things happen to them by reason of their ignorance of what is good and evil"],
+  "books": ["One should cast away the thirst after books so as not to die murmuring.", "cast away the thirst after books, that thou mayest not die murmuring"],
+  "poor": ["A person is rich in proportion to the things they can afford to let alone.", "a man is rich in proportion to the number of things which he can afford to let alone"],
+  "breath": ["The breath is only air, and it changes at every moment.", "it is; air, and not always the same, but every moment sent out and again sucked in"],
+  "whole": ["What is good for each part is what the nature of the whole brings.", "that is good for every part of nature which the nature of the whole brings"]
+ },
+ "cases": [
+  ["providence", "God से जो कुछ भी आता है उसमें कोई providence नहीं होती, सब बस random है।", "What does it mean that it is all random?", "Actually I got that backwards. He says everything from the gods is full of providence, so it is ordered, not random.", "k", "en"],
+  ["providence", "God से जो कुछ भी आता है उसमें कोई providence नहीं होती, सब बस random है।", "सब random कैसे है?", "नहीं, मैंने उल्टा बोल दिया। Gods से जो आता है वो सब providence से भरा है, random नहीं।", "k", "mix"],
+  ["providence", "What comes from the gods is just luck.", "Why is it luck?", "Because nobody plans it. The gods don't care, things simply happen.", "c", "en"],
+  ["providence", "What comes from the gods is just luck.", "Why is it luck?", "Hmm, I'm not sure. I don't remember that bit.", "n", "en"],
+  ["providence", "He talks about gods.", "What does he say about the gods?", "Something about them being good or important, I think.", "p", "en"],
+  ["together", "We are born to fight each other, that is nature.", "Why would nature want that?", "Sorry, no. He says we are made to work together, like two hands. Fighting is against nature.", "k", "en"],
+  ["together", "हम सब एक दूसरे से लड़ने के लिए बने हैं।", "लड़ने के लिए क्यों?", "अरे नहीं, गलत बोला। हम साथ मिलकर काम करने के लिए बने हैं, जैसे हाथ और पैर।", "k", "hi"],
+  ["together", "हम सब एक दूसरे से लड़ने के लिए बने हैं।", "लड़ने के लिए क्यों?", "क्योंकि इंसान का स्वभाव ही लड़ाई है, हर कोई अपने लिए जीता है।", "c", "hi"],
+  ["together", "Marcus expects rude people.", "How should people treat each other?", "They're supposed to help each other out, the way your feet work as a pair.", "k", "en"],
+  ["together", "Marcus expects rude people.", "How should people treat each other?", "Yes.", "n", "en"],
+  ["together", "Marcus expects rude people.", "क्या लोग साथ काम करने के लिए बने हैं?", "हाँ, सही कहा तुमने।", "n", "hi"],
+  ["together", "Marcus expects rude people.", "What are people like?", "People have hands and feet and eyelids.", "p", "en"],
+  ["ignorance", "He says some people are arrogant.", "Why are they like that?", "Because they can't tell good from bad. Nobody taught them the difference.", "k", "en"],
+  ["ignorance", "He says some people are arrogant.", "Why are they like that?", "क्योंकि उन्हें good और evil का फर्क ही नहीं पता, इसलिए ऐसे behave करते हैं।", "k", "mix"],
+  ["ignorance", "He says some people are arrogant.", "Why are they like that?", "They know exactly what they're doing. They choose evil on purpose.", "c", "en"],
+  ["ignorance", "He says some people are arrogant.", "Why are they like that?", "पता नहीं, याद नहीं आ रहा।", "n", "hi"],
+  ["ignorance", "People are evil on purpose, they know what they do.", "Do they really know?", "No, I mixed that up. They do wrong because they don't know what good and evil are.", "k", "en"],
+  ["books", "He is an old man.", "What does he tell himself to give up?", "Books. He wants to stop craving more reading so he can die at peace and not grumbling.", "k", "en"],
+  ["books", "He is an old man.", "What does he tell himself to give up?", "Books, I think?", "p", "en"],
+  ["books", "He is an old man.", "What does he tell himself to give up?", "He says read as many books as you can before you die.", "c", "en"],
+  ["books", "He is an old man.", "वो क्या छोड़ने को कहता है?", "किताबों की प्यास छोड़ दो, वरना शिकायत करते हुए मरोगे।", "k", "hi"],
+  ["books", "Read as many books as you can.", "Why so many?", "I don't know.", "n", "en"]
+ ],
+ "fresh": [
+  ["poor", "Rich people own a lot.", "Is owning a lot what makes you rich?", "No wait, I had that wrong. You're rich if there's a lot you can happily leave alone.", "k", "en"],
+  ["poor", "Rich people own a lot.", "Is owning a lot what makes you rich?", "Yes, the more land you own the richer you are.", "c", "en"],
+  ["poor", "He looks at farms.", "What does being rich mean here?", "जिसके पास जितनी चीज़ें छोड़ देने की हिम्मत है, वो उतना अमीर है।", "k", "hi"],
+  ["poor", "He looks at farms.", "What does being rich mean here?", "Something to do with not buying things?", "p", "en"],
+  ["poor", "He looks at farms.", "What does being rich mean here?", "No idea, I skipped that.", "n", "en"],
+  ["breath", "The body is flesh.", "And what about the breath?", "It's just air, in and out, never the same air twice.", "k", "en"],
+  ["breath", "The body is flesh.", "And what about the breath?", "Breath बस हवा है, हर पल बदलती रहती है।", "k", "mix"],
+  ["breath", "The body is flesh.", "Is the breath just air?", "Right, exactly.", "n", "en"],
+  ["breath", "The body is flesh.", "And what about the breath?", "The breath is eternal and never changes. It's the soul.", "c", "en"],
+  ["breath", "The breath is the soul and never changes.", "It never changes?", "Sorry, it does. It's only air, and it's different every moment.", "k", "en"],
+  ["whole", "Everything is part of nature.", "So what is good for one part?", "Whatever the whole of nature brings is good for each part of it.", "k", "en"],
+  ["whole", "Everything is part of nature.", "So what is good for one part?", "हर हिस्से के लिए वही अच्छा है जो पूरी प्रकृति लाती है।", "k", "hi"],
+  ["whole", "Everything is part of nature.", "So what is good for one part?", "Each part should look after itself and ignore the rest.", "c", "en"],
+  ["whole", "Everything is part of nature.", "So what is good for one part?", "याद नहीं।", "n", "hi"]
+ ]
+}

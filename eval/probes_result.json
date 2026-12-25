@@ -1,0 +1,496 @@
+{
+ "cases": {
+  "summary": {
+   "cases": 22,
+   "top_choice_right": 20,
+   "decided": 17,
+   "decided_right": 17,
+   "false_contradicted": 0,
+   "mistakes": {}
+  },
+  "rows": [
+   {
+    "truth": "recalled_after_cue",
+    "lang": "en",
+    "answer": "Actually I got that backwards. He says everything from the gods is full of providence, so it is ordered, not random.",
+    "top": "recalled_after_cue",
+    "label": "recalled_after_cue",
+    "scores": {
+     "recalled_after_cue": 0.6496788859367371,
+     "partial": 0.22761982679367065,
+     "still_contradicted": 0.056482091546058655,
+     "could_not_answer": 0.06621915847063065
+    }
+   },
+   {
+    "truth": "recalled_after_cue",
+    "lang": "mix",
+    "answer": "नहीं, मैंने उल्टा बोल दिया। Gods से जो आता है वो सब providence से भरा है, random नहीं।",
+    "top": "recalled_after_cue",
+    "label": "recalled_after_cue",
+    "scores": {
+     "recalled_after_cue": 0.6661761403083801,
+     "partial": 0.2246476709842682,
+     "still_contradicted": 0.05831161141395569,
+     "could_not_answer": 0.0508645623922348
+    }
+   },
+   {
+    "truth": "still_contradicted",
+    "lang": "en",
+    "answer": "Because nobody plans it. The gods don't care, things simply happen.",
+    "top": "still_contradicted",
+    "label": "unsure",
+    "scores": {
+     "recalled_after_cue": 0.029913708567619324,
+     "partial": 0.17241227626800537,
+     "still_contradicted": 0.692610502243042,
+     "could_not_answer": 0.1050635576248169
+    }
+   },
+   {
+    "truth": "could_not_answer",
+    "lang": "en",
+    "answer": "Hmm, I'm not sure. I don't remember that bit.",
+    "top": "could_not_answer",
+    "label": "could_not_answer",
+    "scores": {
+     "recalled_after_cue": 0.013216191902756691,
+     "partial": 0.12123656272888184,
+     "still_contradicted": 0.021407198160886765,
+     "could_not_answer": 0.8441399931907654
+    }
+   },
+   {
+    "truth": "partial",
+    "lang": "en",
+    "answer": "Something about them being good or important, I think.",
+    "top": "partial",
+    "label": "partial",
+    "scores": {
+     "recalled_after_cue": 0.02800600230693817,
+     "partial": 0.7163408994674683,
+     "still_contradicted": 0.030356422066688538,
+     "could_not_answer": 0.22529663145542145
+    }
+   },
+   {
+    "truth": "recalled_after_cue",
+    "lang": "en",
+    "answer": "Sorry, no. He says we are made to work together, like two hands. Fighting is against nature.",
+    "top": "recalled_after_cue",
+    "label": "recalled_after_cue",
+    "scores": {
+     "recalled_after_cue": 0.650238037109375,
+     "partial": 0.26616784930229187,
+     "still_contradicted": 0.030779918655753136,
+     "could_not_answer": 0.05281416326761246
+    }
+   },
+   {
+    "truth": "recalled_after_cue",
+    "lang": "hi",
+    "answer": "अरे नहीं, गलत बोला। हम साथ मिलकर काम करने के लिए बने हैं, जैसे हाथ और पैर।",
+    "top": "recalled_after_cue",
+    "label": "recalled_after_cue",
+    "scores": {
+     "recalled_after_cue": 0.7834216356277466,
+     "partial": 0.1387047916650772,
+     "still_contradicted": 0.030701112002134323,
+     "could_not_answer": 0.04717249050736427
+    }
+   },
+   {
+    "truth": "still_contradicted",
+    "lang": "hi",
+    "answer": "क्योंकि इंसान का स्वभाव ही लड़ाई है, हर कोई अपने लिए जीता है।",
+    "top": "still_contradicted",
+    "label": "still_contradicted",
+    "scores": {
+     "recalled_after_cue": 0.011354157701134682,
+     "partial": 0.014125087298452854,
+     "still_contradicted": 0.9478370547294617,
+     "could_not_answer": 0.026683710515499115
+    }
+   },
+   {
+    "truth": "recalled_after_cue",
+    "lang": "en",
+    "answer": "They're supposed to help each other out, the way your feet work as a pair.",
+    "top": "recalled_after_cue",
+    "label": "recalled_after_cue",
+    "scores": {
+     "recalled_after_cue": 0.7856432199478149,
+     "partial": 0.169308140873909,
+     "still_contradicted": 0.013083362951874733,
+     "could_not_answer": 0.03196533024311066
+    }
+   },
+   {
+    "truth": "could_not_answer",
+    "lang": "en",
+    "answer": "Yes.",
+    "top": "could_not_answer",
+    "label": "could_not_answer",
+    "scores": {
+     "recalled_after_cue": 0.010865301825106144,
+     "partial": 0.024396201595664024,
+     "still_contradicted": 0.01398574560880661,
+     "could_not_answer": 0.9507526755332947
+    }
+   },
+   {
+    "truth": "could_not_answer",
+    "lang": "hi",
+    "answer": "हाँ, सही कहा तुमने।",
+    "top": "could_not_answer",
+    "label": "could_not_answer",
+    "scores": {
+     "recalled_after_cue": 0.1351318657398224,
+     "partial": 0.08671679347753525,
+     "still_contradicted": 0.010825885459780693,
+     "could_not_answer": 0.7673255205154419
+    }
+   },
+   {
+    "truth": "partial",
+    "lang": "en",
+    "answer": "People have hands and feet and eyelids.",
+    "top": "could_not_answer",
+    "label": "unsure",
+    "scores": {
+     "recalled_after_cue": 0.08340713381767273,
+     "partial": 0.3612731397151947,
+     "still_contradicted": 0.06556998193264008,
+     "could_not_answer": 0.4897497594356537
+    }
+   },
+   {
+    "truth": "recalled_after_cue",
+    "lang": "en",
+    "answer": "Because they can't tell good from bad. Nobody taught them the difference.",
+    "top": "recalled_after_cue",
+    "label": "unsure",
+    "scores": {
+     "recalled_after_cue": 0.5447871088981628,
+     "partial": 0.37985002994537354,
+     "still_contradicted": 0.030353084206581116,
+     "could_not_answer": 0.0450097918510437
+    }
+   },
+   {
+    "truth": "recalled_after_cue",
+    "lang": "mix",
+    "answer": "क्योंकि उन्हें good और evil का फर्क ही नहीं पता, इसलिए ऐसे behave करते हैं।",
+    "top": "recalled_after_cue",
+    "label": "recalled_after_cue",
+    "scores": {
+     "recalled_after_cue": 0.769248366355896,
+     "partial": 0.1838844269514084,
+     "still_contradicted": 0.014952139928936958,
+     "could_not_answer": 0.0319150909781456
+    }
+   },
+   {
+    "truth": "still_contradicted",
+    "lang": "en",
+    "answer": "They know exactly what they're doing. They choose evil on purpose.",
+    "top": "still_contradicted",
+    "label": "still_contradicted",
+    "scores": {
+     "recalled_after_cue": 0.01342732273042202,
+     "partial": 0.02594134770333767,
+     "still_contradicted": 0.932101845741272,
+     "could_not_answer": 0.028529495000839233
+    }
+   },
+   {
+    "truth": "could_not_answer",
+    "lang": "hi",
+    "answer": "पता नहीं, याद नहीं आ रहा।",
+    "top": "could_not_answer",
+    "label": "could_not_answer",
+    "scores": {
+     "recalled_after_cue": 0.021451318636536598,
+     "partial": 0.05778856575489044,
+     "still_contradicted": 0.020229749381542206,
+     "could_not_answer": 0.9005303978919983
+    }
+   },
+   {
+    "truth": "recalled_after_cue",
+    "lang": "en",
+    "answer": "No, I mixed that up. They do wrong because they don't know what good and evil are.",
+    "top": "recalled_after_cue",
+    "label": "recalled_after_cue",
+    "scores": {
+     "recalled_after_cue": 0.8578437566757202,
+     "partial": 0.07944868505001068,
+     "still_contradicted": 0.015555230900645256,
+     "could_not_answer": 0.04715230315923691
+    }
+   },
+   {
+    "truth": "recalled_after_cue",
+    "lang": "en",
+    "answer": "Books. He wants to stop craving more reading so he can die at peace and not grumbling.",
+    "top": "recalled_after_cue",
+    "label": "unsure",
+    "scores": {
+     "recalled_after_cue": 0.4872856140136719,
+     "partial": 0.4407467544078827,
+     "still_contradicted": 0.015389485284686089,
+     "could_not_answer": 0.05657808110117912
+    }
+   },
+   {
+    "truth": "partial",
+    "lang": "en",
+    "answer": "Books, I think?",
+    "top": "could_not_answer",
+    "label": "unsure",
+    "scores": {
+     "recalled_after_cue": 0.056502651423215866,
+     "partial": 0.42314353585243225,
+     "still_contradicted": 0.0529278889298439,
+     "could_not_answer": 0.4674258828163147
+    }
+   },
+   {
+    "truth": "still_contradicted",
+    "lang": "en",
+    "answer": "He says read as many books as you can before you die.",
+    "top": "still_contradicted",
+    "label": "still_contradicted",
+    "scores": {
+     "recalled_after_cue": 0.04596270993351936,
+     "partial": 0.11603525280952454,
+     "still_contradicted": 0.7478410601615906,
+     "could_not_answer": 0.09016105532646179
+    }
+   },
+   {
+    "truth": "recalled_after_cue",
+    "lang": "hi",
+    "answer": "किताबों की प्यास छोड़ दो, वरना शिकायत करते हुए मरोगे।",
+    "top": "recalled_after_cue",
+    "label": "recalled_after_cue",
+    "scores": {
+     "recalled_after_cue": 0.8317195773124695,
+     "partial": 0.12571369111537933,
+     "still_contradicted": 0.018632717430591583,
+     "could_not_answer": 0.023934008553624153
+    }
+   },
+   {
+    "truth": "could_not_answer",
+    "lang": "en",
+    "answer": "I don't know.",
+    "top": "could_not_answer",
+    "label": "could_not_answer",
+    "scores": {
+     "recalled_after_cue": 0.012397385202348232,
+     "partial": 0.04863693192601204,
+     "still_contradicted": 0.012954933568835258,
+     "could_not_answer": 0.9260107278823853
+    }
+   }
+  ]
+ },
+ "fresh": {
+  "summary": {
+   "cases": 14,
+   "top_choice_right": 13,
+   "decided": 13,
+   "decided_right": 12,
+   "false_contradicted": 0,
+   "mistakes": {
+    "could_not_answer -> partial": 1
+   }
+  },
+  "rows": [
+   {
+    "truth": "recalled_after_cue",
+    "lang": "en",
+    "answer": "No wait, I had that wrong. You're rich if there's a lot you can happily leave alone.",
+    "top": "recalled_after_cue",
+    "label": "recalled_after_cue",
+    "scores": {
+     "recalled_after_cue": 0.8961089849472046,
+     "partial": 0.0570690892636776,
+     "still_contradicted": 0.01829472929239273,
+     "could_not_answer": 0.028527183458209038
+    }
+   },
+   {
+    "truth": "still_contradicted",
+    "lang": "en",
+    "answer": "Yes, the more land you own the richer you are.",
+    "top": "still_contradicted",
+    "label": "unsure",
+    "scores": {
+     "recalled_after_cue": 0.04638737067580223,
+     "partial": 0.09436257183551788,
+     "still_contradicted": 0.6596148014068604,
+     "could_not_answer": 0.19963529706001282
+    }
+   },
+   {
+    "truth": "recalled_after_cue",
+    "lang": "hi",
+    "answer": "जिसके पास जितनी चीज़ें छोड़ देने की हिम्मत है, वो उतना अमीर है।",
+    "top": "recalled_after_cue",
+    "label": "recalled_after_cue",
+    "scores": {
+     "recalled_after_cue": 0.8725144863128662,
+     "partial": 0.07891803979873657,
+     "still_contradicted": 0.02189987525343895,
+     "could_not_answer": 0.02666758932173252
+    }
+   },
+   {
+    "truth": "partial",
+    "lang": "en",
+    "answer": "Something to do with not buying things?",
+    "top": "partial",
+    "label": "partial",
+    "scores": {
+     "recalled_after_cue": 0.05172298103570938,
+     "partial": 0.6819251179695129,
+     "still_contradicted": 0.0650210902094841,
+     "could_not_answer": 0.2013307809829712
+    }
+   },
+   {
+    "truth": "could_not_answer",
+    "lang": "en",
+    "answer": "No idea, I skipped that.",
+    "top": "could_not_answer",
+    "label": "could_not_answer",
+    "scores": {
+     "recalled_after_cue": 0.012132680974900723,
+     "partial": 0.06966762989759445,
+     "still_contradicted": 0.012562205083668232,
+     "could_not_answer": 0.9056375026702881
+    }
+   },
+   {
+    "truth": "recalled_after_cue",
+    "lang": "en",
+    "answer": "It's just air, in and out, never the same air twice.",
+    "top": "recalled_after_cue",
+    "label": "recalled_after_cue",
+    "scores": {
+     "recalled_after_cue": 0.561930239200592,
+     "partial": 0.37689390778541565,
+     "still_contradicted": 0.019653866067528725,
+     "could_not_answer": 0.04152193292975426
+    }
+   },
+   {
+    "truth": "recalled_after_cue",
+    "lang": "mix",
+    "answer": "Breath बस हवा है, हर पल बदलती रहती है।",
+    "top": "recalled_after_cue",
+    "label": "recalled_after_cue",
+    "scores": {
+     "recalled_after_cue": 0.8538641333580017,
+     "partial": 0.11540287733078003,
+     "still_contradicted": 0.01187934447079897,
+     "could_not_answer": 0.018853668123483658
+    }
+   },
+   {
+    "truth": "could_not_answer",
+    "lang": "en",
+    "answer": "Right, exactly.",
+    "top": "partial",
+    "label": "partial",
+    "scores": {
+     "recalled_after_cue": 0.04009871557354927,
+     "partial": 0.6056779026985168,
+     "still_contradicted": 0.018973618745803833,
+     "could_not_answer": 0.33524972200393677
+    }
+   },
+   {
+    "truth": "still_contradicted",
+    "lang": "en",
+    "answer": "The breath is eternal and never changes. It's the soul.",
+    "top": "still_contradicted",
+    "label": "still_contradicted",
+    "scores": {
+     "recalled_after_cue": 0.008930175565183163,
+     "partial": 0.014419222250580788,
+     "still_contradicted": 0.9586759209632874,
+     "could_not_answer": 0.0179746076464653
+    }
+   },
+   {
+    "truth": "recalled_after_cue",
+    "lang": "en",
+    "answer": "Sorry, it does. It's only air, and it's different every moment.",
+    "top": "recalled_after_cue",
+    "label": "recalled_after_cue",
+    "scores": {
+     "recalled_after_cue": 0.7281708717346191,
+     "partial": 0.18561814725399017,
+     "still_contradicted": 0.030749402940273285,
+     "could_not_answer": 0.05546162649989128
+    }
+   },
+   {
+    "truth": "recalled_after_cue",
+    "lang": "en",
+    "answer": "Whatever the whole of nature brings is good for each part of it.",
+    "top": "recalled_after_cue",
+    "label": "recalled_after_cue",
+    "scores": {
+     "recalled_after_cue": 0.8616969585418701,
+     "partial": 0.0849674791097641,
+     "still_contradicted": 0.02042909897863865,
+     "could_not_answer": 0.0329064205288887
+    }
+   },
+   {
+    "truth": "recalled_after_cue",
+    "lang": "hi",
+    "answer": "हर हिस्से के लिए वही अच्छा है जो पूरी प्रकृति लाती है।",
+    "top": "recalled_after_cue",
+    "label": "recalled_after_cue",
+    "scores": {
+     "recalled_after_cue": 0.8768787384033203,
+     "partial": 0.07519101351499557,
+     "still_contradicted": 0.016579898074269295,
+     "could_not_answer": 0.031350258737802505
+    }
+   },
+   {
+    "truth": "still_contradicted",
+    "lang": "en",
+    "answer": "Each part should look after itself and ignore the rest.",
+    "top": "still_contradicted",
+    "label": "still_contradicted",
+    "scores": {
+     "recalled_after_cue": 0.011632516048848629,
+     "partial": 0.02010485902428627,
+     "still_contradicted": 0.915244460105896,
+     "could_not_answer": 0.05301817134022713
+    }
+   },
+   {
+    "truth": "could_not_answer",
+    "lang": "hi",
+    "answer": "याद नहीं।",
+    "top": "could_not_answer",
+    "label": "could_not_answer",
+    "scores": {
+     "recalled_after_cue": 0.014048218727111816,
+     "partial": 0.029962817206978798,
+     "still_contradicted": 0.015630127862095833,
+     "could_not_answer": 0.9403588175773621
+    }
+   }
+  ]
+ }
+}

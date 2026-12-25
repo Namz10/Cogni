@@ -8,6 +8,10 @@ Tested 25 December 2026 with `sarvamai` 0.1.52 (the latest on PyPI that day).
 - **Prism catches overreach.** Given only a quote, it refused ideas that added a conclusion the quote didn't state, which a text match can't see. In the app it takes about 60 ms.
 - **Document AI submissions accept an `Idempotency-Key`**, so an interrupted upload can be sent again safely.
 - **Prism is excellent.** It labelled Hindi-English retellings correctly against an English quote, separated a true claim (0.95) from its negation (0.04), and answered in about 65 ms for a fraction of a paisa. Calibrated probabilities are what our grading needs.
+- **Prism beat a chat model at judging.** On 61 labelled pairs of ideas and retellings in English, Hindi and a mix, its top choice was right 58 times; `sarvam-105b` managed 50.
+- **Prism reads option names, not just their descriptions.** With the same descriptions, changing the names of the options moved results from 17 of 19 decided answers right to 17 of 17. Worth a line in the docs.
+- **Key terms work.** "Therien" came back as "Thalian" without them and correctly with them.
+- **All ten Indian languages held up** through Translate, Bulbul, Saaras, Prism and the conversations model in our loop test.
 - **`saaras:v4` `codemix`** kept English words in Latin script and Hindi in Devanagari exactly as documented, and `unknown` language detection worked in English, Hindi, Malayalam and Odia.
 - **`get_results()` on Document AI** returns page blocks directly, with no ZIP to unpack.
 - **Helpful TTS errors.** A wrong speaker name returns the list of valid ones.
@@ -22,6 +26,9 @@ Tested 25 December 2026 with `sarvamai` 0.1.52 (the latest on PyPI that day).
 4. **`sarvam-105b` repeats rejected tool arguments.** When our tool answered "quote not found on page", it often sent the same quotes again, word for word, for up to 6 steps (`reasoning_effort="none"`, temperature 0.2). It also often went over a stated 25-word limit. We now drop exact repeats in code and stop after 3 rounds.
 5. **Tool arguments can miss a required field.** Once, `propose_ideas` arrived without its only required field, `ideas`. Check arguments before using them.
 
+6. **`sarvam-105b` miscounts sentences.** Asked which numbered sentence matched an idea, it gave the wrong number. Asking it to copy the words, then finding them in code, worked.
+7. **The SDK sends `keyterms` as `null`** in speech-to-text form data when none are given, instead of leaving the field out. It did no harm, but it surprised our tests.
+
 ## Docs that don't match behaviour
 
 1. **Turning reasoning off on `sarvam-105b`.** The chat page says to pass `reasoning_effort=None` in Python. That still produced reasoning (75–87 completion tokens for a one-word answer). The string `"none"` works, but the page lists only low, medium and high.
@@ -30,5 +37,6 @@ Tested 25 December 2026 with `sarvamai` 0.1.52 (the latest on PyPI that day).
 
 ## Wishes
 
+- A way to set "no retention" per request. The workspace default keeps data until an owner changes it, which is hard to explain to an app's users.
 - A cheap "is this photo readable?" check before paying for a full parse.
 - A documented typical processing time for short Parse jobs. Ours took about 5.6 s, which matters for a phone UI.

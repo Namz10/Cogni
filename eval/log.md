@@ -107,3 +107,56 @@ The first version passed its tests but saved only 1, 0, 2 and 3 ideas on these p
 - Idea text is always in English, even for a Hindi book.
 - The Hunt relevance cut-off (0.5) is a guess, like the verdict thresholds.
 - Page text is deleted after 24 hours by the next demo login or upload. With no visitors at all, it waits for one.
+
+## 25 Dec 2026: Phases 2.1 to 2.3, retelling, student, web app
+
+All labels below are by Claude and **not yet checked by a person**. The sets are small, and every voice is synthetic.
+
+| What | Result | Script |
+|---|---|---|
+| Judging a retelling, 61 labels, 3 passages | Prism's top choice right on 58. On an English translation: 55. `sarvam-105b` doing the same job: 50 | `eval/run.py` |
+| Thresholds, leave-one-passage-out | 56 right, 3 wrong, 2 unsure, no false "contradicted" | `eval/tune.py` |
+| Judging answers to the student, 22 labels | 17 decided, 17 right. The wording was chosen on these | `eval/probes.py` |
+| The same, 14 fresh labels | 13 decided, 12 right. An earlier version with other option names had been run on them once: 11 of 12 | `eval/probes.py` |
+| Review questions too vague to use | 1 of 14, was 7 of 15. One run each; different ideas each time | `eval/cues.py` |
+| Book terms in speech recognition, 13 names | 13 heard with key terms, 12 without | `eval/stt.py` |
+| Whole loop in 11 languages, 3 ideas each | 28 of 33 verdicts right, 5 "can't tell" (Gujarati, Kannada, Punjabi, Telugu, Odia), none wrong. All 11 heard and answered in their own language | `eval/languages.py` |
+
+**In the browser, against the live APIs:** the sample end to end on a desktop size; the recorder on a phone size, with the sample
+voice fed in as the microphone; a page photo to a report with a real account; review; account deletion; and the production
+build with its security policy, including the Vault with the server stopped.
+
+**One full session:** 19 Sarvam calls, about ₹0.79, of which speech output is ₹0.51. From sending a 20-second retelling to the
+student's question took about 33 s on this laptop. Sarvam's median times add up to about 2 s of that; most of the rest looks like the
+distance to the database in Frankfurt. The live site, below, confirms it.
+
+**Size:** 87 KB of JavaScript gzipped at first load (budget 200 KB).
+
+### What running it for real changed
+
+- The student's grader called a properly corrected mistake "can't tell". See D37 in the spec.
+- Half the review questions were useless days later. See D38.
+- Highlights pointed at the wrong sentence. The model now copies the words and code finds them. See D40.
+- The spending-cap tests left spend behind, so another test failed now and then. They clean up after themselves now.
+
+### Known limits
+
+- No real phone, human voice or phone photo has been tested yet.
+- A bare "Right, exactly" to the student was graded "partly" once in the fresh set.
+- Some rewritten review questions still read oddly.
+- Impeccable's detector flags the cream background as an AI cliché. It is the palette the spec chose, so it stays.
+
+## 25 Dec 2026: production, https://cogni-tau-six.vercel.app
+
+One run of each, from India. The site opens without a login, and every page and API reply carries the security headers.
+
+| What | Result |
+|---|---|
+| Sample retelling to the report | 5.8 s |
+| Sample retelling to the student's first question | 8.6 s (about 33 s on the laptop) |
+| Correcting the planted mistake | "Kept, when asked", in 0.8 s |
+| Photo and recording sent, to a finished report | 12.0 s, counted from the start of the upload. A typeset page image and a synthetic voice |
+| Seal, spoken question, spoken recap, "Show the working", account deletion | Work |
+| Service worker | Active in Edge. The Claude desktop app's built-in browser can't register it |
+
+That session made 15 Sarvam calls, about ₹0.85.

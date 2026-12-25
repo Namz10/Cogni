@@ -3,6 +3,7 @@
   "configurations": [
     { "name": "audio-spike", "runtimeExecutable": ".venv/Scripts/python.exe", "runtimeArgs": ["scripts/audio_spike_server.py"], "port": 8123 },
     { "name": "api", "runtimeExecutable": ".venv/Scripts/python.exe", "runtimeArgs": ["backend/dev.py"], "port": 8000 },
-    { "name": "web", "runtimeExecutable": "npm", "runtimeArgs": ["--prefix", "frontend", "run", "dev"], "port": 5173 }
+    { "name": "web", "runtimeExecutable": "npm", "runtimeArgs": ["--prefix", "frontend", "run", "dev"], "port": 5173 },
+    { "name": "build", "runtimeExecutable": "npm", "runtimeArgs": ["--prefix", "frontend", "run", "preview"], "port": 4173 }
   ]
 }

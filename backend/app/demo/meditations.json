@@ -1,0 +1,122 @@
+{
+ "book": {
+  "title": "Meditations",
+  "author": "Marcus Aurelius"
+ },
+ "pages": [
+  12,
+  13
+ ],
+ "keyterms": [],
+ "rejected_count": 1,
+ "trace": [
+  [
+   "archivist",
+   1,
+   "get_book_terms",
+   "0 terms"
+  ],
+  [
+   "archivist",
+   2,
+   "propose_ideas",
+   "proposed 8, accepted 6, rejected 2 (support, over limit)"
+  ]
+ ],
+ "sample_text": "सुबह उठकर Marcus खुद को याद दिलाता है कि आज मुझे busybody, ungrateful और arrogant लोग मिलेंगे। फिर वो कहता है कि इंसान बस थोड़ा सा flesh, थोड़ी सी साँस और एक ruling part है। और gods से जो कुछ भी आता है, उसमें कोई providence नहीं होती, सब बस random है।",
+ "ideas": [
+  {
+   "text": "One cannot be harmed by others because no one can make one's character ugly.",
+   "quote": "I can neither be injured by any of them, for no one can fix on me what is ugly",
+   "page_no": 12,
+   "kind": "claim",
+   "importance": 3,
+   "in_queue": true,
+   "cue": "How is it possible to remain unharmed by other people's actions?",
+   "answer_terms": [
+    "injured",
+    "ugly"
+   ],
+   "verify_score": 100.0
+  },
+  {
+   "text": "Human beings are naturally designed to work together, just as body parts cooperate.",
+   "quote": "we are made for co-operation, like feet, like hands, like eyelids, like the rows of the upper and lower teeth",
+   "page_no": 12,
+   "kind": "claim",
+   "importance": 3,
+   "in_queue": true,
+   "cue": "What analogy explains why people should cooperate rather than fight?",
+   "answer_terms": [
+    "co-operation",
+    "feet",
+    "hands",
+    "eyelids",
+    "teeth"
+   ],
+   "verify_score": 100.0
+  },
+  {
+   "text": "Being angry at others or turning away from them is acting against nature.",
+   "quote": "To act against one another, then, is contrary to nature; and it is acting against one another to be vexed and to turn away",
+   "page_no": 12,
+   "kind": "claim",
+   "importance": 3,
+   "in_queue": true,
+   "cue": "What did the page say about anger directed at other people?",
+   "answer_terms": [
+    "act against one another",
+    "contrary to nature",
+    "vexed",
+    "turn away"
+   ],
+   "verify_score": 100.0
+  },
+  {
+   "text": "Everything that comes from the gods is guided by providence.",
+   "quote": "All that is from the gods is full of providence",
+   "page_no": 13,
+   "kind": "claim",
+   "importance": 3,
+   "in_queue": true,
+   "cue": "What quality does everything from the gods possess?",
+   "answer_terms": [
+    "providence"
+   ],
+   "verify_score": 100.0
+  },
+  {
+   "text": "The morning brings encounters with people who have bad character traits.",
+   "quote": "I shall meet with the busybody, the ungrateful, arrogant, deceitful, envious, unsocial",
+   "page_no": 12,
+   "kind": "event",
+   "importance": 2,
+   "in_queue": false,
+   "cue": "What kinds of people does the morning bring encounters with?",
+   "answer_terms": [
+    "busybody",
+    "ungrateful",
+    "arrogant",
+    "deceitful",
+    "envious",
+    "unsocial"
+   ],
+   "verify_score": 100.0
+  },
+  {
+   "text": "A person consists of only flesh, breath, and a ruling part.",
+   "quote": "Whatever this is that I am, it is a little flesh and breath, and the ruling part",
+   "page_no": 13,
+   "kind": "definition",
+   "importance": 2,
+   "in_queue": false,
+   "cue": "What are the three components that make up a human being here?",
+   "answer_terms": [
+    "flesh",
+    "breath",
+    "ruling part"
+   ],
+   "verify_score": 100.0
+  }
+ ]
+}

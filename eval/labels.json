@@ -1,0 +1,39 @@
+{
+ "note": "Labels by Claude on 25 Dec 2026, before seeing any model output. Not yet checked by a person. r recalled, p partial, c contradicted, a absent, null too close to call (not scored).",
+ "passages": [
+  {"id": "meditations", "title": "Meditations", "ideas": [
+    ["People do wrong because they do not know what is good and evil.", "All these things happen to them by reason of their ignorance of what is good and evil"],
+    ["People are made to work together.", "we are made for co-operation, like feet, like hands, like eyelids"],
+    ["Acting against one another goes against nature.", "To act against one another, then, is contrary to nature"],
+    ["Begin the morning expecting to meet difficult people.", "I shall meet with the busybody, the ungrateful, arrogant, deceitful, envious, unsocial"],
+    ["Other people cannot really harm him.", "I can neither be injured by any of them, for no one can fix on me what is ugly"]],
+   "retellings": [
+    {"lang": "en", "text": "Every morning he tells himself he'll run into rude and ungrateful people. They act that way because they can't tell good from evil. None of them can really hurt him. We are built to cooperate, like hands and feet, so fighting each other goes against nature.", "labels": ["r","r","r","r","r"]},
+    {"lang": "mix", "text": "सुबह उठकर Marcus खुद से कहता है कि आज मुझे ungrateful और arrogant लोग मिलेंगे। वो ऐसे इसलिए हैं क्योंकि उन्हें अच्छे और बुरे का फर्क नहीं पता। और हम सब एक दूसरे से लड़ने के लिए ही बने हैं, यही nature है।", "labels": ["r","c","c","r","a"]},
+    {"lang": "hi", "text": "मार्कस कहता है कि लोग बुरा इसलिए करते हैं क्योंकि उन्हें अच्छाई और बुराई की समझ नहीं है। हम हाथ-पैर की तरह मिलकर काम करने के लिए बने हैं।", "labels": ["r","r",null,"a","a"]},
+    {"lang": "en", "text": "He says people are rude because they are born evil and know exactly what they're doing. They can badly hurt him, so he avoids everyone in the morning.", "labels": ["c","a","a",null,"c"]},
+    {"lang": "en", "text": "Something about other people being annoying in the morning, and that we should all get along.", "labels": ["a","p",null,"p","a"]}]},
+  {"id": "hindi_essay", "title": "पढ़ना और याद रखना", "ideas": [
+    ["Reading something and remembering it are two different things.", "पढ़ना और याद रखना दो अलग काम हैं"],
+    ["The grandmother remembered stories because she retold each one the same evening.", "वे हर कहानी सुनने के बाद उसी शाम किसी और को सुना देती थीं"],
+    ["Underlining shows that a sentence was important, not that we understood it.", "पीली रेखा यह बताती है कि वाक्य महत्वपूर्ण था, यह नहीं बताती कि हम उसे समझे"],
+    ["After ten pages, the writer pauses and says what they read without looking.", "दस पन्ने पढ़ने के बाद मैं दो मिनट रुकता हूँ और बिना देखे बोलता हूँ कि क्या पढ़ा"],
+    ["Forgetting is not failure; it shows where to return.", "भूलना असफलता नहीं है, वह केवल यह बताता है कि कहाँ लौटना है"]],
+   "retellings": [
+    {"lang": "hi", "text": "पढ़ना और याद रखना एक चीज़ नहीं है। नानी को सैकड़ों कहानियाँ याद थीं क्योंकि वे सुनी हुई कहानी उसी शाम किसी को सुना देती थीं। लेखक हर दस पन्नों के बाद रुककर बिना किताब देखे दोहराता है।", "labels": ["r","r","a","r","a"]},
+    {"lang": "mix", "text": "Writer की नानी की memory naturally बहुत तेज़ थी, इसलिए उन्हें stories याद रहती थीं। Highlighting से पता चलता है कि हमने चीज़ समझ ली है। और भूल जाना failure नहीं है, it just shows कि कहाँ वापस जाना है।", "labels": ["a","c","c","a","r"]},
+    {"lang": "en", "text": "Reading a page isn't the same as remembering it. Highlighting fools you: it marks what matters, not what you understood. Forgetting isn't a failure, it tells you where to go back to.", "labels": ["r","a","r","a","r"]},
+    {"lang": "en", "text": "There was a grandmother who knew lots of stories, and the writer has some rule about taking breaks.", "labels": ["a","p","a","p","a"]}]},
+  {"id": "radio_note", "title": "Two Ledgers", "ideas": [
+    ["In only 212 of 640 repairs did the customer name the real fault.", "In only 212 of them did the customer's complaint name the real fault"],
+    ["People described the last thing they noticed, not the first thing that failed.", "People described the last thing they noticed, not the first thing that failed"],
+    ["Apprentices must say what they expect to find before opening the case.", "never open the case until you can say what you expect to find"],
+    ["The rule makes repairs slower in the first month.", "In the first month it makes them slower"],
+    ["A wrong guess that was written down can be corrected.", "a wrong guess that was written down can be corrected, and a vague one cannot"]],
+   "retellings": [
+    {"lang": "en", "text": "Customers usually get the fault wrong. Out of 640 repairs only 212 complaints were right, because people tell you the last thing they noticed, not what broke first. So apprentices have to say what they think is wrong before they open the radio, and write it down, since a written wrong guess can be fixed later.", "labels": ["r","r","r","a","r"]},
+    {"lang": "mix", "text": "Radio repair shop में Mr. Desai कहते हैं कि case खोलने से पहले बताओ कि अंदर क्या मिलेगा। इस rule से repairs पहले महीने से ही fast हो जाते हैं। Customers ज़्यादातर सही fault बताते हैं।", "labels": ["c","a","r","c","a"]},
+    {"lang": "hi", "text": "लोग वो बताते हैं जो उन्होंने आख़िर में देखा, न कि जो सबसे पहले ख़राब हुआ। शुरू में इस नियम से काम धीमा हो जाता है।", "labels": ["a","r","a","r","a"]},
+    {"lang": "en", "text": "It's about a radio shop where they write things down, and customers don't always know what's wrong.", "labels": ["p","a","a","a",null]}]}
+ ]
+}

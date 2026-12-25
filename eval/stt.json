@@ -1,0 +1,85 @@
+[
+ {
+  "clip": "synthetic_1",
+  "terms": [
+   "Aurelius",
+   "Rusticus",
+   "Epictetus",
+   "Carnuntum",
+   "Quadi"
+  ],
+  "without": {
+   "found": [
+    "Aurelius",
+    "Rusticus",
+    "Epictetus",
+    "Carnuntum",
+    "Quadi"
+   ],
+   "text": "Marcus Aurelius को Rusticus ने Epictetus की किताब दी थी। वो Carnuntum में Quadi के खिलाफ लड़ रहा था।"
+  },
+  "with": {
+   "found": [
+    "Aurelius",
+    "Rusticus",
+    "Epictetus",
+    "Carnuntum",
+    "Quadi"
+   ],
+   "text": "Marcus Aurelius को Rusticus ने Epictetus की किताब दी थी। वो Carnuntum में Quadi के खिलाफ लड़ रहा था।"
+  }
+ },
+ {
+  "clip": "synthetic_2",
+  "terms": [
+   "Thoreau",
+   "Walden",
+   "Concord",
+   "Therien"
+  ],
+  "without": {
+   "found": [
+    "Thoreau",
+    "Walden",
+    "Concord"
+   ],
+   "text": "Thoreau ने Walden Pond के पास cabin बनाया और Concord के लोग उससे Thalian के बारे में पूछते थे।"
+  },
+  "with": {
+   "found": [
+    "Thoreau",
+    "Walden",
+    "Concord",
+    "Therien"
+   ],
+   "text": "Thoreau ने Walden Pond के पास cabin बनाया और Concord के लोग उससे Therien के बारे में पूछते थे।"
+  }
+ },
+ {
+  "clip": "synthetic_3",
+  "terms": [
+   "Raskolnikov",
+   "Razumikhin",
+   "Porfiry",
+   "Svidrigailov"
+  ],
+  "without": {
+   "found": [
+    "Raskolnikov",
+    "Razumikhin",
+    "Porfiry",
+    "Svidrigailov"
+   ],
+   "text": "Raskolnikov tells Razumikhin nothing, but Porfiry already suspects him, and Svidrigailov heard it all."
+  },
+  "with": {
+   "found": [
+    "Raskolnikov",
+    "Razumikhin",
+    "Porfiry",
+    "Svidrigailov"
+   ],
+   "text": "Raskolnikov tells Razumikhin nothing, but Porfiry already suspects him, and Svidrigailov heard it all."
+  }
+ }
+]
