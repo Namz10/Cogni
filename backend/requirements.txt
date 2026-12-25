@@ -13,3 +13,4 @@ python-multipart==0.0.37
 rapidfuzz==4.0.1
 sarvamai==0.1.52
 tzdata==2026.6
+vercel-blob==0.6.6

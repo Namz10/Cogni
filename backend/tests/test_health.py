@@ -4,6 +4,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from app import config
+from app.db import pool
 from app.main import app
 
 SECRET = "sk_test_must_never_appear"
@@ -13,6 +14,7 @@ SECRET = "sk_test_must_never_appear"
 def client(monkeypatch):
     monkeypatch.setenv("SARVAM_API_KEY", SECRET)
     monkeypatch.setenv("DATABASE_URL", "")
+    monkeypatch.setattr(pool, "_pool", None)  # other tests in this process may have opened one
     config.get_settings.cache_clear()
     yield TestClient(app)
     config.get_settings.cache_clear()
