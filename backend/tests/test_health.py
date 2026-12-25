@@ -21,7 +21,7 @@ def client(monkeypatch):
 def test_health_reports_missing_database_without_leaking_the_key(client):
     r = client.get("/api/v1/health")
     assert r.status_code == 503
-    assert r.json() == {"env": "development", "db": "not_configured", "sarvam_key_configured": True}
+    assert r.json() == {"env": "development", "db": "not_configured", "db_ms": None, "sarvam_key_configured": True}
     assert SECRET not in json.dumps(r.json()) + str(r.headers)
 
 

@@ -1,11 +1,16 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "regions": ["fra1"],
   "services": {
-    "frontend": { "root": "frontend/", "framework": "vite" },
+    "frontend": {
+      "root": "frontend/",
+      "framework": "vite",
+      "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+    },
     "backend": {
       "root": "backend/",
       "entrypoint": "app.main:app",
-      "functions": { "app/**/*.py": { "maxDuration": 300 } }
+      "functions": { "**/*.py": { "maxDuration": 300 } }
     }
   },
   "rewrites": [

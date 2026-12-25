@@ -44,7 +44,8 @@ def get_settings() -> Settings:
         sarvam_api_key=os.getenv("SARVAM_API_KEY", ""),
         app_secret=os.getenv("APP_SECRET", ""),
         database_url=os.getenv("DATABASE_URL", ""),
-        database_url_direct=os.getenv("DATABASE_URL_DIRECT", ""),
+        # Neon's Vercel integration names the direct URL DATABASE_URL_UNPOOLED.
+        database_url_direct=os.getenv("DATABASE_URL_DIRECT") or os.getenv("DATABASE_URL_UNPOOLED", ""),
         blob_token=os.getenv("BLOB_READ_WRITE_TOKEN", ""),
         demo_user_cap_inr=float(os.getenv("DEMO_USER_CAP_INR") or 10),
         daily_user_cap_inr=float(os.getenv("DAILY_USER_CAP_INR") or 15),

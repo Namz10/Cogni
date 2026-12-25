@@ -33,9 +33,26 @@ N5 is therefore unproven until real recordings are tested in Phase 2.1.
 - **Audio:** record 16 kHz mono WAV with `AudioWorklet`; fall back to `MediaRecorder`, sending WebM or MP4 as is. All three gave
   the same transcript in desktop Chromium 156. Not yet tried with a real microphone, on Android or on iPhone.
 - **`vercel.json`:** `maxDuration` sits inside the backend service. Vercel rejects a top-level `functions` key when
-  `services` is used, so the skeleton in `build_plan.md` §1 would not deploy. Checked against the docs, not yet deployed.
+  `services` is used, so the skeleton in `build_plan.md` §1 would not deploy. Deployed and working.
 
 ### Not done
 
-- No live deployment, Neon connection or Blob token yet.
+- Blob uploads are untested; only the token is configured.
 - No human voice recordings or real phone photos yet.
+
+## 25 Dec 2026: Phase 1.1, first Vercel Preview
+
+`/api/v1/health` returns 200 with `db: ok` over HTTPS. `db_ms` times one `SELECT 1`, which costs two round trips
+because psycopg opens a transaction first. 4 or 5 requests per region.
+
+| API region | `db_ms` |
+|---|---|
+| Frankfurt `fra1` | 4–5 |
+| Washington `iad1` (Vercel default) | 183–184 |
+| Mumbai `bom1` | 240 |
+| Singapore `sin1` | 323–324 |
+
+Neon is therefore in Frankfurt, so the API runs in `fra1`. Total time seen from India: 1.7 s on the first request, then 0.26–0.82 s.
+
+- With Vercel `services`, `regions` inside a service's `functions` was ignored without a warning. The top-level key works.
+- The frontend service needs its own rewrite to `/index.html`, or refreshing `/today` returns 404.

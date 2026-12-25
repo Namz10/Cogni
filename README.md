@@ -5,7 +5,7 @@
 Close the book, say what stayed with you in any mix of languages, and see what you kept, with quotes from the page as proof.
 Built for the Sarvam Year-End Hackathon 2026, Resolution 01: Read More Books.
 
-> **Status, 25 Dec 2026:** Day 1. The API shell, web shell and live Sarvam experiments work. The reading features are not built yet, and nothing is deployed yet.
+> **Status, 25 Dec 2026:** Day 1. The API shell, web shell and live Sarvam experiments work. They run on a private Vercel Preview backed by Neon Postgres. The reading features are not built yet, and there is no public link yet.
 
 ## Sarvam products
 
