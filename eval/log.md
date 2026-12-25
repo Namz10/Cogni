@@ -56,3 +56,13 @@ Neon is therefore in Frankfurt, so the API runs in `fra1`. Total time seen from 
 
 - With Vercel `services`, `regions` inside a service's `functions` was ignored without a warning. The top-level key works.
 - The frontend service needs its own rewrite to `/index.html`, or refreshing `/today` returns 404.
+
+## 25 Dec 2026: Phase 1.2, core and spending caps
+
+- 124 backend tests pass from an empty schema on real Neon Postgres: about 42 s with 8 workers, 71 s with 5.
+- First live call through the app's own gateway (`scripts/ping_gateway.py`): `sarvam-105b`, HTTP 200, 486 ms, 23 tokens,
+  ₹0.00026, with its row in `api_calls`. One call, so no median.
+- Spend is reserved before each call and corrected after it. Five simultaneous calls against a cap with room for two
+  reached the network exactly twice.
+- Verdict thresholds are still the spec's starting guesses. They get tuned in Phase 3.1.
+- Blob storage is only tested with a fake: there is no local token.
