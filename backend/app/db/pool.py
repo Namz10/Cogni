@@ -2,6 +2,11 @@
 
 from __future__ import annotations
 
+from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
+from typing import Any
+
+from psycopg import AsyncConnection
 from psycopg.rows import dict_row
 from psycopg_pool import AsyncConnectionPool
 
@@ -33,6 +38,13 @@ async def get_pool() -> AsyncConnectionPool:
         await pool.open()
         _pool = pool
     return _pool
+
+
+@asynccontextmanager
+async def transaction() -> AsyncIterator[AsyncConnection[dict[str, Any]]]:
+    """A short transaction. Never call another service while one is open."""
+    async with (await get_pool()).connection() as conn:
+        yield conn
 
 
 async def close_pool() -> None:

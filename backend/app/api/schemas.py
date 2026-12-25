@@ -190,3 +190,17 @@ class Today(BaseModel):
     due_actions: list[DueAction]
     heat: list[HeatDay]
     previously: Previously | None
+
+
+class RetakeRequest(BaseModel):
+    page_no: int
+    reason: Literal["blurred", "dark", "cut_off", "no_text"]
+
+
+class CaptureStatus(BaseModel):
+    state: SessionState
+    step: Literal["idle", "reading_pages", "finding_ideas", "done", "no_source"]
+    progress_msg: str
+    ideas_count: int
+    rejected_count: int
+    retake_request: RetakeRequest | None = None

@@ -128,6 +128,30 @@ async def test_a_timeout_is_not_retried_and_stays_counted(query):
     assert e.value.retryable and net.hits == 1 and row["status"] == 0 and row["est_inr"] > 0
 
 
+async def test_a_burst_waits_its_turn_instead_of_starving_the_database(query):
+    net, g = make()
+    net.gate = asyncio.Event()
+    tasks = [asyncio.create_task(g.chat(Caller(), purpose="test", messages=HELLO)) for _ in range(30)]
+    for _ in range(1200):  # up to a minute, for a slow database
+        await asyncio.sleep(0.05)
+        if net.hits >= gw.MAX_IN_FLIGHT:
+            break
+    await asyncio.sleep(0.3)
+    assert net.hits == gw.MAX_IN_FLIGHT
+    net.gate.set()
+    await asyncio.gather(*tasks)
+    assert net.hits == 30
+
+
+async def test_an_unreadable_reply_is_a_clean_error_and_stays_counted(query):
+    async def odd(_):
+        return httpx.Response(200, json={"surprise": True})
+    client = AsyncSarvamAI(api_subscription_key="test-key-not-real", httpx_client=httpx.AsyncClient(transport=httpx.MockTransport(odd)))
+    with pytest.raises(AppError) as e:
+        await Gateway(client).chat(Caller(), purpose="test", messages=HELLO)
+    assert e.value.code == "ai_bad_reply" and (await query("SELECT est_inr FROM api_calls"))[0]["est_inr"] > 0
+
+
 async def test_cassettes_replay_without_network_or_spend(env, query, monkeypatch, tmp_path):
     monkeypatch.setattr(gw, "CASSETTES", tmp_path)
     net, g = make()

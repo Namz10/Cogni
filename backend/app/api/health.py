@@ -4,9 +4,11 @@ import logging
 import time
 
 from fastapi import APIRouter, Response
+from psycopg.errors import UndefinedTable
 from pydantic import BaseModel
 
 from app.config import get_settings
+from app.db.migrate import expected
 from app.db.pool import DatabaseNotConfigured, get_pool
 
 router = APIRouter()
@@ -30,7 +32,10 @@ async def health(response: Response) -> Health:
             start = time.perf_counter()
             await conn.execute("SELECT 1")
             db_ms = round((time.perf_counter() - start) * 1000)
-        db = "ok"
+            done = {r["name"] for r in await (await conn.execute("SELECT name FROM schema_migrations")).fetchall()}
+        db = "ok" if done.issuperset(expected()) else "not_migrated"
+    except UndefinedTable:
+        db = "not_migrated"
     except DatabaseNotConfigured:
         db = "not_configured"
     except Exception as exc:  # noqa: BLE001 - health reports failure, never details

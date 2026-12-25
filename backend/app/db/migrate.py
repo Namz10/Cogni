@@ -12,6 +12,10 @@ from app.config import get_settings
 MIGRATIONS = Path(__file__).parent / "migrations"
 
 
+def expected() -> list[str]:
+    return [p.name for p in sorted(MIGRATIONS.glob("*.sql"))]
+
+
 def migrate(url: str) -> list[str]:
     """Apply pending migrations in one transaction. Needs the direct URL, not the pooler."""
     applied: list[str] = []

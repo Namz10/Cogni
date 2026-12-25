@@ -8,7 +8,7 @@ from app.api.deps import Conn, User, changes
 from app.api.schemas import DemoIn, LoginIn, Me, MePatch, RegisterIn
 from app.db.repos import memory, users
 from app.errors import AppError
-from app.services import auth
+from app.services import auth, capture
 
 router = APIRouter()
 
@@ -32,6 +32,7 @@ async def login(body: LoginIn, request: Request, response: Response, conn: Conn)
 @router.post("/auth/demo", status_code=201, response_model=Me)
 async def demo(body: DemoIn, request: Request, response: Response, conn: Conn) -> dict[str, Any]:
     await auth.throttle(conn, request, "demo")
+    await capture.sweep()  # the throttle committed, so no transaction is open here
     user = await auth.create_demo(conn, body.tz)
     await auth.start_session(conn, response, user)
     return user

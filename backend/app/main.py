@@ -6,7 +6,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI, Request, Response
 
 from app import errors
-from app.api import accounts, health, shelf
+from app.api import accounts, capture, health, shelf
 from app.api.schemas import ErrorResponse
 from app.config import get_settings
 from app.db.pool import close_pool
@@ -35,7 +35,8 @@ async def guard(request: Request, call_next: Callable[[Request], Awaitable[Respo
     return response
 
 
-_errors = {code: {"model": ErrorResponse} for code in (401, 402, 403, 404, 409, 422, 429, 503)}
+_errors = {code: {"model": ErrorResponse} for code in (401, 402, 403, 404, 409, 413, 415, 422, 429, 503)}
 app.include_router(health.router, prefix="/api/v1")
 app.include_router(accounts.router, prefix="/api/v1", responses=_errors)  # type: ignore[arg-type]
+app.include_router(capture.router, prefix="/api/v1", responses=_errors)  # type: ignore[arg-type]
 app.include_router(shelf.router, prefix="/api/v1", responses=_errors)  # type: ignore[arg-type]

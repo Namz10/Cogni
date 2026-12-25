@@ -48,7 +48,10 @@ async def lock(conn: Conn, user_id: str) -> None:
 
 async def delete_expired(conn: Conn) -> None:
     """Remove day-old demo accounts with everything they own, and stale login records."""
-    await conn.execute("DELETE FROM users WHERE is_demo AND created_at < now() - INTERVAL '24 hours'")
+    # An account with a stored upload waits for purge.sweep(), or the file would be orphaned.
+    await conn.execute(
+        """DELETE FROM users u WHERE is_demo AND created_at < now() - INTERVAL '24 hours'
+           AND NOT EXISTS (SELECT 1 FROM page_assets p WHERE p.user_id = u.id AND p.path IS NOT NULL)""")
     await conn.execute("DELETE FROM auth_sessions WHERE expires_at < now()")
     await conn.execute("DELETE FROM auth_attempts WHERE created_at < now() - INTERVAL '24 hours'")
 

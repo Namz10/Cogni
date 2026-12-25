@@ -1,9 +1,15 @@
-"""Database tests run on real Postgres, in a throwaway schema made and dropped by this process."""
+"""Database tests run on real Postgres, in a throwaway schema made and dropped by this process.
+
+By default that is a local server started from the pgserver package, which is quick. Set COGNI_TEST_DB=neon to
+use DATABASE_URL_DIRECT instead: slower, but the same database as production. Do that before finishing a phase.
+"""
 
 import asyncio
+import os
 import secrets
 import sys
 import uuid
+from pathlib import Path
 from urllib.parse import quote
 
 import httpx
@@ -20,10 +26,21 @@ if sys.platform == "win32":
 
 
 @pytest.fixture(scope="session")
-def test_url():
-    base = config.get_settings().database_url_direct
-    if not base:
-        pytest.fail("DATABASE_URL_DIRECT is needed for database tests")
+def server_url():
+    if os.environ.get("COGNI_TEST_DB") == "neon":
+        yield config.get_settings().database_url_direct or pytest.fail("DATABASE_URL_DIRECT is not set")
+        return
+    import pgserver
+
+    # All workers share one server. It stops when the last of them leaves.
+    server = pgserver.get_server(Path(__file__).parents[2] / "scratch" / "pgtest", cleanup_mode="stop")
+    yield server.get_uri()
+    server.cleanup()
+
+
+@pytest.fixture(scope="session")
+def test_url(server_url):
+    base = server_url
     schema = f"test_{uuid.uuid4().hex}"
     with psycopg.connect(base, autocommit=True) as conn:
         conn.execute(sql.SQL("CREATE SCHEMA {}").format(sql.Identifier(schema)))
@@ -44,7 +61,7 @@ async def database(test_url):
     patch.setenv("CASSETTE", "off")
     patch.setenv("ENV", "development")
     config.get_settings.cache_clear()
-    assert migrate(test_url) == ["001_init.sql"]
+    assert migrate(test_url) == ["001_init.sql", "002_capture.sql"]
     yield await pool_module.get_pool()
     await pool_module.close_pool()
     patch.undo()

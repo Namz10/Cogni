@@ -27,6 +27,18 @@ def test_health_reports_missing_database_without_leaking_the_key(client):
     assert SECRET not in json.dumps(r.json()) + str(r.headers)
 
 
+async def test_health_notices_missing_tables(new_client, query):
+    c = await new_client(None)
+    r = await c.get("/health")
+    assert (r.status_code, r.json()["db"]) == (200, "ok")
+    await query("ALTER TABLE schema_migrations RENAME TO hidden")
+    try:
+        r = await c.get("/health")
+    finally:
+        await query("ALTER TABLE hidden RENAME TO schema_migrations")
+    assert (r.status_code, r.json()["db"]) == (503, "not_migrated")
+
+
 def test_settings_repr_hides_secrets(client):
     assert SECRET not in repr(config.get_settings())
 

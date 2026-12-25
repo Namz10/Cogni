@@ -60,8 +60,8 @@ def verify_quote(quote: str, page_text: str) -> SpanResult:
     q = fold(tidy(quote)).strip(" \"'.,;:-…")
     page = tidy(page_text)
     p = fold(page)
-    if not MIN_WORDS <= len(words(q)) <= MAX_WORDS:
-        return SpanResult(False, reason=f"quote must be {MIN_WORDS} to {MAX_WORDS} words")
+    if not MIN_WORDS <= (n := len(words(q))) <= MAX_WORDS:
+        return SpanResult(False, reason=f"the quote has {n} words; use {MIN_WORDS} to {MAX_WORDS} words in a row")
     start = p.find(q)
     if start >= 0:
         start, end = _snap(p, start, start + len(q))

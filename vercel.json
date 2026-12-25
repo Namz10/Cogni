@@ -10,6 +10,7 @@
     "backend": {
       "root": "backend/",
       "entrypoint": "app.main:app",
+      "buildCommand": "python -m app.db.migrate",
       "functions": { "**/*.py": { "maxDuration": 300 } }
     }
   },

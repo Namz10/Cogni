@@ -7,7 +7,7 @@ from fastapi import Depends, Request
 from psycopg import AsyncConnection
 from pydantic import BaseModel
 
-from app.db.pool import DatabaseNotConfigured, get_pool
+from app.db.pool import DatabaseNotConfigured, get_pool, transaction
 from app.db.repos import users
 from app.errors import AppError
 from app.services import auth
@@ -35,6 +35,15 @@ async def current_user(request: Request, conn: Conn) -> dict[str, Any]:
 
 
 User = Annotated[dict[str, Any], Depends(current_user)]
+
+
+async def reader(request: Request) -> dict[str, Any]:
+    """Like current_user, but holds no connection afterwards. For routes that call other services."""
+    async with transaction() as conn:
+        return await current_user(request, conn)
+
+
+Reader = Annotated[dict[str, Any], Depends(reader)]
 
 
 def changes(patch: BaseModel, nullable: frozenset[str] = frozenset()) -> dict[str, Any]:

@@ -66,3 +66,44 @@ Neon is therefore in Frankfurt, so the API runs in `fra1`. Total time seen from 
   reached the network exactly twice.
 - Verdict thresholds are still the spec's starting guesses. They get tuned in Phase 3.1.
 - Blob storage is only tested with a fake: there is no local token.
+
+## 25 Dec 2026: Phase 1.3, page photos to checked ideas
+
+`python eval/extraction.py`, live, one run. Raw output: [extraction.json](extraction.json). The pages are typeset with mild
+simulated camera damage, not phone photos, and none has more than 515 words.
+
+| Page | Proposed | Failed the quote check | Failed the support check | Repeat, or over 3 per page | Saved |
+|---|---|---|---|---|---|
+| Meditations (English) | 5 | 0 | 2 | 0 | 3 |
+| Walden (English) | 10 | 4 | 2 | 1 | 3 |
+| On Liberty (English) | 10 | 3 | 1 | 3 | 3 |
+| Essay (Hindi) | 5 | 0 | 0 | 2 | 3 |
+| **Total** | **30** | **7** | **5** | **6** | **12** |
+
+**Checked by reading, by Claude and not yet by a person:** all 12 quotes are on the page. 11 of 12 ideas say what their quote
+says. One overstates it: "Everything originates from divine providence" from "All that is from the gods is full of
+providence". Several ideas stay very close to the book's own wording.
+
+**Lenses, on the Meditations page:** an on-topic Hunt question saved 3 ideas, and an off-topic one ("How do I bake sourdough bread?")
+saved 0 of 6. Story saved 3, none about later events.
+
+**Speed and cost:** reading a page took 7.7 to 10.2 s. The Archivist's median call took 1.6 s, Prism's about 60 ms.
+Document AI costs ₹0.50 a page and is most of the bill; finding and checking ideas adds roughly ₹0.05 to ₹0.12.
+The whole path on the Preview took 16 to 18 s a page, measured through a slow command-line client.
+
+### What the first live run taught us
+
+The first version passed its tests but saved only 1, 0, 2 and 3 ideas on these pages. Causes, all fixed:
+
+- One over-long quote made the whole batch invalid. Each idea is now checked alone.
+- The model tacked a second claim onto its quote. It now writes the quote first, then only what the quote says.
+- It re-sent rejected ideas unchanged, up to the step limit. Exact repeats now cost nothing, and it stops after 3 rounds.
+- A burst of Prism checks queued for 3 database connections until some timed out. At most 8 Sarvam calls now run at once.
+- `latency_ms` included waiting for the database. Prism looked like 2.5 s and is really about 60 ms.
+
+### Known limits
+
+- Key terms are unreliable: some runs return none. Phase 2.1 speech recognition should not depend on them.
+- Idea text is always in English, even for a Hindi book.
+- The Hunt relevance cut-off (0.5) is a guess, like the verdict thresholds.
+- Page text is deleted after 24 hours by the next demo login or upload. With no visitors at all, it waits for one.

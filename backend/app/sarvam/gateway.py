@@ -18,7 +18,7 @@ from pathlib import Path
 from typing import Any
 
 import httpx
-from pydantic import BaseModel
+from pydantic import BaseModel, ValidationError
 from sarvamai import AsyncSarvamAI
 from sarvamai.core.api_error import ApiError
 
@@ -30,6 +30,7 @@ log = logging.getLogger("cogni.sarvam")
 
 RETRY_STATUSES = frozenset({429, 502, 503})
 MAX_ATTEMPTS = 3
+MAX_IN_FLIGHT = 8  # the rest wait here, not in the queue for our 3 database connections, which times out
 CASSETTES = Path(__file__).resolve().parents[2] / "tests" / "cassettes" / "live"  # gitignored
 
 # Published pay-as-you-go prices, 25 Dec 2026. The 105B prices are introductory until 31 Dec 2026.
@@ -73,6 +74,7 @@ class Gateway:
     def __init__(self, client: AsyncSarvamAI | None = None, sleep: Callable[[float], Awaitable[None]] = asyncio.sleep) -> None:
         self._client = client
         self._sleep = sleep
+        self._slots = asyncio.Semaphore(MAX_IN_FLIGHT)
 
     def _sarvam(self) -> AsyncSarvamAI:
         if self._client is None:
@@ -92,6 +94,15 @@ class Gateway:
                 raise AppError(503, "cassette_missing", f"No recording for {purpose}.")
             return dict(json.loads(tape.read_text(encoding="utf-8")))
 
+        async with self._slots:
+            body = await self._send(caller, purpose, product, reserve, send, price, timeout)
+        if mode == "record":
+            tape.parent.mkdir(parents=True, exist_ok=True)
+            tape.write_text(json.dumps(body, ensure_ascii=False, indent=1), encoding="utf-8")
+        return body
+
+    async def _send(self, caller: Caller, purpose: str, product: str, reserve: float, send: Send,
+                    price: Callable[[dict[str, Any]], Cost], timeout: float) -> dict[str, Any]:
         client = self._sarvam()
         call_id = await self._reserve(caller, purpose, product, reserve)
         # The SDK retries by default, including statuses we must not repeat, so turn that off.
@@ -113,10 +124,12 @@ class Gateway:
                 await self._finish(call_id, started, 0, None)
                 log.warning("sarvam %s failed: %s", purpose, type(e).__name__)
                 raise AppError(503, "ai_unreachable", "The AI service didn't answer. Try again.", True) from None
+            except ValidationError:
+                # The SDK refuses replies that don't match its types. We were probably charged, so keep the reservation.
+                await self._finish(call_id, started, 200, None)
+                log.warning("sarvam %s: reply did not match the SDK's types", purpose)
+                raise AppError(502, "ai_bad_reply", "The AI service sent something we couldn't read.") from None
             await self._finish(call_id, started, 200, price(body))
-            if mode == "record":
-                tape.parent.mkdir(parents=True, exist_ok=True)
-                tape.write_text(json.dumps(body, ensure_ascii=False, indent=1), encoding="utf-8")
             return body
         raise AssertionError("unreachable")
 
@@ -143,11 +156,12 @@ class Gateway:
             return int(made["id"])
 
     async def _finish(self, call_id: int, started: float, status: int, cost: Cost | None) -> None:
+        latency = round((time.perf_counter() - started) * 1000)  # before waiting for a database connection
         pool = await get_pool()
         async with pool.connection() as conn:
             await conn.execute(
                 "UPDATE api_calls SET status = %s, latency_ms = %s, units = %s, est_inr = COALESCE(%s, est_inr) WHERE id = %s",
-                (status, round((time.perf_counter() - started) * 1000), cost.units if cost else None, cost.inr if cost else None, call_id))
+                (status, latency, cost.units if cost else None, cost.inr if cost else None, call_id))
 
     async def chat(self, caller: Caller, *, purpose: str, messages: list[dict[str, Any]], model: str = "sarvam-105b",
                    reasoning_effort: str = "none", temperature: float = 0.2, max_tokens: int = 2000,
