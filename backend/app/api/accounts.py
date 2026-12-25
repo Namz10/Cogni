@@ -4,11 +4,12 @@ from typing import Any
 
 from fastapi import APIRouter, Request, Response
 
-from app.api.deps import Conn, User, changes
+from app.api.deps import Conn, Reader, User, changes
 from app.api.schemas import DemoIn, LoginIn, Me, MePatch, RegisterIn
 from app.db.repos import memory, users
 from app.errors import AppError
-from app.services import auth, capture
+from app.services import auth, capture, vault
+from app.services import demo as demo_book
 
 router = APIRouter()
 
@@ -33,7 +34,8 @@ async def login(body: LoginIn, request: Request, response: Response, conn: Conn)
 async def demo(body: DemoIn, request: Request, response: Response, conn: Conn) -> dict[str, Any]:
     await auth.throttle(conn, request, "demo")
     await capture.sweep()  # the throttle committed, so no transaction is open here
-    user = await auth.create_demo(conn, body.tz)
+    user = await auth.create_demo(conn, body.tz, body.speak_lang)
+    await demo_book.fill(conn, user)
     await auth.start_session(conn, response, user)
     return user
 
@@ -41,6 +43,12 @@ async def demo(body: DemoIn, request: Request, response: Response, conn: Conn) -
 @router.post("/auth/logout", status_code=204)
 async def logout(request: Request, response: Response, conn: Conn) -> None:
     await auth.end_session(conn, request, response)
+
+
+@router.delete("/me", status_code=204)
+async def delete_me(user: Reader, response: Response) -> None:
+    await vault.delete_account(user)
+    auth.clear_cookie(response)
 
 
 @router.get("/me", response_model=Me)

@@ -19,6 +19,15 @@ RECALL_CRITERIA = {
     "absent": "The retelling does not address this idea at all",
 }
 
+# Prism reads the option names too: with the verdict names as options it was right less often (eval/probes.py).
+PROBE_CRITERIA = {
+    "explained": "The answer states this idea, in any words or language, including when it corrects an earlier mistake",
+    "partial": "The answer touches part of this idea, or is vague or unsure about it",
+    "conflicts": "The answer states something that conflicts with this idea",
+    "no_answer": "The answer is only yes, no, I don't know, or is about something else",
+}
+_PROBE_LABELS = {"explained": "recalled_after_cue", "partial": "partial", "conflicts": "still_contradicted", "no_answer": "could_not_answer"}
+
 
 async def _ask(caller: Caller, purpose: str, state: dict[str, Any], questions: dict[str, dict[str, Any]]) -> dict[str, dict[str, Any]]:
     request = {"model": MODEL, "state": state, "questions": questions}
@@ -53,8 +62,12 @@ async def answers_question_noul(caller: Caller, idea: str, question: str) -> flo
     return await _yes(caller, "hunt_relevance", {"idea": idea}, f"Does this idea help answer the question: {question}")
 
 
-async def seal_translation_noul(caller: Caller, takeaway: str, quote: str) -> float:
-    return await _yes(caller, "seal_translation", {"takeaway": takeaway}, f"Is this a direct translation of this sentence: {quote}")
+async def translated_quote_noul(caller: Caller, takeaway: str, quotes: Sequence[str]) -> float:
+    """The highest probability that the takeaway only translates one of the quotes."""
+    answers = await _ask(caller, "seal_translation", {"takeaway": takeaway}, {
+        f"q{n}": {"type": "noul", "instructions": f"Is this takeaway merely a direct translation of this sentence, rather than the reader's own summary: {q}"}
+        for n, q in enumerate(quotes)})
+    return max(float(a["noul"]) for a in answers.values())
 
 
 async def reason_or_example_noul(caller: Caller, retelling: str, idea: str) -> float:
@@ -69,3 +82,12 @@ async def judge_ideas(caller: Caller, *, book_title: str, lens: str, retelling: 
     } for n, i in enumerate(ideas)}
     answers = await _ask(caller, "judge_ideas", {"book_title": book_title, "lens": lens, "retelling": retelling}, questions)
     return {str(i["id"]): dict(answers[f"idea_{n}"]["probabilities"]) for n, i in enumerate(ideas)}
+
+
+async def judge_probe(caller: Caller, *, question: str, answer: str, idea: Mapping[str, Any]) -> dict[str, float]:
+    """Grade an answer to the student. The earlier retelling is left out: with it, a corrected mistake still counted against the reader."""
+    answers = await _ask(caller, "judge_probe", {"question": question, "reader_answer": answer}, {"probe": {
+        "type": "choice", "criteria": PROBE_CRITERIA,
+        "instructions": f'Idea: {idea["text"]} (Source quote: "{idea["quote"]}"). How does reader_answer treat this idea? '
+                        "The question is context: its words are not the reader's."}})
+    return {_PROBE_LABELS[k]: p for k, p in answers["probe"]["probabilities"].items()}

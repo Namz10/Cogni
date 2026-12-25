@@ -98,7 +98,7 @@ async def test_demo_starts_with_meditations(new_client, query):
     c = await new_client("demo")
     assert c.user["is_demo"]
     t = (await c.get("/today")).json()
-    assert (t["active_book"]["title"], t["next_page"]) == ("Meditations", 1)
+    assert (t["active_book"]["title"], t["open_session"]["state"], t["next_page"]) == ("Meditations", "retelling", 14)
     # A day-old demo disappears with everything it owns when the next one starts.
     await query("UPDATE users SET created_at = now() - INTERVAL '25 hours' WHERE id = %s", (c.user["id"],))
     await new_client("demo")

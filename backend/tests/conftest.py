@@ -19,7 +19,7 @@ from psycopg import sql
 
 from app import config
 from app.db import pool as pool_module
-from app.db.migrate import migrate
+from app.db.migrate import expected, migrate
 
 if sys.platform == "win32":
     asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
@@ -61,7 +61,7 @@ async def database(test_url):
     patch.setenv("CASSETTE", "off")
     patch.setenv("ENV", "development")
     config.get_settings.cache_clear()
-    assert migrate(test_url) == ["001_init.sql", "002_capture.sql"]
+    assert migrate(test_url) == expected()
     yield await pool_module.get_pool()
     await pool_module.close_pool()
     patch.undo()

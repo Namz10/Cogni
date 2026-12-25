@@ -6,7 +6,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI, Request, Response
 
 from app import errors
-from app.api import accounts, capture, health, shelf
+from app.api import accounts, capture, health, loop, shelf, vault
 from app.api.schemas import ErrorResponse
 from app.config import get_settings
 from app.db.pool import close_pool
@@ -39,4 +39,6 @@ _errors = {code: {"model": ErrorResponse} for code in (401, 402, 403, 404, 409, 
 app.include_router(health.router, prefix="/api/v1")
 app.include_router(accounts.router, prefix="/api/v1", responses=_errors)  # type: ignore[arg-type]
 app.include_router(capture.router, prefix="/api/v1", responses=_errors)  # type: ignore[arg-type]
+for more in (loop.router, vault.router):
+    app.include_router(more, prefix="/api/v1", responses=_errors)  # type: ignore[arg-type]
 app.include_router(shelf.router, prefix="/api/v1", responses=_errors)  # type: ignore[arg-type]

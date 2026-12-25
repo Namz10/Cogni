@@ -90,7 +90,7 @@ async def test_photos_become_proved_ideas_and_the_photos_are_deleted(start, sarv
     assert len(files) == 1
     s = await finish(c)
     assert s == {"state": "retelling", "step": "done", "progress_msg": "Found 2 ideas, each with a quote from your pages.",
-                 "ideas_count": 2, "rejected_count": 0, "retake_request": None}
+                 "ideas_count": 2, "rejected_count": 0, "retake_request": None, "retold": False, "clips": 0}
     rows = await ideas_of(query, c)
     assert [(i["origin"], i["quote"], i["page_no"], i["in_queue"]) for i in rows] == [("page", Q1, 43, True), ("page", Q2, 47, False)]
     assert files == {}
@@ -242,8 +242,12 @@ async def test_hunt_and_story_lenses(start, sarvam, new_client, query):
     assert "Never mention, hint at or guess what happens later" in sarvam.chats[0]["messages"][0]["content"]
 
 
-async def test_limits_duplicates_and_leaky_cues(start, sarvam, query):
+@pytest.mark.parametrize(("others", "asked"), [
+    ("1. Do people work together?\n2. What did nature have in mind for people?", "What did nature have in mind for people?"),
+    ("- Is it that people work together?", "What else mattered in that part?")])
+async def test_limits_duplicates_and_leaky_cues(start, sarvam, query, others, asked):
     c = await start()
+    sarvam.recap = others
     q3, q4 = "We are made for co-operation, like feet", "like feet, like hands, like eyelids"
     sarvam.script = [
         tool_calls(("propose_ideas", {"ideas": [idea(Q1, 43, cue="Should people work together?")]})),
@@ -254,9 +258,9 @@ async def test_limits_duplicates_and_leaky_cues(start, sarvam, query):
     s = await finish(c)
     rows = await ideas_of(query, c)
     assert (s["ideas_count"], s["rejected_count"]) == (3, 0)  # a repeat and an extra are dropped, but they were not false
-    assert len(sarvam.chats) == 2  # it stops by itself once the page is full
+    assert len(sarvam.chats) == 3  # one of them for a better question: it stops by itself once the page is full
     assert sum(r["in_queue"] for r in rows) == 2 and sorted(r["importance"] for r in rows) == [2, 3, 3]
-    assert next(r for r in rows if r["text"].startswith("People are made"))["cue"] == "What else mattered in that part?"
+    assert next(r for r in rows if r["text"].startswith("People are made"))["cue"] == asked
 
 
 async def test_blank_page_asks_for_a_new_photo_which_then_works(start, sarvam, query):

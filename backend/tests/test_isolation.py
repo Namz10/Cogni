@@ -40,7 +40,7 @@ async def test_every_write_needs_the_custom_header(new_client):
 
 async def test_every_read_needs_a_login(new_client):
     c = await new_client(None)
-    for path in ("/me", "/books", "/today"):
+    for path in ("/me", "/books", "/today", "/vault", "/reviews/due", "/export.md", *(f"/sessions/x/{p}" for p in ("status", "report", "trace", "recap/audio", "questions/0/audio"))):
         assert (await c.get(path)).status_code == 401
 
 

@@ -1,5 +1,6 @@
 """A stand-in for Sarvam's servers. The app's gateway, the real SDK and the request bodies are all exercised."""
 
+import base64
 import json
 import re
 
@@ -26,7 +27,14 @@ class FakeSarvam:
         self.script = []  # tool calls per Archivist step; once empty, the model commits
         self.chats, self.decisions, self.languages = [], [], []
         self.nouls = {"quote": 0.97, "question": 0.03, "idea": 0.9}  # by the key in state
-        self.chat_status = 200
+        self.chat_status = self.speech_status = 200
+        self.heard = {}  # transcript by audio bytes
+        self.transcribed, self.spoken, self.translated = [], [], []
+        self.labels = {}  # top label by a phrase in the question; anything else is recalled
+        self.probability = 0.95
+        self.student = {"understanding": "You said people are difficult.", "question": "Why do you think that happens?"}
+        self.pointed_words = "marcus expects rude  people"
+        self.student_requests, self.recap = [], "A recap."
 
     def patch(self, monkeypatch):
         http = httpx.AsyncClient(transport=httpx.MockTransport(self._handle))
@@ -58,7 +66,22 @@ class FakeSarvam:
                 {"text": "RUNNING HEADER", "layout_tag": "header", "reading_order": 1}, {"text": t, "layout_tag": "paragraph", "reading_order": 2}]}
                 for n, t in self.pages.items()]
             return httpx.Response(200, json={"job_id": "j", "type": "digitise", "status": "completed", "usage": {}, "documents": [{"pages": pages}]})
+        if path.endswith("/speech-to-text"):
+            self.transcribed.append(request.content)
+            if self.speech_status != 200:
+                return httpx.Response(self.speech_status, json={"error": {"message": "no", "code": "x"}})
+            text = next((t for audio, t in self.heard.items() if audio in request.content), "")
+            return httpx.Response(200, json={"request_id": "r", "transcript": text, "language_code": "hi-IN"})
         body = json.loads(request.content)
+        if path.endswith("/text-to-speech"):
+            self.spoken.append(body)
+            return httpx.Response(200, json={"request_id": "r", "audios": [base64.b64encode(b"ID3sound").decode()]})
+        if path.endswith("/translate"):
+            self.translated.append(body)
+            return httpx.Response(200, json={"request_id": "r", "translated_text": "अनुवाद: " + body["input"], "source_language_code": "en-IN"})
+        if "questions" in body and any(q["type"] == "choice" for q in body["questions"].values()):
+            self.decisions.append(body)
+            return httpx.Response(200, json={"answers": {n: self._choose(q) for n, q in body["questions"].items()}, "model": "sarvam-prism", "usage": {"input_tokens": 90, "output_tokens": 0}})
         if "questions" in body:
             self.decisions.append(body)
             value = next(v for k, v in self.nouls.items() if k in body["state"])
@@ -67,7 +90,25 @@ class FakeSarvam:
         self.chats.append(body)
         if self.chat_status != 200:
             return httpx.Response(self.chat_status, json={"error": {"message": "no", "code": "x"}})
+        tools = {t["function"]["name"] for t in body.get("tools") or []}
+        if "ask" in tools:
+            self.student_requests.append(body)
+            return self._say(body, tool_calls(("ask", self.student)))
+        if "point_out" in tools:
+            return self._say(body, tool_calls(("point_out", {"matches": [{"idea": 1, "words": self.pointed_words, "difference": "You said X; the page says Y."}]})))
+        if not tools:
+            return self._say(body, [], self.recap)
         calls = self.script.pop(0) if self.script else tool_calls(("commit_ideas", {}))
+        return self._say(body, calls)
+
+    @staticmethod
+    def _say(body, calls, content=""):
         return httpx.Response(200, json={"id": "1", "object": "chat.completion", "created": 1, "model": body["model"], "choices": [
-            {"index": 0, "finish_reason": "tool_calls", "message": {"role": "assistant", "content": "", "tool_calls": calls}}],
+            {"index": 0, "finish_reason": "tool_calls" if calls else "stop", "message": {"role": "assistant", "content": content, "tool_calls": calls or None}}],
             "usage": {"prompt_tokens": 900, "completion_tokens": 200, "total_tokens": 1100}})
+
+    def _choose(self, question):
+        options = list(question["criteria"])
+        top = next((label for phrase, label in self.labels.items() if phrase in question["instructions"] and label in options), options[0])
+        rest = (1 - self.probability) / (len(options) - 1)
+        return {"type": "choice", "choice": top, "confidence": self.probability, "probabilities": {o: self.probability if o == top else rest for o in options}}

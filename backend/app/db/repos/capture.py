@@ -14,7 +14,12 @@ _SESSION = """s.id, s.book_id, s.state, s.version, s.page_from, s.page_to, s.len
   s.extract_attempts, s.rejected_count, s.capture_note, s.retake_request, s.lease_until > now() AS leased,
   b.title AS book_title, b.book_lang,
   (SELECT count(*) FROM ideas i WHERE i.session_id = s.id AND i.origin = 'page' AND i.deleted_at IS NULL) AS ideas_count,
-  EXISTS (SELECT 1 FROM utterances u WHERE u.session_id = s.id AND u.role = 'reader') AS has_retelling"""
+  s.retold_at IS NOT NULL AS retold, COALESCE(EXTRACT(EPOCH FROM now() - s.retold_at), 0)::float8 AS retold_seconds,
+  s.retell_note, s.judge_attempts, s.probe_ideas, s.takeaway, s.open_question, s.pages_counted, s.action_line,
+  (SELECT count(*) FROM audio_chunks a WHERE a.session_id = s.id) AS clips,
+  EXISTS (SELECT 1 FROM utterances u WHERE u.session_id = s.id AND u.seq = 0) AS has_retelling,
+  (SELECT count(*) FROM utterances u WHERE u.session_id = s.id AND u.role = 'student') AS asked,
+  (SELECT count(*) FROM utterances u WHERE u.session_id = s.id AND u.role = 'reader' AND u.seq > 0) AS answered"""
 
 
 async def session(conn: Conn, user_id: str, session_id: str, *, lock: bool = False) -> dict[str, Any] | None:
@@ -25,9 +30,10 @@ async def session(conn: Conn, user_id: str, session_id: str, *, lock: bool = Fal
 
 async def update_session(conn: Conn, user_id: str, session_id: str, version: int, **changes: Any) -> bool:
     """Optimistic lock: applies only if nobody changed the session since `version` was read."""
-    columns = ("state", "verified_pages", "keyterms", "retake_request", "capture_note", "rejected_count", "extract_attempts")
+    columns = ("state", "verified_pages", "keyterms", "retake_request", "capture_note", "rejected_count", "extract_attempts",
+               "judge_attempts", "retell_note", "probe_ideas", "takeaway", "action_line", "open_question", "sealed_at")
     assert changes.keys() <= set(columns)
-    values = [Jsonb(v) if k in ("keyterms", "retake_request") and v is not None else v for k, v in changes.items()]
+    values = [Jsonb(v) if k in ("keyterms", "retake_request", "probe_ideas") and v is not None else v for k, v in changes.items()]
     sets = "".join(f", {k} = %s" for k in changes)
     cur = await conn.execute(
         f"UPDATE reading_sessions SET version = version + 1, lease_until = NULL{sets} WHERE user_id = %s AND id = %s AND version = %s",  # noqa: S608
@@ -123,6 +129,13 @@ async def add_ideas(conn: Conn, user_id: str, book_id: str, session_id: str, row
             [{**r, "answer_terms": Jsonb(r["answer_terms"]), "user_id": user_id, "book_id": book_id, "session_id": session_id} for r in rows])
 
 
+async def add_own_words(conn: Conn, user_id: str, book_id: str, session_id: str, idea_id: str, text: str, cue: str) -> None:
+    """The reader's own sentence: never checked against the book, and never shown as if it were."""
+    await conn.execute(
+        """INSERT INTO ideas (id, user_id, book_id, session_id, text, origin, kind, importance, in_queue, cue)
+           VALUES (%s, %s, %s, %s, %s, 'own_words', 'takeaway', 3, TRUE, %s)""", (idea_id, user_id, book_id, session_id, text, cue))
+
+
 async def add_traces(conn: Conn, session_id: str, steps: Sequence[tuple[str, int, str | None, str]]) -> None:
     async with conn.cursor() as cur:
         await cur.executemany("INSERT INTO agent_traces (session_id, agent, step, tool, summary) VALUES (%s, %s, %s, %s, %s)", [(session_id, *s) for s in steps])
@@ -140,6 +153,7 @@ async def forget_file(conn: Conn, path: str) -> None:
 async def purge_text(conn: Conn) -> None:
     await conn.execute("UPDATE page_assets SET ocr_text = NULL, status = 'purged' WHERE purge_after < now() AND ocr_text IS NOT NULL")
     await conn.execute("DELETE FROM parse_cache WHERE expires_at < now()")
+    await conn.execute("DELETE FROM audio_chunks WHERE created_at < now() - INTERVAL '24 hours'")
 
 
 async def purge_session_text(conn: Conn, user_id: str, session_id: str) -> None:

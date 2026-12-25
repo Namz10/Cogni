@@ -43,6 +43,8 @@ def make(*statuses):
 async def clean(query):
     assert (await query("SELECT current_schema() AS s"))[0]["s"].startswith("test_")
     await query("DELETE FROM api_calls")
+    yield
+    await query("DELETE FROM api_calls")  # money spent here would pause AI for the next test
 
 
 async def spent(query, inr, user_id=None, age="0 hours"):

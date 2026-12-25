@@ -9,7 +9,7 @@ from typing import Any
 from psycopg import AsyncConnection
 
 from app.clock import utcnow
-from app.db.repos import books, memory, reading, users
+from app.db.repos import books, memory, reading, retell, users
 from app.domain import streak
 from app.domain.pages import count_pages
 from app.domain.planner import BookView, SessionView, pages_by_day, plan_today
@@ -82,5 +82,6 @@ async def today(conn: AsyncConnection[dict[str, Any]], user: dict[str, Any]) -> 
         "due_actions": [{"session_id": i, "book_id": history[i].book_id, "action_line": history[i].action_line,
                          "local_day": history[i].local_day} for i in plan.due_action_session_ids],
         "heat": [{"day": d, "pages": pages.get(d, 0)} for d in (day - timedelta(days=n) for n in range(HEAT_DAYS - 1, -1, -1))],
-        "previously": None,  # built in Phase 2.2, once sessions can be sealed
+        "previously": await retell.previously(conn, user["id"], plan.active_book_id) if plan.active_book_id else None,
+        "open_session": await reading.latest_open(conn, user["id"], day),
     }

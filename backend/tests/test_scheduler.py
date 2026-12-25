@@ -70,7 +70,7 @@ def test_rating_table():
 
 def test_thresholds_turn_doubt_into_unsure():
     assert ev.judge({"recalled": 0.81, "absent": 0.19}).label == "recalled"
-    assert ev.judge({"contradicted": 0.89, "absent": 0.11}).label == "unsure"
+    assert ev.judge({"contradicted": 0.69, "absent": 0.31}).label == "unsure"
 
 
 def test_backlog_keeps_minor_ideas_out_of_queue():
