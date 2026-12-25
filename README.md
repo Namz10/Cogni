@@ -5,7 +5,7 @@
 Close the book, say what stayed with you in any mix of languages, and see what you kept, with quotes from the page as proof.
 Built for the Sarvam Year-End Hackathon 2026, Resolution 01: Read More Books.
 
-> **Status, 25 Dec 2026:** the full loop works on the web, in desktop and phone sizes. There is no public link yet. Real phones, human voices and phone photos are not tested yet.
+> **Status, 25 Dec 2026:** **[try Cogni live](https://cogni-tau-six.vercel.app)**, no sign-up needed. The full loop works on the web, in desktop and phone sizes. Real phones, human voices and phone photos are not tested yet.
 
 ## What it does
 

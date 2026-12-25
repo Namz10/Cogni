@@ -12,9 +12,9 @@ The rules behind this are in [build_plan.md §5](build_plan.md#5-leaderboard-gam
 | Build streak | 40 | 25 Dec | A real commit pushed on **26, 27, 28 and 29 Dec**. Missing one day loses 5 plus the bonus 15 |
 | Project score | up to 50 | Core loop and web app built | Real phone test, polish |
 | Indian languages | 20 | Whole loop run in all ten ([results](eval/languages.json)) | Name all ten in the update |
-| Live link | 10 | | Production deploy that opens without a Vercel login |
+| Live link | 10 | https://cogni-tau-six.vercel.app, checked 25 Dec, opens without a login | Put it in the 26 Dec update |
 | Demo video | 10 | | 28 Dec |
-| README | 5 | Setup steps written | Add the live link |
+| README | 5 | Setup steps and live link, on `day-1` | Merge to `main`, which is what visitors see first |
 | Social posts | 100 | 0 of 25 | Five a day. An unused day can't be made up |
 | Product feedback form | 10 | | [Send it](https://tally.so/r/EqK2bo) once, from [FEEDBACK.md](FEEDBACK.md) |
 
@@ -37,7 +37,7 @@ Cogni's full loop now works, on the web and on a phone screen.
 
 Read, close the book, and say what stayed in any mix of languages. Cogni puts your words next to the sentence on the page: kept, partly, didn't come up, or the page differs. Then a student who has never seen the book asks up to three questions, and you finish with one sentence of your own. Ideas come back later as questions.
 
-Try it without signing up: LIVE_LINK
+Try it without signing up: https://cogni-tau-six.vercel.app
 
 How it uses Sarvam:
 - Document AI reads page photos
@@ -66,7 +66,7 @@ Only after the final submission is in. Include the live link, video, repo and th
 
 ## Posts
 
-Replace `LIVE_LINK` and `VIDEO` before posting. A screen recording or screenshot helps most on the first post of each day. Drafts from 27 Dec on use results from 25 Dec: replace any number that has changed.
+Replace `VIDEO` before posting. A screen recording or screenshot helps most on the first post of each day. Drafts from 27 Dec on use results from 25 Dec: replace any number that has changed.
 
 ### Fri 25 Dec, before midnight
 
@@ -135,7 +135,7 @@ Cogni is live. Read two pages of Meditations, close the book, and say what you r
 
 It shows what you kept, what you mixed up, and the exact sentence that proves it. No sign-up.
 
-LIVE_LINK
+https://cogni-tau-six.vercel.app
 
 @SarvamAI @SarvamForDevs #SarvamYearEndHackathon
 ```
@@ -307,7 +307,7 @@ Five days, one reading app.
 
 Cogni: close the book, say what stayed in any mix of languages, and see it next to the page. Then explain it to a student who hasn't read it.
 
-Try it without signing up: LIVE_LINK
+Try it without signing up: https://cogni-tau-six.vercel.app
 
 @SarvamAI @SarvamForDevs #SarvamYearEndHackathon
 ```

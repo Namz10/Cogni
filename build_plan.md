@@ -9,7 +9,7 @@
 | Duration | **3 build days (Dec 25–27, 3 phases/day = 9 phases)** + **2 days (Dec 28–29) for docs, demo video & submission**. **Everything closes at 12 AM IST on Dec 30, so there is no Dec 30 buffer** |
 | Leaderboard files | [`progress_updates.md`](progress_updates.md) (points tracker, daily updates and posts), `FEEDBACK.md` (honest Sarvam feedback), `README.md` (updated every phase) |
 | UI quality gate | **Impeccable skill** (`github.com/pbakaus/impeccable`), installed **project-local only** |
-| Status | Days 1 and 2 are built. Left from Phase 2.3: the production deploy and its checks on the live URL. Progress is in [`eval/log.md`](eval/log.md) |
+| Status | Days 1 and 2 are built. Live at https://cogni-tau-six.vercel.app. Progress is in [`eval/log.md`](eval/log.md) |
 
 > **Golden Rule of This Build:** No phase is complete until (1) its tests pass from a clean state, (2) data-flow & leak checks pass, (3) real Sarvam API calls are verified and logged in `api_calls`, (4) the eval log is updated (where applicable), (5) **`FEEDBACK.md` and `README.md` are updated**, and (6) the **Phase Report (§7)** is emitted (plus **`progress_updates.md` at the end of every Phase X.3**). **Never start Phase N+1 with a failing gate in Phase N.**
 

@@ -128,7 +128,7 @@ build with its security policy, including the Vault with the server stopped.
 
 **One full session:** 19 Sarvam calls, about ₹0.79, of which speech output is ₹0.51. From sending a 20-second retelling to the
 student's question took about 33 s on this laptop. Sarvam's median times add up to about 2 s of that; most of the rest looks like the
-distance to the database in Frankfurt. **Not yet measured on Vercel.**
+distance to the database in Frankfurt. The live site, below, confirms it.
 
 **Size:** 87 KB of JavaScript gzipped at first load (budget 200 KB).
 
@@ -145,3 +145,18 @@ distance to the database in Frankfurt. **Not yet measured on Vercel.**
 - A bare "Right, exactly" to the student was graded "partly" once in the fresh set.
 - Some rewritten review questions still read oddly.
 - Impeccable's detector flags the cream background as an AI cliché. It is the palette the spec chose, so it stays.
+
+## 25 Dec 2026: production, https://cogni-tau-six.vercel.app
+
+One run of each, from India. The site opens without a login, and every page and API reply carries the security headers.
+
+| What | Result |
+|---|---|
+| Sample retelling to the report | 5.8 s |
+| Sample retelling to the student's first question | 8.6 s (about 33 s on the laptop) |
+| Correcting the planted mistake | "Kept, when asked", in 0.8 s |
+| Photo and recording sent, to a finished report | 12.0 s, counted from the start of the upload. A typeset page image and a synthetic voice |
+| Seal, spoken question, spoken recap, "Show the working", account deletion | Work |
+| Service worker | Active in Edge. The Claude desktop app's built-in browser can't register it |
+
+That session made 15 Sarvam calls, about ₹0.85.
