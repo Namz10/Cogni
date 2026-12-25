@@ -1,0 +1,145 @@
+{
+  "spike": "docai",
+  "checks": {
+    "english_pdf_two_pages": true,
+    "english_accurate": true,
+    "hindi_accurate": true
+  },
+  "source": "typeset pages with mild simulated camera damage, not phone photos",
+  "results": {
+    "en_pdf_json": {
+      "submit_ms": 580,
+      "total_ms": 5727,
+      "status": "completed",
+      "usage": {
+        "pages_total": 2,
+        "pages_processed": 2,
+        "pages_succeeded": 2,
+        "pages_failed": 0,
+        "pages_selected": null,
+        "pages_semantically_inspected": null,
+        "pages_source": null
+      },
+      "results_before_done": "no error",
+      "get_results_ms": 26,
+      "zip_ms": 94,
+      "zip_files": [
+        "pages.pdf/pages.json",
+        "manifest.json"
+      ],
+      "language_read_as": "en-IN",
+      "layout_tags": [
+        "paragraph"
+      ],
+      "char_similarity": [
+        100.0,
+        100.0
+      ],
+      "text_start": [
+        "Begin the morning by saying to thyself, I shall meet with the busybody, the ungrateful, arrogant, deceitful, envious, unsocial. All these things happen to them ",
+        "I went to the woods because I wished to live deliberately, to front only the essential facts of life, and see if I could not learn what it had to teach, and not"
+      ]
+    },
+    "hi_image_md": {
+      "submit_ms": 492,
+      "total_ms": 5563,
+      "status": "completed",
+      "usage": {
+        "pages_total": 1,
+        "pages_processed": 1,
+        "pages_succeeded": 1,
+        "pages_failed": 0,
+        "pages_selected": null,
+        "pages_semantically_inspected": null,
+        "pages_source": null
+      },
+      "results_before_done": "no error",
+      "get_results_ms": 25,
+      "zip_ms": 119,
+      "zip_files": [
+        "page.jpg/page.md",
+        "page.jpg/metadata/page_001.json",
+        "manifest.json"
+      ],
+      "language_read_as": "hi-IN",
+      "layout_tags": [
+        "paragraph"
+      ],
+      "char_similarity": [
+        100.0
+      ],
+      "text_start": [
+        "पढ़ना और याद रखना दो अलग काम हैं। हम अक्सर मान लेते हैं कि जो पन्ना आँखों के सामने से गुज़र गया, वह मन में भी उतर गया। लेकिन अगले हफ़्ते कोई पूछे कि उस अध्याय म"
+      ]
+    },
+    "hi_no_language": {
+      "submit_ms": 507,
+      "total_ms": 5570,
+      "status": "completed",
+      "usage": {
+        "pages_total": 1,
+        "pages_processed": 1,
+        "pages_succeeded": 1,
+        "pages_failed": 0,
+        "pages_selected": null,
+        "pages_semantically_inspected": null,
+        "pages_source": null
+      },
+      "results_before_done": "no error",
+      "get_results_ms": 22,
+      "zip_ms": 132,
+      "zip_files": [
+        "page.jpg/page.md",
+        "page.jpg/metadata/page_001.json",
+        "manifest.json"
+      ],
+      "language_read_as": "indic",
+      "layout_tags": [
+        "paragraph"
+      ],
+      "char_similarity": [
+        100.0
+      ],
+      "text_start": [
+        "पढ़ना और याद रखना दो अलग काम हैं। हम अक्सर मान लेते हैं कि जो पन्ना आँखों के सामने से गुज़र गया, वह मन में भी उतर गया। लेकिन अगले हफ़्ते कोई पूछे कि उस अध्याय म"
+      ]
+    },
+    "model_sarvam-vision": {
+      "submit_ms": 379,
+      "error": "BadRequestError 400 {'title': 'Bad Request', 'status': 400, 'detail': 'MODEL_INVALID: model \"sarvam-vision\" is not valid for pipeline \"digitize\"', 'code': 'MODEL_INVALID', 'error': True, 'message': 'model \"sarvam-vision\" is not valid for pipeline \"digitize\"', 'request_id': '58f1d0f3-5182-4f89-9d72-2e362051cbee', 'retryable': False}"
+    },
+    "model_sarvam-vision-v1": {
+      "submit_ms": 478,
+      "total_ms": 5553,
+      "status": "completed",
+      "usage": {
+        "pages_total": 1,
+        "pages_processed": 1,
+        "pages_succeeded": 1,
+        "pages_failed": 0,
+        "pages_selected": null,
+        "pages_semantically_inspected": null,
+        "pages_source": null
+      },
+      "results_before_done": "no error",
+      "get_results_ms": 29,
+      "zip_ms": 128,
+      "zip_files": [
+        "page.jpg/page.md",
+        "page.jpg/metadata/page_001.json",
+        "manifest.json"
+      ],
+      "language_read_as": "hi-IN",
+      "layout_tags": [
+        "paragraph"
+      ],
+      "char_similarity": [
+        100.0
+      ],
+      "text_start": [
+        "पढ़ना और याद रखना दो अलग काम हैं। हम अक्सर मान लेते हैं कि जो पन्ना आँखों के सामने से गुज़र गया, वह मन में भी उतर गया। लेकिन अगले हफ़्ते कोई पूछे कि उस अध्याय म"
+      ]
+    }
+  },
+  "est_inr": 2.5
+}

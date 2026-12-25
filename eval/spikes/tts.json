@@ -1,0 +1,72 @@
+{
+  "spike": "tts",
+  "checks": {
+    "en_v4": true,
+    "codemix_v4": true,
+    "ml_v3": true,
+    "od_v3": true
+  },
+  "results": {
+    "en_v4": {
+      "model": "bulbul:v4-flash",
+      "speaker": "simran_en_conversation",
+      "ms": 1098,
+      "bytes": 215084,
+      "chars": 102
+    },
+    "codemix_v4": {
+      "model": "bulbul:v4-flash",
+      "speaker": "ishita_enhi_companion",
+      "ms": 1424,
+      "bytes": 391724,
+      "chars": 168
+    },
+    "ml_v4_default": {
+      "model": "bulbul:v4-flash",
+      "speaker": null,
+      "ms": 677,
+      "bytes": 79404,
+      "chars": 31
+    },
+    "od_v4_default": {
+      "model": "bulbul:v4-flash",
+      "speaker": null,
+      "ms": 278,
+      "bytes": 51244,
+      "chars": 18
+    },
+    "ml_v3": {
+      "model": "bulbul:v3",
+      "speaker": "ishita",
+      "ms": 510,
+      "bytes": 68310,
+      "chars": 31
+    },
+    "od_v3": {
+      "model": "bulbul:v3",
+      "speaker": "ishita",
+      "ms": 499,
+      "bytes": 51926,
+      "chars": 18
+    },
+    "v3_name_on_v4": {
+      "model": "bulbul:v4-flash",
+      "speaker": "ishita",
+      "ms": 34,
+      "error": "BadRequestError 400 {'error': {'message': \"Speaker 'ishita' is not compatible with model bulbul:v4-flash. Available speakers for bulbul:v4-flash are: aayan_hi_conversational, amit_hi_conversational, ashutosh_hi_conversational, kabir_hi_conversational, kavya_hi_conversational, manan_hi_conversational, rahul_hi_conversational, sumit_hi_conversational, kangkana_as_conversational, mouchumi_as_conversational, arnab_bn_conversation, roopa_bn_conversational, aditi_en_stories, aparna_en_companion, aparna_en_edtech, ashwin_en_sports, ashwin_en_sports_energetic, chandrika_en_stories, dev_en_recovery, de"
+    },
+    "codec_mp3": {
+      "ms": 1371,
+      "error": null
+    },
+    "codec_opus": {
+      "ms": 38,
+      "error": "BadRequestError 400 {'error': {'message': 'OPUS codec requires one of these sample rates: 8000, 12000, 16000, 24000, 48000 Hz. Current sample rate: 22050 Hz. Please use a supported sample rate or choose a different codec.', 'code': 'invalid_request_error', 'request_id': '20261225_714dbf8f-7762-4105-a455-ba6a639ad00a'}}"
+    },
+    "codec_aac": {
+      "ms": 1450,
+      "error": null
+    }
+  },
+  "est_inr": 1.457
+}

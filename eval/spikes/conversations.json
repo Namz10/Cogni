@@ -1,0 +1,31 @@
+{
+  "spike": "conversations",
+  "checks": {
+    "valid_schema": true,
+    "forced_tool_reliable": true
+  },
+  "median_ms": 235,
+  "turns": [
+    {
+      "ms": 503,
+      "finish": "tool_calls",
+      "valid": true,
+      "reply": "{\n  \"question\": \"Marcus का यह कहने से क्या मतलब है कि rude लोगों से 'hurt' नहीं हो सकते—क्या उनका मतलब सिर्फ emotional hurt है या physical भी?\",\n  \"understanding\": \"Marcus कहता है कि सुबह उठकर खुद को याद दिलाना चाहिए कि आज कुछ rude लोग मिलेंगे, but वे असल में तुम्हें hurt नहीं कर सकते।\",\n\n  \"done\": false\n}"
+    },
+    {
+      "ms": 224,
+      "finish": "tool_calls",
+      "valid": true,
+      "reply": "{\n  \"question\": \"Marcus का यह 'good और evil का फर्क नहीं जानना' से क्या मतलब है—क्या rude लोग जानबूझकर बुराई नहीं करते, बस उनकी समझ कम है?\",\n  \"understanding\": \"Marcus के अनुसार, rude लोग इसलिए hurt नहीं कर सकते क्योंकि वे good और evil का फर्क नहीं समझते; यह सिर्फ उनकी ignorance है।\",\n  \"done\": false\n}"
+    },
+    {
+      "ms": 235,
+      "finish": "tool_calls",
+      "valid": true,
+      "reply": "{\n  \"question\": \"Marcus हाथ और पैर के example से cooperation की बात कर रहे हैं—क्या उनका यह मतलब है कि दूसरों के साथ मिल-जुलकर रहना ही हमारा natural purpose है?\",\n  \"understanding\": \"Marcus का मानना है कि जैसे हाथ और पैर एक साथ काम करते हैं, वैसे ही इंसान cooperation के लिए बने हैं।\",\n  \"done\": false\n}"
+    }
+  ],
+  "valid_forced_tool": "12/12",
+  "valid_strict_json_schema": "0/12",
+  "est_inr": 0.15667
+}

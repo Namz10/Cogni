@@ -1,0 +1,67 @@
+{
+  "spike": "prism",
+  "checks": {
+    "choice_matches_all": true,
+    "probabilities_sum_to_1": true,
+    "noul_separates_flip": true
+  },
+  "choice": {
+    "recalled": {
+      "choice": "recalled",
+      "confidence": 0.8648579120635986,
+      "probabilities": {
+        "recalled": 0.898643434047699,
+        "partial": 0.06443587690591812,
+        "contradicted": 0.01621011085808277,
+        "absent": 0.020710598677396774
+      },
+      "ms": 320
+    },
+    "contradicted": {
+      "choice": "contradicted",
+      "confidence": 0.9215814272562662,
+      "probabilities": {
+        "recalled": 0.02351364679634571,
+        "partial": 0.01957397162914276,
+        "contradicted": 0.9411860704421997,
+        "absent": 0.015726210549473763
+      },
+      "ms": 78
+    },
+    "absent": {
+      "choice": "absent",
+      "confidence": 0.9084574381510416,
+      "probabilities": {
+        "recalled": 0.015913531184196472,
+        "partial": 0.02117323689162731,
+        "contradicted": 0.031570181250572205,
+        "absent": 0.9313430786132812
+      },
+      "ms": 69
+    }
+  },
+  "noul": {
+    "supported": {
+      "noul": 0.9508321285247803,
+      "ms": 64
+    },
+    "flipped": {
+      "noul": 0.03655067831277847,
+      "ms": 62
+    },
+    "hindi_claim": {
+      "noul": 0.9760964512825012,
+      "ms": 64
+    }
+  },
+  "latency_ms": [
+    62,
+    64,
+    64,
+    69,
+    78,
+    320
+  ],
+  "input_tokens": 676,
+  "est_inr": 0.002704
+}
