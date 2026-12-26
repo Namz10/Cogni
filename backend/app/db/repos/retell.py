@@ -116,6 +116,27 @@ async def set_recap(conn: Conn, user_id: str, session_id: str, recap: str) -> No
     await conn.execute("UPDATE reading_sessions SET recap = %s WHERE user_id = %s AND id = %s", (recap, user_id, session_id))
 
 
+async def set_spark(conn: Conn, user_id: str, session_id: str, spark: dict[str, Any]) -> None:
+    await conn.execute("UPDATE reading_sessions SET spark = %s WHERE user_id = %s AND id = %s", (Jsonb(spark), user_id, session_id))
+
+
+async def spark(conn: Conn, user_id: str, session_id: str) -> dict[str, Any] | None:
+    """Reads the linked idea now, so rewording or deleting it is respected."""
+    return await (await conn.execute(
+        """SELECT s.spark->>'relation' AS relation, s.spark->>'line' AS line, COALESCE(i.text_local, i.text) AS text, b.title AS book_title
+           FROM reading_sessions s JOIN ideas i ON i.id = s.spark->>'idea_id' AND i.user_id = s.user_id AND i.deleted_at IS NULL JOIN books b ON b.id = i.book_id
+           WHERE s.user_id = %s AND s.id = %s""", (user_id, session_id))).fetchone()
+
+
+async def kept_elsewhere(conn: Conn, user_id: str, book_id: str, limit: int) -> list[dict[str, Any]]:
+    """The latest ideas this reader showed they kept from other books. One they never mentioned would make a poor "you've met this before"."""
+    return await (await conn.execute(
+        """SELECT i.id, i.text, b.title AS book_title FROM ideas i JOIN books b ON b.id = i.book_id JOIN reading_sessions s ON s.id = i.session_id
+           JOIN verdicts v ON v.idea_id = i.id AND v.is_current AND v.label IN ('recalled', 'recalled_after_cue', 'partial')
+           WHERE i.user_id = %s AND i.book_id <> %s AND i.deleted_at IS NULL AND i.origin = 'page' AND s.state = 'sealed'
+           ORDER BY s.sealed_at DESC, i.importance DESC, i.id LIMIT %s""", (user_id, book_id, limit))).fetchall()
+
+
 async def previously(conn: Conn, user_id: str, book_id: str) -> dict[str, Any] | None:
     return await (await conn.execute(
         """SELECT id AS session_id, COALESCE(recap, takeaway) AS text, open_question FROM reading_sessions

@@ -60,7 +60,7 @@ export function Pages({ id, from, to, status, onStatus }: { id: string; from: nu
         <ul className="row" style={{ alignItems: "end" }}>
           {shots.map((s, i) => (
             <li key={s.url} className="field">
-              <img src={s.url} alt={`Photo ${i + 1}`} style={{ height: "9rem", maxWidth: "100%", objectFit: "contain", objectPosition: "left" }} />
+              <img src={s.url} alt={`Photo ${i + 1}`} style={{ height: "9rem", maxWidth: "100%", objectFit: "contain", objectPosition: "left", borderRadius: 12 }} />
               <Field label="Printed page"><input className="pages" type="number" inputMode="numeric" min={from} max={to} value={s.page || ""}
                 onChange={(e) => setShots(shots.map((x) => (x === s ? { ...s, page: e.target.valueAsNumber } : x)))} /></Field>
               <button type="button" className="quiet" onClick={() => setShots(shots.filter((x) => x !== s))}>Remove</button>

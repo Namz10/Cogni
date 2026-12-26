@@ -1,12 +1,14 @@
 import { type ReactNode, useEffect, useRef, useState } from "react";
+import { Axo, type Mood } from "./axo";
 import type { Label } from "./lib/api";
 import { messageOf } from "./lib/hooks";
+import { type Theme, setTheme, useTheme } from "./lib/theme";
 
 const PATHS = {
-  today: "M6 3h12v18l-6-4-6 4z",
+  today: "M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z",
   shelf: "M4 4h4v16H4zM8 6h4v14H8zM13.5 6.6l3.8-1 3.7 13.8-3.8 1z",
   review: "M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5",
-  vault: "M4 5h16v4H4zM5.5 9v11h13V9M10 13h4",
+  vault: "M6 3h12v18l-6-4.5L6 21z",
   settings: "M4 7h9M17 7h3M4 17h3M11 17h9M15 5v4M9 15v4",
   mic: "M9 5a3 3 0 0 1 6 0v6a3 3 0 0 1-6 0zM5 11a7 7 0 0 0 14 0M12 18v3",
   stop: "M7 7h10v10H7z",
@@ -19,20 +21,28 @@ const PATHS = {
   gap: "M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16z",
   unsure: "M9 9a3 3 0 1 1 4.5 2.6c-1 .6-1.5 1.2-1.5 2.4M12 17.5v.1",
   close: "M6 6l12 12M18 6L6 18",
+  back: "M14 5l-7 7 7 7",
+  next: "M10 5l7 7-7 7",
+  plus: "M12 5v14M5 12h14",
   alert: "M12 4l9 16H3zM12 10v4M12 17v.1",
+  sun: "M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6L19 19M5 19l1.4-1.4M17.6 6.4L19 5",
+  moon: "M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z",
+  auto: "M12 4a8 8 0 1 0 0 16zM12 4a8 8 0 0 1 0 16",
+  text: "M4 19l5-13 5 13M5.8 14.5h6.4M15 19l3-8 3 8M16 16.5h4",
 } as const;
+export type IconName = keyof typeof PATHS;
 
-export const Icon = ({ name }: { name: keyof typeof PATHS }) => <svg className="icon" viewBox="0 0 24 24" aria-hidden="true"><path d={PATHS[name]} /></svg>;
+export const Icon = ({ name }: { name: IconName }) => <svg className="icon" viewBox="0 0 24 24" aria-hidden="true"><path d={PATHS[name]} /></svg>;
 
-export const VERDICTS: Record<Label, { text: string; icon: keyof typeof PATHS; look: string }> = {
+export const VERDICTS: Record<Label, { text: string; icon: IconName; look: string }> = {
   recalled: { text: "Kept", icon: "check", look: "kept" },
   recalled_after_cue: { text: "Kept, when asked", icon: "check", look: "kept" },
-  partial: { text: "Partly", icon: "half", look: "kept partly" },
+  partial: { text: "Partly", icon: "half", look: "kept" },
   contradicted: { text: "Page differs", icon: "differ", look: "mixed" },
   still_contradicted: { text: "Still differs", icon: "differ", look: "mixed" },
   absent: { text: "Didn't come up", icon: "gap", look: "none" },
   could_not_answer: { text: "Not yet", icon: "gap", look: "none" },
-  unsure: { text: "Can't tell", icon: "unsure", look: "partly" },
+  unsure: { text: "Can't tell", icon: "unsure", look: "none" },
 };
 
 export function Verdict({ label }: { label: Label }) {
@@ -45,23 +55,31 @@ export const Quote = ({ text, page }: { text: string; page: number | null }) => 
 );
 
 export const Failure = ({ message, retry }: { message?: string; retry?: () => void }) => message
-  ? <div className="error" role="alert"><Icon name="alert" /><p>{message} {retry && <button type="button" className="quiet" style={{ minHeight: 0, padding: 0 }} onClick={retry}>Try again</button>}</p></div>
+  ? <div className="error" role="alert"><Icon name="alert" /><p>{message} {retry && <button type="button" className="quiet" onClick={retry}>Try again</button>}</p></div>
   : null;
 
-export const Working = ({ children }: { children: ReactNode }) => <div className="working" role="status"><p>{children}</p></div>;
+/** Something is happening, and Axo says what. */
+export const Working = ({ children, mood = "thinking" }: { children: ReactNode; mood?: Mood }) => <div className="working" role="status"><Axo mood={mood} size={72} /><p>{children}</p></div>;
+
+/** The shape of a screen that is on its way. */
+export const Bones = ({ label, heights }: { label: string; heights: string[] }) => (
+  <div className="bones" role="status"><span className="sr">{label}</span>{heights.map((h, i) => <i key={i} style={{ height: h, animationDelay: `${i * 120}ms` }} />)}</div>
+);
+
+export const Meter = ({ of }: { of: number }) => <div className="meter" aria-hidden="true"><i style={{ width: `${Math.round(100 * Math.min(1, Math.max(0, of)))}%` }} /></div>;
 
 export const Field = ({ label, hint, children }: { label: string; hint?: string; children: ReactNode }) => (
   <label className="field"><span>{label}</span>{children}{hint && <small>{hint}</small>}</label>
 );
 
-export function Page({ title, aside, children }: { title: string; aside?: ReactNode; children: ReactNode }) {
+export function Page({ title, aside, children, before }: { title: string; aside?: ReactNode; children: ReactNode; before?: ReactNode }) {
   const heading = useRef<HTMLHeadingElement>(null);
   useEffect(() => { document.title = `${title} · Cogni`; }, [title]);
   useEffect(() => heading.current?.focus({ preventScroll: true }), []); // tells a screen reader that the screen changed
   return (
     <div className={`page ${aside ? "with-margin" : ""}`}>
-      <main className="main"><h1 ref={heading} tabIndex={-1}>{title}</h1>{children}</main>
-      {aside && <aside className="margin" aria-label="Margin">{aside}</aside>}
+      <main className="main">{before}<h1 ref={heading} tabIndex={-1}>{title}</h1>{children}</main>
+      {aside && <aside className="margin" aria-label="Your reading so far">{aside}</aside>}
     </div>
   );
 }
@@ -103,6 +121,24 @@ export function Listen({ src, label, auto = false }: { src: string; label: strin
   );
 }
 
+const THEMES: [Theme, string, IconName][] = [["auto", "Auto", "auto"], ["light", "Light", "sun"], ["dark", "Dark", "moon"]];
+
+export function ThemePicker() {
+  const { theme } = useTheme();
+  return (
+    <fieldset className="field"><legend>Colours</legend>
+      <div className="segments">{THEMES.map(([t, name, icon]) => <label key={t}><input type="radio" name="theme" checked={theme === t} onChange={() => setTheme(t)} /><Icon name={icon} />{name}</label>)}</div>
+    </fieldset>
+  );
+}
+
+export function ThemeSwitch() {
+  const { shown } = useTheme();
+  const other = shown === "dark" ? "light" : "dark";
+  return <button type="button" className="round" aria-label={`Switch to ${other} colours`} title={`Switch to ${other} colours`} onClick={() => setTheme(other)}><Icon name={shown === "dark" ? "sun" : "moon"} /></button>;
+}
+
 export const day = (iso: string) => new Date(iso.length === 10 ? `${iso}T12:00:00` : iso).toLocaleDateString("en-IN", { weekday: "short", day: "numeric", month: "short" }).replaceAll(",", "");
 export const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
+export const minutes = (words: number) => Math.max(1, Math.round(words / 220));
 export { messageOf };

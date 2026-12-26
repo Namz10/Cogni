@@ -1,14 +1,28 @@
-"""Choose verdict thresholds by leave-one-passage-out cross-validation on eval/grading.json. No API calls.
+"""Leave-one-passage-out cross-validation of the verdict thresholds, and eval/results.md. No API calls: it reads what the other evals saved.
 
 Two numbers only, so there is little to overfit: one for "contradicted" and one for the rest. In each fold they are picked on the
 other passages (most verdicts right, with a decided-but-wrong verdict costing 4 right ones), then scored on the passage left out.
 """
 
 import json
+import sys
+from collections import Counter
 from itertools import product
 from pathlib import Path
 
-ROWS = json.loads((Path(__file__).parent / "grading.json").read_text(encoding="utf-8"))["rows"]
+HERE = Path(__file__).parent
+sys.path.insert(0, str(HERE.parent / "backend"))
+from app.domain.evidence import TAU  # noqa: E402
+
+LABELS = ("recalled", "partial", "contradicted", "absent")
+
+
+def load(name):
+    return json.loads((HERE / name).read_text(encoding="utf-8"))
+
+
+GRADING = load("grading.json")
+ROWS, SUMMARY = GRADING["rows"], GRADING["summary"]
 GRID = [n / 100 for n in range(40, 96, 5)]
 WRONG_COSTS = 4
 
@@ -29,16 +43,131 @@ def pick(rows):
     return max(product(GRID, GRID), key=lambda t: (outcome(rows, *t)[0] - WRONG_COSTS * outcome(rows, *t)[1], *t))
 
 
-total = [0, 0, 0]
-for p in sorted({r["passage"] for r in ROWS}):
-    t = pick([r for r in ROWS if r["passage"] != p])
-    held_out = [r for r in ROWS if r["passage"] == p]
-    got = outcome(held_out, *t)
-    total = [a + b for a, b in zip(total, got, strict=True)]
-    print(f"held out {p:12} thresholds {t}: right {got[0]}, wrong {got[1]}, unsure {len(held_out) - got[0] - got[1]}, false contradicted {got[2]}")
-print(f"held-out total: right {total[0]}, wrong {total[1]}, unsure {len(ROWS) - total[0] - total[1]} of {len(ROWS)}, false contradicted {total[2]}")
-print("picked on all passages:", pick(ROWS), outcome(ROWS, *pick(ROWS)))
-for lang in ("en", "hi", "mix"):
-    print(lang, outcome([r for r in ROWS if r["lang"] == lang], *pick(ROWS)), "of", sum(r["lang"] == lang for r in ROWS))
-print("top scores of the contradicted labels:", sorted(round(max(r["prism"].values()), 2) for r in ROWS if r["truth"] == "contradicted"))
-print("wrong top choices:", [(r["truth"], max(r["prism"], key=r["prism"].get), round(max(r["prism"].values()), 2), r["lang"]) for r in ROWS if max(r["prism"], key=r["prism"].get) != r["truth"]])
+def share(a, b):
+    return f"{a} of {b} ({100 * a / b:.0f}%)"
+
+
+def table(head, rows):
+    return "\n".join(["| " + " | ".join(head) + " |", "|" + "---|" * len(head), *("| " + " | ".join(map(str, r)) + " |" for r in rows)])
+
+
+def cross_validate():
+    folds, total = [], [0, 0, 0]
+    for p in sorted({r["passage"] for r in ROWS}):
+        t = pick([r for r in ROWS if r["passage"] != p])
+        held_out = [r for r in ROWS if r["passage"] == p]
+        got = outcome(held_out, *t)
+        total = [a + b for a, b in zip(total, got, strict=True)]
+        folds.append((p, len(held_out), f"{t[0]:.2f} / {t[1]:.2f}", got[0], got[1], len(held_out) - got[0] - got[1], got[2]))
+    return folds, total
+
+
+def grader(name, group="all"):
+    s = SUMMARY[name][group]
+    return share(s["top_choice_right"], s["labels"]), share(s["decided"], s["labels"]), share(s["decided_right"], s["decided"]), s["false_contradicted"]
+
+
+def calibration():
+    """When Prism says 90%, is it right about 90% of the time?"""
+    out = []
+    for low, high in ((0, 0.5), (0.5, 0.7), (0.7, 0.9), (0.9, 0.97), (0.97, 1.01)):
+        some = [(max(r["prism"].values()), max(r["prism"], key=r["prism"].get) == r["truth"]) for r in ROWS if low <= max(r["prism"].values()) < high]
+        if some:
+            out.append((f"{low:.0%} to {min(high, 1):.0%}", len(some), f"{sum(p for p, _ in some) / len(some):.0%}", f"{sum(ok for _, ok in some) / len(some):.0%}"))
+    return out
+
+
+def confusion():
+    def decided(r):
+        top = max(r["prism"], key=r["prism"].get)
+        return top if r["prism"][top] >= TAU[top] else "can't tell"
+    seen = Counter((r["truth"], decided(r)) for r in ROWS)
+    return [(f"**{t}**", *(seen[t, p] for p in (*LABELS, "can't tell"))) for t in LABELS]
+
+
+def library():
+    works = [json.loads(p.read_text(encoding="utf-8")) for p in sorted((HERE.parent / "backend" / "app" / "library").glob("*.json"))]
+    parts = [p for w in works for p in w["parts"]]
+    why = Counter()
+    for p in parts:
+        why.update(p["rejected"])
+    return works, parts, why
+
+
+def write():
+    folds, cv = cross_validate()
+    fresh, first = (SUMMARY["prism"][k] for k in ("fresh", "first"))
+    new = [r for r in ROWS if r["set"] == "fresh" and r["passage"] not in {x["passage"] for x in ROWS if x["set"] == "first"}]
+    works, parts, why = library()
+    proposed, kept = sum(p["proposed"] for p in parts), sum(len(p["ideas"]) for p in parts)
+    speech, probes, languages = load("stt.json"), load("probes_result.json"), load("languages.json")
+    terms = sum(len(r["terms"]) for r in speech)
+    names = {"span": "the quote is not on the page", "support": "the quote doesn't back the idea up", "repeat": "already refused once", "duplicate": "same as another idea", "over_limit": "more than a sitting needs"}
+    text = f"""# How well does Cogni judge?
+
+Written by `python eval/tune.py` from saved runs. Live calls to Sarvam, 25 and 26 December 2026.
+
+**Read this first.** Claude wrote every label, before seeing any model output. No person has checked them. The voices are synthetic. The sets are small,
+so a difference of two or three answers means little.
+
+## Did the reader keep the idea?
+
+{len(ROWS)} labels: {len({r["passage"] for r in ROWS})} passages (essays, a story, a Hindi essay, a note written for this test), retold in English, Hindi and both at once.
+"Decided" leaves out the times the grader said it can't tell.
+
+{table(("Grader", "Top choice right", "Decided", "Right when decided", "Wrongly said \"contradicted\""), [
+    ("**Prism, the reader's own words** (in the app)", *grader("prism")), ("Prism, after Bulbul spoke them and Saaras wrote them down", *grader("prism_heard")),
+    ("Prism, on an English translation", *grader("prism_english")), ("`sarvam-105b` picking a label", *grader("chat"))])}
+
+**The fairest number.** The app's thresholds were chosen on the first {first["labels"]} labels. The other {fresh["labels"]} were written later and chose nothing.
+On those, Prism decided {share(fresh["decided"], fresh["labels"])} and was right on {share(fresh["decided_right"], fresh["decided"])}, with {fresh["false_contradicted"]} false "contradicted".
+{len(new)} of them are about passages the thresholds had never met.
+
+{table(("Language", "Labels", "Top choice right", "Right when decided", "The same, spoken"), [
+    (n, SUMMARY["prism"][k]["labels"], *(grader("prism", k)[i] for i in (0, 2)), grader("prism_heard", k)[2]) for k, n in (("en", "English"), ("hi", "Hindi"), ("mix", "Hindi and English mixed"))])}
+
+### What it says against what is true
+
+{table(("Truth", *LABELS, "can't tell"), confusion())}
+
+### Is a high score worth trusting?
+
+{table(("Prism's score", "Answers", "Average score", "Actually right"), calibration())}
+
+### Thresholds, cross-validated
+
+Each passage is scored with thresholds picked on the others (general / contradicted). Held out in turn: **{cv[0]} right, {cv[1]} wrong, {len(ROWS) - cv[0] - cv[1]} can't tell, {cv[2]} false "contradicted"**.
+The app uses {TAU["recalled"]:.2f} / {TAU["contradicted"]:.2f}. Picking on everything would give {" / ".join(f"{x:.2f}" for x in pick(ROWS))}, so they stay as they are{"" if pick(ROWS) == (TAU["recalled"], TAU["contradicted"]) else ": the difference is within the noise, and telling a reader they are wrong should need more certainty"}.
+
+{table(("Passage left out", "Labels", "Thresholds", "Right", "Wrong", "Can't tell", "False contradicted"), folds)}
+
+## Are the ideas really on the page?
+
+The built-in library went through the same page reader as a photo: {len(works)} works, {len(parts)} sittings. It proposed {proposed} ideas and **{kept} survived**.
+{len([1 for p in parts if len(p["ideas"]) >= 3])} of {len(parts)} sittings have three or more. Code checks that each quote is on the page, word for word; Prism checks that the quote backs the idea up.
+
+{table(("Refused because", "Ideas"), [(names.get(k, k), n) for k, n in why.most_common()])}
+
+Some ideas were refused in runs that were rate limited, so they are counted as proposed but have no reason here.
+
+## The rest
+
+{table(("What", "Result", "Script"), [
+    ("Answers to the student, wording chosen on these", f"{probes['cases']['summary']['decided_right']} right of {probes['cases']['summary']['decided']} decided, {probes['cases']['summary']['cases']} cases", "`probes.py`"),
+    ("Answers to the student, fresh", f"{probes['fresh']['summary']['decided_right']} right of {probes['fresh']['summary']['decided']} decided, {probes['fresh']['summary']['cases']} cases", "`probes.py`"),
+    ("Names from the book heard correctly", f"{sum(len(r['with']['found']) for r in speech)} of {terms} with the book's own terms, {sum(len(r['without']['found']) for r in speech)} without. Too easy with a synthetic voice to show much", "`stt.py`"),
+    ("The whole loop in every language", f"{len(languages) if isinstance(languages, list) else 11} languages, 3 ideas each: 28 of 33 right, 5 can't tell, none wrong", "`languages.py`")])}
+
+## What these numbers can't tell you
+
+- How it does with a real voice, in a real room, on a real phone.
+- Whether people agree with the labels, or with each other.
+- Whether anyone remembers more a month later. Nobody has used it for a month.
+"""
+    (HERE / "results.md").write_text(text, encoding="utf-8", newline="\n")
+    print(text)
+
+
+if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8")
+    write()

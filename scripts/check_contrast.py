@@ -6,8 +6,8 @@ from pathlib import Path
 
 CSS = (Path(__file__).resolve().parents[1] / "frontend" / "src" / "styles" / "base.css").read_text(encoding="utf-8")
 TOKENS = {n: v for n, *v in re.findall(r"--(\w+): light-dark\((#\w{6}), (#\w{6})\)", CSS)}
-TEXT = [(t, b, 4.5) for b in ("paper", "leaf") for t in ("ink", "pencil", "kept", "mixed")] + [("ink", "mark", 4.5), ("paper", "ink", 4.5), ("paper", "mixed", 4.5)]
-SHAPES = [("edge", "paper", 3.0), ("edge", "leaf", 3.0), ("kept", "leaf", 3.0)]  # input borders and the goal bar
+TEXT = [(t, b, 4.5) for b in ("paper", "leaf") for t in ("ink", "pencil", "violet", "kept", "mixed")] + [("ink", "field", 4.5), ("ink", "well", 4.5), ("ink", "mark", 4.5), ("paper", "violet", 4.5)]
+SHAPES = [("edge", "paper", 3.0), ("edge", "leaf", 3.0), ("violet", "field", 3.0), ("violet", "well", 3.0)]  # borders, progress and the microphone
 
 
 def luminance(colour: str) -> float:

@@ -14,9 +14,9 @@ export default function Trace({ id, onClose }: { id: string; onClose: () => void
   return (
     <dialog ref={dialog} onClose={onClose} aria-labelledby="working-title" onClick={(e) => { if (e.target === dialog.current) dialog.current.close(); }}>
       <div className="main">
-        <div className="head"><h1 id="working-title" style={{ fontSize: "1.75rem" }}>The working</h1><button type="button" onClick={() => dialog.current?.close()}><Icon name="close" />Close</button></div>
+        <div className="head"><h1 id="working-title">The working</h1><button type="button" onClick={() => dialog.current?.close()}><Icon name="close" />Close</button></div>
         <Failure message={error} />
-        {!t && !error && <Working>Fetching this session's record.</Working>}
+        {!t && !error && <Working mood="reading">Fetching this session's record.</Working>}
         {t && <>
           <section className="section">
             <h2>All the student was given</h2>
@@ -42,7 +42,7 @@ export default function Trace({ id, onClose }: { id: string; onClose: () => void
             <h2>Steps</h2>
             {t.rejected_count > 0 && <p>{plural(t.rejected_count, "proposed idea")} thrown away because the page didn't back {t.rejected_count === 1 ? "it" : "them"} up.</p>}
             {t.keyterms.length > 0 && <p>Words from the book given to the listener: {t.keyterms.join(", ")}.</p>}
-            <div className="scroll"><table><tbody>{t.steps.map((s, i) => <tr key={i}><th style={{ borderTop: "1px solid var(--rule)" }}>{WHO[s.agent] ?? s.agent}</th><td>{s.summary}</td></tr>)}</tbody></table></div>
+            <div className="scroll"><table><tbody>{t.steps.map((s, i) => <tr key={i}><th>{WHO[s.agent] ?? s.agent}</th><td>{s.summary}</td></tr>)}</tbody></table></div>
           </section>
           <section className="section">
             <h2>Time and cost</h2>

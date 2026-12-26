@@ -1,14 +1,14 @@
 {
   "name": "Cogni",
   "short_name": "Cogni",
-  "description": "Close the book, say what stayed, and see what you kept.",
+  "description": "Read for two minutes, say what stayed, and keep it.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#f6f3ec",
-  "theme_color": "#f6f3ec",
+  "background_color": "#f5efe4",
+  "theme_color": "#f5efe4",
   "icons": [
     { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
     { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    { "src": "/icon-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ]
 }

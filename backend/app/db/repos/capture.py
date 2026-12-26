@@ -12,7 +12,7 @@ from psycopg.types.json import Jsonb
 Conn = AsyncConnection[dict[str, Any]]
 _SESSION = """s.id, s.book_id, s.state, s.version, s.page_from, s.page_to, s.lens, s.hunt_question, s.keyterms, s.verified_pages,
   s.extract_attempts, s.rejected_count, s.capture_note, s.retake_request, s.lease_until > now() AS leased,
-  b.title AS book_title, b.book_lang,
+  b.title AS book_title, b.book_lang, b.library_slug, b.total_pages,
   (SELECT count(*) FROM ideas i WHERE i.session_id = s.id AND i.origin = 'page' AND i.deleted_at IS NULL) AS ideas_count,
   s.retold_at IS NOT NULL AS retold, COALESCE(EXTRACT(EPOCH FROM now() - s.retold_at), 0)::float8 AS retold_seconds,
   s.retell_note, s.judge_attempts, s.probe_ideas, s.takeaway, s.open_question, s.pages_counted, s.action_line,

@@ -9,9 +9,9 @@ AGAIN, HARD, GOOD, EASY = 1, 2, 3, 4
 QUOTE_SUPPORT = 0.85
 EASY_GAP_DAYS = 7
 
-# From leave-one-passage-out cross-validation on 61 labels (eval/tune.py). "contradicted" is deliberately stricter
-# than the data asked for: saying someone is wrong needs more certainty. The three after-a-question labels copy their
-# free-recall counterparts and have not been measured yet.
+# Chosen by leave-one-passage-out cross-validation on 61 labels, then checked on 123 fresh ones: 102 of 104 decided were right, with no
+# false "contradicted" (eval/results.md). "contradicted" is deliberately stricter than the data asks for: saying someone is wrong needs
+# more certainty. The three after-a-question labels copy their free-recall counterparts; on 36 answers, 29 of 30 decided were right.
 TAU: dict[str, float] = {
     "recalled": 0.55, "partial": 0.55, "contradicted": 0.70, "absent": 0.55,
     "recalled_after_cue": 0.55, "still_contradicted": 0.70, "could_not_answer": 0.55,

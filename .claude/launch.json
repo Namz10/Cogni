@@ -1,9 +1,10 @@
 {
   "version": "0.0.1",
   "configurations": [
-    { "name": "audio-spike", "runtimeExecutable": ".venv/Scripts/python.exe", "runtimeArgs": ["scripts/audio_spike_server.py"], "port": 8123 },
-    { "name": "api", "runtimeExecutable": ".venv/Scripts/python.exe", "runtimeArgs": ["backend/dev.py"], "port": 8000 },
-    { "name": "web", "runtimeExecutable": "npm", "runtimeArgs": ["--prefix", "frontend", "run", "dev"], "port": 5173 },
-    { "name": "build", "runtimeExecutable": "npm", "runtimeArgs": ["--prefix", "frontend", "run", "preview"], "port": 4173 }
+    {"name": "audio-spike", "runtimeExecutable": ".venv/Scripts/python.exe", "runtimeArgs": ["scripts/audio_spike_server.py"], "port": 8123},
+    {"name": "api", "runtimeExecutable": ".venv/Scripts/python.exe", "runtimeArgs": ["backend/dev.py"], "port": 8000},
+    {"name": "web", "runtimeExecutable": "npm", "runtimeArgs": ["--prefix", "frontend", "run", "dev"], "port": 5173},
+    {"name": "build", "runtimeExecutable": "npm", "runtimeArgs": ["--prefix", "frontend", "run", "preview"], "port": 4173},
+    {"name": "e2e", "runtimeExecutable": ".venv/Scripts/python.exe", "runtimeArgs": ["-X", "utf8", "backend/tests/e2e_server.py", "8020"], "port": 8020}
   ]
 }
