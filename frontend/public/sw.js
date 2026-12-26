@@ -1,5 +1,5 @@
 // Offline: the app shell, and the Vault as it was last seen. Everything else needs the server.
-const SHELL = "cogni-shell-1";
+const SHELL = "cogni-shell-2";
 const VAULT = "cogni-vault";
 
 self.addEventListener("install", (e) => e.waitUntil(caches.open(SHELL).then((c) => c.add("/")).then(() => self.skipWaiting())));

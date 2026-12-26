@@ -160,3 +160,42 @@ One run of each, from India. The site opens without a login, and every page and 
 | Service worker | Active in Edge. The Claude desktop app's built-in browser can't register it |
 
 That session made 15 Sarvam calls, about ₹0.85.
+
+## 26 Dec 2026: Day 3, evaluation, library, redesign
+
+Claude wrote every label, before seeing any output. No person has checked them. Tables are in [results.md](results.md).
+
+| What | Result | Script |
+|---|---|---|
+| Judging a retelling, 184 labels, 7 passages | 163 decided, 158 right, no false "contradicted" | `eval/run.py` |
+| The 123 new labels, with the bars left alone | 104 decided, 102 right, no false "contradicted" | `eval/run.py` |
+| The same retellings spoken by Bulbul, written down by Saaras | 165 decided, 156 right, no false "contradicted" | `eval/run.py` |
+| `sarvam-105b` doing the same job | 161 of 184, one false "contradicted" | `eval/run.py` |
+| Bars, leave-one-passage-out | 165 right, 7 wrong, 12 can't tell, one false "contradicted". The bars stay at 0.55 and 0.70 | `eval/tune.py` |
+| Does the library ask about what matters? | A plain retelling touches 91 to 95 of 107 core story ideas (85 to 89%). Before, 47 to 49 of 71 (66 to 69%). Two runs each, on retellings not used for choosing | `scripts/make_library.py --measure` |
+
+**The whole app in Chrome**, desktop and phone, with a scripted Sarvam: 17 journeys and drills pass, with accessibility checks on every screen in both themes.
+Drills: Sarvam down, the daily cap reached, speech recognition failing, an unreadable photo, a lost connection, and five days away.
+
+**The live site**, real Sarvam calls, one run from India: 14 of 14 checks, all seven products called, 67 calls, about ₹2.77. With three sessions at once: Axo's question 6.2 s after the recording, a library retelling 4.2 s, a photo to ideas 16.4 s (8.5 s an hour earlier). In Chrome: first page 1.4 s after the tap, no console errors.
+
+### What running it for real changed
+
+- **A good retelling scored nothing.** On the live site, a sensible Hinglish retelling of a library story came back "None of these came up". The ideas were true, but
+  some were details nobody would mention: a poker, a sum of money, a veil. For stories, the Archivist is now asked what a friend would tell, and the library builder
+  retells each sitting itself. Choosing the better of whole readings helped one story and hurt another, so the ideas of all readings, every one already checked, are
+  now pooled, and three retellings vote on which six to keep. The measure is a model checking a model, so treat it as a guide.
+- **"None of these came up" was also unfair**, because the ideas Axo is about to ask about are held back. It now says "Axo wants to hear more".
+- **Axo once said the name of its own input field** in a question. The prompt forbids it, code checks for it, and it gets one more try.
+- **Eleven library sittings had no ideas at all** after a run that met Sarvam's rate limit. The builder now waits, and a sitting with fewer than three ideas isn't accepted.
+- **Sparks never appeared** for readers whose ideas had left the review queue. They now look at everything the reader has kept.
+
+- **Spark is quiet for a reason.** In 23 pairings of real works it showed one link, between two versions of the same essay. Having Prism score all 3,613 pairs of
+  ideas instead found nothing above 0.5, and its best guesses were noise. On eight made-up pairs its check was clear: real links scored 0.39 to 0.85, false ones 0.02 to 0.04.
+- **A loose retelling often lands as "can't tell".** Three right but loosely worded Hinglish sentences about "The Cabuliwallah" weren't marked as kept. Axo asks about
+  those ideas instead. That is the design, but a reader may expect more credit sooner. Worth watching with real people.
+
+### Still not tested
+
+- A real phone, a human voice, a photo of a real page, or a person other than the builder.
+- Whether anyone remembers more. That needs weeks.

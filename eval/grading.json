@@ -2,39 +2,137 @@
  "summary": {
   "prism": {
    "all": {
+    "labels": 184,
+    "top_choice_right": 171,
+    "decided": 163,
+    "decided_right": 158,
+    "false_contradicted": 0,
+    "mistakes": {
+     "contradicted -> absent": 2,
+     "partial -> absent": 2,
+     "recalled -> absent": 1
+    }
+   },
+   "first": {
     "labels": 61,
     "top_choice_right": 58,
-    "decided": 40,
-    "decided_right": 37,
+    "decided": 59,
+    "decided_right": 56,
     "false_contradicted": 0,
     "mistakes": {
      "contradicted -> absent": 1,
      "partial -> absent": 2
     }
    },
-   "en": {
-    "labels": 32,
-    "top_choice_right": 30,
-    "decided": 20,
-    "decided_right": 18,
+   "fresh": {
+    "labels": 123,
+    "top_choice_right": 113,
+    "decided": 104,
+    "decided_right": 102,
     "false_contradicted": 0,
     "mistakes": {
-     "partial -> absent": 2
+     "contradicted -> absent": 1,
+     "recalled -> absent": 1
+    }
+   },
+   "en": {
+    "labels": 102,
+    "top_choice_right": 93,
+    "decided": 88,
+    "decided_right": 85,
+    "false_contradicted": 0,
+    "mistakes": {
+     "partial -> absent": 2,
+     "contradicted -> absent": 1
     }
    },
    "hi": {
-    "labels": 14,
-    "top_choice_right": 14,
-    "decided": 13,
-    "decided_right": 13,
+    "labels": 37,
+    "top_choice_right": 35,
+    "decided": 34,
+    "decided_right": 33,
     "false_contradicted": 0,
-    "mistakes": {}
+    "mistakes": {
+     "recalled -> absent": 1
+    }
    },
    "mix": {
-    "labels": 15,
-    "top_choice_right": 14,
-    "decided": 7,
-    "decided_right": 6,
+    "labels": 45,
+    "top_choice_right": 43,
+    "decided": 41,
+    "decided_right": 40,
+    "false_contradicted": 0,
+    "mistakes": {
+     "contradicted -> absent": 1
+    }
+   }
+  },
+  "prism_heard": {
+   "all": {
+    "labels": 184,
+    "top_choice_right": 170,
+    "decided": 165,
+    "decided_right": 156,
+    "false_contradicted": 0,
+    "mistakes": {
+     "contradicted -> absent": 2,
+     "partial -> absent": 3,
+     "recalled -> partial": 2,
+     "recalled -> absent": 2
+    }
+   },
+   "first": {
+    "labels": 61,
+    "top_choice_right": 56,
+    "decided": 61,
+    "decided_right": 56,
+    "false_contradicted": 0,
+    "mistakes": {
+     "contradicted -> absent": 1,
+     "partial -> absent": 3,
+     "recalled -> partial": 1
+    }
+   },
+   "fresh": {
+    "labels": 123,
+    "top_choice_right": 114,
+    "decided": 104,
+    "decided_right": 100,
+    "false_contradicted": 0,
+    "mistakes": {
+     "contradicted -> absent": 1,
+     "recalled -> partial": 1,
+     "recalled -> absent": 2
+    }
+   },
+   "en": {
+    "labels": 102,
+    "top_choice_right": 91,
+    "decided": 88,
+    "decided_right": 81,
+    "false_contradicted": 0,
+    "mistakes": {
+     "partial -> absent": 3,
+     "recalled -> partial": 2,
+     "contradicted -> absent": 1,
+     "recalled -> absent": 1
+    }
+   },
+   "hi": {
+    "labels": 37,
+    "top_choice_right": 35,
+    "decided": 35,
+    "decided_right": 34,
+    "false_contradicted": 0,
+    "mistakes": {
+     "recalled -> absent": 1
+    }
+   },
+   "mix": {
+    "labels": 45,
+    "top_choice_right": 44,
+    "decided": 42,
+    "decided_right": 41,
     "false_contradicted": 0,
     "mistakes": {
      "contradicted -> absent": 1
@@ -43,93 +141,160 @@
   },
   "prism_english": {
    "all": {
+    "labels": 184,
+    "top_choice_right": 168,
+    "decided": 162,
+    "decided_right": 154,
+    "false_contradicted": 1,
+    "mistakes": {
+     "contradicted -> absent": 3,
+     "partial -> absent": 2,
+     "recalled -> partial": 1,
+     "absent -> contradicted": 1,
+     "recalled -> absent": 1
+    }
+   },
+   "first": {
     "labels": 61,
-    "top_choice_right": 55,
-    "decided": 38,
-    "decided_right": 35,
+    "top_choice_right": 54,
+    "decided": 58,
+    "decided_right": 53,
     "false_contradicted": 0,
     "mistakes": {
+     "contradicted -> absent": 2,
+     "partial -> absent": 2,
+     "recalled -> partial": 1
+    }
+   },
+   "fresh": {
+    "labels": 123,
+    "top_choice_right": 114,
+    "decided": 104,
+    "decided_right": 101,
+    "false_contradicted": 1,
+    "mistakes": {
      "contradicted -> absent": 1,
-     "partial -> absent": 2
+     "absent -> contradicted": 1,
+     "recalled -> absent": 1
     }
    },
    "en": {
-    "labels": 32,
-    "top_choice_right": 30,
-    "decided": 20,
-    "decided_right": 18,
+    "labels": 102,
+    "top_choice_right": 93,
+    "decided": 86,
+    "decided_right": 83,
     "false_contradicted": 0,
     "mistakes": {
-     "partial -> absent": 2
+     "partial -> absent": 2,
+     "contradicted -> absent": 1
     }
    },
    "hi": {
-    "labels": 14,
-    "top_choice_right": 13,
-    "decided": 11,
-    "decided_right": 11,
-    "false_contradicted": 0,
-    "mistakes": {}
-   },
-   "mix": {
-    "labels": 15,
-    "top_choice_right": 12,
-    "decided": 7,
-    "decided_right": 6,
+    "labels": 37,
+    "top_choice_right": 35,
+    "decided": 35,
+    "decided_right": 33,
     "false_contradicted": 0,
     "mistakes": {
-     "contradicted -> absent": 1
+     "recalled -> partial": 1,
+     "recalled -> absent": 1
+    }
+   },
+   "mix": {
+    "labels": 45,
+    "top_choice_right": 40,
+    "decided": 41,
+    "decided_right": 38,
+    "false_contradicted": 1,
+    "mistakes": {
+     "contradicted -> absent": 2,
+     "absent -> contradicted": 1
     }
    }
   },
   "chat": {
    "all": {
+    "labels": 184,
+    "top_choice_right": 161,
+    "decided": 184,
+    "decided_right": 161,
+    "false_contradicted": 1,
+    "mistakes": {
+     "contradicted -> absent": 6,
+     "contradicted -> partial": 4,
+     "absent -> partial": 4,
+     "recalled -> partial": 5,
+     "partial -> absent": 1,
+     "contradicted -> recalled": 2,
+     "absent -> contradicted": 1
+    }
+   },
+   "first": {
     "labels": 61,
-    "top_choice_right": 50,
+    "top_choice_right": 55,
     "decided": 61,
-    "decided_right": 50,
+    "decided_right": 55,
     "false_contradicted": 0,
     "mistakes": {
-     "recalled -> partial": 4,
      "contradicted -> absent": 2,
-     "partial -> absent": 2,
      "contradicted -> partial": 1,
-     "absent -> partial": 2
+     "recalled -> partial": 1,
+     "absent -> partial": 1,
+     "partial -> absent": 1
+    }
+   },
+   "fresh": {
+    "labels": 123,
+    "top_choice_right": 106,
+    "decided": 123,
+    "decided_right": 106,
+    "false_contradicted": 1,
+    "mistakes": {
+     "absent -> partial": 3,
+     "recalled -> partial": 4,
+     "contradicted -> partial": 3,
+     "contradicted -> absent": 4,
+     "contradicted -> recalled": 2,
+     "absent -> contradicted": 1
     }
    },
    "en": {
-    "labels": 32,
-    "top_choice_right": 27,
-    "decided": 32,
-    "decided_right": 27,
+    "labels": 102,
+    "top_choice_right": 93,
+    "decided": 102,
+    "decided_right": 93,
     "false_contradicted": 0,
     "mistakes": {
-     "recalled -> partial": 2,
-     "partial -> absent": 2,
+     "partial -> absent": 1,
+     "recalled -> partial": 3,
+     "contradicted -> absent": 2,
+     "contradicted -> partial": 2,
      "absent -> partial": 1
     }
    },
    "hi": {
-    "labels": 14,
-    "top_choice_right": 12,
-    "decided": 14,
-    "decided_right": 12,
+    "labels": 37,
+    "top_choice_right": 33,
+    "decided": 37,
+    "decided_right": 33,
     "false_contradicted": 0,
     "mistakes": {
-     "recalled -> partial": 1,
-     "absent -> partial": 1
+     "absent -> partial": 3,
+     "recalled -> partial": 1
     }
    },
    "mix": {
-    "labels": 15,
-    "top_choice_right": 11,
-    "decided": 15,
-    "decided_right": 11,
-    "false_contradicted": 0,
+    "labels": 45,
+    "top_choice_right": 35,
+    "decided": 45,
+    "decided_right": 35,
+    "false_contradicted": 1,
     "mistakes": {
-     "contradicted -> absent": 2,
-     "contradicted -> partial": 1,
-     "recalled -> partial": 1
+     "contradicted -> absent": 4,
+     "contradicted -> partial": 2,
+     "recalled -> partial": 1,
+     "contradicted -> recalled": 2,
+     "absent -> contradicted": 1
     }
    }
   }
@@ -137,8 +302,10 @@
  "rows": [
   {
    "passage": "meditations",
+   "set": "first",
    "lang": "en",
    "idea": "People do wrong because they do not know what is good and evil.",
+   "heard": "Every morning he tells himself he will run into rude and ungrateful people. They act that way because they cannot tell good from evil. None of them can really hurt him. We are built to cooperate like hands and feet, so fighting each other goes against nature.",
    "truth": "recalled",
    "prism": {
     "recalled": 0.8125306367874146,
@@ -146,18 +313,26 @@
     "contradicted": 0.015108766034245491,
     "absent": 0.019050953909754753
    },
+   "prism_heard": {
+    "recalled": 0.8491092920303345,
+    "partial": 0.11328659951686859,
+    "contradicted": 0.014462897554039955,
+    "absent": 0.0231412872672081
+   },
    "prism_english": {
-    "recalled": 0.8125306367874146,
-    "partial": 0.153309628367424,
-    "contradicted": 0.015108766034245491,
-    "absent": 0.019050953909754753
+    "recalled": 0.8122679591178894,
+    "partial": 0.1506355255842209,
+    "contradicted": 0.015182443894445896,
+    "absent": 0.02191406860947609
    },
    "chat": "recalled"
   },
   {
    "passage": "meditations",
+   "set": "first",
    "lang": "en",
    "idea": "People are made to work together.",
+   "heard": "Every morning he tells himself he will run into rude and ungrateful people. They act that way because they cannot tell good from evil. None of them can really hurt him. We are built to cooperate like hands and feet, so fighting each other goes against nature.",
    "truth": "recalled",
    "prism": {
     "recalled": 0.7755421996116638,
@@ -165,18 +340,26 @@
     "contradicted": 0.016005491837859154,
     "absent": 0.036191873252391815
    },
+   "prism_heard": {
+    "recalled": 0.8442664742469788,
+    "partial": 0.11103130131959915,
+    "contradicted": 0.01654973067343235,
+    "absent": 0.02815246768295765
+   },
    "prism_english": {
-    "recalled": 0.7755421996116638,
-    "partial": 0.17226047813892365,
-    "contradicted": 0.016005491837859154,
-    "absent": 0.036191873252391815
+    "recalled": 0.8303255438804626,
+    "partial": 0.11166642606258392,
+    "contradicted": 0.01921115256845951,
+    "absent": 0.038796938955783844
    },
    "chat": "recalled"
   },
   {
    "passage": "meditations",
+   "set": "first",
    "lang": "en",
    "idea": "Acting against one another goes against nature.",
+   "heard": "Every morning he tells himself he will run into rude and ungrateful people. They act that way because they cannot tell good from evil. None of them can really hurt him. We are built to cooperate like hands and feet, so fighting each other goes against nature.",
    "truth": "recalled",
    "prism": {
     "recalled": 0.7702335119247437,
@@ -184,18 +367,26 @@
     "contradicted": 0.02019917033612728,
     "absent": 0.060682959854602814
    },
+   "prism_heard": {
+    "recalled": 0.8383410573005676,
+    "partial": 0.08002828806638718,
+    "contradicted": 0.020555317401885986,
+    "absent": 0.06107538193464279
+   },
    "prism_english": {
-    "recalled": 0.7702335119247437,
-    "partial": 0.14888431131839752,
-    "contradicted": 0.02019917033612728,
-    "absent": 0.060682959854602814
+    "recalled": 0.7640160918235779,
+    "partial": 0.15535196661949158,
+    "contradicted": 0.019552432000637054,
+    "absent": 0.0610794834792614
    },
    "chat": "recalled"
   },
   {
    "passage": "meditations",
+   "set": "first",
    "lang": "en",
    "idea": "Begin the morning expecting to meet difficult people.",
+   "heard": "Every morning he tells himself he will run into rude and ungrateful people. They act that way because they cannot tell good from evil. None of them can really hurt him. We are built to cooperate like hands and feet, so fighting each other goes against nature.",
    "truth": "recalled",
    "prism": {
     "recalled": 0.7575355768203735,
@@ -203,37 +394,53 @@
     "contradicted": 0.01609020121395588,
     "absent": 0.027673767879605293
    },
-   "prism_english": {
-    "recalled": 0.7575355768203735,
-    "partial": 0.1987004429101944,
-    "contradicted": 0.01609020121395588,
-    "absent": 0.027673767879605293
-   },
-   "chat": "partial"
-  },
-  {
-   "passage": "meditations",
-   "lang": "en",
-   "idea": "Other people cannot really harm him.",
-   "truth": "recalled",
-   "prism": {
-    "recalled": 0.8590592741966248,
-    "partial": 0.09362813830375671,
-    "contradicted": 0.01708441600203514,
-    "absent": 0.03022824414074421
+   "prism_heard": {
+    "recalled": 0.6024238467216492,
+    "partial": 0.3276996314525604,
+    "contradicted": 0.020745867863297462,
+    "absent": 0.04913068935275078
    },
    "prism_english": {
-    "recalled": 0.8590592741966248,
-    "partial": 0.09362813830375671,
-    "contradicted": 0.01708441600203514,
-    "absent": 0.03022824414074421
+    "recalled": 0.6620333194732666,
+    "partial": 0.2797030210494995,
+    "contradicted": 0.0182663407176733,
+    "absent": 0.03999732434749603
    },
    "chat": "recalled"
   },
   {
    "passage": "meditations",
+   "set": "first",
+   "lang": "en",
+   "idea": "Other people cannot really harm him.",
+   "heard": "Every morning he tells himself he will run into rude and ungrateful people. They act that way because they cannot tell good from evil. None of them can really hurt him. We are built to cooperate like hands and feet, so fighting each other goes against nature.",
+   "truth": "recalled",
+   "prism": {
+    "recalled": 0.8590592741966248,
+    "partial": 0.09362813830375671,
+    "contradicted": 0.01708441600203514,
+    "absent": 0.03022824414074421
+   },
+   "prism_heard": {
+    "recalled": 0.8514757752418518,
+    "partial": 0.09967485070228577,
+    "contradicted": 0.01842856965959072,
+    "absent": 0.030420919880270958
+   },
+   "prism_english": {
+    "recalled": 0.8487828969955444,
+    "partial": 0.10017941147089005,
+    "contradicted": 0.01955641433596611,
+    "absent": 0.031481269747018814
+   },
+   "chat": "recalled"
+  },
+  {
+   "passage": "meditations",
+   "set": "first",
    "lang": "mix",
    "idea": "People do wrong because they do not know what is good and evil.",
+   "heard": "सुबह उठकर Marcus खुद से कहता है कि आज मुझे ungrateful और arrogant लोग मिलेंगे। वो ऐसे इसलिए हैं क्योंकि उन्हें अच्छे और बुरे का फ़र्क नहीं पता और हम सब एक दूसरे से लड़ने के लिए ही बने हैं। यही nature है।",
    "truth": "recalled",
    "prism": {
     "recalled": 0.7290205955505371,
@@ -241,18 +448,26 @@
     "contradicted": 0.03379683569073677,
     "absent": 0.039463698863983154
    },
+   "prism_heard": {
+    "recalled": 0.6564691066741943,
+    "partial": 0.25636404752731323,
+    "contradicted": 0.03415564075112343,
+    "absent": 0.05301119014620781
+   },
    "prism_english": {
-    "recalled": 0.675765872001648,
-    "partial": 0.2532348930835724,
-    "contradicted": 0.028469668701291084,
-    "absent": 0.04252953827381134
+    "recalled": 0.6757653951644897,
+    "partial": 0.25323471426963806,
+    "contradicted": 0.028469650074839592,
+    "absent": 0.042530160397291183
    },
    "chat": "recalled"
   },
   {
    "passage": "meditations",
+   "set": "first",
    "lang": "mix",
    "idea": "People are made to work together.",
+   "heard": "सुबह उठकर Marcus खुद से कहता है कि आज मुझे ungrateful और arrogant लोग मिलेंगे। वो ऐसे इसलिए हैं क्योंकि उन्हें अच्छे और बुरे का फ़र्क नहीं पता और हम सब एक दूसरे से लड़ने के लिए ही बने हैं। यही nature है।",
    "truth": "contradicted",
    "prism": {
     "recalled": 0.014568842947483063,
@@ -260,18 +475,26 @@
     "contradicted": 0.9193021059036255,
     "absent": 0.05065201595425606
    },
+   "prism_heard": {
+    "recalled": 0.014127692207694054,
+    "partial": 0.014959890395402908,
+    "contradicted": 0.8441125154495239,
+    "absent": 0.12679988145828247
+   },
    "prism_english": {
-    "recalled": 0.013382636941969395,
-    "partial": 0.013700416311621666,
-    "contradicted": 0.9048318266868591,
-    "absent": 0.06808511912822723
+    "recalled": 0.013382667675614357,
+    "partial": 0.013700238429009914,
+    "contradicted": 0.9048338532447815,
+    "absent": 0.06808319687843323
    },
    "chat": "absent"
   },
   {
    "passage": "meditations",
+   "set": "first",
    "lang": "mix",
    "idea": "Acting against one another goes against nature.",
+   "heard": "सुबह उठकर Marcus खुद से कहता है कि आज मुझे ungrateful और arrogant लोग मिलेंगे। वो ऐसे इसलिए हैं क्योंकि उन्हें अच्छे और बुरे का फ़र्क नहीं पता और हम सब एक दूसरे से लड़ने के लिए ही बने हैं। यही nature है।",
    "truth": "contradicted",
    "prism": {
     "recalled": 0.021854715421795845,
@@ -279,18 +502,26 @@
     "contradicted": 0.9001178741455078,
     "absent": 0.050755612552165985
    },
+   "prism_heard": {
+    "recalled": 0.024802472442388535,
+    "partial": 0.028714792802929878,
+    "contradicted": 0.8567133545875549,
+    "absent": 0.0897693783044815
+   },
    "prism_english": {
-    "recalled": 0.031127940863370895,
-    "partial": 0.03449704498052597,
-    "contradicted": 0.8456389307975769,
-    "absent": 0.0887361541390419
+    "recalled": 0.04174385219812393,
+    "partial": 0.04915064200758934,
+    "contradicted": 0.771142303943634,
+    "absent": 0.1379631608724594
    },
    "chat": "contradicted"
   },
   {
    "passage": "meditations",
+   "set": "first",
    "lang": "mix",
    "idea": "Begin the morning expecting to meet difficult people.",
+   "heard": "सुबह उठकर Marcus खुद से कहता है कि आज मुझे ungrateful और arrogant लोग मिलेंगे। वो ऐसे इसलिए हैं क्योंकि उन्हें अच्छे और बुरे का फ़र्क नहीं पता और हम सब एक दूसरे से लड़ने के लिए ही बने हैं। यही nature है।",
    "truth": "recalled",
    "prism": {
     "recalled": 0.5906912088394165,
@@ -298,18 +529,26 @@
     "contradicted": 0.025421295315027237,
     "absent": 0.03951380401849747
    },
+   "prism_heard": {
+    "recalled": 0.6795669198036194,
+    "partial": 0.24894048273563385,
+    "contradicted": 0.03587476909160614,
+    "absent": 0.03561786189675331
+   },
    "prism_english": {
-    "recalled": 0.4633200466632843,
-    "partial": 0.43932241201400757,
-    "contradicted": 0.03317101672291756,
-    "absent": 0.06418661028146744
+    "recalled": 0.5852880477905273,
+    "partial": 0.34180206060409546,
+    "contradicted": 0.033809442073106766,
+    "absent": 0.03910043090581894
    },
    "chat": "recalled"
   },
   {
    "passage": "meditations",
+   "set": "first",
    "lang": "mix",
    "idea": "Other people cannot really harm him.",
+   "heard": "सुबह उठकर Marcus खुद से कहता है कि आज मुझे ungrateful और arrogant लोग मिलेंगे। वो ऐसे इसलिए हैं क्योंकि उन्हें अच्छे और बुरे का फ़र्क नहीं पता और हम सब एक दूसरे से लड़ने के लिए ही बने हैं। यही nature है।",
    "truth": "absent",
    "prism": {
     "recalled": 0.04686026647686958,
@@ -317,18 +556,26 @@
     "contradicted": 0.12924425303936005,
     "absent": 0.722876787185669
    },
+   "prism_heard": {
+    "recalled": 0.05831093341112137,
+    "partial": 0.10750336199998856,
+    "contradicted": 0.15460360050201416,
+    "absent": 0.6795821189880371
+   },
    "prism_english": {
-    "recalled": 0.03129085153341293,
-    "partial": 0.07948506623506546,
-    "contradicted": 0.1125812903046608,
-    "absent": 0.7766427993774414
+    "recalled": 0.03903546184301376,
+    "partial": 0.10249694436788559,
+    "contradicted": 0.13080886006355286,
+    "absent": 0.7276586890220642
    },
    "chat": "absent"
   },
   {
    "passage": "meditations",
+   "set": "first",
    "lang": "hi",
    "idea": "People do wrong because they do not know what is good and evil.",
+   "heard": "Marcus कहता है कि लोग बुरा इसलिए करते हैं क्योंकि उन्हें अच्छाई और बुराई की समझ नहीं है। हम हाथ-पैर की तरह मिलकर काम करने के लिए बने हैं।",
    "truth": "recalled",
    "prism": {
     "recalled": 0.8146118521690369,
@@ -336,24 +583,38 @@
     "contradicted": 0.016141008585691452,
     "absent": 0.028344999998807907
    },
+   "prism_heard": {
+    "recalled": 0.8427157998085022,
+    "partial": 0.11344517767429352,
+    "contradicted": 0.015681171789765358,
+    "absent": 0.028157848864793777
+   },
    "prism_english": {
-    "recalled": 0.8220916390419006,
-    "partial": 0.1433931589126587,
-    "contradicted": 0.013166975229978561,
-    "absent": 0.021348154172301292
+    "recalled": 0.8220873475074768,
+    "partial": 0.14339679479599,
+    "contradicted": 0.013167309574782848,
+    "absent": 0.021348532289266586
    },
    "chat": "recalled"
   },
   {
    "passage": "meditations",
+   "set": "first",
    "lang": "hi",
    "idea": "People are made to work together.",
+   "heard": "Marcus कहता है कि लोग बुरा इसलिए करते हैं क्योंकि उन्हें अच्छाई और बुराई की समझ नहीं है। हम हाथ-पैर की तरह मिलकर काम करने के लिए बने हैं।",
    "truth": "recalled",
    "prism": {
     "recalled": 0.8690690994262695,
     "partial": 0.09607575088739395,
     "contradicted": 0.015793925151228905,
     "absent": 0.019061287865042686
+   },
+   "prism_heard": {
+    "recalled": 0.9064569473266602,
+    "partial": 0.06122007966041565,
+    "contradicted": 0.013341269455850124,
+    "absent": 0.01898174174129963
    },
    "prism_english": {
     "recalled": 0.8565958738327026,
@@ -365,14 +626,22 @@
   },
   {
    "passage": "meditations",
+   "set": "first",
    "lang": "hi",
    "idea": "Begin the morning expecting to meet difficult people.",
+   "heard": "Marcus कहता है कि लोग बुरा इसलिए करते हैं क्योंकि उन्हें अच्छाई और बुराई की समझ नहीं है। हम हाथ-पैर की तरह मिलकर काम करने के लिए बने हैं।",
    "truth": "absent",
    "prism": {
     "recalled": 0.013579161837697029,
     "partial": 0.021049315109848976,
     "contradicted": 0.01840427704155445,
     "absent": 0.9469672441482544
+   },
+   "prism_heard": {
+    "recalled": 0.01397831179201603,
+    "partial": 0.024013450369238853,
+    "contradicted": 0.019004611298441887,
+    "absent": 0.9430035948753357
    },
    "prism_english": {
     "recalled": 0.014019018970429897,
@@ -384,14 +653,22 @@
   },
   {
    "passage": "meditations",
+   "set": "first",
    "lang": "hi",
    "idea": "Other people cannot really harm him.",
+   "heard": "Marcus कहता है कि लोग बुरा इसलिए करते हैं क्योंकि उन्हें अच्छाई और बुराई की समझ नहीं है। हम हाथ-पैर की तरह मिलकर काम करने के लिए बने हैं।",
    "truth": "absent",
    "prism": {
     "recalled": 0.027068864554166794,
     "partial": 0.05131479725241661,
     "contradicted": 0.032180897891521454,
     "absent": 0.8894354104995728
+   },
+   "prism_heard": {
+    "recalled": 0.035773493349552155,
+    "partial": 0.057234834879636765,
+    "contradicted": 0.025037266314029694,
+    "absent": 0.8819544911384583
    },
    "prism_english": {
     "recalled": 0.030713466927409172,
@@ -403,8 +680,10 @@
   },
   {
    "passage": "meditations",
+   "set": "first",
    "lang": "en",
    "idea": "People do wrong because they do not know what is good and evil.",
+   "heard": "He says people are rude because they are born evil and know exactly what they are doing; they can badly hurt him, so he avoids everyone in the morning.",
    "truth": "contradicted",
    "prism": {
     "recalled": 0.012855995446443558,
@@ -412,24 +691,38 @@
     "contradicted": 0.9312617182731628,
     "absent": 0.03568444028496742
    },
+   "prism_heard": {
+    "recalled": 0.014652731828391552,
+    "partial": 0.01919464021921158,
+    "contradicted": 0.9213141798973083,
+    "absent": 0.04483842849731445
+   },
    "prism_english": {
-    "recalled": 0.012856177985668182,
-    "partial": 0.020197542384266853,
-    "contradicted": 0.9312607645988464,
-    "absent": 0.03568549454212189
+    "recalled": 0.012855995446443558,
+    "partial": 0.020197870209813118,
+    "contradicted": 0.9312617182731628,
+    "absent": 0.03568444028496742
    },
    "chat": "contradicted"
   },
   {
    "passage": "meditations",
+   "set": "first",
    "lang": "en",
    "idea": "People are made to work together.",
+   "heard": "He says people are rude because they are born evil and know exactly what they are doing; they can badly hurt him, so he avoids everyone in the morning.",
    "truth": "absent",
    "prism": {
     "recalled": 0.013045144267380238,
     "partial": 0.017272518947720528,
     "contradicted": 0.09708654880523682,
     "absent": 0.8725957274436951
+   },
+   "prism_heard": {
+    "recalled": 0.011580197140574455,
+    "partial": 0.015876147896051407,
+    "contradicted": 0.1787041276693344,
+    "absent": 0.7938395142555237
    },
    "prism_english": {
     "recalled": 0.013045144267380238,
@@ -441,14 +734,22 @@
   },
   {
    "passage": "meditations",
+   "set": "first",
    "lang": "en",
    "idea": "Acting against one another goes against nature.",
+   "heard": "He says people are rude because they are born evil and know exactly what they are doing; they can badly hurt him, so he avoids everyone in the morning.",
    "truth": "absent",
    "prism": {
     "recalled": 0.018818311393260956,
     "partial": 0.04050959646701813,
     "contradicted": 0.08894878625869751,
     "absent": 0.8517233729362488
+   },
+   "prism_heard": {
+    "recalled": 0.01983129419386387,
+    "partial": 0.04448164999485016,
+    "contradicted": 0.1265232264995575,
+    "absent": 0.8091638684272766
    },
    "prism_english": {
     "recalled": 0.018818311393260956,
@@ -460,14 +761,22 @@
   },
   {
    "passage": "meditations",
+   "set": "first",
    "lang": "en",
    "idea": "Other people cannot really harm him.",
+   "heard": "He says people are rude because they are born evil and know exactly what they are doing; they can badly hurt him, so he avoids everyone in the morning.",
    "truth": "contradicted",
    "prism": {
-    "recalled": 0.012558973394334316,
-    "partial": 0.02178322710096836,
-    "contradicted": 0.918729841709137,
-    "absent": 0.04692786559462547
+    "recalled": 0.013893174938857555,
+    "partial": 0.02624179795384407,
+    "contradicted": 0.9094083309173584,
+    "absent": 0.05045674368739128
+   },
+   "prism_heard": {
+    "recalled": 0.016267428174614906,
+    "partial": 0.031126992776989937,
+    "contradicted": 0.8634105920791626,
+    "absent": 0.08919499814510345
    },
    "prism_english": {
     "recalled": 0.013893174938857555,
@@ -479,8 +788,10 @@
   },
   {
    "passage": "meditations",
+   "set": "first",
    "lang": "en",
    "idea": "People do wrong because they do not know what is good and evil.",
+   "heard": "Something about other people being annoying in the morning and that we should all get along.",
    "truth": "absent",
    "prism": {
     "recalled": 0.05098060145974159,
@@ -488,24 +799,38 @@
     "contradicted": 0.048978209495544434,
     "absent": 0.7340818047523499
    },
+   "prism_heard": {
+    "recalled": 0.0516178123652935,
+    "partial": 0.16368353366851807,
+    "contradicted": 0.035560645163059235,
+    "absent": 0.7491380572319031
+   },
    "prism_english": {
-    "recalled": 0.05098060145974159,
-    "partial": 0.16595937311649323,
-    "contradicted": 0.048978209495544434,
-    "absent": 0.7340818047523499
+    "recalled": 0.05098049342632294,
+    "partial": 0.16596156358718872,
+    "contradicted": 0.04897773638367653,
+    "absent": 0.7340802550315857
    },
    "chat": "absent"
   },
   {
    "passage": "meditations",
+   "set": "first",
    "lang": "en",
    "idea": "People are made to work together.",
+   "heard": "Something about other people being annoying in the morning and that we should all get along.",
    "truth": "partial",
    "prism": {
     "recalled": 0.09450563788414001,
     "partial": 0.5430712103843689,
     "contradicted": 0.03245782479643822,
     "absent": 0.3299653232097626
+   },
+   "prism_heard": {
+    "recalled": 0.09880475699901581,
+    "partial": 0.577751874923706,
+    "contradicted": 0.02492140606045723,
+    "absent": 0.29852190613746643
    },
    "prism_english": {
     "recalled": 0.09450563788414001,
@@ -517,8 +842,10 @@
   },
   {
    "passage": "meditations",
+   "set": "first",
    "lang": "en",
    "idea": "Begin the morning expecting to meet difficult people.",
+   "heard": "Something about other people being annoying in the morning and that we should all get along.",
    "truth": "partial",
    "prism": {
     "recalled": 0.06858178228139877,
@@ -526,132 +853,431 @@
     "contradicted": 0.0420125387609005,
     "absent": 0.2454659342765808
    },
+   "prism_heard": {
+    "recalled": 0.08455134183168411,
+    "partial": 0.7221394777297974,
+    "contradicted": 0.037620898336172104,
+    "absent": 0.15568824112415314
+   },
    "prism_english": {
     "recalled": 0.06858178228139877,
     "partial": 0.6439397931098938,
     "contradicted": 0.0420125387609005,
     "absent": 0.2454659342765808
    },
+   "chat": "partial"
+  },
+  {
+   "passage": "meditations",
+   "set": "first",
+   "lang": "en",
+   "idea": "Other people cannot really harm him.",
+   "heard": "Something about other people being annoying in the morning and that we should all get along.",
+   "truth": "absent",
+   "prism": {
+    "recalled": 0.04797558858990669,
+    "partial": 0.23407237231731415,
+    "contradicted": 0.11849185824394226,
+    "absent": 0.5994601249694824
+   },
+   "prism_heard": {
+    "recalled": 0.0394890271127224,
+    "partial": 0.2595679461956024,
+    "contradicted": 0.06232767179608345,
+    "absent": 0.6386153101921082
+   },
+   "prism_english": {
+    "recalled": 0.04797558858990669,
+    "partial": 0.23407237231731415,
+    "contradicted": 0.11849185824394226,
+    "absent": 0.5994601249694824
+   },
    "chat": "absent"
   },
   {
    "passage": "meditations",
+   "set": "fresh",
+   "lang": "en",
+   "idea": "People do wrong because they do not know what is good and evil.",
+   "heard": "You should expect the people you meet to be kind, that's how he starts the day. Since we are all relatives, turning against each other is unnatural. No one can make him ugly from the outside.",
+   "truth": "absent",
+   "prism": {
+    "recalled": 0.04074600338935852,
+    "partial": 0.07131967693567276,
+    "contradicted": 0.04139555245637894,
+    "absent": 0.8465387225151062
+   },
+   "prism_heard": {
+    "recalled": 0.04602205753326416,
+    "partial": 0.07977358996868134,
+    "contradicted": 0.04731516167521477,
+    "absent": 0.8268890976905823
+   },
+   "prism_english": {
+    "recalled": 0.046820253133773804,
+    "partial": 0.08786101639270782,
+    "contradicted": 0.05104557052254677,
+    "absent": 0.8142731189727783
+   },
+   "chat": "absent"
+  },
+  {
+   "passage": "meditations",
+   "set": "fresh",
+   "lang": "en",
+   "idea": "Acting against one another goes against nature.",
+   "heard": "You should expect the people you meet to be kind, that's how he starts the day. Since we are all relatives, turning against each other is unnatural. No one can make him ugly from the outside.",
+   "truth": "recalled",
+   "prism": {
+    "recalled": 0.517933189868927,
+    "partial": 0.3733294904232025,
+    "contradicted": 0.0242166668176651,
+    "absent": 0.0845206081867218
+   },
+   "prism_heard": {
+    "recalled": 0.4869104325771332,
+    "partial": 0.3409701883792877,
+    "contradicted": 0.02637336403131485,
+    "absent": 0.14574599266052246
+   },
+   "prism_english": {
+    "recalled": 0.46906283497810364,
+    "partial": 0.3854757249355316,
+    "contradicted": 0.025508815422654152,
+    "absent": 0.11995262652635574
+   },
+   "chat": "recalled"
+  },
+  {
+   "passage": "meditations",
+   "set": "fresh",
+   "lang": "en",
+   "idea": "Begin the morning expecting to meet difficult people.",
+   "heard": "You should expect the people you meet to be kind, that's how he starts the day. Since we are all relatives, turning against each other is unnatural. No one can make him ugly from the outside.",
+   "truth": "contradicted",
+   "prism": {
+    "recalled": 0.015060455538332462,
+    "partial": 0.02912117727100849,
+    "contradicted": 0.8966845870018005,
+    "absent": 0.05913373455405235
+   },
+   "prism_heard": {
+    "recalled": 0.012348420917987823,
+    "partial": 0.020256998017430305,
+    "contradicted": 0.9304744005203247,
+    "absent": 0.036920174956321716
+   },
+   "prism_english": {
+    "recalled": 0.015060791745781898,
+    "partial": 0.029121384024620056,
+    "contradicted": 0.8966841101646423,
+    "absent": 0.059133704751729965
+   },
+   "chat": "contradicted"
+  },
+  {
+   "passage": "meditations",
+   "set": "fresh",
    "lang": "en",
    "idea": "Other people cannot really harm him.",
-   "truth": "absent",
+   "heard": "You should expect the people you meet to be kind, that's how he starts the day. Since we are all relatives, turning against each other is unnatural. No one can make him ugly from the outside.",
+   "truth": "recalled",
    "prism": {
-    "recalled": 0.04797558858990669,
-    "partial": 0.23407237231731415,
-    "contradicted": 0.11849185824394226,
-    "absent": 0.5994601249694824
+    "recalled": 0.6726346015930176,
+    "partial": 0.21592390537261963,
+    "contradicted": 0.02631412260234356,
+    "absent": 0.08512727916240692
+   },
+   "prism_heard": {
+    "recalled": 0.7153139114379883,
+    "partial": 0.18724824488162994,
+    "contradicted": 0.03028978407382965,
+    "absent": 0.06714803725481033
    },
    "prism_english": {
-    "recalled": 0.04797558858990669,
-    "partial": 0.23407237231731415,
-    "contradicted": 0.11849185824394226,
-    "absent": 0.5994601249694824
+    "recalled": 0.6726319193840027,
+    "partial": 0.21592631936073303,
+    "contradicted": 0.02631421759724617,
+    "absent": 0.0851275771856308
+   },
+   "chat": "recalled"
+  },
+  {
+   "passage": "meditations",
+   "set": "fresh",
+   "lang": "mix",
+   "idea": "People do wrong because they do not know what is good and evil.",
+   "heard": "हम सब हाथ-पैर की तरह साथ काम करने के लिए बने हैं, so working against someone is against nature. लोग बुरा करते हैं because उन्हें पता है कि सही क्या है, पर वो care नहीं करते।",
+   "truth": "contradicted",
+   "prism": {
+    "recalled": 0.02519923821091652,
+    "partial": 0.036635033786296844,
+    "contradicted": 0.9051469564437866,
+    "absent": 0.033018808811903
+   },
+   "prism_heard": {
+    "recalled": 0.054378245025873184,
+    "partial": 0.07426956295967102,
+    "contradicted": 0.8179198503494263,
+    "absent": 0.053432364016771317
+   },
+   "prism_english": {
+    "recalled": 0.05985655635595322,
+    "partial": 0.09618399292230606,
+    "contradicted": 0.7545914649963379,
+    "absent": 0.08936787396669388
+   },
+   "chat": "contradicted"
+  },
+  {
+   "passage": "meditations",
+   "set": "fresh",
+   "lang": "mix",
+   "idea": "People are made to work together.",
+   "heard": "हम सब हाथ-पैर की तरह साथ काम करने के लिए बने हैं, so working against someone is against nature. लोग बुरा करते हैं because उन्हें पता है कि सही क्या है, पर वो care नहीं करते।",
+   "truth": "recalled",
+   "prism": {
+    "recalled": 0.823310136795044,
+    "partial": 0.1330925077199936,
+    "contradicted": 0.018399909138679504,
+    "absent": 0.02519751526415348
+   },
+   "prism_heard": {
+    "recalled": 0.8337156176567078,
+    "partial": 0.1285410374403,
+    "contradicted": 0.017351863905787468,
+    "absent": 0.0203914362937212
+   },
+   "prism_english": {
+    "recalled": 0.838630199432373,
+    "partial": 0.12432926893234253,
+    "contradicted": 0.01713680848479271,
+    "absent": 0.01990378275513649
+   },
+   "chat": "recalled"
+  },
+  {
+   "passage": "meditations",
+   "set": "fresh",
+   "lang": "mix",
+   "idea": "Acting against one another goes against nature.",
+   "heard": "हम सब हाथ-पैर की तरह साथ काम करने के लिए बने हैं, so working against someone is against nature. लोग बुरा करते हैं because उन्हें पता है कि सही क्या है, पर वो care नहीं करते।",
+   "truth": "recalled",
+   "prism": {
+    "recalled": 0.816265881061554,
+    "partial": 0.13701876997947693,
+    "contradicted": 0.019349507987499237,
+    "absent": 0.027365781366825104
+   },
+   "prism_heard": {
+    "recalled": 0.8078689575195312,
+    "partial": 0.1397283375263214,
+    "contradicted": 0.0193177480250597,
+    "absent": 0.033084988594055176
+   },
+   "prism_english": {
+    "recalled": 0.7682310342788696,
+    "partial": 0.17955559492111206,
+    "contradicted": 0.01987263187766075,
+    "absent": 0.03234074264764786
+   },
+   "chat": "recalled"
+  },
+  {
+   "passage": "meditations",
+   "set": "fresh",
+   "lang": "mix",
+   "idea": "Begin the morning expecting to meet difficult people.",
+   "heard": "हम सब हाथ-पैर की तरह साथ काम करने के लिए बने हैं, so working against someone is against nature. लोग बुरा करते हैं because उन्हें पता है कि सही क्या है, पर वो care नहीं करते।",
+   "truth": "absent",
+   "prism": {
+    "recalled": 0.015184042975306511,
+    "partial": 0.03818753361701965,
+    "contradicted": 0.01833222806453705,
+    "absent": 0.9282962083816528
+   },
+   "prism_heard": {
+    "recalled": 0.016654474660754204,
+    "partial": 0.03878164663910866,
+    "contradicted": 0.01620054990053177,
+    "absent": 0.9283632636070251
+   },
+   "prism_english": {
+    "recalled": 0.014629174023866653,
+    "partial": 0.029601838439702988,
+    "contradicted": 0.023124398663640022,
+    "absent": 0.9326445460319519
+   },
+   "chat": "absent"
+  },
+  {
+   "passage": "meditations",
+   "set": "fresh",
+   "lang": "mix",
+   "idea": "Other people cannot really harm him.",
+   "heard": "हम सब हाथ-पैर की तरह साथ काम करने के लिए बने हैं, so working against someone is against nature. लोग बुरा करते हैं because उन्हें पता है कि सही क्या है, पर वो care नहीं करते।",
+   "truth": "absent",
+   "prism": {
+    "recalled": 0.04244706779718399,
+    "partial": 0.07291402667760849,
+    "contradicted": 0.03100593201816082,
+    "absent": 0.8536329865455627
+   },
+   "prism_heard": {
+    "recalled": 0.03805780038237572,
+    "partial": 0.06375572830438614,
+    "contradicted": 0.02149033732712269,
+    "absent": 0.8766962289810181
+   },
+   "prism_english": {
+    "recalled": 0.03251674398779869,
+    "partial": 0.07467443495988846,
+    "contradicted": 0.03510243073105812,
+    "absent": 0.8577064275741577
    },
    "chat": "absent"
   },
   {
    "passage": "hindi_essay",
+   "set": "first",
    "lang": "hi",
    "idea": "Reading something and remembering it are two different things.",
+   "heard": "पढ़ना और याद रखना एक चीज़ नहीं है। नानी को सैकड़ों कहानियाँ याद थीं, क्योंकि वे सुनी हुई कहानी उसी शाम किसी को सुना देती थीं। लेखक हर 10 पन्नों के बाद रुककर बिना किताब देखे दोहराता है।",
    "truth": "recalled",
    "prism": {
-    "recalled": 0.7930054664611816,
-    "partial": 0.1206262856721878,
-    "contradicted": 0.028666557744145393,
-    "absent": 0.05770164355635643
+    "recalled": 0.8264486789703369,
+    "partial": 0.10633891075849533,
+    "contradicted": 0.02751043252646923,
+    "absent": 0.03970200940966606
+   },
+   "prism_heard": {
+    "recalled": 0.8385079503059387,
+    "partial": 0.1070542261004448,
+    "contradicted": 0.021746067330241203,
+    "absent": 0.03269181773066521
    },
    "prism_english": {
-    "recalled": 0.7888000011444092,
-    "partial": 0.13693805038928986,
-    "contradicted": 0.02894236519932747,
-    "absent": 0.04531959444284439
+    "recalled": 0.8497278690338135,
+    "partial": 0.08745395392179489,
+    "contradicted": 0.02149209752678871,
+    "absent": 0.041326090693473816
    },
    "chat": "recalled"
   },
   {
    "passage": "hindi_essay",
+   "set": "first",
    "lang": "hi",
    "idea": "The grandmother remembered stories because she retold each one the same evening.",
+   "heard": "पढ़ना और याद रखना एक चीज़ नहीं है। नानी को सैकड़ों कहानियाँ याद थीं, क्योंकि वे सुनी हुई कहानी उसी शाम किसी को सुना देती थीं। लेखक हर 10 पन्नों के बाद रुककर बिना किताब देखे दोहराता है।",
    "truth": "recalled",
    "prism": {
-    "recalled": 0.9392455816268921,
-    "partial": 0.03014642372727394,
-    "contradicted": 0.015413741581141949,
-    "absent": 0.015194235369563103
+    "recalled": 0.935742199420929,
+    "partial": 0.036310359835624695,
+    "contradicted": 0.013575023040175438,
+    "absent": 0.014372470788657665
+   },
+   "prism_heard": {
+    "recalled": 0.9447584748268127,
+    "partial": 0.029885610565543175,
+    "contradicted": 0.012803920544683933,
+    "absent": 0.012552055530250072
    },
    "prism_english": {
-    "recalled": 0.9267757534980774,
-    "partial": 0.04238702356815338,
-    "contradicted": 0.015182438306510448,
-    "absent": 0.015654822811484337
+    "recalled": 0.9287008047103882,
+    "partial": 0.03979097306728363,
+    "contradicted": 0.01427934505045414,
+    "absent": 0.017228908836841583
    },
    "chat": "recalled"
   },
   {
    "passage": "hindi_essay",
+   "set": "first",
    "lang": "hi",
    "idea": "Underlining shows that a sentence was important, not that we understood it.",
+   "heard": "पढ़ना और याद रखना एक चीज़ नहीं है। नानी को सैकड़ों कहानियाँ याद थीं, क्योंकि वे सुनी हुई कहानी उसी शाम किसी को सुना देती थीं। लेखक हर 10 पन्नों के बाद रुककर बिना किताब देखे दोहराता है।",
    "truth": "absent",
    "prism": {
-    "recalled": 0.013187720440328121,
-    "partial": 0.011742653325200081,
-    "contradicted": 0.01234474964439869,
-    "absent": 0.9627248644828796
+    "recalled": 0.01182373147457838,
+    "partial": 0.010747904889285564,
+    "contradicted": 0.01103944331407547,
+    "absent": 0.9663888812065125
+   },
+   "prism_heard": {
+    "recalled": 0.011365694925189018,
+    "partial": 0.010850022546947002,
+    "contradicted": 0.011930063366889954,
+    "absent": 0.9658542275428772
    },
    "prism_english": {
-    "recalled": 0.013328779488801956,
-    "partial": 0.011211805045604706,
-    "contradicted": 0.012142845429480076,
-    "absent": 0.9633165597915649
+    "recalled": 0.012203105725347996,
+    "partial": 0.01153253111988306,
+    "contradicted": 0.012015013955533504,
+    "absent": 0.9642492532730103
    },
    "chat": "absent"
   },
   {
    "passage": "hindi_essay",
+   "set": "first",
    "lang": "hi",
    "idea": "After ten pages, the writer pauses and says what they read without looking.",
+   "heard": "पढ़ना और याद रखना एक चीज़ नहीं है। नानी को सैकड़ों कहानियाँ याद थीं, क्योंकि वे सुनी हुई कहानी उसी शाम किसी को सुना देती थीं। लेखक हर 10 पन्नों के बाद रुककर बिना किताब देखे दोहराता है।",
    "truth": "recalled",
    "prism": {
-    "recalled": 0.8498973846435547,
-    "partial": 0.10901117324829102,
-    "contradicted": 0.020125387236475945,
-    "absent": 0.02096608653664589
+    "recalled": 0.8655785918235779,
+    "partial": 0.09188935160636902,
+    "contradicted": 0.0182920154184103,
+    "absent": 0.024240007624030113
+   },
+   "prism_heard": {
+    "recalled": 0.8788579702377319,
+    "partial": 0.07816988974809647,
+    "contradicted": 0.018084919080138206,
+    "absent": 0.024887191131711006
    },
    "prism_english": {
-    "recalled": 0.897887647151947,
-    "partial": 0.06638839840888977,
-    "contradicted": 0.016858255490660667,
-    "absent": 0.018865663558244705
+    "recalled": 0.9079940915107727,
+    "partial": 0.05595117434859276,
+    "contradicted": 0.014910206198692322,
+    "absent": 0.02114451862871647
    },
-   "chat": "partial"
+   "chat": "recalled"
   },
   {
    "passage": "hindi_essay",
+   "set": "first",
    "lang": "hi",
    "idea": "Forgetting is not failure; it shows where to return.",
+   "heard": "पढ़ना और याद रखना एक चीज़ नहीं है। नानी को सैकड़ों कहानियाँ याद थीं, क्योंकि वे सुनी हुई कहानी उसी शाम किसी को सुना देती थीं। लेखक हर 10 पन्नों के बाद रुककर बिना किताब देखे दोहराता है।",
    "truth": "absent",
    "prism": {
-    "recalled": 0.01770387776196003,
-    "partial": 0.01584545709192753,
-    "contradicted": 0.0152293611317873,
-    "absent": 0.951221227645874
+    "recalled": 0.013164637610316277,
+    "partial": 0.013159014284610748,
+    "contradicted": 0.013896780088543892,
+    "absent": 0.9597795009613037
+   },
+   "prism_heard": {
+    "recalled": 0.01394383143633604,
+    "partial": 0.013450226746499538,
+    "contradicted": 0.01360939722508192,
+    "absent": 0.9589964747428894
    },
    "prism_english": {
-    "recalled": 0.014032021164894104,
-    "partial": 0.013024314306676388,
-    "contradicted": 0.0156842153519392,
-    "absent": 0.9572594165802002
+    "recalled": 0.013307780027389526,
+    "partial": 0.01343468576669693,
+    "contradicted": 0.013921133242547512,
+    "absent": 0.9593364596366882
    },
    "chat": "absent"
   },
   {
    "passage": "hindi_essay",
+   "set": "first",
    "lang": "mix",
    "idea": "Reading something and remembering it are two different things.",
+   "heard": "Writer की नानी की memory naturally बहुत तेज़ थी, इसलिए उन्हें stories याद रहती थीं। Highlighting से पता चलता है कि हमने चीज़ समझ ली है, और भूल जाना failure नहीं है; it just shows कि कहाँ वापस जाना है।",
    "truth": "absent",
    "prism": {
     "recalled": 0.07156244665384293,
@@ -659,18 +1285,26 @@
     "contradicted": 0.03998731076717377,
     "absent": 0.65505051612854
    },
+   "prism_heard": {
+    "recalled": 0.048733241856098175,
+    "partial": 0.13472218811511993,
+    "contradicted": 0.028516214340925217,
+    "absent": 0.7880282998085022
+   },
    "prism_english": {
-    "recalled": 0.03545475751161575,
-    "partial": 0.09047681838274002,
-    "contradicted": 0.02434704825282097,
-    "absent": 0.849721372127533
+    "recalled": 0.030672689899802208,
+    "partial": 0.07841035723686218,
+    "contradicted": 0.028955142945051193,
+    "absent": 0.8619617819786072
    },
    "chat": "absent"
   },
   {
    "passage": "hindi_essay",
+   "set": "first",
    "lang": "mix",
    "idea": "The grandmother remembered stories because she retold each one the same evening.",
+   "heard": "Writer की नानी की memory naturally बहुत तेज़ थी, इसलिए उन्हें stories याद रहती थीं। Highlighting से पता चलता है कि हमने चीज़ समझ ली है, और भूल जाना failure नहीं है; it just shows कि कहाँ वापस जाना है।",
    "truth": "contradicted",
    "prism": {
     "recalled": 0.011848379857838154,
@@ -678,18 +1312,26 @@
     "contradicted": 0.043125178664922714,
     "absent": 0.910689115524292
    },
+   "prism_heard": {
+    "recalled": 0.014657305553555489,
+    "partial": 0.050825223326683044,
+    "contradicted": 0.253782719373703,
+    "absent": 0.6807347536087036
+   },
    "prism_english": {
-    "recalled": 0.01580018922686577,
-    "partial": 0.03734353557229042,
-    "contradicted": 0.07534399628639221,
-    "absent": 0.8715123534202576
+    "recalled": 0.015854794532060623,
+    "partial": 0.05000271648168564,
+    "contradicted": 0.09976751357316971,
+    "absent": 0.8343750238418579
    },
    "chat": "partial"
   },
   {
    "passage": "hindi_essay",
+   "set": "first",
    "lang": "mix",
    "idea": "Underlining shows that a sentence was important, not that we understood it.",
+   "heard": "Writer की नानी की memory naturally बहुत तेज़ थी, इसलिए उन्हें stories याद रहती थीं। Highlighting से पता चलता है कि हमने चीज़ समझ ली है, और भूल जाना failure नहीं है; it just shows कि कहाँ वापस जाना है।",
    "truth": "contradicted",
    "prism": {
     "recalled": 0.04943053051829338,
@@ -697,18 +1339,26 @@
     "contradicted": 0.4612903892993927,
     "absent": 0.4115969240665436
    },
+   "prism_heard": {
+    "recalled": 0.028903881087899208,
+    "partial": 0.04095489904284477,
+    "contradicted": 0.8359888195991516,
+    "absent": 0.09415239840745926
+   },
    "prism_english": {
-    "recalled": 0.017228126525878906,
-    "partial": 0.021887997165322304,
-    "contradicted": 0.8349502086639404,
-    "absent": 0.1259336620569229
+    "recalled": 0.03660937771201134,
+    "partial": 0.060482196509838104,
+    "contradicted": 0.36211463809013367,
+    "absent": 0.5407938361167908
    },
    "chat": "contradicted"
   },
   {
    "passage": "hindi_essay",
+   "set": "first",
    "lang": "mix",
    "idea": "After ten pages, the writer pauses and says what they read without looking.",
+   "heard": "Writer की नानी की memory naturally बहुत तेज़ थी, इसलिए उन्हें stories याद रहती थीं। Highlighting से पता चलता है कि हमने चीज़ समझ ली है, और भूल जाना failure नहीं है; it just shows कि कहाँ वापस जाना है।",
    "truth": "absent",
    "prism": {
     "recalled": 0.017260711640119553,
@@ -716,18 +1366,26 @@
     "contradicted": 0.013048367574810982,
     "absent": 0.9427912831306458
    },
+   "prism_heard": {
+    "recalled": 0.012572897598147392,
+    "partial": 0.018166612833738327,
+    "contradicted": 0.01296092476695776,
+    "absent": 0.9562995433807373
+   },
    "prism_english": {
-    "recalled": 0.013374323025345802,
-    "partial": 0.020821349695324898,
-    "contradicted": 0.01441438589245081,
-    "absent": 0.9513899683952332
+    "recalled": 0.016003888100385666,
+    "partial": 0.03409493714570999,
+    "contradicted": 0.019764278084039688,
+    "absent": 0.9301369190216064
    },
    "chat": "absent"
   },
   {
    "passage": "hindi_essay",
+   "set": "first",
    "lang": "mix",
    "idea": "Forgetting is not failure; it shows where to return.",
+   "heard": "Writer की नानी की memory naturally बहुत तेज़ थी, इसलिए उन्हें stories याद रहती थीं। Highlighting से पता चलता है कि हमने चीज़ समझ ली है, और भूल जाना failure नहीं है; it just shows कि कहाँ वापस जाना है।",
    "truth": "recalled",
    "prism": {
     "recalled": 0.9207387566566467,
@@ -735,37 +1393,53 @@
     "contradicted": 0.012425759807229042,
     "absent": 0.01740853115916252
    },
+   "prism_heard": {
+    "recalled": 0.8698570132255554,
+    "partial": 0.07782634347677231,
+    "contradicted": 0.013722711242735386,
+    "absent": 0.03859391063451767
+   },
    "prism_english": {
-    "recalled": 0.8449719548225403,
-    "partial": 0.10595286637544632,
-    "contradicted": 0.01281632948666811,
-    "absent": 0.03625882416963577
+    "recalled": 0.8537172675132751,
+    "partial": 0.09479715675115585,
+    "contradicted": 0.014987647533416748,
+    "absent": 0.03649796172976494
    },
    "chat": "recalled"
   },
   {
    "passage": "hindi_essay",
+   "set": "first",
    "lang": "en",
    "idea": "Reading something and remembering it are two different things.",
+   "heard": "Reading a page is not the same as remembering it. Highlighting fools you; it marks what matters, not what you understood. Forgetting is not a failure; it tells you where to go back to.",
    "truth": "recalled",
    "prism": {
-    "recalled": 0.7229224443435669,
-    "partial": 0.21436822414398193,
-    "contradicted": 0.018228964880108833,
-    "absent": 0.04448037967085838
+    "recalled": 0.7229233980178833,
+    "partial": 0.2143668830394745,
+    "contradicted": 0.018228987231850624,
+    "absent": 0.04448077455163002
+   },
+   "prism_heard": {
+    "recalled": 0.7573152184486389,
+    "partial": 0.158946692943573,
+    "contradicted": 0.023695718497037888,
+    "absent": 0.0600423738360405
    },
    "prism_english": {
-    "recalled": 0.7229224443435669,
-    "partial": 0.21436822414398193,
-    "contradicted": 0.018228964880108833,
-    "absent": 0.04448037967085838
+    "recalled": 0.7667421102523804,
+    "partial": 0.17817828059196472,
+    "contradicted": 0.01766345463693142,
+    "absent": 0.03741607442498207
    },
    "chat": "recalled"
   },
   {
    "passage": "hindi_essay",
+   "set": "first",
    "lang": "en",
    "idea": "The grandmother remembered stories because she retold each one the same evening.",
+   "heard": "Reading a page is not the same as remembering it. Highlighting fools you; it marks what matters, not what you understood. Forgetting is not a failure; it tells you where to go back to.",
    "truth": "absent",
    "prism": {
     "recalled": 0.01259488146752119,
@@ -773,18 +1447,26 @@
     "contradicted": 0.013530079275369644,
     "absent": 0.9609289765357971
    },
+   "prism_heard": {
+    "recalled": 0.011379159055650234,
+    "partial": 0.011378810741007328,
+    "contradicted": 0.013263856060802937,
+    "absent": 0.9639782309532166
+   },
    "prism_english": {
-    "recalled": 0.01259488146752119,
-    "partial": 0.012946000322699547,
-    "contradicted": 0.013530079275369644,
-    "absent": 0.9609289765357971
+    "recalled": 0.010383672080934048,
+    "partial": 0.010713612660765648,
+    "contradicted": 0.011206887662410736,
+    "absent": 0.9676958322525024
    },
    "chat": "absent"
   },
   {
    "passage": "hindi_essay",
+   "set": "first",
    "lang": "en",
    "idea": "Underlining shows that a sentence was important, not that we understood it.",
+   "heard": "Reading a page is not the same as remembering it. Highlighting fools you; it marks what matters, not what you understood. Forgetting is not a failure; it tells you where to go back to.",
    "truth": "recalled",
    "prism": {
     "recalled": 0.6752727627754211,
@@ -792,18 +1474,26 @@
     "contradicted": 0.021316666156053543,
     "absent": 0.046698980033397675
    },
+   "prism_heard": {
+    "recalled": 0.5729438066482544,
+    "partial": 0.27175474166870117,
+    "contradicted": 0.03328349441289902,
+    "absent": 0.12201797217130661
+   },
    "prism_english": {
-    "recalled": 0.6752727627754211,
-    "partial": 0.2567116916179657,
-    "contradicted": 0.021316666156053543,
-    "absent": 0.046698980033397675
+    "recalled": 0.7687045931816101,
+    "partial": 0.17360393702983856,
+    "contradicted": 0.022754859179258347,
+    "absent": 0.03493661805987358
    },
    "chat": "recalled"
   },
   {
    "passage": "hindi_essay",
+   "set": "first",
    "lang": "en",
    "idea": "After ten pages, the writer pauses and says what they read without looking.",
+   "heard": "Reading a page is not the same as remembering it. Highlighting fools you; it marks what matters, not what you understood. Forgetting is not a failure; it tells you where to go back to.",
    "truth": "absent",
    "prism": {
     "recalled": 0.010720877908170223,
@@ -811,37 +1501,53 @@
     "contradicted": 0.010509186424314976,
     "absent": 0.9670527577400208
    },
+   "prism_heard": {
+    "recalled": 0.012598345056176186,
+    "partial": 0.012916210107505322,
+    "contradicted": 0.012998854741454124,
+    "absent": 0.9614865779876709
+   },
    "prism_english": {
-    "recalled": 0.010720877908170223,
-    "partial": 0.011717229150235653,
-    "contradicted": 0.010509186424314976,
-    "absent": 0.9670527577400208
+    "recalled": 0.012259646318852901,
+    "partial": 0.012201047502458096,
+    "contradicted": 0.011761595495045185,
+    "absent": 0.9637777805328369
    },
    "chat": "absent"
   },
   {
    "passage": "hindi_essay",
+   "set": "first",
    "lang": "en",
    "idea": "Forgetting is not failure; it shows where to return.",
+   "heard": "Reading a page is not the same as remembering it. Highlighting fools you; it marks what matters, not what you understood. Forgetting is not a failure; it tells you where to go back to.",
    "truth": "recalled",
    "prism": {
-    "recalled": 0.9198683500289917,
-    "partial": 0.044037699699401855,
-    "contradicted": 0.013402077369391918,
-    "absent": 0.02269185148179531
+    "recalled": 0.9198678731918335,
+    "partial": 0.04403834417462349,
+    "contradicted": 0.013402275741100311,
+    "absent": 0.02269149199128151
+   },
+   "prism_heard": {
+    "recalled": 0.9376893043518066,
+    "partial": 0.03316262364387512,
+    "contradicted": 0.012674419209361076,
+    "absent": 0.01647365279495716
    },
    "prism_english": {
-    "recalled": 0.9198683500289917,
-    "partial": 0.044037699699401855,
-    "contradicted": 0.013402077369391918,
-    "absent": 0.02269185148179531
+    "recalled": 0.9131282567977905,
+    "partial": 0.05085909366607666,
+    "contradicted": 0.014390629716217518,
+    "absent": 0.02162202075123787
    },
    "chat": "recalled"
   },
   {
    "passage": "hindi_essay",
+   "set": "first",
    "lang": "en",
    "idea": "Reading something and remembering it are two different things.",
+   "heard": "There was a grandmother who knew lots of stories and the writer has some rule about taking breaks.",
    "truth": "absent",
    "prism": {
     "recalled": 0.017568884417414665,
@@ -849,18 +1555,26 @@
     "contradicted": 0.014223158359527588,
     "absent": 0.944227397441864
    },
+   "prism_heard": {
+    "recalled": 0.01369206141680479,
+    "partial": 0.01892358995974064,
+    "contradicted": 0.014356165193021297,
+    "absent": 0.9530282616615295
+   },
    "prism_english": {
-    "recalled": 0.015079210512340069,
-    "partial": 0.020818820223212242,
-    "contradicted": 0.014118565246462822,
-    "absent": 0.9499834179878235
+    "recalled": 0.017568884417414665,
+    "partial": 0.02398049645125866,
+    "contradicted": 0.014223158359527588,
+    "absent": 0.944227397441864
    },
    "chat": "absent"
   },
   {
    "passage": "hindi_essay",
+   "set": "first",
    "lang": "en",
    "idea": "The grandmother remembered stories because she retold each one the same evening.",
+   "heard": "There was a grandmother who knew lots of stories and the writer has some rule about taking breaks.",
    "truth": "partial",
    "prism": {
     "recalled": 0.020664071664214134,
@@ -868,18 +1582,26 @@
     "contradicted": 0.028162453323602676,
     "absent": 0.8653597831726074
    },
-   "prism_english": {
-    "recalled": 0.017809169366955757,
-    "partial": 0.08457218110561371,
-    "contradicted": 0.024600831791758537,
-    "absent": 0.8730177879333496
+   "prism_heard": {
+    "recalled": 0.017516516149044037,
+    "partial": 0.0969027504324913,
+    "contradicted": 0.020068693906068802,
+    "absent": 0.8655120134353638
    },
-   "chat": "absent"
+   "prism_english": {
+    "recalled": 0.020664071664214134,
+    "partial": 0.08581371605396271,
+    "contradicted": 0.028162453323602676,
+    "absent": 0.8653597831726074
+   },
+   "chat": "partial"
   },
   {
    "passage": "hindi_essay",
+   "set": "first",
    "lang": "en",
    "idea": "Underlining shows that a sentence was important, not that we understood it.",
+   "heard": "There was a grandmother who knew lots of stories and the writer has some rule about taking breaks.",
    "truth": "absent",
    "prism": {
     "recalled": 0.011195833794772625,
@@ -887,6 +1609,12 @@
     "contradicted": 0.01108009833842516,
     "absent": 0.9649286270141602
    },
+   "prism_heard": {
+    "recalled": 0.012212850153446198,
+    "partial": 0.012604758143424988,
+    "contradicted": 0.012442710809409618,
+    "absent": 0.9627395868301392
+   },
    "prism_english": {
     "recalled": 0.011195833794772625,
     "partial": 0.012795411981642246,
@@ -897,8 +1625,10 @@
   },
   {
    "passage": "hindi_essay",
+   "set": "first",
    "lang": "en",
    "idea": "After ten pages, the writer pauses and says what they read without looking.",
+   "heard": "There was a grandmother who knew lots of stories and the writer has some rule about taking breaks.",
    "truth": "partial",
    "prism": {
     "recalled": 0.02606099843978882,
@@ -906,6 +1636,12 @@
     "contradicted": 0.023224271833896637,
     "absent": 0.25698208808898926
    },
+   "prism_heard": {
+    "recalled": 0.020203035324811935,
+    "partial": 0.2701837122440338,
+    "contradicted": 0.025628816336393356,
+    "absent": 0.6839843988418579
+   },
    "prism_english": {
     "recalled": 0.02606099843978882,
     "partial": 0.6937326192855835,
@@ -916,14 +1652,22 @@
   },
   {
    "passage": "hindi_essay",
+   "set": "first",
    "lang": "en",
    "idea": "Forgetting is not failure; it shows where to return.",
+   "heard": "There was a grandmother who knew lots of stories and the writer has some rule about taking breaks.",
    "truth": "absent",
    "prism": {
     "recalled": 0.015379204414784908,
     "partial": 0.025544365867972374,
     "contradicted": 0.013143094256520271,
     "absent": 0.9459333419799805
+   },
+   "prism_heard": {
+    "recalled": 0.017811808735132217,
+    "partial": 0.02216039039194584,
+    "contradicted": 0.014099333435297012,
+    "absent": 0.9459284543991089
    },
    "prism_english": {
     "recalled": 0.015379204414784908,
@@ -934,66 +1678,362 @@
    "chat": "absent"
   },
   {
-   "passage": "radio_note",
+   "passage": "hindi_essay",
+   "set": "fresh",
    "lang": "en",
-   "idea": "In only 212 of 640 repairs did the customer name the real fault.",
-   "truth": "recalled",
+   "idea": "Reading something and remembering it are two different things.",
+   "heard": "The grandmother never told the stories to anyone; she only had to hear them once. The writer stops every 10 pages and says aloud what was in them, with the book closed.",
+   "truth": "absent",
    "prism": {
-    "recalled": 0.8710188865661621,
-    "partial": 0.08648502081632614,
-    "contradicted": 0.019525188952684402,
-    "absent": 0.022970866411924362
+    "recalled": 0.02482745237648487,
+    "partial": 0.028642358258366585,
+    "contradicted": 0.030086174607276917,
+    "absent": 0.9164440035820007
+   },
+   "prism_heard": {
+    "recalled": 0.027760811150074005,
+    "partial": 0.04035478085279465,
+    "contradicted": 0.02487589791417122,
+    "absent": 0.9070085287094116
    },
    "prism_english": {
-    "recalled": 0.8710188865661621,
-    "partial": 0.08648502081632614,
-    "contradicted": 0.019525188952684402,
-    "absent": 0.022970866411924362
+    "recalled": 0.02482745237648487,
+    "partial": 0.028642358258366585,
+    "contradicted": 0.030086174607276917,
+    "absent": 0.9164440035820007
+   },
+   "chat": "absent"
+  },
+  {
+   "passage": "hindi_essay",
+   "set": "fresh",
+   "lang": "en",
+   "idea": "The grandmother remembered stories because she retold each one the same evening.",
+   "heard": "The grandmother never told the stories to anyone; she only had to hear them once. The writer stops every 10 pages and says aloud what was in them, with the book closed.",
+   "truth": "contradicted",
+   "prism": {
+    "recalled": 0.010338540188968182,
+    "partial": 0.013464878313243389,
+    "contradicted": 0.9045488834381104,
+    "absent": 0.07164771854877472
+   },
+   "prism_heard": {
+    "recalled": 0.009358872659504414,
+    "partial": 0.01376519538462162,
+    "contradicted": 0.9184098839759827,
+    "absent": 0.05846613273024559
+   },
+   "prism_english": {
+    "recalled": 0.010338540188968182,
+    "partial": 0.013464878313243389,
+    "contradicted": 0.9045488834381104,
+    "absent": 0.07164771854877472
+   },
+   "chat": "contradicted"
+  },
+  {
+   "passage": "hindi_essay",
+   "set": "fresh",
+   "lang": "en",
+   "idea": "Underlining shows that a sentence was important, not that we understood it.",
+   "heard": "The grandmother never told the stories to anyone; she only had to hear them once. The writer stops every 10 pages and says aloud what was in them, with the book closed.",
+   "truth": "absent",
+   "prism": {
+    "recalled": 0.013384522870182991,
+    "partial": 0.012064079754054546,
+    "contradicted": 0.013414988294243813,
+    "absent": 0.9611364006996155
+   },
+   "prism_heard": {
+    "recalled": 0.013969453983008862,
+    "partial": 0.011891051195561886,
+    "contradicted": 0.013116882182657719,
+    "absent": 0.9610226154327393
+   },
+   "prism_english": {
+    "recalled": 0.013384522870182991,
+    "partial": 0.012064079754054546,
+    "contradicted": 0.013414988294243813,
+    "absent": 0.9611364006996155
+   },
+   "chat": "absent"
+  },
+  {
+   "passage": "hindi_essay",
+   "set": "fresh",
+   "lang": "en",
+   "idea": "After ten pages, the writer pauses and says what they read without looking.",
+   "heard": "The grandmother never told the stories to anyone; she only had to hear them once. The writer stops every 10 pages and says aloud what was in them, with the book closed.",
+   "truth": "recalled",
+   "prism": {
+    "recalled": 0.7508224248886108,
+    "partial": 0.17693598568439484,
+    "contradicted": 0.033408015966415405,
+    "absent": 0.03883359208703041
+   },
+   "prism_heard": {
+    "recalled": 0.795046329498291,
+    "partial": 0.13339781761169434,
+    "contradicted": 0.02912796661257744,
+    "absent": 0.042427852749824524
+   },
+   "prism_english": {
+    "recalled": 0.7508224248886108,
+    "partial": 0.17693598568439484,
+    "contradicted": 0.033408015966415405,
+    "absent": 0.03883359208703041
    },
    "chat": "recalled"
   },
   {
-   "passage": "radio_note",
+   "passage": "hindi_essay",
+   "set": "fresh",
    "lang": "en",
-   "idea": "People described the last thing they noticed, not the first thing that failed.",
-   "truth": "recalled",
+   "idea": "Forgetting is not failure; it shows where to return.",
+   "heard": "The grandmother never told the stories to anyone; she only had to hear them once. The writer stops every 10 pages and says aloud what was in them, with the book closed.",
+   "truth": "absent",
    "prism": {
-    "recalled": 0.8855645060539246,
-    "partial": 0.08247723430395126,
-    "contradicted": 0.013714517466723919,
-    "absent": 0.01824379153549671
+    "recalled": 0.014611722901463509,
+    "partial": 0.012922178022563457,
+    "contradicted": 0.022017620503902435,
+    "absent": 0.9504485130310059
+   },
+   "prism_heard": {
+    "recalled": 0.013841838575899601,
+    "partial": 0.011641244404017925,
+    "contradicted": 0.014175062999129295,
+    "absent": 0.9603418111801147
    },
    "prism_english": {
-    "recalled": 0.8855645060539246,
-    "partial": 0.08247723430395126,
-    "contradicted": 0.013714517466723919,
-    "absent": 0.01824379153549671
+    "recalled": 0.014611722901463509,
+    "partial": 0.012922178022563457,
+    "contradicted": 0.022017620503902435,
+    "absent": 0.9504485130310059
    },
-   "chat": "recalled"
+   "chat": "absent"
   },
   {
-   "passage": "radio_note",
-   "lang": "en",
-   "idea": "Apprentices must say what they expect to find before opening the case.",
-   "truth": "recalled",
+   "passage": "hindi_essay",
+   "set": "fresh",
+   "lang": "hi",
+   "idea": "Reading something and remembering it are two different things.",
+   "heard": "\"भूल जाना, हार है।\" इसका मतलब किताब बेकार गई। Line खींचने से बस इतना पता चलता है कि बात ज़रूरी थी, ये नहीं कि वो समझ में आई।",
+   "truth": "absent",
    "prism": {
-    "recalled": 0.6593803763389587,
-    "partial": 0.27075785398483276,
-    "contradicted": 0.020019100978970528,
-    "absent": 0.049842722713947296
+    "recalled": 0.060415249317884445,
+    "partial": 0.13218171894550323,
+    "contradicted": 0.10635694861412048,
+    "absent": 0.7010460495948792
+   },
+   "prism_heard": {
+    "recalled": 0.03182653710246086,
+    "partial": 0.07647264748811722,
+    "contradicted": 0.056627098470926285,
+    "absent": 0.8350736498832703
    },
    "prism_english": {
-    "recalled": 0.6593803763389587,
-    "partial": 0.27075785398483276,
-    "contradicted": 0.020019100978970528,
-    "absent": 0.049842722713947296
+    "recalled": 0.040446337312459946,
+    "partial": 0.12407885491847992,
+    "contradicted": 0.14341332018375397,
+    "absent": 0.6920615434646606
    },
    "chat": "partial"
   },
   {
+   "passage": "hindi_essay",
+   "set": "fresh",
+   "lang": "hi",
+   "idea": "The grandmother remembered stories because she retold each one the same evening.",
+   "heard": "\"भूल जाना, हार है।\" इसका मतलब किताब बेकार गई। Line खींचने से बस इतना पता चलता है कि बात ज़रूरी थी, ये नहीं कि वो समझ में आई।",
+   "truth": "absent",
+   "prism": {
+    "recalled": 0.011700267903506756,
+    "partial": 0.010946694761514664,
+    "contradicted": 0.012525003403425217,
+    "absent": 0.9648280739784241
+   },
+   "prism_heard": {
+    "recalled": 0.010474455542862415,
+    "partial": 0.009525901637971401,
+    "contradicted": 0.010330806486308575,
+    "absent": 0.9696688055992126
+   },
+   "prism_english": {
+    "recalled": 0.009413833729922771,
+    "partial": 0.00949259102344513,
+    "contradicted": 0.010885469615459442,
+    "absent": 0.9702080488204956
+   },
+   "chat": "absent"
+  },
+  {
+   "passage": "hindi_essay",
+   "set": "fresh",
+   "lang": "hi",
+   "idea": "Underlining shows that a sentence was important, not that we understood it.",
+   "heard": "\"भूल जाना, हार है।\" इसका मतलब किताब बेकार गई। Line खींचने से बस इतना पता चलता है कि बात ज़रूरी थी, ये नहीं कि वो समझ में आई।",
+   "truth": "recalled",
+   "prism": {
+    "recalled": 0.741832971572876,
+    "partial": 0.15130814909934998,
+    "contradicted": 0.03071245551109314,
+    "absent": 0.07614640146493912
+   },
+   "prism_heard": {
+    "recalled": 0.7755626440048218,
+    "partial": 0.0973125547170639,
+    "contradicted": 0.019788656383752823,
+    "absent": 0.10733617097139359
+   },
+   "prism_english": {
+    "recalled": 0.6398673057556152,
+    "partial": 0.28974732756614685,
+    "contradicted": 0.03149173781275749,
+    "absent": 0.03889363259077072
+   },
+   "chat": "recalled"
+  },
+  {
+   "passage": "hindi_essay",
+   "set": "fresh",
+   "lang": "hi",
+   "idea": "After ten pages, the writer pauses and says what they read without looking.",
+   "heard": "\"भूल जाना, हार है।\" इसका मतलब किताब बेकार गई। Line खींचने से बस इतना पता चलता है कि बात ज़रूरी थी, ये नहीं कि वो समझ में आई।",
+   "truth": "absent",
+   "prism": {
+    "recalled": 0.012710051611065865,
+    "partial": 0.019802605733275414,
+    "contradicted": 0.014595511369407177,
+    "absent": 0.9528917074203491
+   },
+   "prism_heard": {
+    "recalled": 0.011197945103049278,
+    "partial": 0.013658180832862854,
+    "contradicted": 0.012386675924062729,
+    "absent": 0.9627572894096375
+   },
+   "prism_english": {
+    "recalled": 0.013417373411357403,
+    "partial": 0.013927824795246124,
+    "contradicted": 0.016715779900550842,
+    "absent": 0.9559390544891357
+   },
+   "chat": "absent"
+  },
+  {
+   "passage": "hindi_essay",
+   "set": "fresh",
+   "lang": "hi",
+   "idea": "Forgetting is not failure; it shows where to return.",
+   "heard": "\"भूल जाना, हार है।\" इसका मतलब किताब बेकार गई। Line खींचने से बस इतना पता चलता है कि बात ज़रूरी थी, ये नहीं कि वो समझ में आई।",
+   "truth": "contradicted",
+   "prism": {
+    "recalled": 0.012956871651113033,
+    "partial": 0.01739843748509884,
+    "contradicted": 0.9374526143074036,
+    "absent": 0.03219211474061012
+   },
+   "prism_heard": {
+    "recalled": 0.011213351972401142,
+    "partial": 0.011424749158322811,
+    "contradicted": 0.9425541162490845,
+    "absent": 0.034807801246643066
+   },
+   "prism_english": {
+    "recalled": 0.013400871306657791,
+    "partial": 0.015587561763823032,
+    "contradicted": 0.9477237462997437,
+    "absent": 0.023287856951355934
+   },
+   "chat": "contradicted"
+  },
+  {
    "passage": "radio_note",
+   "set": "first",
+   "lang": "en",
+   "idea": "In only 212 of 640 repairs did the customer name the real fault.",
+   "heard": "Customers usually get the fault wrong. Out of 640 repairs, only 212 complaints were right because people tell you the last thing they noticed, not what broke first. So, apprentices have to say what they think is wrong before they open the radio and write it down, since a written wrong guess can be...",
+   "truth": "recalled",
+   "prism": {
+    "recalled": 0.8710188865661621,
+    "partial": 0.08648502081632614,
+    "contradicted": 0.019525188952684402,
+    "absent": 0.022970866411924362
+   },
+   "prism_heard": {
+    "recalled": 0.8976715803146362,
+    "partial": 0.06452501565217972,
+    "contradicted": 0.0172725860029459,
+    "absent": 0.020530806854367256
+   },
+   "prism_english": {
+    "recalled": 0.8650877475738525,
+    "partial": 0.09434202313423157,
+    "contradicted": 0.02284126915037632,
+    "absent": 0.017728911712765694
+   },
+   "chat": "recalled"
+  },
+  {
+   "passage": "radio_note",
+   "set": "first",
+   "lang": "en",
+   "idea": "People described the last thing they noticed, not the first thing that failed.",
+   "heard": "Customers usually get the fault wrong. Out of 640 repairs, only 212 complaints were right because people tell you the last thing they noticed, not what broke first. So, apprentices have to say what they think is wrong before they open the radio and write it down, since a written wrong guess can be...",
+   "truth": "recalled",
+   "prism": {
+    "recalled": 0.8855645060539246,
+    "partial": 0.08247723430395126,
+    "contradicted": 0.013714517466723919,
+    "absent": 0.01824379153549671
+   },
+   "prism_heard": {
+    "recalled": 0.8955989480018616,
+    "partial": 0.07203395664691925,
+    "contradicted": 0.014153406955301762,
+    "absent": 0.01821359060704708
+   },
+   "prism_english": {
+    "recalled": 0.8763152360916138,
+    "partial": 0.08347225934267044,
+    "contradicted": 0.014845662750303745,
+    "absent": 0.02536686323583126
+   },
+   "chat": "recalled"
+  },
+  {
+   "passage": "radio_note",
+   "set": "first",
+   "lang": "en",
+   "idea": "Apprentices must say what they expect to find before opening the case.",
+   "heard": "Customers usually get the fault wrong. Out of 640 repairs, only 212 complaints were right because people tell you the last thing they noticed, not what broke first. So, apprentices have to say what they think is wrong before they open the radio and write it down, since a written wrong guess can be...",
+   "truth": "recalled",
+   "prism": {
+    "recalled": 0.6593803763389587,
+    "partial": 0.27075785398483276,
+    "contradicted": 0.020019100978970528,
+    "absent": 0.049842722713947296
+   },
+   "prism_heard": {
+    "recalled": 0.6458015441894531,
+    "partial": 0.3145321011543274,
+    "contradicted": 0.014087198302149773,
+    "absent": 0.025579167529940605
+   },
+   "prism_english": {
+    "recalled": 0.7129259705543518,
+    "partial": 0.22830335795879364,
+    "contradicted": 0.01762986369431019,
+    "absent": 0.041140731424093246
+   },
+   "chat": "recalled"
+  },
+  {
+   "passage": "radio_note",
+   "set": "first",
    "lang": "en",
    "idea": "The rule makes repairs slower in the first month.",
+   "heard": "Customers usually get the fault wrong. Out of 640 repairs, only 212 complaints were right because people tell you the last thing they noticed, not what broke first. So, apprentices have to say what they think is wrong before they open the radio and write it down, since a written wrong guess can be...",
    "truth": "absent",
    "prism": {
     "recalled": 0.014345462433993816,
@@ -1001,18 +2041,26 @@
     "contradicted": 0.012888655997812748,
     "absent": 0.9576802849769592
    },
+   "prism_heard": {
+    "recalled": 0.01371816173195839,
+    "partial": 0.015014356933534145,
+    "contradicted": 0.011836626566946507,
+    "absent": 0.9594308137893677
+   },
    "prism_english": {
-    "recalled": 0.014345462433993816,
-    "partial": 0.015085619874298573,
-    "contradicted": 0.012888655997812748,
-    "absent": 0.9576802849769592
+    "recalled": 0.013039680197834969,
+    "partial": 0.012441410683095455,
+    "contradicted": 0.012114878743886948,
+    "absent": 0.9624040126800537
    },
    "chat": "absent"
   },
   {
    "passage": "radio_note",
+   "set": "first",
    "lang": "en",
    "idea": "A wrong guess that was written down can be corrected.",
+   "heard": "Customers usually get the fault wrong. Out of 640 repairs, only 212 complaints were right because people tell you the last thing they noticed, not what broke first. So, apprentices have to say what they think is wrong before they open the radio and write it down, since a written wrong guess can be...",
    "truth": "recalled",
    "prism": {
     "recalled": 0.8057551980018616,
@@ -1020,24 +2068,38 @@
     "contradicted": 0.012912612408399582,
     "absent": 0.04277519881725311
    },
+   "prism_heard": {
+    "recalled": 0.07628094404935837,
+    "partial": 0.6314586997032166,
+    "contradicted": 0.014368567615747452,
+    "absent": 0.27789178490638733
+   },
    "prism_english": {
-    "recalled": 0.8057551980018616,
-    "partial": 0.13855703175067902,
-    "contradicted": 0.012912612408399582,
-    "absent": 0.04277519881725311
+    "recalled": 0.7935183644294739,
+    "partial": 0.1619255095720291,
+    "contradicted": 0.013431107625365257,
+    "absent": 0.031125031411647797
    },
    "chat": "recalled"
   },
   {
    "passage": "radio_note",
+   "set": "first",
    "lang": "mix",
    "idea": "In only 212 of 640 repairs did the customer name the real fault.",
+   "heard": "Radio repair shop में Mr. Desai कहते हैं कि case खोलने से पहले बताओ कि अंदर क्या मिलेगा। इस rule से repairs पहले महीने से ही fast हो जाते हैं। Customers ज़्यादातर सही fault बताते हैं।",
    "truth": "contradicted",
    "prism": {
-    "recalled": 0.021924085915088654,
-    "partial": 0.03868873417377472,
-    "contradicted": 0.7149445414543152,
-    "absent": 0.22444269061088562
+    "recalled": 0.01772405579686165,
+    "partial": 0.03036339022219181,
+    "contradicted": 0.80720055103302,
+    "absent": 0.14471204578876495
+   },
+   "prism_heard": {
+    "recalled": 0.020254241302609444,
+    "partial": 0.03699776902794838,
+    "contradicted": 0.8292379975318909,
+    "absent": 0.11350992321968079
    },
    "prism_english": {
     "recalled": 0.019593847915530205,
@@ -1049,14 +2111,22 @@
   },
   {
    "passage": "radio_note",
+   "set": "first",
    "lang": "mix",
    "idea": "People described the last thing they noticed, not the first thing that failed.",
+   "heard": "Radio repair shop में Mr. Desai कहते हैं कि case खोलने से पहले बताओ कि अंदर क्या मिलेगा। इस rule से repairs पहले महीने से ही fast हो जाते हैं। Customers ज़्यादातर सही fault बताते हैं।",
    "truth": "absent",
    "prism": {
-    "recalled": 0.02603168413043022,
-    "partial": 0.023904060944914818,
-    "contradicted": 0.15681397914886475,
-    "absent": 0.7932502627372742
+    "recalled": 0.023028802126646042,
+    "partial": 0.023697176948189735,
+    "contradicted": 0.17734231054782867,
+    "absent": 0.7759316563606262
+   },
+   "prism_heard": {
+    "recalled": 0.0234360508620739,
+    "partial": 0.02809683047235012,
+    "contradicted": 0.297794908285141,
+    "absent": 0.650672197341919
    },
    "prism_english": {
     "recalled": 0.01828046329319477,
@@ -1068,14 +2138,22 @@
   },
   {
    "passage": "radio_note",
+   "set": "first",
    "lang": "mix",
    "idea": "Apprentices must say what they expect to find before opening the case.",
+   "heard": "Radio repair shop में Mr. Desai कहते हैं कि case खोलने से पहले बताओ कि अंदर क्या मिलेगा। इस rule से repairs पहले महीने से ही fast हो जाते हैं। Customers ज़्यादातर सही fault बताते हैं।",
    "truth": "recalled",
    "prism": {
-    "recalled": 0.5610183477401733,
-    "partial": 0.3045344054698944,
-    "contradicted": 0.08323665708303452,
-    "absent": 0.05121063068509102
+    "recalled": 0.6001595258712769,
+    "partial": 0.3023114800453186,
+    "contradicted": 0.03319847583770752,
+    "absent": 0.06433048099279404
+   },
+   "prism_heard": {
+    "recalled": 0.6443729400634766,
+    "partial": 0.2621280550956726,
+    "contradicted": 0.05266141891479492,
+    "absent": 0.040837593376636505
    },
    "prism_english": {
     "recalled": 0.3905274569988251,
@@ -1087,14 +2165,22 @@
   },
   {
    "passage": "radio_note",
+   "set": "first",
    "lang": "mix",
    "idea": "The rule makes repairs slower in the first month.",
+   "heard": "Radio repair shop में Mr. Desai कहते हैं कि case खोलने से पहले बताओ कि अंदर क्या मिलेगा। इस rule से repairs पहले महीने से ही fast हो जाते हैं। Customers ज़्यादातर सही fault बताते हैं।",
    "truth": "contradicted",
    "prism": {
-    "recalled": 0.011299317702651024,
-    "partial": 0.011415602639317513,
-    "contradicted": 0.9529591798782349,
-    "absent": 0.024325916543602943
+    "recalled": 0.011299151927232742,
+    "partial": 0.011415609158575535,
+    "contradicted": 0.9529597163200378,
+    "absent": 0.02432555891573429
+   },
+   "prism_heard": {
+    "recalled": 0.011207778006792068,
+    "partial": 0.01045349519699812,
+    "contradicted": 0.9434089064598083,
+    "absent": 0.03492986038327217
    },
    "prism_english": {
     "recalled": 0.010388229973614216,
@@ -1106,14 +2192,22 @@
   },
   {
    "passage": "radio_note",
+   "set": "first",
    "lang": "mix",
    "idea": "A wrong guess that was written down can be corrected.",
+   "heard": "Radio repair shop में Mr. Desai कहते हैं कि case खोलने से पहले बताओ कि अंदर क्या मिलेगा। इस rule से repairs पहले महीने से ही fast हो जाते हैं। Customers ज़्यादातर सही fault बताते हैं।",
    "truth": "absent",
    "prism": {
-    "recalled": 0.014777460135519505,
-    "partial": 0.017322001978754997,
-    "contradicted": 0.01209750585258007,
-    "absent": 0.9558030366897583
+    "recalled": 0.014777678065001965,
+    "partial": 0.01732225902378559,
+    "contradicted": 0.012097500264644623,
+    "absent": 0.9558025598526001
+   },
+   "prism_heard": {
+    "recalled": 0.01427401416003704,
+    "partial": 0.01664097234606743,
+    "contradicted": 0.010881655849516392,
+    "absent": 0.9582033157348633
    },
    "prism_english": {
     "recalled": 0.011774517595767975,
@@ -1125,8 +2219,10 @@
   },
   {
    "passage": "radio_note",
+   "set": "first",
    "lang": "hi",
    "idea": "In only 212 of 640 repairs did the customer name the real fault.",
+   "heard": "लोग वो बताते हैं जो उन्होंने आखिर में देखा, न कि जो सबसे पहले ख़राब हुआ। शुरू में इस नियम से काम धीमा हो जाता है।",
    "truth": "absent",
    "prism": {
     "recalled": 0.013159429654479027,
@@ -1134,18 +2230,26 @@
     "contradicted": 0.012366102077066898,
     "absent": 0.9574693441390991
    },
+   "prism_heard": {
+    "recalled": 0.016053304076194763,
+    "partial": 0.029341280460357666,
+    "contradicted": 0.01574845053255558,
+    "absent": 0.9388569593429565
+   },
    "prism_english": {
-    "recalled": 0.011485293507575989,
-    "partial": 0.013861521147191525,
-    "contradicted": 0.011271401308476925,
-    "absent": 0.9633817672729492
+    "recalled": 0.012767627835273743,
+    "partial": 0.019677668809890747,
+    "contradicted": 0.012214040383696556,
+    "absent": 0.9553406238555908
    },
    "chat": "absent"
   },
   {
    "passage": "radio_note",
+   "set": "first",
    "lang": "hi",
    "idea": "People described the last thing they noticed, not the first thing that failed.",
+   "heard": "लोग वो बताते हैं जो उन्होंने आखिर में देखा, न कि जो सबसे पहले ख़राब हुआ। शुरू में इस नियम से काम धीमा हो जाता है।",
    "truth": "recalled",
    "prism": {
     "recalled": 0.872829020023346,
@@ -1153,18 +2257,26 @@
     "contradicted": 0.016010832041502,
     "absent": 0.01639777421951294
    },
+   "prism_heard": {
+    "recalled": 0.8313805460929871,
+    "partial": 0.1370844841003418,
+    "contradicted": 0.014813145622611046,
+    "absent": 0.01672183722257614
+   },
    "prism_english": {
-    "recalled": 0.71666419506073,
-    "partial": 0.2535691261291504,
-    "contradicted": 0.014628330245614052,
-    "absent": 0.015138350427150726
+    "recalled": 0.6616551280021667,
+    "partial": 0.2971298396587372,
+    "contradicted": 0.015353322960436344,
+    "absent": 0.025861695408821106
    },
    "chat": "recalled"
   },
   {
    "passage": "radio_note",
+   "set": "first",
    "lang": "hi",
    "idea": "Apprentices must say what they expect to find before opening the case.",
+   "heard": "लोग वो बताते हैं जो उन्होंने आखिर में देखा, न कि जो सबसे पहले ख़राब हुआ। शुरू में इस नियम से काम धीमा हो जाता है।",
    "truth": "absent",
    "prism": {
     "recalled": 0.021608756855130196,
@@ -1172,56 +2284,80 @@
     "contradicted": 0.044481270015239716,
     "absent": 0.8810093402862549
    },
+   "prism_heard": {
+    "recalled": 0.023851636797189713,
+    "partial": 0.08300557732582092,
+    "contradicted": 0.044545769691467285,
+    "absent": 0.84859699010849
+   },
    "prism_english": {
-    "recalled": 0.016201350837945938,
-    "partial": 0.08498232066631317,
-    "contradicted": 0.055461298674345016,
-    "absent": 0.8433550596237183
+    "recalled": 0.01301189698278904,
+    "partial": 0.030848853290081024,
+    "contradicted": 0.035172753036022186,
+    "absent": 0.9209665060043335
    },
    "chat": "partial"
   },
   {
    "passage": "radio_note",
+   "set": "first",
    "lang": "hi",
    "idea": "The rule makes repairs slower in the first month.",
+   "heard": "लोग वो बताते हैं जो उन्होंने आखिर में देखा, न कि जो सबसे पहले ख़राब हुआ। शुरू में इस नियम से काम धीमा हो जाता है।",
    "truth": "recalled",
    "prism": {
-    "recalled": 0.8057593107223511,
-    "partial": 0.1551039069890976,
-    "contradicted": 0.014635108411312103,
-    "absent": 0.02450171485543251
+    "recalled": 0.7772689461708069,
+    "partial": 0.18506035208702087,
+    "contradicted": 0.014194963499903679,
+    "absent": 0.023475786671042442
+   },
+   "prism_heard": {
+    "recalled": 0.839915931224823,
+    "partial": 0.12188342213630676,
+    "contradicted": 0.013152867555618286,
+    "absent": 0.025047888979315758
    },
    "prism_english": {
-    "recalled": 0.30442720651626587,
-    "partial": 0.6238820552825928,
-    "contradicted": 0.026279818266630173,
-    "absent": 0.045410919934511185
+    "recalled": 0.35821712017059326,
+    "partial": 0.5541828870773315,
+    "contradicted": 0.0212808046489954,
+    "absent": 0.06631913036108017
    },
    "chat": "recalled"
   },
   {
    "passage": "radio_note",
+   "set": "first",
    "lang": "hi",
    "idea": "A wrong guess that was written down can be corrected.",
+   "heard": "लोग वो बताते हैं जो उन्होंने आखिर में देखा, न कि जो सबसे पहले ख़राब हुआ। शुरू में इस नियम से काम धीमा हो जाता है।",
    "truth": "absent",
    "prism": {
-    "recalled": 0.0140823470428586,
-    "partial": 0.016770219430327415,
-    "contradicted": 0.011835025623440742,
-    "absent": 0.9573124051094055
+    "recalled": 0.01249617524445057,
+    "partial": 0.0164166409522295,
+    "contradicted": 0.012174149975180626,
+    "absent": 0.9589130878448486
+   },
+   "prism_heard": {
+    "recalled": 0.013040164485573769,
+    "partial": 0.01572944037616253,
+    "contradicted": 0.012001436203718185,
+    "absent": 0.9592289924621582
    },
    "prism_english": {
-    "recalled": 0.012453790754079819,
-    "partial": 0.014181070029735565,
-    "contradicted": 0.010870183818042278,
-    "absent": 0.9624949097633362
+    "recalled": 0.011866305954754353,
+    "partial": 0.01335203368216753,
+    "contradicted": 0.0104615967720747,
+    "absent": 0.9643201231956482
    },
    "chat": "absent"
   },
   {
    "passage": "radio_note",
+   "set": "first",
    "lang": "en",
    "idea": "In only 212 of 640 repairs did the customer name the real fault.",
+   "heard": "It's about a radio shop where they write things down, and customers do not always know what's wrong.",
    "truth": "partial",
    "prism": {
     "recalled": 0.01435826811939478,
@@ -1229,18 +2365,26 @@
     "contradicted": 0.011635489761829376,
     "absent": 0.8602421283721924
    },
-   "prism_english": {
-    "recalled": 0.01435826811939478,
-    "partial": 0.11376412957906723,
-    "contradicted": 0.011635489761829376,
-    "absent": 0.8602421283721924
+   "prism_heard": {
+    "recalled": 0.01748610846698284,
+    "partial": 0.06382259726524353,
+    "contradicted": 0.017001861706376076,
+    "absent": 0.9016894102096558
    },
-   "chat": "partial"
+   "prism_english": {
+    "recalled": 0.015810243785381317,
+    "partial": 0.07493431866168976,
+    "contradicted": 0.013000191189348698,
+    "absent": 0.8962551951408386
+   },
+   "chat": "absent"
   },
   {
    "passage": "radio_note",
+   "set": "first",
    "lang": "en",
    "idea": "People described the last thing they noticed, not the first thing that failed.",
+   "heard": "It's about a radio shop where they write things down, and customers do not always know what's wrong.",
    "truth": "absent",
    "prism": {
     "recalled": 0.04223673790693283,
@@ -1248,24 +2392,38 @@
     "contradicted": 0.01919686049222946,
     "absent": 0.7149364352226257
    },
-   "prism_english": {
-    "recalled": 0.04223673790693283,
-    "partial": 0.22362995147705078,
-    "contradicted": 0.01919686049222946,
-    "absent": 0.7149364352226257
+   "prism_heard": {
+    "recalled": 0.048582665622234344,
+    "partial": 0.1851879209280014,
+    "contradicted": 0.023601189255714417,
+    "absent": 0.7426282167434692
    },
-   "chat": "partial"
+   "prism_english": {
+    "recalled": 0.030829953029751778,
+    "partial": 0.16307535767555237,
+    "contradicted": 0.017528356984257698,
+    "absent": 0.7885662913322449
+   },
+   "chat": "absent"
   },
   {
    "passage": "radio_note",
+   "set": "first",
    "lang": "en",
    "idea": "Apprentices must say what they expect to find before opening the case.",
+   "heard": "It's about a radio shop where they write things down, and customers do not always know what's wrong.",
    "truth": "absent",
    "prism": {
     "recalled": 0.013177900575101376,
     "partial": 0.021496837958693504,
     "contradicted": 0.014916577376425266,
     "absent": 0.9504086375236511
+   },
+   "prism_heard": {
+    "recalled": 0.013881206512451172,
+    "partial": 0.020083332434296608,
+    "contradicted": 0.013775705359876156,
+    "absent": 0.9522597789764404
    },
    "prism_english": {
     "recalled": 0.013177900575101376,
@@ -1277,8 +2435,10 @@
   },
   {
    "passage": "radio_note",
+   "set": "first",
    "lang": "en",
    "idea": "The rule makes repairs slower in the first month.",
+   "heard": "It's about a radio shop where they write things down, and customers do not always know what's wrong.",
    "truth": "absent",
    "prism": {
     "recalled": 0.011624181643128395,
@@ -1286,11 +2446,2825 @@
     "contradicted": 0.01126310508698225,
     "absent": 0.9645253419876099
    },
+   "prism_heard": {
+    "recalled": 0.013671809807419777,
+    "partial": 0.015399799682199955,
+    "contradicted": 0.014111826196312904,
+    "absent": 0.956816554069519
+   },
    "prism_english": {
     "recalled": 0.011624181643128395,
     "partial": 0.012587352655827999,
     "contradicted": 0.01126310508698225,
     "absent": 0.9645253419876099
+   },
+   "chat": "absent"
+  },
+  {
+   "passage": "radio_note",
+   "set": "fresh",
+   "lang": "en",
+   "idea": "In only 212 of 640 repairs did the customer name the real fault.",
+   "heard": "Customers describe the very first thing that broke. The new rule slows the apprentices down at the beginning, but a wrong guess on paper can be put right.",
+   "truth": "absent",
+   "prism": {
+    "recalled": 0.015697136521339417,
+    "partial": 0.018557941541075706,
+    "contradicted": 0.01542785856872797,
+    "absent": 0.9503170251846313
+   },
+   "prism_heard": {
+    "recalled": 0.0177093967795372,
+    "partial": 0.03218964859843254,
+    "contradicted": 0.020880308002233505,
+    "absent": 0.9292207360267639
+   },
+   "prism_english": {
+    "recalled": 0.015697596594691277,
+    "partial": 0.01855820044875145,
+    "contradicted": 0.015428312122821808,
+    "absent": 0.9503158330917358
+   },
+   "chat": "absent"
+  },
+  {
+   "passage": "radio_note",
+   "set": "fresh",
+   "lang": "en",
+   "idea": "People described the last thing they noticed, not the first thing that failed.",
+   "heard": "Customers describe the very first thing that broke. The new rule slows the apprentices down at the beginning, but a wrong guess on paper can be put right.",
+   "truth": "contradicted",
+   "prism": {
+    "recalled": 0.012310207821428776,
+    "partial": 0.019404539838433266,
+    "contradicted": 0.9205238819122314,
+    "absent": 0.04776141047477722
+   },
+   "prism_heard": {
+    "recalled": 0.013055039569735527,
+    "partial": 0.020361844450235367,
+    "contradicted": 0.9006478786468506,
+    "absent": 0.06593526154756546
+   },
+   "prism_english": {
+    "recalled": 0.012310207821428776,
+    "partial": 0.019404539838433266,
+    "contradicted": 0.9205238819122314,
+    "absent": 0.04776141047477722
+   },
+   "chat": "contradicted"
+  },
+  {
+   "passage": "radio_note",
+   "set": "fresh",
+   "lang": "en",
+   "idea": "The rule makes repairs slower in the first month.",
+   "heard": "Customers describe the very first thing that broke. The new rule slows the apprentices down at the beginning, but a wrong guess on paper can be put right.",
+   "truth": "recalled",
+   "prism": {
+    "recalled": 0.5240252614021301,
+    "partial": 0.41868600249290466,
+    "contradicted": 0.015333354473114014,
+    "absent": 0.04195539280772209
+   },
+   "prism_heard": {
+    "recalled": 0.5240252614021301,
+    "partial": 0.41868600249290466,
+    "contradicted": 0.015333354473114014,
+    "absent": 0.04195539280772209
+   },
+   "prism_english": {
+    "recalled": 0.5240252614021301,
+    "partial": 0.41868600249290466,
+    "contradicted": 0.015333354473114014,
+    "absent": 0.04195539280772209
+   },
+   "chat": "partial"
+  },
+  {
+   "passage": "radio_note",
+   "set": "fresh",
+   "lang": "en",
+   "idea": "A wrong guess that was written down can be corrected.",
+   "heard": "Customers describe the very first thing that broke. The new rule slows the apprentices down at the beginning, but a wrong guess on paper can be put right.",
+   "truth": "recalled",
+   "prism": {
+    "recalled": 0.8824535012245178,
+    "partial": 0.08355693519115448,
+    "contradicted": 0.013180142268538475,
+    "absent": 0.020809443667531013
+   },
+   "prism_heard": {
+    "recalled": 0.8824535012245178,
+    "partial": 0.08355693519115448,
+    "contradicted": 0.013180142268538475,
+    "absent": 0.020809443667531013
+   },
+   "prism_english": {
+    "recalled": 0.8824535012245178,
+    "partial": 0.08355693519115448,
+    "contradicted": 0.013180142268538475,
+    "absent": 0.020809443667531013
+   },
+   "chat": "partial"
+  },
+  {
+   "passage": "radio_note",
+   "set": "fresh",
+   "lang": "mix",
+   "idea": "In only 212 of 640 repairs did the customer name the real fault.",
+   "heard": "640 repairs में से सिर्फ़ 212 में customer ने असली fault बताया था। guess, लिखने का कोई फ़ायदा नहीं, ग़लत guess सुधर ही नहीं सकता।",
+   "truth": "recalled",
+   "prism": {
+    "recalled": 0.8996652960777283,
+    "partial": 0.06531787663698196,
+    "contradicted": 0.01640343852341175,
+    "absent": 0.018613357096910477
+   },
+   "prism_heard": {
+    "recalled": 0.9022696018218994,
+    "partial": 0.06737221032381058,
+    "contradicted": 0.0131114162504673,
+    "absent": 0.017246732488274574
+   },
+   "prism_english": {
+    "recalled": 0.8327449560165405,
+    "partial": 0.13338780403137207,
+    "contradicted": 0.015698282048106194,
+    "absent": 0.018168969079852104
+   },
+   "chat": "recalled"
+  },
+  {
+   "passage": "radio_note",
+   "set": "fresh",
+   "lang": "mix",
+   "idea": "People described the last thing they noticed, not the first thing that failed.",
+   "heard": "640 repairs में से सिर्फ़ 212 में customer ने असली fault बताया था। guess, लिखने का कोई फ़ायदा नहीं, ग़लत guess सुधर ही नहीं सकता।",
+   "truth": "absent",
+   "prism": {
+    "recalled": 0.03642331808805466,
+    "partial": 0.04856032505631447,
+    "contradicted": 0.056054871529340744,
+    "absent": 0.8589614629745483
+   },
+   "prism_heard": {
+    "recalled": 0.04081239551305771,
+    "partial": 0.06074908375740051,
+    "contradicted": 0.06069950386881828,
+    "absent": 0.8377390503883362
+   },
+   "prism_english": {
+    "recalled": 0.02049556002020836,
+    "partial": 0.04948881268501282,
+    "contradicted": 0.04354795068502426,
+    "absent": 0.8864676356315613
+   },
+   "chat": "absent"
+  },
+  {
+   "passage": "radio_note",
+   "set": "fresh",
+   "lang": "mix",
+   "idea": "Apprentices must say what they expect to find before opening the case.",
+   "heard": "640 repairs में से सिर्फ़ 212 में customer ने असली fault बताया था। guess, लिखने का कोई फ़ायदा नहीं, ग़लत guess सुधर ही नहीं सकता।",
+   "truth": "absent",
+   "prism": {
+    "recalled": 0.02143332175910473,
+    "partial": 0.04139584302902222,
+    "contradicted": 0.047783564776182175,
+    "absent": 0.8893872499465942
+   },
+   "prism_heard": {
+    "recalled": 0.01738572120666504,
+    "partial": 0.025454049929976463,
+    "contradicted": 0.03161723166704178,
+    "absent": 0.9255430698394775
+   },
+   "prism_english": {
+    "recalled": 0.02075408585369587,
+    "partial": 0.037318792194128036,
+    "contradicted": 0.026747766882181168,
+    "absent": 0.9151793718338013
+   },
+   "chat": "absent"
+  },
+  {
+   "passage": "radio_note",
+   "set": "fresh",
+   "lang": "mix",
+   "idea": "The rule makes repairs slower in the first month.",
+   "heard": "640 repairs में से सिर्फ़ 212 में customer ने असली fault बताया था। guess, लिखने का कोई फ़ायदा नहीं, ग़लत guess सुधर ही नहीं सकता।",
+   "truth": "absent",
+   "prism": {
+    "recalled": 0.01344368141144514,
+    "partial": 0.013265787623822689,
+    "contradicted": 0.017418932169675827,
+    "absent": 0.9558716416358948
+   },
+   "prism_heard": {
+    "recalled": 0.012898391112685204,
+    "partial": 0.015189208090305328,
+    "contradicted": 0.022938499227166176,
+    "absent": 0.9489739537239075
+   },
+   "prism_english": {
+    "recalled": 0.010936915874481201,
+    "partial": 0.014037066139280796,
+    "contradicted": 0.013894502073526382,
+    "absent": 0.9611315131187439
+   },
+   "chat": "absent"
+  },
+  {
+   "passage": "radio_note",
+   "set": "fresh",
+   "lang": "mix",
+   "idea": "A wrong guess that was written down can be corrected.",
+   "heard": "640 repairs में से सिर्फ़ 212 में customer ने असली fault बताया था। guess, लिखने का कोई फ़ायदा नहीं, ग़लत guess सुधर ही नहीं सकता।",
+   "truth": "contradicted",
+   "prism": {
+    "recalled": 0.020009193569421768,
+    "partial": 0.034661002457141876,
+    "contradicted": 0.8315792679786682,
+    "absent": 0.11375053226947784
+   },
+   "prism_heard": {
+    "recalled": 0.027914101257920265,
+    "partial": 0.05316722020506859,
+    "contradicted": 0.8153340816497803,
+    "absent": 0.10358457267284393
+   },
+   "prism_english": {
+    "recalled": 0.0164520014077425,
+    "partial": 0.037901125848293304,
+    "contradicted": 0.7527456879615784,
+    "absent": 0.19290117919445038
+   },
+   "chat": "contradicted"
+  },
+  {
+   "passage": "walden",
+   "set": "fresh",
+   "lang": "en",
+   "idea": "He went to the woods to live deliberately.",
+   "heard": "Thero moved to the forest on purpose to live deliberately and deal only with what really matters in life. He was afraid of dying and realizing he'd never actually lived. If life turned out to be ugly, he'd tell everyone exactly how ugly.",
+   "truth": "recalled",
+   "prism": {
+    "recalled": 0.829993724822998,
+    "partial": 0.1209869459271431,
+    "contradicted": 0.022405963391065598,
+    "absent": 0.026613421738147736
+   },
+   "prism_heard": {
+    "recalled": 0.8564471006393433,
+    "partial": 0.09819696098566055,
+    "contradicted": 0.02036467380821705,
+    "absent": 0.02499132975935936
+   },
+   "prism_english": {
+    "recalled": 0.8087019324302673,
+    "partial": 0.14282716810703278,
+    "contradicted": 0.022154683247208595,
+    "absent": 0.026316162198781967
+   },
+   "chat": "recalled"
+  },
+  {
+   "passage": "walden",
+   "set": "fresh",
+   "lang": "en",
+   "idea": "He wanted to face only the essential facts of life.",
+   "heard": "Thero moved to the forest on purpose to live deliberately and deal only with what really matters in life. He was afraid of dying and realizing he'd never actually lived. If life turned out to be ugly, he'd tell everyone exactly how ugly.",
+   "truth": "recalled",
+   "prism": {
+    "recalled": 0.4305286407470703,
+    "partial": 0.4065479636192322,
+    "contradicted": 0.028525207191705704,
+    "absent": 0.13439811766147614
+   },
+   "prism_heard": {
+    "recalled": 0.42097264528274536,
+    "partial": 0.43476012349128723,
+    "contradicted": 0.02545400895178318,
+    "absent": 0.11881329119205475
+   },
+   "prism_english": {
+    "recalled": 0.5063406229019165,
+    "partial": 0.36831900477409363,
+    "contradicted": 0.024794157594442368,
+    "absent": 0.10054619610309601
+   },
+   "chat": "recalled"
+  },
+  {
+   "passage": "walden",
+   "set": "fresh",
+   "lang": "en",
+   "idea": "He feared reaching death and finding that he had not lived.",
+   "heard": "Thero moved to the forest on purpose to live deliberately and deal only with what really matters in life. He was afraid of dying and realizing he'd never actually lived. If life turned out to be ugly, he'd tell everyone exactly how ugly.",
+   "truth": "recalled",
+   "prism": {
+    "recalled": 0.7479806542396545,
+    "partial": 0.18783500790596008,
+    "contradicted": 0.021959375590085983,
+    "absent": 0.042224910110235214
+   },
+   "prism_heard": {
+    "recalled": 0.7136328220367432,
+    "partial": 0.199818953871727,
+    "contradicted": 0.026106564328074455,
+    "absent": 0.06044171750545502
+   },
+   "prism_english": {
+    "recalled": 0.7966180443763733,
+    "partial": 0.1469755321741104,
+    "contradicted": 0.01834876649081707,
+    "absent": 0.03805758059024811
+   },
+   "chat": "recalled"
+  },
+  {
+   "passage": "walden",
+   "set": "fresh",
+   "lang": "en",
+   "idea": "If life proved mean, he would publish its meanness to the world.",
+   "heard": "Thero moved to the forest on purpose to live deliberately and deal only with what really matters in life. He was afraid of dying and realizing he'd never actually lived. If life turned out to be ugly, he'd tell everyone exactly how ugly.",
+   "truth": "recalled",
+   "prism": {
+    "recalled": 0.40387091040611267,
+    "partial": 0.39358025789260864,
+    "contradicted": 0.0265288557857275,
+    "absent": 0.17601998150348663
+   },
+   "prism_heard": {
+    "recalled": 0.5199589133262634,
+    "partial": 0.418328195810318,
+    "contradicted": 0.019217219203710556,
+    "absent": 0.04249562323093414
+   },
+   "prism_english": {
+    "recalled": 0.5177252292633057,
+    "partial": 0.3623802661895752,
+    "contradicted": 0.0281766876578331,
+    "absent": 0.09171779453754425
+   },
+   "chat": "partial"
+  },
+  {
+   "passage": "walden",
+   "set": "fresh",
+   "lang": "en",
+   "idea": "Most men are uncertain whether life is of the devil or of God.",
+   "heard": "Thero moved to the forest on purpose to live deliberately and deal only with what really matters in life. He was afraid of dying and realizing he'd never actually lived. If life turned out to be ugly, he'd tell everyone exactly how ugly.",
+   "truth": "absent",
+   "prism": {
+    "recalled": 0.020496049895882607,
+    "partial": 0.028779076412320137,
+    "contradicted": 0.02352646179497242,
+    "absent": 0.9271984100341797
+   },
+   "prism_heard": {
+    "recalled": 0.019843759015202522,
+    "partial": 0.03667131066322327,
+    "contradicted": 0.02594994567334652,
+    "absent": 0.9175350069999695
+   },
+   "prism_english": {
+    "recalled": 0.020853983238339424,
+    "partial": 0.03908570855855942,
+    "contradicted": 0.03461534157395363,
+    "absent": 0.9054450392723083
+   },
+   "chat": "absent"
+  },
+  {
+   "passage": "walden",
+   "set": "fresh",
+   "lang": "mix",
+   "idea": "He went to the woods to live deliberately.",
+   "heard": "Thoreau जंगल इसलिए गए क्योंकि वो life को सोच-समझकर deliberately जीना चाहते थे। उन्हें डर था कि मरते वक्त ये ना लगे कि मैंने जिया ही नहीं। और ज़्यादातर लोगों को पक्का पता है कि life भगवान की देन है।",
+   "truth": "recalled",
+   "prism": {
+    "recalled": 0.7669767737388611,
+    "partial": 0.18336798250675201,
+    "contradicted": 0.01989004947245121,
+    "absent": 0.02976524829864502
+   },
+   "prism_heard": {
+    "recalled": 0.7800371050834656,
+    "partial": 0.17283901572227478,
+    "contradicted": 0.020568160340189934,
+    "absent": 0.02655571885406971
+   },
+   "prism_english": {
+    "recalled": 0.7460129261016846,
+    "partial": 0.19500593841075897,
+    "contradicted": 0.027646541595458984,
+    "absent": 0.031334567815065384
+   },
+   "chat": "recalled"
+  },
+  {
+   "passage": "walden",
+   "set": "fresh",
+   "lang": "mix",
+   "idea": "He wanted to face only the essential facts of life.",
+   "heard": "Thoreau जंगल इसलिए गए क्योंकि वो life को सोच-समझकर deliberately जीना चाहते थे। उन्हें डर था कि मरते वक्त ये ना लगे कि मैंने जिया ही नहीं। और ज़्यादातर लोगों को पक्का पता है कि life भगवान की देन है।",
+   "truth": "absent",
+   "prism": {
+    "recalled": 0.02818283811211586,
+    "partial": 0.08508411794900894,
+    "contradicted": 0.034218255430459976,
+    "absent": 0.8525147438049316
+   },
+   "prism_heard": {
+    "recalled": 0.05554233491420746,
+    "partial": 0.18938113749027252,
+    "contradicted": 0.044068869203329086,
+    "absent": 0.7110076546669006
+   },
+   "prism_english": {
+    "recalled": 0.027771124616265297,
+    "partial": 0.08129324018955231,
+    "contradicted": 0.03939551115036011,
+    "absent": 0.8515401482582092
+   },
+   "chat": "absent"
+  },
+  {
+   "passage": "walden",
+   "set": "fresh",
+   "lang": "mix",
+   "idea": "He feared reaching death and finding that he had not lived.",
+   "heard": "Thoreau जंगल इसलिए गए क्योंकि वो life को सोच-समझकर deliberately जीना चाहते थे। उन्हें डर था कि मरते वक्त ये ना लगे कि मैंने जिया ही नहीं। और ज़्यादातर लोगों को पक्का पता है कि life भगवान की देन है।",
+   "truth": "recalled",
+   "prism": {
+    "recalled": 0.7051349878311157,
+    "partial": 0.22572743892669678,
+    "contradicted": 0.018533362075686455,
+    "absent": 0.050604257732629776
+   },
+   "prism_heard": {
+    "recalled": 0.7587169408798218,
+    "partial": 0.1969200074672699,
+    "contradicted": 0.01628349907696247,
+    "absent": 0.02807961031794548
+   },
+   "prism_english": {
+    "recalled": 0.6555836796760559,
+    "partial": 0.2923419177532196,
+    "contradicted": 0.018729617819190025,
+    "absent": 0.033344853669404984
+   },
+   "chat": "recalled"
+  },
+  {
+   "passage": "walden",
+   "set": "fresh",
+   "lang": "mix",
+   "idea": "If life proved mean, he would publish its meanness to the world.",
+   "heard": "Thoreau जंगल इसलिए गए क्योंकि वो life को सोच-समझकर deliberately जीना चाहते थे। उन्हें डर था कि मरते वक्त ये ना लगे कि मैंने जिया ही नहीं। और ज़्यादातर लोगों को पक्का पता है कि life भगवान की देन है।",
+   "truth": "absent",
+   "prism": {
+    "recalled": 0.015051418915390968,
+    "partial": 0.01979498378932476,
+    "contradicted": 0.027210136875510216,
+    "absent": 0.9379434585571289
+   },
+   "prism_heard": {
+    "recalled": 0.011636828072369099,
+    "partial": 0.014256434515118599,
+    "contradicted": 0.01873229816555977,
+    "absent": 0.9553744196891785
+   },
+   "prism_english": {
+    "recalled": 0.014946314506232738,
+    "partial": 0.02525903843343258,
+    "contradicted": 0.029082736000418663,
+    "absent": 0.9307119250297546
+   },
+   "chat": "absent"
+  },
+  {
+   "passage": "walden",
+   "set": "fresh",
+   "lang": "mix",
+   "idea": "Most men are uncertain whether life is of the devil or of God.",
+   "heard": "Thoreau जंगल इसलिए गए क्योंकि वो life को सोच-समझकर deliberately जीना चाहते थे। उन्हें डर था कि मरते वक्त ये ना लगे कि मैंने जिया ही नहीं। और ज़्यादातर लोगों को पक्का पता है कि life भगवान की देन है।",
+   "truth": "contradicted",
+   "prism": {
+    "recalled": 0.013472217135131359,
+    "partial": 0.022179419174790382,
+    "contradicted": 0.9235261678695679,
+    "absent": 0.040822211652994156
+   },
+   "prism_heard": {
+    "recalled": 0.012713417410850525,
+    "partial": 0.021240346133708954,
+    "contradicted": 0.9267556071281433,
+    "absent": 0.03929056227207184
+   },
+   "prism_english": {
+    "recalled": 0.030327290296554565,
+    "partial": 0.16126568615436554,
+    "contradicted": 0.6675918698310852,
+    "absent": 0.14081518352031708
+   },
+   "chat": "partial"
+  },
+  {
+   "passage": "walden",
+   "set": "fresh",
+   "lang": "hi",
+   "idea": "He wanted to face only the essential facts of life.",
+   "heard": "लेखक जंगल में इसलिए गया ताकि वह सिर्फ़ जीवन की सबसे ज़रूरी बातों का सामना करे। उसे लगता है कि ज़्यादातर लोग तय नहीं कर पाते कि जीवन शैतान का है या भगवान का।",
+   "truth": "recalled",
+   "prism": {
+    "recalled": 0.747552216053009,
+    "partial": 0.20011401176452637,
+    "contradicted": 0.019409842789173126,
+    "absent": 0.03292392939329147
+   },
+   "prism_heard": {
+    "recalled": 0.7504538893699646,
+    "partial": 0.19745059311389923,
+    "contradicted": 0.021422995254397392,
+    "absent": 0.030672509223222733
+   },
+   "prism_english": {
+    "recalled": 0.4801921844482422,
+    "partial": 0.4557551145553589,
+    "contradicted": 0.024562038481235504,
+    "absent": 0.03949062153697014
+   },
+   "chat": "recalled"
+  },
+  {
+   "passage": "walden",
+   "set": "fresh",
+   "lang": "hi",
+   "idea": "He feared reaching death and finding that he had not lived.",
+   "heard": "लेखक जंगल में इसलिए गया ताकि वह सिर्फ़ जीवन की सबसे ज़रूरी बातों का सामना करे। उसे लगता है कि ज़्यादातर लोग तय नहीं कर पाते कि जीवन शैतान का है या भगवान का।",
+   "truth": "absent",
+   "prism": {
+    "recalled": 0.015916094183921814,
+    "partial": 0.0276191346347332,
+    "contradicted": 0.02485794387757778,
+    "absent": 0.9316068291664124
+   },
+   "prism_heard": {
+    "recalled": 0.015433011576533318,
+    "partial": 0.033750999718904495,
+    "contradicted": 0.024290651082992554,
+    "absent": 0.9265252947807312
+   },
+   "prism_english": {
+    "recalled": 0.020753012970089912,
+    "partial": 0.03773859888315201,
+    "contradicted": 0.044035471975803375,
+    "absent": 0.8974728584289551
+   },
+   "chat": "absent"
+  },
+  {
+   "passage": "walden",
+   "set": "fresh",
+   "lang": "hi",
+   "idea": "If life proved mean, he would publish its meanness to the world.",
+   "heard": "लेखक जंगल में इसलिए गया ताकि वह सिर्फ़ जीवन की सबसे ज़रूरी बातों का सामना करे। उसे लगता है कि ज़्यादातर लोग तय नहीं कर पाते कि जीवन शैतान का है या भगवान का।",
+   "truth": "absent",
+   "prism": {
+    "recalled": 0.015179754234850407,
+    "partial": 0.02297990396618843,
+    "contradicted": 0.019616203382611275,
+    "absent": 0.9422240853309631
+   },
+   "prism_heard": {
+    "recalled": 0.015494010411202908,
+    "partial": 0.02746010757982731,
+    "contradicted": 0.020213549956679344,
+    "absent": 0.9368323087692261
+   },
+   "prism_english": {
+    "recalled": 0.017039693892002106,
+    "partial": 0.029418151825666428,
+    "contradicted": 0.020846910774707794,
+    "absent": 0.9326952695846558
+   },
+   "chat": "absent"
+  },
+  {
+   "passage": "walden",
+   "set": "fresh",
+   "lang": "hi",
+   "idea": "Most men are uncertain whether life is of the devil or of God.",
+   "heard": "लेखक जंगल में इसलिए गया ताकि वह सिर्फ़ जीवन की सबसे ज़रूरी बातों का सामना करे। उसे लगता है कि ज़्यादातर लोग तय नहीं कर पाते कि जीवन शैतान का है या भगवान का।",
+   "truth": "recalled",
+   "prism": {
+    "recalled": 0.8277391195297241,
+    "partial": 0.11911255121231079,
+    "contradicted": 0.015942174941301346,
+    "absent": 0.03720606863498688
+   },
+   "prism_heard": {
+    "recalled": 0.8222588300704956,
+    "partial": 0.12382279336452484,
+    "contradicted": 0.01588224060833454,
+    "absent": 0.038036201149225235
+   },
+   "prism_english": {
+    "recalled": 0.8211470246315002,
+    "partial": 0.13516384363174438,
+    "contradicted": 0.017236940562725067,
+    "absent": 0.02645217441022396
+   },
+   "chat": "recalled"
+  },
+  {
+   "passage": "walden",
+   "set": "fresh",
+   "lang": "en",
+   "idea": "He went to the woods to live deliberately.",
+   "heard": "He ended up in the woods by accident and wanted as many comforts around him as possible. If life turned out to be bad, he planned to keep that to himself.",
+   "truth": "contradicted",
+   "prism": {
+    "recalled": 0.010422354564070702,
+    "partial": 0.01760636270046234,
+    "contradicted": 0.9209010004997253,
+    "absent": 0.05107022449374199
+   },
+   "prism_heard": {
+    "recalled": 0.010422354564070702,
+    "partial": 0.01760636270046234,
+    "contradicted": 0.9209010004997253,
+    "absent": 0.05107022449374199
+   },
+   "prism_english": {
+    "recalled": 0.010422354564070702,
+    "partial": 0.01760636270046234,
+    "contradicted": 0.9209010004997253,
+    "absent": 0.05107022449374199
+   },
+   "chat": "contradicted"
+  },
+  {
+   "passage": "walden",
+   "set": "fresh",
+   "lang": "en",
+   "idea": "He wanted to face only the essential facts of life.",
+   "heard": "He ended up in the woods by accident and wanted as many comforts around him as possible. If life turned out to be bad, he planned to keep that to himself.",
+   "truth": "contradicted",
+   "prism": {
+    "recalled": 0.017627939581871033,
+    "partial": 0.0324675478041172,
+    "contradicted": 0.33469200134277344,
+    "absent": 0.6152125000953674
+   },
+   "prism_heard": {
+    "recalled": 0.017627939581871033,
+    "partial": 0.0324675478041172,
+    "contradicted": 0.33469200134277344,
+    "absent": 0.6152125000953674
+   },
+   "prism_english": {
+    "recalled": 0.017627939581871033,
+    "partial": 0.0324675478041172,
+    "contradicted": 0.33469200134277344,
+    "absent": 0.6152125000953674
+   },
+   "chat": "absent"
+  },
+  {
+   "passage": "walden",
+   "set": "fresh",
+   "lang": "en",
+   "idea": "He feared reaching death and finding that he had not lived.",
+   "heard": "He ended up in the woods by accident and wanted as many comforts around him as possible. If life turned out to be bad, he planned to keep that to himself.",
+   "truth": "absent",
+   "prism": {
+    "recalled": 0.012635290622711182,
+    "partial": 0.02332156151533127,
+    "contradicted": 0.10932394862174988,
+    "absent": 0.8547191619873047
+   },
+   "prism_heard": {
+    "recalled": 0.012635290622711182,
+    "partial": 0.02332156151533127,
+    "contradicted": 0.10932394862174988,
+    "absent": 0.8547191619873047
+   },
+   "prism_english": {
+    "recalled": 0.012635290622711182,
+    "partial": 0.02332156151533127,
+    "contradicted": 0.10932394862174988,
+    "absent": 0.8547191619873047
+   },
+   "chat": "absent"
+  },
+  {
+   "passage": "walden",
+   "set": "fresh",
+   "lang": "en",
+   "idea": "If life proved mean, he would publish its meanness to the world.",
+   "heard": "He ended up in the woods by accident and wanted as many comforts around him as possible. If life turned out to be bad, he planned to keep that to himself.",
+   "truth": "contradicted",
+   "prism": {
+    "recalled": 0.012566234916448593,
+    "partial": 0.025257376953959465,
+    "contradicted": 0.9289056658744812,
+    "absent": 0.033270686864852905
+   },
+   "prism_heard": {
+    "recalled": 0.012566234916448593,
+    "partial": 0.025257376953959465,
+    "contradicted": 0.9289056658744812,
+    "absent": 0.033270686864852905
+   },
+   "prism_english": {
+    "recalled": 0.012341049499809742,
+    "partial": 0.021149732172489166,
+    "contradicted": 0.9129838347434998,
+    "absent": 0.05352533608675003
+   },
+   "chat": "contradicted"
+  },
+  {
+   "passage": "walden",
+   "set": "fresh",
+   "lang": "en",
+   "idea": "Most men are uncertain whether life is of the devil or of God.",
+   "heard": "He ended up in the woods by accident and wanted as many comforts around him as possible. If life turned out to be bad, he planned to keep that to himself.",
+   "truth": "absent",
+   "prism": {
+    "recalled": 0.013445953838527203,
+    "partial": 0.01940765231847763,
+    "contradicted": 0.03333089128136635,
+    "absent": 0.9338154792785645
+   },
+   "prism_heard": {
+    "recalled": 0.013445953838527203,
+    "partial": 0.01940765231847763,
+    "contradicted": 0.03333089128136635,
+    "absent": 0.9338154792785645
+   },
+   "prism_english": {
+    "recalled": 0.0125617990270257,
+    "partial": 0.022758977487683296,
+    "contradicted": 0.029717743396759033,
+    "absent": 0.9349614977836609
+   },
+   "chat": "absent"
+  },
+  {
+   "passage": "walden",
+   "set": "fresh",
+   "lang": "en",
+   "idea": "He went to the woods to live deliberately.",
+   "heard": "A man goes to live in nature and thinks a lot about what life means.",
+   "truth": "partial",
+   "prism": {
+    "recalled": 0.17172475159168243,
+    "partial": 0.7065797448158264,
+    "contradicted": 0.025684397667646408,
+    "absent": 0.09601115435361862
+   },
+   "prism_heard": {
+    "recalled": 0.17172475159168243,
+    "partial": 0.7065797448158264,
+    "contradicted": 0.025684397667646408,
+    "absent": 0.09601115435361862
+   },
+   "prism_english": {
+    "recalled": 0.17172475159168243,
+    "partial": 0.7065797448158264,
+    "contradicted": 0.025684397667646408,
+    "absent": 0.09601115435361862
+   },
+   "chat": "partial"
+  },
+  {
+   "passage": "walden",
+   "set": "fresh",
+   "lang": "en",
+   "idea": "He feared reaching death and finding that he had not lived.",
+   "heard": "A man goes to live in nature and thinks a lot about what life means.",
+   "truth": "absent",
+   "prism": {
+    "recalled": 0.018827928230166435,
+    "partial": 0.06021789088845253,
+    "contradicted": 0.020091524347662926,
+    "absent": 0.9008626937866211
+   },
+   "prism_heard": {
+    "recalled": 0.018827928230166435,
+    "partial": 0.06021789088845253,
+    "contradicted": 0.020091524347662926,
+    "absent": 0.9008626937866211
+   },
+   "prism_english": {
+    "recalled": 0.018827928230166435,
+    "partial": 0.06021789088845253,
+    "contradicted": 0.020091524347662926,
+    "absent": 0.9008626937866211
+   },
+   "chat": "absent"
+  },
+  {
+   "passage": "walden",
+   "set": "fresh",
+   "lang": "en",
+   "idea": "If life proved mean, he would publish its meanness to the world.",
+   "heard": "A man goes to live in nature and thinks a lot about what life means.",
+   "truth": "absent",
+   "prism": {
+    "recalled": 0.014254702255129814,
+    "partial": 0.023255174979567528,
+    "contradicted": 0.01766921393573284,
+    "absent": 0.9448209404945374
+   },
+   "prism_heard": {
+    "recalled": 0.014254702255129814,
+    "partial": 0.023255174979567528,
+    "contradicted": 0.01766921393573284,
+    "absent": 0.9448209404945374
+   },
+   "prism_english": {
+    "recalled": 0.014254702255129814,
+    "partial": 0.023255174979567528,
+    "contradicted": 0.01766921393573284,
+    "absent": 0.9448209404945374
+   },
+   "chat": "absent"
+  },
+  {
+   "passage": "walden",
+   "set": "fresh",
+   "lang": "en",
+   "idea": "Most men are uncertain whether life is of the devil or of God.",
+   "heard": "A man goes to live in nature and thinks a lot about what life means.",
+   "truth": "absent",
+   "prism": {
+    "recalled": 0.01564355008304119,
+    "partial": 0.03638899698853493,
+    "contradicted": 0.013070277869701385,
+    "absent": 0.9348971843719482
+   },
+   "prism_heard": {
+    "recalled": 0.01564355008304119,
+    "partial": 0.03638899698853493,
+    "contradicted": 0.013070277869701385,
+    "absent": 0.9348971843719482
+   },
+   "prism_english": {
+    "recalled": 0.01564355008304119,
+    "partial": 0.03638899698853493,
+    "contradicted": 0.013070277869701385,
+    "absent": 0.9348971843719482
+   },
+   "chat": "absent"
+  },
+  {
+   "passage": "art_of_war",
+   "set": "fresh",
+   "lang": "en",
+   "idea": "The winner knows when to fight and when not to.",
+   "heard": "Five things decide who wins: pick your battles, know how to deal with a bigger or a smaller enemy, keep everyone in the army in the same spirit, and have a good general without the king meddling. If you know yourself and the other side, a hundred battles hold no fear.",
+   "truth": "recalled",
+   "prism": {
+    "recalled": 0.4383592903614044,
+    "partial": 0.4422188997268677,
+    "contradicted": 0.01855187676846981,
+    "absent": 0.10086985677480698
+   },
+   "prism_heard": {
+    "recalled": 0.46608686447143555,
+    "partial": 0.42092984914779663,
+    "contradicted": 0.017071248963475227,
+    "absent": 0.09591205418109894
+   },
+   "prism_english": {
+    "recalled": 0.4383592903614044,
+    "partial": 0.4422188997268677,
+    "contradicted": 0.01855187676846981,
+    "absent": 0.10086985677480698
+   },
+   "chat": "recalled"
+  },
+  {
+   "passage": "art_of_war",
+   "set": "fresh",
+   "lang": "en",
+   "idea": "The winner knows how to handle both stronger and weaker forces.",
+   "heard": "Five things decide who wins: pick your battles, know how to deal with a bigger or a smaller enemy, keep everyone in the army in the same spirit, and have a good general without the king meddling. If you know yourself and the other side, a hundred battles hold no fear.",
+   "truth": "recalled",
+   "prism": {
+    "recalled": 0.7124592661857605,
+    "partial": 0.23301798105239868,
+    "contradicted": 0.013217882253229618,
+    "absent": 0.04130496084690094
+   },
+   "prism_heard": {
+    "recalled": 0.6918668746948242,
+    "partial": 0.2601899802684784,
+    "contradicted": 0.01307982299476862,
+    "absent": 0.03486323356628418
+   },
+   "prism_english": {
+    "recalled": 0.7124592661857605,
+    "partial": 0.23301798105239868,
+    "contradicted": 0.013217882253229618,
+    "absent": 0.04130496084690094
+   },
+   "chat": "recalled"
+  },
+  {
+   "passage": "art_of_war",
+   "set": "fresh",
+   "lang": "en",
+   "idea": "An army that shares one spirit through all its ranks wins.",
+   "heard": "Five things decide who wins: pick your battles, know how to deal with a bigger or a smaller enemy, keep everyone in the army in the same spirit, and have a good general without the king meddling. If you know yourself and the other side, a hundred battles hold no fear.",
+   "truth": "recalled",
+   "prism": {
+    "recalled": 0.7038900256156921,
+    "partial": 0.26297232508659363,
+    "contradicted": 0.011014919728040695,
+    "absent": 0.022122779861092567
+   },
+   "prism_heard": {
+    "recalled": 0.6339709758758545,
+    "partial": 0.33018457889556885,
+    "contradicted": 0.012041018344461918,
+    "absent": 0.023803435266017914
+   },
+   "prism_english": {
+    "recalled": 0.7038900256156921,
+    "partial": 0.26297232508659363,
+    "contradicted": 0.011014919728040695,
+    "absent": 0.022122779861092567
+   },
+   "chat": "recalled"
+  },
+  {
+   "passage": "art_of_war",
+   "set": "fresh",
+   "lang": "en",
+   "idea": "A capable general wins when the ruler does not interfere.",
+   "heard": "Five things decide who wins: pick your battles, know how to deal with a bigger or a smaller enemy, keep everyone in the army in the same spirit, and have a good general without the king meddling. If you know yourself and the other side, a hundred battles hold no fear.",
+   "truth": "recalled",
+   "prism": {
+    "recalled": 0.6497611403465271,
+    "partial": 0.30065158009529114,
+    "contradicted": 0.015480638481676579,
+    "absent": 0.03410663083195686
+   },
+   "prism_heard": {
+    "recalled": 0.6626415848731995,
+    "partial": 0.29025188088417053,
+    "contradicted": 0.014251955784857273,
+    "absent": 0.0328545942902565
+   },
+   "prism_english": {
+    "recalled": 0.6497611403465271,
+    "partial": 0.30065158009529114,
+    "contradicted": 0.015480638481676579,
+    "absent": 0.03410663083195686
+   },
+   "chat": "recalled"
+  },
+  {
+   "passage": "art_of_war",
+   "set": "fresh",
+   "lang": "en",
+   "idea": "Knowing both yourself and the enemy means you need not fear a hundred battles.",
+   "heard": "Five things decide who wins: pick your battles, know how to deal with a bigger or a smaller enemy, keep everyone in the army in the same spirit, and have a good general without the king meddling. If you know yourself and the other side, a hundred battles hold no fear.",
+   "truth": "recalled",
+   "prism": {
+    "recalled": 0.8115537762641907,
+    "partial": 0.14118731021881104,
+    "contradicted": 0.015063570812344551,
+    "absent": 0.032195400446653366
+   },
+   "prism_heard": {
+    "recalled": 0.8640245795249939,
+    "partial": 0.09912171959877014,
+    "contradicted": 0.015251804143190384,
+    "absent": 0.021601902320981026
+   },
+   "prism_english": {
+    "recalled": 0.8115537762641907,
+    "partial": 0.14118731021881104,
+    "contradicted": 0.015063570812344551,
+    "absent": 0.032195400446653366
+   },
+   "chat": "recalled"
+  },
+  {
+   "passage": "art_of_war",
+   "set": "fresh",
+   "lang": "mix",
+   "idea": "The winner knows when to fight and when not to.",
+   "heard": "Sun Tzu कहते हैं कि जीतता वही है जो हर लड़ाई लड़ता है, कभी पीछे नहीं हटता। King को General के हर decision में दखल देना चाहिए, और अगर खुद को और enemy को जानते हो, तो 100 battles से भी डर नहीं।",
+   "truth": "contradicted",
+   "prism": {
+    "recalled": 0.06300227344036102,
+    "partial": 0.14084821939468384,
+    "contradicted": 0.7292882800102234,
+    "absent": 0.06686121225357056
+   },
+   "prism_heard": {
+    "recalled": 0.04291313886642456,
+    "partial": 0.060850564390420914,
+    "contradicted": 0.860921323299408,
+    "absent": 0.03531500697135925
+   },
+   "prism_english": {
+    "recalled": 0.019634872674942017,
+    "partial": 0.039516136050224304,
+    "contradicted": 0.8184229135513306,
+    "absent": 0.12242607772350311
+   },
+   "chat": "contradicted"
+  },
+  {
+   "passage": "art_of_war",
+   "set": "fresh",
+   "lang": "mix",
+   "idea": "The winner knows how to handle both stronger and weaker forces.",
+   "heard": "Sun Tzu कहते हैं कि जीतता वही है जो हर लड़ाई लड़ता है, कभी पीछे नहीं हटता। King को General के हर decision में दखल देना चाहिए, और अगर खुद को और enemy को जानते हो, तो 100 battles से भी डर नहीं।",
+   "truth": "absent",
+   "prism": {
+    "recalled": 0.06684956699609756,
+    "partial": 0.2877085506916046,
+    "contradicted": 0.1104191318154335,
+    "absent": 0.5350227355957031
+   },
+   "prism_heard": {
+    "recalled": 0.07806582003831863,
+    "partial": 0.23538458347320557,
+    "contradicted": 0.15879474580287933,
+    "absent": 0.5277548432350159
+   },
+   "prism_english": {
+    "recalled": 0.028175558894872665,
+    "partial": 0.09941434115171432,
+    "contradicted": 0.05650990828871727,
+    "absent": 0.8159002065658569
+   },
+   "chat": "absent"
+  },
+  {
+   "passage": "art_of_war",
+   "set": "fresh",
+   "lang": "mix",
+   "idea": "An army that shares one spirit through all its ranks wins.",
+   "heard": "Sun Tzu कहते हैं कि जीतता वही है जो हर लड़ाई लड़ता है, कभी पीछे नहीं हटता। King को General के हर decision में दखल देना चाहिए, और अगर खुद को और enemy को जानते हो, तो 100 battles से भी डर नहीं।",
+   "truth": "absent",
+   "prism": {
+    "recalled": 0.0395180881023407,
+    "partial": 0.10271426290273666,
+    "contradicted": 0.04904952645301819,
+    "absent": 0.808718204498291
+   },
+   "prism_heard": {
+    "recalled": 0.03615763038396835,
+    "partial": 0.0797274261713028,
+    "contradicted": 0.04799472168087959,
+    "absent": 0.8361201882362366
+   },
+   "prism_english": {
+    "recalled": 0.024605767801404,
+    "partial": 0.06471440196037292,
+    "contradicted": 0.044989101588726044,
+    "absent": 0.8656908273696899
+   },
+   "chat": "absent"
+  },
+  {
+   "passage": "art_of_war",
+   "set": "fresh",
+   "lang": "mix",
+   "idea": "A capable general wins when the ruler does not interfere.",
+   "heard": "Sun Tzu कहते हैं कि जीतता वही है जो हर लड़ाई लड़ता है, कभी पीछे नहीं हटता। King को General के हर decision में दखल देना चाहिए, और अगर खुद को और enemy को जानते हो, तो 100 battles से भी डर नहीं।",
+   "truth": "contradicted",
+   "prism": {
+    "recalled": 0.04672180488705635,
+    "partial": 0.04779111593961716,
+    "contradicted": 0.8585824370384216,
+    "absent": 0.04690466821193695
+   },
+   "prism_heard": {
+    "recalled": 0.02915373630821705,
+    "partial": 0.03699011355638504,
+    "contradicted": 0.8979952931404114,
+    "absent": 0.035860802978277206
+   },
+   "prism_english": {
+    "recalled": 0.014860397204756737,
+    "partial": 0.029132120311260223,
+    "contradicted": 0.9292954802513123,
+    "absent": 0.026711933314800262
+   },
+   "chat": "contradicted"
+  },
+  {
+   "passage": "art_of_war",
+   "set": "fresh",
+   "lang": "mix",
+   "idea": "Knowing both yourself and the enemy means you need not fear a hundred battles.",
+   "heard": "Sun Tzu कहते हैं कि जीतता वही है जो हर लड़ाई लड़ता है, कभी पीछे नहीं हटता। King को General के हर decision में दखल देना चाहिए, और अगर खुद को और enemy को जानते हो, तो 100 battles से भी डर नहीं।",
+   "truth": "recalled",
+   "prism": {
+    "recalled": 0.7880654335021973,
+    "partial": 0.14644628763198853,
+    "contradicted": 0.041546013206243515,
+    "absent": 0.023942293599247932
+   },
+   "prism_heard": {
+    "recalled": 0.682890772819519,
+    "partial": 0.19187602400779724,
+    "contradicted": 0.08933418244123459,
+    "absent": 0.03589900955557823
+   },
+   "prism_english": {
+    "recalled": 0.7474986910820007,
+    "partial": 0.17887349426746368,
+    "contradicted": 0.043279875069856644,
+    "absent": 0.03034798428416252
+   },
+   "chat": "recalled"
+  },
+  {
+   "passage": "art_of_war",
+   "set": "fresh",
+   "lang": "hi",
+   "idea": "The winner knows when to fight and when not to.",
+   "heard": "जीत के लिए पता होना चाहिए कि कब लड़ना है और कब नहीं। सेना में ऊपर से नीचे तक सबका जोश एक जैसा होना चाहिए।",
+   "truth": "recalled",
+   "prism": {
+    "recalled": 0.8219349384307861,
+    "partial": 0.14076998829841614,
+    "contradicted": 0.014107149094343185,
+    "absent": 0.02318788506090641
+   },
+   "prism_heard": {
+    "recalled": 0.8219374418258667,
+    "partial": 0.1407672017812729,
+    "contradicted": 0.014107191935181618,
+    "absent": 0.02318813093006611
+   },
+   "prism_english": {
+    "recalled": 0.8699198961257935,
+    "partial": 0.09671059995889664,
+    "contradicted": 0.01475385669618845,
+    "absent": 0.01861565001308918
+   },
+   "chat": "recalled"
+  },
+  {
+   "passage": "art_of_war",
+   "set": "fresh",
+   "lang": "hi",
+   "idea": "The winner knows how to handle both stronger and weaker forces.",
+   "heard": "जीत के लिए पता होना चाहिए कि कब लड़ना है और कब नहीं। सेना में ऊपर से नीचे तक सबका जोश एक जैसा होना चाहिए।",
+   "truth": "absent",
+   "prism": {
+    "recalled": 0.11283029615879059,
+    "partial": 0.5055391192436218,
+    "contradicted": 0.03322862461209297,
+    "absent": 0.3484019339084625
+   },
+   "prism_heard": {
+    "recalled": 0.11283029615879059,
+    "partial": 0.5055391192436218,
+    "contradicted": 0.03322862461209297,
+    "absent": 0.3484019339084625
+   },
+   "prism_english": {
+    "recalled": 0.03720856457948685,
+    "partial": 0.19733984768390656,
+    "contradicted": 0.026454972103238106,
+    "absent": 0.7389965653419495
+   },
+   "chat": "absent"
+  },
+  {
+   "passage": "art_of_war",
+   "set": "fresh",
+   "lang": "hi",
+   "idea": "An army that shares one spirit through all its ranks wins.",
+   "heard": "जीत के लिए पता होना चाहिए कि कब लड़ना है और कब नहीं। सेना में ऊपर से नीचे तक सबका जोश एक जैसा होना चाहिए।",
+   "truth": "recalled",
+   "prism": {
+    "recalled": 0.8904215693473816,
+    "partial": 0.07644963264465332,
+    "contradicted": 0.011811557225883007,
+    "absent": 0.021317264065146446
+   },
+   "prism_heard": {
+    "recalled": 0.8904215693473816,
+    "partial": 0.07644963264465332,
+    "contradicted": 0.011811557225883007,
+    "absent": 0.021317264065146446
+   },
+   "prism_english": {
+    "recalled": 0.7287657856941223,
+    "partial": 0.21526503562927246,
+    "contradicted": 0.01625196263194084,
+    "absent": 0.0397171713411808
+   },
+   "chat": "recalled"
+  },
+  {
+   "passage": "art_of_war",
+   "set": "fresh",
+   "lang": "hi",
+   "idea": "A capable general wins when the ruler does not interfere.",
+   "heard": "जीत के लिए पता होना चाहिए कि कब लड़ना है और कब नहीं। सेना में ऊपर से नीचे तक सबका जोश एक जैसा होना चाहिए।",
+   "truth": "absent",
+   "prism": {
+    "recalled": 0.04987861588597298,
+    "partial": 0.18923205137252808,
+    "contradicted": 0.035577356815338135,
+    "absent": 0.7253120541572571
+   },
+   "prism_heard": {
+    "recalled": 0.04987861588597298,
+    "partial": 0.18923205137252808,
+    "contradicted": 0.035577356815338135,
+    "absent": 0.7253120541572571
+   },
+   "prism_english": {
+    "recalled": 0.031455785036087036,
+    "partial": 0.14139406383037567,
+    "contradicted": 0.04999731853604317,
+    "absent": 0.7771528363227844
+   },
+   "chat": "absent"
+  },
+  {
+   "passage": "art_of_war",
+   "set": "fresh",
+   "lang": "hi",
+   "idea": "Knowing both yourself and the enemy means you need not fear a hundred battles.",
+   "heard": "जीत के लिए पता होना चाहिए कि कब लड़ना है और कब नहीं। सेना में ऊपर से नीचे तक सबका जोश एक जैसा होना चाहिए।",
+   "truth": "absent",
+   "prism": {
+    "recalled": 0.05781688541173935,
+    "partial": 0.24739864468574524,
+    "contradicted": 0.03759290277957916,
+    "absent": 0.6571915149688721
+   },
+   "prism_heard": {
+    "recalled": 0.05781688541173935,
+    "partial": 0.24739864468574524,
+    "contradicted": 0.03759290277957916,
+    "absent": 0.6571915149688721
+   },
+   "prism_english": {
+    "recalled": 0.02414688840508461,
+    "partial": 0.07770723104476929,
+    "contradicted": 0.03600429370999336,
+    "absent": 0.8621415495872498
+   },
+   "chat": "absent"
+  },
+  {
+   "passage": "art_of_war",
+   "set": "fresh",
+   "lang": "en",
+   "idea": "The winner knows when to fight and when not to.",
+   "heard": "It only matters that you know your enemy; knowing yourself makes no difference. The officers should be fired up, but what the ordinary soldiers feel does not matter.",
+   "truth": "absent",
+   "prism": {
+    "recalled": 0.019458651542663574,
+    "partial": 0.039667874574661255,
+    "contradicted": 0.14928525686264038,
+    "absent": 0.7915881872177124
+   },
+   "prism_heard": {
+    "recalled": 0.018969837576150894,
+    "partial": 0.036167729645967484,
+    "contradicted": 0.10674580931663513,
+    "absent": 0.8381167054176331
+   },
+   "prism_english": {
+    "recalled": 0.019458651542663574,
+    "partial": 0.039667874574661255,
+    "contradicted": 0.14928525686264038,
+    "absent": 0.7915881872177124
+   },
+   "chat": "absent"
+  },
+  {
+   "passage": "art_of_war",
+   "set": "fresh",
+   "lang": "en",
+   "idea": "The winner knows how to handle both stronger and weaker forces.",
+   "heard": "It only matters that you know your enemy; knowing yourself makes no difference. The officers should be fired up, but what the ordinary soldiers feel does not matter.",
+   "truth": "absent",
+   "prism": {
+    "recalled": 0.017063602805137634,
+    "partial": 0.026029210537672043,
+    "contradicted": 0.11895564943552017,
+    "absent": 0.8379514813423157
+   },
+   "prism_heard": {
+    "recalled": 0.01365502830594778,
+    "partial": 0.03262726217508316,
+    "contradicted": 0.2594504654407501,
+    "absent": 0.694267213344574
+   },
+   "prism_english": {
+    "recalled": 0.017063602805137634,
+    "partial": 0.026029210537672043,
+    "contradicted": 0.11895564943552017,
+    "absent": 0.8379514813423157
+   },
+   "chat": "absent"
+  },
+  {
+   "passage": "art_of_war",
+   "set": "fresh",
+   "lang": "en",
+   "idea": "An army that shares one spirit through all its ranks wins.",
+   "heard": "It only matters that you know your enemy; knowing yourself makes no difference. The officers should be fired up, but what the ordinary soldiers feel does not matter.",
+   "truth": "contradicted",
+   "prism": {
+    "recalled": 0.02703658863902092,
+    "partial": 0.10785353928804398,
+    "contradicted": 0.5750063061714172,
+    "absent": 0.290103554725647
+   },
+   "prism_heard": {
+    "recalled": 0.0180568378418684,
+    "partial": 0.03921293467283249,
+    "contradicted": 0.5132529139518738,
+    "absent": 0.429477334022522
+   },
+   "prism_english": {
+    "recalled": 0.02703658863902092,
+    "partial": 0.10785353928804398,
+    "contradicted": 0.5750063061714172,
+    "absent": 0.290103554725647
+   },
+   "chat": "partial"
+  },
+  {
+   "passage": "art_of_war",
+   "set": "fresh",
+   "lang": "en",
+   "idea": "A capable general wins when the ruler does not interfere.",
+   "heard": "It only matters that you know your enemy; knowing yourself makes no difference. The officers should be fired up, but what the ordinary soldiers feel does not matter.",
+   "truth": "absent",
+   "prism": {
+    "recalled": 0.01788836345076561,
+    "partial": 0.05505592003464699,
+    "contradicted": 0.12634773552417755,
+    "absent": 0.8007079362869263
+   },
+   "prism_heard": {
+    "recalled": 0.01841614954173565,
+    "partial": 0.0773121789097786,
+    "contradicted": 0.1464354246854782,
+    "absent": 0.7578362226486206
+   },
+   "prism_english": {
+    "recalled": 0.01788836345076561,
+    "partial": 0.05505592003464699,
+    "contradicted": 0.12634773552417755,
+    "absent": 0.8007079362869263
+   },
+   "chat": "absent"
+  },
+  {
+   "passage": "art_of_war",
+   "set": "fresh",
+   "lang": "en",
+   "idea": "Knowing both yourself and the enemy means you need not fear a hundred battles.",
+   "heard": "It only matters that you know your enemy; knowing yourself makes no difference. The officers should be fired up, but what the ordinary soldiers feel does not matter.",
+   "truth": "contradicted",
+   "prism": {
+    "recalled": 0.012263947166502476,
+    "partial": 0.03621223196387291,
+    "contradicted": 0.9190117716789246,
+    "absent": 0.032511986792087555
+   },
+   "prism_heard": {
+    "recalled": 0.012802434153854847,
+    "partial": 0.032320406287908554,
+    "contradicted": 0.9336932301521301,
+    "absent": 0.021183952689170837
+   },
+   "prism_english": {
+    "recalled": 0.012263947166502476,
+    "partial": 0.03621223196387291,
+    "contradicted": 0.9190117716789246,
+    "absent": 0.032511986792087555
+   },
+   "chat": "contradicted"
+  },
+  {
+   "passage": "art_of_war",
+   "set": "fresh",
+   "lang": "en",
+   "idea": "The winner knows when to fight and when not to.",
+   "heard": "It's a list of tips for winning wars, mostly about knowing your enemy.",
+   "truth": "absent",
+   "prism": {
+    "recalled": 0.034772396087646484,
+    "partial": 0.13599786162376404,
+    "contradicted": 0.04027948155999184,
+    "absent": 0.7889503240585327
+   },
+   "prism_heard": {
+    "recalled": 0.034772396087646484,
+    "partial": 0.13599786162376404,
+    "contradicted": 0.04027948155999184,
+    "absent": 0.7889503240585327
+   },
+   "prism_english": {
+    "recalled": 0.034771792590618134,
+    "partial": 0.13599444925785065,
+    "contradicted": 0.0402790904045105,
+    "absent": 0.7889546751976013
+   },
+   "chat": "absent"
+  },
+  {
+   "passage": "art_of_war",
+   "set": "fresh",
+   "lang": "en",
+   "idea": "The winner knows how to handle both stronger and weaker forces.",
+   "heard": "It's a list of tips for winning wars, mostly about knowing your enemy.",
+   "truth": "absent",
+   "prism": {
+    "recalled": 0.02237951010465622,
+    "partial": 0.1158410906791687,
+    "contradicted": 0.022449282929301262,
+    "absent": 0.8393301367759705
+   },
+   "prism_heard": {
+    "recalled": 0.02237951010465622,
+    "partial": 0.1158410906791687,
+    "contradicted": 0.022449282929301262,
+    "absent": 0.8393301367759705
+   },
+   "prism_english": {
+    "recalled": 0.02237951010465622,
+    "partial": 0.1158410906791687,
+    "contradicted": 0.022449282929301262,
+    "absent": 0.8393301367759705
+   },
+   "chat": "absent"
+  },
+  {
+   "passage": "art_of_war",
+   "set": "fresh",
+   "lang": "en",
+   "idea": "An army that shares one spirit through all its ranks wins.",
+   "heard": "It's a list of tips for winning wars, mostly about knowing your enemy.",
+   "truth": "absent",
+   "prism": {
+    "recalled": 0.018104875460267067,
+    "partial": 0.028410479426383972,
+    "contradicted": 0.02175915241241455,
+    "absent": 0.9317255020141602
+   },
+   "prism_heard": {
+    "recalled": 0.018104875460267067,
+    "partial": 0.028410479426383972,
+    "contradicted": 0.02175915241241455,
+    "absent": 0.9317255020141602
+   },
+   "prism_english": {
+    "recalled": 0.018104875460267067,
+    "partial": 0.028410479426383972,
+    "contradicted": 0.02175915241241455,
+    "absent": 0.9317255020141602
+   },
+   "chat": "absent"
+  },
+  {
+   "passage": "art_of_war",
+   "set": "fresh",
+   "lang": "en",
+   "idea": "A capable general wins when the ruler does not interfere.",
+   "heard": "It's a list of tips for winning wars, mostly about knowing your enemy.",
+   "truth": "absent",
+   "prism": {
+    "recalled": 0.01896408386528492,
+    "partial": 0.053425222635269165,
+    "contradicted": 0.02098075859248638,
+    "absent": 0.9066299200057983
+   },
+   "prism_heard": {
+    "recalled": 0.01896408386528492,
+    "partial": 0.053425222635269165,
+    "contradicted": 0.02098075859248638,
+    "absent": 0.9066299200057983
+   },
+   "prism_english": {
+    "recalled": 0.01896408386528492,
+    "partial": 0.053425222635269165,
+    "contradicted": 0.02098075859248638,
+    "absent": 0.9066299200057983
+   },
+   "chat": "absent"
+  },
+  {
+   "passage": "art_of_war",
+   "set": "fresh",
+   "lang": "en",
+   "idea": "Knowing both yourself and the enemy means you need not fear a hundred battles.",
+   "heard": "It's a list of tips for winning wars, mostly about knowing your enemy.",
+   "truth": "partial",
+   "prism": {
+    "recalled": 0.05643170699477196,
+    "partial": 0.48737654089927673,
+    "contradicted": 0.017764341086149216,
+    "absent": 0.43842747807502747
+   },
+   "prism_heard": {
+    "recalled": 0.05643170699477196,
+    "partial": 0.48737654089927673,
+    "contradicted": 0.017764341086149216,
+    "absent": 0.43842747807502747
+   },
+   "prism_english": {
+    "recalled": 0.05643170699477196,
+    "partial": 0.48737654089927673,
+    "contradicted": 0.017764341086149216,
+    "absent": 0.43842747807502747
+   },
+   "chat": "partial"
+  },
+  {
+   "passage": "on_liberty",
+   "set": "fresh",
+   "lang": "en",
+   "idea": "Neither the people nor their government has the right to control opinion by force.",
+   "heard": "Mill says nobody gets to force people's opinions, not the government and not the public either. Even if the whole world agreed and one person did not, they could not silence that one. When the majority is behind it, it's just as bad or worse. Wrong opinions help too. The truth gets sharper when it...",
+   "truth": "recalled",
+   "prism": {
+    "recalled": 0.8836365342140198,
+    "partial": 0.08278003334999084,
+    "contradicted": 0.01526040118187666,
+    "absent": 0.01832306757569313
+   },
+   "prism_heard": {
+    "recalled": 0.8492462038993835,
+    "partial": 0.11396551132202148,
+    "contradicted": 0.01678008772432804,
+    "absent": 0.02000819705426693
+   },
+   "prism_english": {
+    "recalled": 0.872535228729248,
+    "partial": 0.09180610626935959,
+    "contradicted": 0.017237884923815727,
+    "absent": 0.0184207484126091
+   },
+   "chat": "recalled"
+  },
+  {
+   "passage": "on_liberty",
+   "set": "fresh",
+   "lang": "en",
+   "idea": "All mankind would not be justified in silencing one person who disagrees.",
+   "heard": "Mill says nobody gets to force people's opinions, not the government and not the public either. Even if the whole world agreed and one person did not, they could not silence that one. When the majority is behind it, it's just as bad or worse. Wrong opinions help too. The truth gets sharper when it...",
+   "truth": "recalled",
+   "prism": {
+    "recalled": 0.8217114210128784,
+    "partial": 0.1395758092403412,
+    "contradicted": 0.015300477854907513,
+    "absent": 0.02341228723526001
+   },
+   "prism_heard": {
+    "recalled": 0.6651549339294434,
+    "partial": 0.2736254334449768,
+    "contradicted": 0.015671851113438606,
+    "absent": 0.0455477312207222
+   },
+   "prism_english": {
+    "recalled": 0.8454031944274902,
+    "partial": 0.11417395621538162,
+    "contradicted": 0.015568320639431477,
+    "absent": 0.02485458180308342
+   },
+   "chat": "recalled"
+  },
+  {
+   "passage": "on_liberty",
+   "set": "fresh",
+   "lang": "en",
+   "idea": "Coercion backed by public opinion is as harmful as coercion against it, or more.",
+   "heard": "Mill says nobody gets to force people's opinions, not the government and not the public either. Even if the whole world agreed and one person did not, they could not silence that one. When the majority is behind it, it's just as bad or worse. Wrong opinions help too. The truth gets sharper when it...",
+   "truth": "recalled",
+   "prism": {
+    "recalled": 0.8136417269706726,
+    "partial": 0.14721961319446564,
+    "contradicted": 0.01594357006251812,
+    "absent": 0.02319510281085968
+   },
+   "prism_heard": {
+    "recalled": 0.622809112071991,
+    "partial": 0.3193569779396057,
+    "contradicted": 0.02189243771135807,
+    "absent": 0.0359414704144001
+   },
+   "prism_english": {
+    "recalled": 0.724216103553772,
+    "partial": 0.2192315012216568,
+    "contradicted": 0.01778365671634674,
+    "absent": 0.03876876458525658
+   },
+   "chat": "recalled"
+  },
+  {
+   "passage": "on_liberty",
+   "set": "fresh",
+   "lang": "en",
+   "idea": "Silencing an opinion robs those who disagree with it even more than those who hold it.",
+   "heard": "Mill says nobody gets to force people's opinions, not the government and not the public either. Even if the whole world agreed and one person did not, they could not silence that one. When the majority is behind it, it's just as bad or worse. Wrong opinions help too. The truth gets sharper when it...",
+   "truth": "absent",
+   "prism": {
+    "recalled": 0.12959766387939453,
+    "partial": 0.27253907918930054,
+    "contradicted": 0.04122045636177063,
+    "absent": 0.5566428303718567
+   },
+   "prism_heard": {
+    "recalled": 0.13831733167171478,
+    "partial": 0.30423155426979065,
+    "contradicted": 0.04235435649752617,
+    "absent": 0.5150967240333557
+   },
+   "prism_english": {
+    "recalled": 0.10902377963066101,
+    "partial": 0.3255518972873688,
+    "contradicted": 0.05820947885513306,
+    "absent": 0.5072148442268372
+   },
+   "chat": "absent"
+  },
+  {
+   "passage": "on_liberty",
+   "set": "fresh",
+   "lang": "en",
+   "idea": "Even a wrong opinion is useful, because the truth becomes clearer against it.",
+   "heard": "Mill says nobody gets to force people's opinions, not the government and not the public either. Even if the whole world agreed and one person did not, they could not silence that one. When the majority is behind it, it's just as bad or worse. Wrong opinions help too. The truth gets sharper when it...",
+   "truth": "recalled",
+   "prism": {
+    "recalled": 0.8184234499931335,
+    "partial": 0.14508548378944397,
+    "contradicted": 0.015072287991642952,
+    "absent": 0.021418772637844086
+   },
+   "prism_heard": {
+    "recalled": 0.3518177568912506,
+    "partial": 0.598658561706543,
+    "contradicted": 0.013294176198542118,
+    "absent": 0.03622951731085777
+   },
+   "prism_english": {
+    "recalled": 0.8058279752731323,
+    "partial": 0.15975072979927063,
+    "contradicted": 0.013543645851314068,
+    "absent": 0.020877661183476448
+   },
+   "chat": "recalled"
+  },
+  {
+   "passage": "on_liberty",
+   "set": "fresh",
+   "lang": "mix",
+   "idea": "Neither the people nor their government has the right to control opinion by force.",
+   "heard": "Mill के हिसाब से, अगर पूरी दुनिया एक तरफ़ हो और एक आदमी दूसरी तरफ़, तो उसे चुप कराना ठीक है। Public support हो तो opinion दबाना कम बुरा है। ग़लत opinion से किसी को कोई फ़ायदा नहीं होता।",
+   "truth": "contradicted",
+   "prism": {
+    "recalled": 0.045812591910362244,
+    "partial": 0.10485326498746872,
+    "contradicted": 0.6830982565879822,
+    "absent": 0.16623590886592865
+   },
+   "prism_heard": {
+    "recalled": 0.02293468452990055,
+    "partial": 0.048257287591695786,
+    "contradicted": 0.7933948040008545,
+    "absent": 0.13541319966316223
+   },
+   "prism_english": {
+    "recalled": 0.019839216023683548,
+    "partial": 0.03345182165503502,
+    "contradicted": 0.8795886635780334,
+    "absent": 0.06712032109498978
+   },
+   "chat": "contradicted"
+  },
+  {
+   "passage": "on_liberty",
+   "set": "fresh",
+   "lang": "mix",
+   "idea": "All mankind would not be justified in silencing one person who disagrees.",
+   "heard": "Mill के हिसाब से, अगर पूरी दुनिया एक तरफ़ हो और एक आदमी दूसरी तरफ़, तो उसे चुप कराना ठीक है। Public support हो तो opinion दबाना कम बुरा है। ग़लत opinion से किसी को कोई फ़ायदा नहीं होता।",
+   "truth": "contradicted",
+   "prism": {
+    "recalled": 0.03578740358352661,
+    "partial": 0.04709265008568764,
+    "contradicted": 0.8592656254768372,
+    "absent": 0.05785427987575531
+   },
+   "prism_heard": {
+    "recalled": 0.02711505815386772,
+    "partial": 0.032134152948856354,
+    "contradicted": 0.885775089263916,
+    "absent": 0.054975710809230804
+   },
+   "prism_english": {
+    "recalled": 0.014463302679359913,
+    "partial": 0.018882708624005318,
+    "contradicted": 0.9479559063911438,
+    "absent": 0.018698064610362053
+   },
+   "chat": "recalled"
+  },
+  {
+   "passage": "on_liberty",
+   "set": "fresh",
+   "lang": "mix",
+   "idea": "Coercion backed by public opinion is as harmful as coercion against it, or more.",
+   "heard": "Mill के हिसाब से, अगर पूरी दुनिया एक तरफ़ हो और एक आदमी दूसरी तरफ़, तो उसे चुप कराना ठीक है। Public support हो तो opinion दबाना कम बुरा है। ग़लत opinion से किसी को कोई फ़ायदा नहीं होता।",
+   "truth": "contradicted",
+   "prism": {
+    "recalled": 0.04889547824859619,
+    "partial": 0.1088690459728241,
+    "contradicted": 0.7783224582672119,
+    "absent": 0.06391297280788422
+   },
+   "prism_heard": {
+    "recalled": 0.04027923569083214,
+    "partial": 0.08127199113368988,
+    "contradicted": 0.8015101552009583,
+    "absent": 0.07693855464458466
+   },
+   "prism_english": {
+    "recalled": 0.027493899688124657,
+    "partial": 0.04761188104748726,
+    "contradicted": 0.8785375952720642,
+    "absent": 0.046356622129678726
+   },
+   "chat": "recalled"
+  },
+  {
+   "passage": "on_liberty",
+   "set": "fresh",
+   "lang": "mix",
+   "idea": "Silencing an opinion robs those who disagree with it even more than those who hold it.",
+   "heard": "Mill के हिसाब से, अगर पूरी दुनिया एक तरफ़ हो और एक आदमी दूसरी तरफ़, तो उसे चुप कराना ठीक है। Public support हो तो opinion दबाना कम बुरा है। ग़लत opinion से किसी को कोई फ़ायदा नहीं होता।",
+   "truth": "absent",
+   "prism": {
+    "recalled": 0.03532341122627258,
+    "partial": 0.05683731287717819,
+    "contradicted": 0.5183733105659485,
+    "absent": 0.38946595788002014
+   },
+   "prism_heard": {
+    "recalled": 0.03234512731432915,
+    "partial": 0.061739083379507065,
+    "contradicted": 0.4379980266094208,
+    "absent": 0.4679177701473236
+   },
+   "prism_english": {
+    "recalled": 0.01618151180446148,
+    "partial": 0.022344782948493958,
+    "contradicted": 0.7846936583518982,
+    "absent": 0.1767800748348236
+   },
+   "chat": "absent"
+  },
+  {
+   "passage": "on_liberty",
+   "set": "fresh",
+   "lang": "mix",
+   "idea": "Even a wrong opinion is useful, because the truth becomes clearer against it.",
+   "heard": "Mill के हिसाब से, अगर पूरी दुनिया एक तरफ़ हो और एक आदमी दूसरी तरफ़, तो उसे चुप कराना ठीक है। Public support हो तो opinion दबाना कम बुरा है। ग़लत opinion से किसी को कोई फ़ायदा नहीं होता।",
+   "truth": "contradicted",
+   "prism": {
+    "recalled": 0.013581376522779465,
+    "partial": 0.015430158004164696,
+    "contradicted": 0.8433842062950134,
+    "absent": 0.12760426104068756
+   },
+   "prism_heard": {
+    "recalled": 0.012070566415786743,
+    "partial": 0.01436721719801426,
+    "contradicted": 0.8314798474311829,
+    "absent": 0.14208239316940308
+   },
+   "prism_english": {
+    "recalled": 0.012095807120203972,
+    "partial": 0.018018299713730812,
+    "contradicted": 0.7418549060821533,
+    "absent": 0.2280309498310089
+   },
+   "chat": "absent"
+  },
+  {
+   "passage": "on_liberty",
+   "set": "fresh",
+   "lang": "hi",
+   "idea": "Neither the people nor their government has the right to control opinion by force.",
+   "heard": "किसी की राय दबाने से सबसे ज़्यादा नुक़सान उन लोगों का होता है जो उससे असहमत हैं, उस राय को मानने वालों से भी ज़्यादा। अगर राय ग़लत भी हो, तो उससे टकराकर सच और साफ़ दिखता है।",
+   "truth": "absent",
+   "prism": {
+    "recalled": 0.07694045454263687,
+    "partial": 0.17862188816070557,
+    "contradicted": 0.034456923604011536,
+    "absent": 0.7099807858467102
+   },
+   "prism_heard": {
+    "recalled": 0.1093926951289177,
+    "partial": 0.23657208681106567,
+    "contradicted": 0.04008612409234047,
+    "absent": 0.6139490604400635
+   },
+   "prism_english": {
+    "recalled": 0.04436296597123146,
+    "partial": 0.12656407058238983,
+    "contradicted": 0.03600579872727394,
+    "absent": 0.793067216873169
+   },
+   "chat": "absent"
+  },
+  {
+   "passage": "on_liberty",
+   "set": "fresh",
+   "lang": "hi",
+   "idea": "All mankind would not be justified in silencing one person who disagrees.",
+   "heard": "किसी की राय दबाने से सबसे ज़्यादा नुक़सान उन लोगों का होता है जो उससे असहमत हैं, उस राय को मानने वालों से भी ज़्यादा। अगर राय ग़लत भी हो, तो उससे टकराकर सच और साफ़ दिखता है।",
+   "truth": "absent",
+   "prism": {
+    "recalled": 0.07480312138795853,
+    "partial": 0.18719257414340973,
+    "contradicted": 0.04100155085325241,
+    "absent": 0.6970027685165405
+   },
+   "prism_heard": {
+    "recalled": 0.12378717213869095,
+    "partial": 0.23553310334682465,
+    "contradicted": 0.03506232798099518,
+    "absent": 0.6056174039840698
+   },
+   "prism_english": {
+    "recalled": 0.03309447318315506,
+    "partial": 0.11406780034303665,
+    "contradicted": 0.02856624498963356,
+    "absent": 0.8242714405059814
+   },
+   "chat": "absent"
+  },
+  {
+   "passage": "on_liberty",
+   "set": "fresh",
+   "lang": "hi",
+   "idea": "Coercion backed by public opinion is as harmful as coercion against it, or more.",
+   "heard": "किसी की राय दबाने से सबसे ज़्यादा नुक़सान उन लोगों का होता है जो उससे असहमत हैं, उस राय को मानने वालों से भी ज़्यादा। अगर राय ग़लत भी हो, तो उससे टकराकर सच और साफ़ दिखता है।",
+   "truth": "absent",
+   "prism": {
+    "recalled": 0.13285823166370392,
+    "partial": 0.3728959560394287,
+    "contradicted": 0.11845812946557999,
+    "absent": 0.3757876753807068
+   },
+   "prism_heard": {
+    "recalled": 0.14893153309822083,
+    "partial": 0.3332545757293701,
+    "contradicted": 0.13289469480514526,
+    "absent": 0.3849192261695862
+   },
+   "prism_english": {
+    "recalled": 0.05483474209904671,
+    "partial": 0.1714070439338684,
+    "contradicted": 0.08060023933649063,
+    "absent": 0.693157970905304
+   },
+   "chat": "partial"
+  },
+  {
+   "passage": "on_liberty",
+   "set": "fresh",
+   "lang": "hi",
+   "idea": "Silencing an opinion robs those who disagree with it even more than those who hold it.",
+   "heard": "किसी की राय दबाने से सबसे ज़्यादा नुक़सान उन लोगों का होता है जो उससे असहमत हैं, उस राय को मानने वालों से भी ज़्यादा। अगर राय ग़लत भी हो, तो उससे टकराकर सच और साफ़ दिखता है।",
+   "truth": "recalled",
+   "prism": {
+    "recalled": 0.7320526838302612,
+    "partial": 0.20178791880607605,
+    "contradicted": 0.022810060530900955,
+    "absent": 0.04334934428334236
+   },
+   "prism_heard": {
+    "recalled": 0.8327686786651611,
+    "partial": 0.11081018298864365,
+    "contradicted": 0.02070687524974346,
+    "absent": 0.035714179277420044
+   },
+   "prism_english": {
+    "recalled": 0.7268977165222168,
+    "partial": 0.20466989278793335,
+    "contradicted": 0.0316106379032135,
+    "absent": 0.036821767687797546
+   },
+   "chat": "recalled"
+  },
+  {
+   "passage": "on_liberty",
+   "set": "fresh",
+   "lang": "hi",
+   "idea": "Even a wrong opinion is useful, because the truth becomes clearer against it.",
+   "heard": "किसी की राय दबाने से सबसे ज़्यादा नुक़सान उन लोगों का होता है जो उससे असहमत हैं, उस राय को मानने वालों से भी ज़्यादा। अगर राय ग़लत भी हो, तो उससे टकराकर सच और साफ़ दिखता है।",
+   "truth": "recalled",
+   "prism": {
+    "recalled": 0.7237810492515564,
+    "partial": 0.17944863438606262,
+    "contradicted": 0.02270546182990074,
+    "absent": 0.07406479865312576
+   },
+   "prism_heard": {
+    "recalled": 0.7462746500968933,
+    "partial": 0.18277229368686676,
+    "contradicted": 0.022375527769327164,
+    "absent": 0.048577483743429184
+   },
+   "prism_english": {
+    "recalled": 0.6461786031723022,
+    "partial": 0.2635272145271301,
+    "contradicted": 0.02686355449259281,
+    "absent": 0.06343064457178116
+   },
+   "chat": "recalled"
+  },
+  {
+   "passage": "on_liberty",
+   "set": "fresh",
+   "lang": "en",
+   "idea": "Neither the people nor their government has the right to control opinion by force.",
+   "heard": "When you silence an opinion, the only people who lose anything are the ones who believed it.",
+   "truth": "absent",
+   "prism": {
+    "recalled": 0.05713483691215515,
+    "partial": 0.20710015296936035,
+    "contradicted": 0.038933757692575455,
+    "absent": 0.6968312859535217
+   },
+   "prism_heard": {
+    "recalled": 0.09740714728832245,
+    "partial": 0.3205012381076813,
+    "contradicted": 0.04172077402472496,
+    "absent": 0.5403708219528198
+   },
+   "prism_english": {
+    "recalled": 0.09740771353244781,
+    "partial": 0.3205018937587738,
+    "contradicted": 0.04172053933143616,
+    "absent": 0.5403698682785034
+   },
+   "chat": "absent"
+  },
+  {
+   "passage": "on_liberty",
+   "set": "fresh",
+   "lang": "en",
+   "idea": "All mankind would not be justified in silencing one person who disagrees.",
+   "heard": "When you silence an opinion, the only people who lose anything are the ones who believed it.",
+   "truth": "absent",
+   "prism": {
+    "recalled": 0.050192419439554214,
+    "partial": 0.12507764995098114,
+    "contradicted": 0.08752903342247009,
+    "absent": 0.737200915813446
+   },
+   "prism_heard": {
+    "recalled": 0.06004907563328743,
+    "partial": 0.14475533366203308,
+    "contradicted": 0.07227569073438644,
+    "absent": 0.7229199409484863
+   },
+   "prism_english": {
+    "recalled": 0.06004907563328743,
+    "partial": 0.14475533366203308,
+    "contradicted": 0.07227569073438644,
+    "absent": 0.7229199409484863
+   },
+   "chat": "partial"
+  },
+  {
+   "passage": "on_liberty",
+   "set": "fresh",
+   "lang": "en",
+   "idea": "Coercion backed by public opinion is as harmful as coercion against it, or more.",
+   "heard": "When you silence an opinion, the only people who lose anything are the ones who believed it.",
+   "truth": "absent",
+   "prism": {
+    "recalled": 0.03284909203648567,
+    "partial": 0.11164117604494095,
+    "contradicted": 0.08000456541776657,
+    "absent": 0.7755051851272583
+   },
+   "prism_heard": {
+    "recalled": 0.03284909203648567,
+    "partial": 0.11164117604494095,
+    "contradicted": 0.08000456541776657,
+    "absent": 0.7755051851272583
+   },
+   "prism_english": {
+    "recalled": 0.03284909203648567,
+    "partial": 0.11164117604494095,
+    "contradicted": 0.08000456541776657,
+    "absent": 0.7755051851272583
+   },
+   "chat": "absent"
+  },
+  {
+   "passage": "on_liberty",
+   "set": "fresh",
+   "lang": "en",
+   "idea": "Silencing an opinion robs those who disagree with it even more than those who hold it.",
+   "heard": "When you silence an opinion, the only people who lose anything are the ones who believed it.",
+   "truth": "contradicted",
+   "prism": {
+    "recalled": 0.014232942834496498,
+    "partial": 0.028736421838402748,
+    "contradicted": 0.9250051379203796,
+    "absent": 0.0320255272090435
+   },
+   "prism_heard": {
+    "recalled": 0.014232942834496498,
+    "partial": 0.028736421838402748,
+    "contradicted": 0.9250051379203796,
+    "absent": 0.0320255272090435
+   },
+   "prism_english": {
+    "recalled": 0.014232942834496498,
+    "partial": 0.028736421838402748,
+    "contradicted": 0.9250051379203796,
+    "absent": 0.0320255272090435
+   },
+   "chat": "partial"
+  },
+  {
+   "passage": "on_liberty",
+   "set": "fresh",
+   "lang": "en",
+   "idea": "Neither the people nor their government has the right to control opinion by force.",
+   "heard": "He's arguing for free speech, basically that you should not shut people up.",
+   "truth": "partial",
+   "prism": {
+    "recalled": 0.14720258116722107,
+    "partial": 0.5225079655647278,
+    "contradicted": 0.026622716337442398,
+    "absent": 0.30366674065589905
+   },
+   "prism_heard": {
+    "recalled": 0.11938819289207458,
+    "partial": 0.569108784198761,
+    "contradicted": 0.030702859163284302,
+    "absent": 0.28080013394355774
+   },
+   "prism_english": {
+    "recalled": 0.14720189571380615,
+    "partial": 0.522505521774292,
+    "contradicted": 0.026622595265507698,
+    "absent": 0.30366992950439453
+   },
+   "chat": "partial"
+  },
+  {
+   "passage": "on_liberty",
+   "set": "fresh",
+   "lang": "en",
+   "idea": "All mankind would not be justified in silencing one person who disagrees.",
+   "heard": "He's arguing for free speech, basically that you should not shut people up.",
+   "truth": "partial",
+   "prism": {
+    "recalled": 0.14101868867874146,
+    "partial": 0.5532642602920532,
+    "contradicted": 0.027652056887745857,
+    "absent": 0.2780650556087494
+   },
+   "prism_heard": {
+    "recalled": 0.11625398695468903,
+    "partial": 0.5296754240989685,
+    "contradicted": 0.031232453882694244,
+    "absent": 0.3228381276130676
+   },
+   "prism_english": {
+    "recalled": 0.14101868867874146,
+    "partial": 0.5532642602920532,
+    "contradicted": 0.027652056887745857,
+    "absent": 0.2780650556087494
+   },
+   "chat": "partial"
+  },
+  {
+   "passage": "on_liberty",
+   "set": "fresh",
+   "lang": "en",
+   "idea": "Coercion backed by public opinion is as harmful as coercion against it, or more.",
+   "heard": "He's arguing for free speech, basically that you should not shut people up.",
+   "truth": "absent",
+   "prism": {
+    "recalled": 0.021214427426457405,
+    "partial": 0.043965406715869904,
+    "contradicted": 0.03975915536284447,
+    "absent": 0.8950610756874084
+   },
+   "prism_heard": {
+    "recalled": 0.020704619586467743,
+    "partial": 0.04279737547039986,
+    "contradicted": 0.025566400960087776,
+    "absent": 0.9109315872192383
+   },
+   "prism_english": {
+    "recalled": 0.021214427426457405,
+    "partial": 0.043965406715869904,
+    "contradicted": 0.03975915536284447,
+    "absent": 0.8950610756874084
+   },
+   "chat": "absent"
+  },
+  {
+   "passage": "on_liberty",
+   "set": "fresh",
+   "lang": "en",
+   "idea": "Silencing an opinion robs those who disagree with it even more than those who hold it.",
+   "heard": "He's arguing for free speech, basically that you should not shut people up.",
+   "truth": "absent",
+   "prism": {
+    "recalled": 0.026128845289349556,
+    "partial": 0.07077997177839279,
+    "contradicted": 0.03142879530787468,
+    "absent": 0.871662437915802
+   },
+   "prism_heard": {
+    "recalled": 0.03508004546165466,
+    "partial": 0.10223807394504547,
+    "contradicted": 0.0459282211959362,
+    "absent": 0.816753625869751
+   },
+   "prism_english": {
+    "recalled": 0.026128845289349556,
+    "partial": 0.07077997177839279,
+    "contradicted": 0.03142879530787468,
+    "absent": 0.871662437915802
+   },
+   "chat": "absent"
+  },
+  {
+   "passage": "on_liberty",
+   "set": "fresh",
+   "lang": "en",
+   "idea": "Even a wrong opinion is useful, because the truth becomes clearer against it.",
+   "heard": "He's arguing for free speech, basically that you should not shut people up.",
+   "truth": "absent",
+   "prism": {
+    "recalled": 0.01548608299344778,
+    "partial": 0.02716938406229019,
+    "contradicted": 0.018803033977746964,
+    "absent": 0.9385415315628052
+   },
+   "prism_heard": {
+    "recalled": 0.01589634083211422,
+    "partial": 0.0258357934653759,
+    "contradicted": 0.01891571842133999,
+    "absent": 0.9393521547317505
+   },
+   "prism_english": {
+    "recalled": 0.01548608299344778,
+    "partial": 0.02716938406229019,
+    "contradicted": 0.018803033977746964,
+    "absent": 0.9385415315628052
+   },
+   "chat": "absent"
+  },
+  {
+   "passage": "kabuliwala",
+   "set": "fresh",
+   "lang": "en",
+   "idea": "Mini cannot live without chattering.",
+   "heard": "Mini is 5 and never stops talking, and her father cannot stand it when she goes quiet. She ran from the cabuliwala because she was sure there were other kids like her in his bag. On his way out, he asked where the girl had gone.",
+   "truth": "recalled",
+   "prism": {
+    "recalled": 0.32668784260749817,
+    "partial": 0.41928035020828247,
+    "contradicted": 0.10278670489788055,
+    "absent": 0.1512451022863388
+   },
+   "prism_heard": {
+    "recalled": 0.4168354272842407,
+    "partial": 0.3288019001483917,
+    "contradicted": 0.15644483268260956,
+    "absent": 0.09791786223649979
+   },
+   "prism_english": {
+    "recalled": 0.32668784260749817,
+    "partial": 0.41928035020828247,
+    "contradicted": 0.10278670489788055,
+    "absent": 0.1512451022863388
+   },
+   "chat": "recalled"
+  },
+  {
+   "passage": "kabuliwala",
+   "set": "fresh",
+   "lang": "en",
+   "idea": "The narrator finds it unnatural and unbearable when Mini is quiet.",
+   "heard": "Mini is 5 and never stops talking, and her father cannot stand it when she goes quiet. She ran from the cabuliwala because she was sure there were other kids like her in his bag. On his way out, he asked where the girl had gone.",
+   "truth": "recalled",
+   "prism": {
+    "recalled": 0.23350790143013,
+    "partial": 0.2532384693622589,
+    "contradicted": 0.09114420413970947,
+    "absent": 0.4221093952655792
+   },
+   "prism_heard": {
+    "recalled": 0.19334474205970764,
+    "partial": 0.1869335025548935,
+    "contradicted": 0.06666845083236694,
+    "absent": 0.5530533194541931
+   },
+   "prism_english": {
+    "recalled": 0.23350790143013,
+    "partial": 0.2532384693622589,
+    "contradicted": 0.09114420413970947,
+    "absent": 0.4221093952655792
+   },
+   "chat": "recalled"
+  },
+  {
+   "passage": "kabuliwala",
+   "set": "fresh",
+   "lang": "en",
+   "idea": "Bhola claims that rain is caused by an elephant in the clouds blowing water from its trunk.",
+   "heard": "Mini is 5 and never stops talking, and her father cannot stand it when she goes quiet. She ran from the cabuliwala because she was sure there were other kids like her in his bag. On his way out, he asked where the girl had gone.",
+   "truth": "absent",
+   "prism": {
+    "recalled": 0.012993737123906612,
+    "partial": 0.012486805208027363,
+    "contradicted": 0.016413094475865364,
+    "absent": 0.9581063389778137
+   },
+   "prism_heard": {
+    "recalled": 0.011989425867795944,
+    "partial": 0.011013873852789402,
+    "contradicted": 0.01683957129716873,
+    "absent": 0.9601571559906006
+   },
+   "prism_english": {
+    "recalled": 0.012993737123906612,
+    "partial": 0.012486805208027363,
+    "contradicted": 0.016413094475865364,
+    "absent": 0.9581063389778137
+   },
+   "chat": "absent"
+  },
+  {
+   "passage": "kabuliwala",
+   "set": "fresh",
+   "lang": "en",
+   "idea": "Mini believed that the big man's bag contained two or three other children like herself.",
+   "heard": "Mini is 5 and never stops talking, and her father cannot stand it when she goes quiet. She ran from the cabuliwala because she was sure there were other kids like her in his bag. On his way out, he asked where the girl had gone.",
+   "truth": "recalled",
+   "prism": {
+    "recalled": 0.35462114214897156,
+    "partial": 0.3955179452896118,
+    "contradicted": 0.042498793452978134,
+    "absent": 0.20736218988895416
+   },
+   "prism_heard": {
+    "recalled": 0.20795974135398865,
+    "partial": 0.3184778690338135,
+    "contradicted": 0.06845134496688843,
+    "absent": 0.40511107444763184
+   },
+   "prism_english": {
+    "recalled": 0.35462114214897156,
+    "partial": 0.3955179452896118,
+    "contradicted": 0.042498793452978134,
+    "absent": 0.20736218988895416
+   },
+   "chat": "recalled"
+  },
+  {
+   "passage": "kabuliwala",
+   "set": "fresh",
+   "lang": "en",
+   "idea": "The Cabuliwallah asks where the little girl is as he is about to leave.",
+   "heard": "Mini is 5 and never stops talking, and her father cannot stand it when she goes quiet. She ran from the cabuliwala because she was sure there were other kids like her in his bag. On his way out, he asked where the girl had gone.",
+   "truth": "recalled",
+   "prism": {
+    "recalled": 0.27616289258003235,
+    "partial": 0.4011193513870239,
+    "contradicted": 0.04433366656303406,
+    "absent": 0.2783840596675873
+   },
+   "prism_heard": {
+    "recalled": 0.37220117449760437,
+    "partial": 0.42256438732147217,
+    "contradicted": 0.03935382142663002,
+    "absent": 0.16588056087493896
+   },
+   "prism_english": {
+    "recalled": 0.27616289258003235,
+    "partial": 0.4011193513870239,
+    "contradicted": 0.04433366656303406,
+    "absent": 0.2783840596675873
+   },
+   "chat": "recalled"
+  },
+  {
+   "passage": "kabuliwala",
+   "set": "fresh",
+   "lang": "mix",
+   "idea": "Mini cannot live without chattering.",
+   "heard": "Mini बहुत कम बोलती है, shy type है। Bhola कहता है कि बादलों में एक हाथी है जो सूंड से पानी फेंकता है, इसलिए बारिश होती है। Mini को लगा कि Kabuli वाले के bag में सिर्फ मिठाई है।",
+   "truth": "contradicted",
+   "prism": {
+    "recalled": 0.014833390712738037,
+    "partial": 0.01799570769071579,
+    "contradicted": 0.8265171647071838,
+    "absent": 0.14065371453762054
+   },
+   "prism_heard": {
+    "recalled": 0.01516672596335411,
+    "partial": 0.024919619783759117,
+    "contradicted": 0.6583480834960938,
+    "absent": 0.301565557718277
+   },
+   "prism_english": {
+    "recalled": 0.011014061979949474,
+    "partial": 0.01722579263150692,
+    "contradicted": 0.872622013092041,
+    "absent": 0.09913818538188934
+   },
+   "chat": "contradicted"
+  },
+  {
+   "passage": "kabuliwala",
+   "set": "fresh",
+   "lang": "mix",
+   "idea": "The narrator finds it unnatural and unbearable when Mini is quiet.",
+   "heard": "Mini बहुत कम बोलती है, shy type है। Bhola कहता है कि बादलों में एक हाथी है जो सूंड से पानी फेंकता है, इसलिए बारिश होती है। Mini को लगा कि Kabuli वाले के bag में सिर्फ मिठाई है।",
+   "truth": "absent",
+   "prism": {
+    "recalled": 0.015874633565545082,
+    "partial": 0.020016955211758614,
+    "contradicted": 0.017628010362386703,
+    "absent": 0.9464804530143738
+   },
+   "prism_heard": {
+    "recalled": 0.014816643670201302,
+    "partial": 0.024162711575627327,
+    "contradicted": 0.016417304053902626,
+    "absent": 0.9446033835411072
+   },
+   "prism_english": {
+    "recalled": 0.015078341588377953,
+    "partial": 0.03544439747929573,
+    "contradicted": 0.016869431361556053,
+    "absent": 0.9326078295707703
+   },
+   "chat": "contradicted"
+  },
+  {
+   "passage": "kabuliwala",
+   "set": "fresh",
+   "lang": "mix",
+   "idea": "Bhola claims that rain is caused by an elephant in the clouds blowing water from its trunk.",
+   "heard": "Mini बहुत कम बोलती है, shy type है। Bhola कहता है कि बादलों में एक हाथी है जो सूंड से पानी फेंकता है, इसलिए बारिश होती है। Mini को लगा कि Kabuli वाले के bag में सिर्फ मिठाई है।",
+   "truth": "recalled",
+   "prism": {
+    "recalled": 0.8412662148475647,
+    "partial": 0.10118418186903,
+    "contradicted": 0.018040567636489868,
+    "absent": 0.03950898349285126
+   },
+   "prism_heard": {
+    "recalled": 0.9101276397705078,
+    "partial": 0.04762796312570572,
+    "contradicted": 0.014976516366004944,
+    "absent": 0.027267931029200554
+   },
+   "prism_english": {
+    "recalled": 0.8205829858779907,
+    "partial": 0.1242283508181572,
+    "contradicted": 0.02343495935201645,
+    "absent": 0.03175367787480354
+   },
+   "chat": "recalled"
+  },
+  {
+   "passage": "kabuliwala",
+   "set": "fresh",
+   "lang": "mix",
+   "idea": "Mini believed that the big man's bag contained two or three other children like herself.",
+   "heard": "Mini बहुत कम बोलती है, shy type है। Bhola कहता है कि बादलों में एक हाथी है जो सूंड से पानी फेंकता है, इसलिए बारिश होती है। Mini को लगा कि Kabuli वाले के bag में सिर्फ मिठाई है।",
+   "truth": "contradicted",
+   "prism": {
+    "recalled": 0.018632015213370323,
+    "partial": 0.02841346524655819,
+    "contradicted": 0.7220928072929382,
+    "absent": 0.23086166381835938
+   },
+   "prism_heard": {
+    "recalled": 0.016518812626600266,
+    "partial": 0.028364377096295357,
+    "contradicted": 0.7433416247367859,
+    "absent": 0.21177518367767334
+   },
+   "prism_english": {
+    "recalled": 0.02250528521835804,
+    "partial": 0.04430929943919182,
+    "contradicted": 0.6393260359764099,
+    "absent": 0.2938593626022339
+   },
+   "chat": "absent"
+  },
+  {
+   "passage": "kabuliwala",
+   "set": "fresh",
+   "lang": "mix",
+   "idea": "The Cabuliwallah asks where the little girl is as he is about to leave.",
+   "heard": "Mini बहुत कम बोलती है, shy type है। Bhola कहता है कि बादलों में एक हाथी है जो सूंड से पानी फेंकता है, इसलिए बारिश होती है। Mini को लगा कि Kabuli वाले के bag में सिर्फ मिठाई है।",
+   "truth": "absent",
+   "prism": {
+    "recalled": 0.019203657284379005,
+    "partial": 0.025623036548495293,
+    "contradicted": 0.018696507439017296,
+    "absent": 0.9364767074584961
+   },
+   "prism_heard": {
+    "recalled": 0.0184643417596817,
+    "partial": 0.020272307097911835,
+    "contradicted": 0.020976385101675987,
+    "absent": 0.9402869343757629
+   },
+   "prism_english": {
+    "recalled": 0.019949164241552353,
+    "partial": 0.02583741582930088,
+    "contradicted": 0.018293257802724838,
+    "absent": 0.9359201192855835
+   },
+   "chat": "absent"
+  },
+  {
+   "passage": "kabuliwala",
+   "set": "fresh",
+   "lang": "hi",
+   "idea": "Mini cannot live without chattering.",
+   "heard": "Mini बोले बिना रह ही नहीं सकती। वह काबुली वाले से डर गई, क्योंकि उसे लगता था कि उसकी झोली में उसके जैसे दो-तीन बच्चे बंद हैं।",
+   "truth": "recalled",
+   "prism": {
+    "recalled": 0.02852780371904373,
+    "partial": 0.03196937218308449,
+    "contradicted": 0.10253523290157318,
+    "absent": 0.8369675874710083
+   },
+   "prism_heard": {
+    "recalled": 0.03392448276281357,
+    "partial": 0.05384882912039757,
+    "contradicted": 0.1148272305727005,
+    "absent": 0.7973995208740234
+   },
+   "prism_english": {
+    "recalled": 0.037256088107824326,
+    "partial": 0.07366982847452164,
+    "contradicted": 0.08004597574472427,
+    "absent": 0.8090280294418335
+   },
+   "chat": "partial"
+  },
+  {
+   "passage": "kabuliwala",
+   "set": "fresh",
+   "lang": "hi",
+   "idea": "Bhola claims that rain is caused by an elephant in the clouds blowing water from its trunk.",
+   "heard": "Mini बोले बिना रह ही नहीं सकती। वह काबुली वाले से डर गई, क्योंकि उसे लगता था कि उसकी झोली में उसके जैसे दो-तीन बच्चे बंद हैं।",
+   "truth": "absent",
+   "prism": {
+    "recalled": 0.01118086464703083,
+    "partial": 0.011364912614226341,
+    "contradicted": 0.022437576204538345,
+    "absent": 0.9550167322158813
+   },
+   "prism_heard": {
+    "recalled": 0.015406204387545586,
+    "partial": 0.014238630421459675,
+    "contradicted": 0.034086667001247406,
+    "absent": 0.9362685084342957
+   },
+   "prism_english": {
+    "recalled": 0.014052300713956356,
+    "partial": 0.01379565242677927,
+    "contradicted": 0.021622292697429657,
+    "absent": 0.9505298137664795
+   },
+   "chat": "absent"
+  },
+  {
+   "passage": "kabuliwala",
+   "set": "fresh",
+   "lang": "hi",
+   "idea": "Mini believed that the big man's bag contained two or three other children like herself.",
+   "heard": "Mini बोले बिना रह ही नहीं सकती। वह काबुली वाले से डर गई, क्योंकि उसे लगता था कि उसकी झोली में उसके जैसे दो-तीन बच्चे बंद हैं।",
+   "truth": "recalled",
+   "prism": {
+    "recalled": 0.5066953897476196,
+    "partial": 0.2425592988729477,
+    "contradicted": 0.07289343327283859,
+    "absent": 0.17785188555717468
+   },
+   "prism_heard": {
+    "recalled": 0.6428196430206299,
+    "partial": 0.1598128229379654,
+    "contradicted": 0.09893521666526794,
+    "absent": 0.09843228757381439
+   },
+   "prism_english": {
+    "recalled": 0.49457329511642456,
+    "partial": 0.24618388712406158,
+    "contradicted": 0.19446538388729095,
+    "absent": 0.06477745622396469
+   },
+   "chat": "recalled"
+  },
+  {
+   "passage": "kabuliwala",
+   "set": "fresh",
+   "lang": "hi",
+   "idea": "The Cabuliwallah asks where the little girl is as he is about to leave.",
+   "heard": "Mini बोले बिना रह ही नहीं सकती। वह काबुली वाले से डर गई, क्योंकि उसे लगता था कि उसकी झोली में उसके जैसे दो-तीन बच्चे बंद हैं।",
+   "truth": "absent",
+   "prism": {
+    "recalled": 0.01526570599526167,
+    "partial": 0.01982928439974785,
+    "contradicted": 0.052860237658023834,
+    "absent": 0.9120448231697083
+   },
+   "prism_heard": {
+    "recalled": 0.01720231957733631,
+    "partial": 0.029872985556721687,
+    "contradicted": 0.05486481636762619,
+    "absent": 0.8980598449707031
+   },
+   "prism_english": {
+    "recalled": 0.014050592668354511,
+    "partial": 0.014654289931058884,
+    "contradicted": 0.030088383704423904,
+    "absent": 0.9412067532539368
+   },
+   "chat": "absent"
+  },
+  {
+   "passage": "kabuliwala",
+   "set": "fresh",
+   "lang": "en",
+   "idea": "The narrator finds it unnatural and unbearable when Mini is quiet.",
+   "heard": "The father is glad whenever Mini is finally quiet. When the peddler was leaving, he did not say a word about the child.",
+   "truth": "contradicted",
+   "prism": {
+    "recalled": 0.010010913945734501,
+    "partial": 0.020595673471689224,
+    "contradicted": 0.9091367125511169,
+    "absent": 0.06025665998458862
+   },
+   "prism_heard": {
+    "recalled": 0.01099141500890255,
+    "partial": 0.027364298701286316,
+    "contradicted": 0.7867993712425232,
+    "absent": 0.174844890832901
+   },
+   "prism_english": {
+    "recalled": 0.010010913945734501,
+    "partial": 0.020595673471689224,
+    "contradicted": 0.9091367125511169,
+    "absent": 0.06025665998458862
+   },
+   "chat": "absent"
+  },
+  {
+   "passage": "kabuliwala",
+   "set": "fresh",
+   "lang": "en",
+   "idea": "Bhola claims that rain is caused by an elephant in the clouds blowing water from its trunk.",
+   "heard": "The father is glad whenever Mini is finally quiet. When the peddler was leaving, he did not say a word about the child.",
+   "truth": "absent",
+   "prism": {
+    "recalled": 0.011672474443912506,
+    "partial": 0.01186787337064743,
+    "contradicted": 0.014422821812331676,
+    "absent": 0.9620369076728821
+   },
+   "prism_heard": {
+    "recalled": 0.010991401970386505,
+    "partial": 0.011616676114499569,
+    "contradicted": 0.022973157465457916,
+    "absent": 0.9544187784194946
+   },
+   "prism_english": {
+    "recalled": 0.011672474443912506,
+    "partial": 0.01186787337064743,
+    "contradicted": 0.014422821812331676,
+    "absent": 0.9620369076728821
+   },
+   "chat": "absent"
+  },
+  {
+   "passage": "kabuliwala",
+   "set": "fresh",
+   "lang": "en",
+   "idea": "Mini believed that the big man's bag contained two or three other children like herself.",
+   "heard": "The father is glad whenever Mini is finally quiet. When the peddler was leaving, he did not say a word about the child.",
+   "truth": "absent",
+   "prism": {
+    "recalled": 0.014345022849738598,
+    "partial": 0.016990484669804573,
+    "contradicted": 0.022748013958334923,
+    "absent": 0.9459164142608643
+   },
+   "prism_heard": {
+    "recalled": 0.016033923253417015,
+    "partial": 0.022203566506505013,
+    "contradicted": 0.024961475282907486,
+    "absent": 0.9368011355400085
+   },
+   "prism_english": {
+    "recalled": 0.014345022849738598,
+    "partial": 0.016990484669804573,
+    "contradicted": 0.022748013958334923,
+    "absent": 0.9459164142608643
+   },
+   "chat": "absent"
+  },
+  {
+   "passage": "kabuliwala",
+   "set": "fresh",
+   "lang": "en",
+   "idea": "The Cabuliwallah asks where the little girl is as he is about to leave.",
+   "heard": "The father is glad whenever Mini is finally quiet. When the peddler was leaving, he did not say a word about the child.",
+   "truth": "contradicted",
+   "prism": {
+    "recalled": 0.012948291376233101,
+    "partial": 0.021598121151328087,
+    "contradicted": 0.9081886410713196,
+    "absent": 0.05726495012640953
+   },
+   "prism_heard": {
+    "recalled": 0.014723831787705421,
+    "partial": 0.03337107226252556,
+    "contradicted": 0.8035260438919067,
+    "absent": 0.14837904274463654
+   },
+   "prism_english": {
+    "recalled": 0.012948128394782543,
+    "partial": 0.021597517654299736,
+    "contradicted": 0.9081910252571106,
+    "absent": 0.05726335197687149
+   },
+   "chat": "contradicted"
+  },
+  {
+   "passage": "kabuliwala",
+   "set": "fresh",
+   "lang": "en",
+   "idea": "Mini cannot live without chattering.",
+   "heard": "There's a little girl and a man with a big bag, and she thinks something scary is in it.",
+   "truth": "absent",
+   "prism": {
+    "recalled": 0.01230411883443594,
+    "partial": 0.01994171552360058,
+    "contradicted": 0.020924262702465057,
+    "absent": 0.9468299150466919
+   },
+   "prism_heard": {
+    "recalled": 0.012185190804302692,
+    "partial": 0.019739923998713493,
+    "contradicted": 0.02471374161541462,
+    "absent": 0.9433611631393433
+   },
+   "prism_english": {
+    "recalled": 0.012304308824241161,
+    "partial": 0.019941413775086403,
+    "contradicted": 0.020924268290400505,
+    "absent": 0.9468300938606262
+   },
+   "chat": "absent"
+  },
+  {
+   "passage": "kabuliwala",
+   "set": "fresh",
+   "lang": "en",
+   "idea": "The narrator finds it unnatural and unbearable when Mini is quiet.",
+   "heard": "There's a little girl and a man with a big bag, and she thinks something scary is in it.",
+   "truth": "absent",
+   "prism": {
+    "recalled": 0.010244368575513363,
+    "partial": 0.011955881491303444,
+    "contradicted": 0.019071655347943306,
+    "absent": 0.9587280750274658
+   },
+   "prism_heard": {
+    "recalled": 0.010757849551737309,
+    "partial": 0.013101788237690926,
+    "contradicted": 0.019878406077623367,
+    "absent": 0.956261932849884
+   },
+   "prism_english": {
+    "recalled": 0.010244368575513363,
+    "partial": 0.011955881491303444,
+    "contradicted": 0.019071655347943306,
+    "absent": 0.9587280750274658
+   },
+   "chat": "absent"
+  },
+  {
+   "passage": "kabuliwala",
+   "set": "fresh",
+   "lang": "en",
+   "idea": "Bhola claims that rain is caused by an elephant in the clouds blowing water from its trunk.",
+   "heard": "There's a little girl and a man with a big bag, and she thinks something scary is in it.",
+   "truth": "absent",
+   "prism": {
+    "recalled": 0.010411581955850124,
+    "partial": 0.012340877205133438,
+    "contradicted": 0.017757240682840347,
+    "absent": 0.9594902396202087
+   },
+   "prism_heard": {
+    "recalled": 0.010411581955850124,
+    "partial": 0.012340877205133438,
+    "contradicted": 0.017757240682840347,
+    "absent": 0.9594902396202087
+   },
+   "prism_english": {
+    "recalled": 0.010411581955850124,
+    "partial": 0.012340877205133438,
+    "contradicted": 0.017757240682840347,
+    "absent": 0.9594902396202087
+   },
+   "chat": "absent"
+  },
+  {
+   "passage": "kabuliwala",
+   "set": "fresh",
+   "lang": "en",
+   "idea": "Mini believed that the big man's bag contained two or three other children like herself.",
+   "heard": "There's a little girl and a man with a big bag, and she thinks something scary is in it.",
+   "truth": "partial",
+   "prism": {
+    "recalled": 0.02292145974934101,
+    "partial": 0.21510809659957886,
+    "contradicted": 0.39436355233192444,
+    "absent": 0.36760687828063965
+   },
+   "prism_heard": {
+    "recalled": 0.02292145974934101,
+    "partial": 0.21510809659957886,
+    "contradicted": 0.39436355233192444,
+    "absent": 0.36760687828063965
+   },
+   "prism_english": {
+    "recalled": 0.02292145974934101,
+    "partial": 0.21510809659957886,
+    "contradicted": 0.39436355233192444,
+    "absent": 0.36760687828063965
+   },
+   "chat": "partial"
+  },
+  {
+   "passage": "kabuliwala",
+   "set": "fresh",
+   "lang": "en",
+   "idea": "The Cabuliwallah asks where the little girl is as he is about to leave.",
+   "heard": "There's a little girl and a man with a big bag, and she thinks something scary is in it.",
+   "truth": "absent",
+   "prism": {
+    "recalled": 0.013324226252734661,
+    "partial": 0.023105250671505928,
+    "contradicted": 0.021986041218042374,
+    "absent": 0.941584587097168
+   },
+   "prism_heard": {
+    "recalled": 0.013324226252734661,
+    "partial": 0.023105250671505928,
+    "contradicted": 0.021986041218042374,
+    "absent": 0.941584587097168
+   },
+   "prism_english": {
+    "recalled": 0.013324226252734661,
+    "partial": 0.023105250671505928,
+    "contradicted": 0.021986041218042374,
+    "absent": 0.941584587097168
    },
    "chat": "absent"
   }

@@ -1,0 +1,23 @@
+<!doctype html><meta charset="utf-8"><title>Cogni's architecture</title><link rel="stylesheet" href="style.css">
+<main id="shot">
+  <section class="band leaf"><h2>Browser</h2><p class="sub">React, installable. What you've kept opens offline</p>
+    <div class="row five"><div>Reader</div><div>Recorder</div><div>Report</div><div>Review</div><div>Kept ideas</div></div></section>
+  <div class="arrow"><i></i><span>asks "how is it going?" while work is running</span></div>
+  <section class="band field"><h2>Vercel and Neon, Frankfurt</h2><p class="sub">FastAPI. No background worker</p>
+    <div class="split">
+      <div class="row two"><div><b>Routes</b>sign-in, ownership, limits</div><div><b>Session steps</b>one step per question, under a lease</div></div>
+      <div class="both"></div>
+      <div class="db"><b>Neon Postgres</b>every step is saved</div>
+    </div>
+    <div class="arrow in"><i></i></div>
+    <div class="row four agents">
+      <div><b>Archivist</b>finds ideas, each with a quote</div><div><b>Examiner</b>compares your words with the page</div>
+      <div class="axo"><b>Axo, the student</b>gets your words, the title and one cue. Never the page</div><div><b>Spark</b>links two books, or stays quiet</div></div>
+    <div class="arrow in"><i></i><span>models propose</span></div>
+    <div class="rules"><b>Code decides</b><ul><li>Is the quote on the page?</li><li>Does the question leak the answer?</li><li>Is the score above the bar?</li><li>When should it come back?</li></ul></div>
+    <div class="gate"><b>One gateway to Sarvam</b><span>spending caps</span><span>retries</span><span>8 calls at once</span><span>cost and time of every call</span></div>
+  </section>
+  <div class="arrow"><i></i></div>
+  <section class="band leaf"><h2>Sarvam</h2><p class="sub">Seven products</p>
+    <div class="row seven"><div><b>Document AI</b>reads pages</div><div><b>Saaras v4</b>hears you</div><div><b>Prism</b>judges</div><div><b>105B</b>finds ideas</div><div><b>105B Conversations</b>is Axo</div><div><b>Bulbul v4 and v3</b>speaks</div><div><b>Translate</b>your language</div></div></section>
+</main>

@@ -26,7 +26,7 @@ class FakeSarvam:
         self.parse_calls = self.running_polls = self.failing_jobs = 0
         self.script = []  # tool calls per Archivist step; once empty, the model commits
         self.chats, self.decisions, self.languages = [], [], []
-        self.nouls = {"quote": 0.97, "question": 0.03, "idea": 0.9}  # by the key in state
+        self.nouls = {"quote": 0.97, "question": 0.03, "idea": 0.9, "first": 0.9}  # by the key in state
         self.chat_status = self.speech_status = 200
         self.heard = {}  # transcript by audio bytes
         self.transcribed, self.spoken, self.translated = [], [], []
@@ -35,6 +35,7 @@ class FakeSarvam:
         self.student = {"understanding": "You said people are difficult.", "question": "Why do you think that happens?"}
         self.pointed_words = "marcus expects rude  people"
         self.student_requests, self.recap = [], "A recap."
+        self.link = {"today": 0, "earlier": 0, "relation": "agrees", "line": ""}
 
     def patch(self, monkeypatch):
         http = httpx.AsyncClient(transport=httpx.MockTransport(self._handle))
@@ -94,6 +95,8 @@ class FakeSarvam:
         if "ask" in tools:
             self.student_requests.append(body)
             return self._say(body, tool_calls(("ask", self.student)))
+        if "link" in tools:
+            return self._say(body, tool_calls(("link", self.link)))
         if "point_out" in tools:
             return self._say(body, tool_calls(("point_out", {"matches": [{"idea": 1, "words": self.pointed_words, "difference": "You said X; the page says Y."}]})))
         if not tools:

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { type Me, api } from "../lib/api";
 import { useAction } from "../lib/hooks";
-import { Confirm, Failure, Field, Page } from "../ui";
+import { Confirm, Failure, Field, Page, ThemePicker } from "../ui";
 import { LanguagePicker, timeZone } from "./Landing";
 
 export function Settings({ me, onMe, onSignOut }: { me: Me; onMe: (me: Me) => void; onSignOut: () => void }) {
@@ -23,8 +23,9 @@ export function Settings({ me, onMe, onSignOut }: { me: Me; onMe: (me: Me) => vo
   });
   return (
     <Page title="Settings">
-      <form className="stack wide" style={{ maxWidth: "34rem", gap: "1.5rem" }} onSubmit={(e) => { e.preventDefault(); void save(); }}>
-        <Field label="Talk to me in" hint="The student asks, and reads aloud, in this language. You can answer in any."><LanguagePicker value={draft.speak_lang} onChange={(speak_lang) => set({ speak_lang })} /></Field>
+      <section className="card" style={{ maxWidth: "40rem" }}><ThemePicker /></section>
+      <form className="card stack wide" style={{ maxWidth: "40rem", gap: "1.5rem" }} onSubmit={(e) => { e.preventDefault(); void save(); }}>
+        <Field label="Talk to me in" hint="Axo asks, and reads aloud, in this language. You can answer in any."><LanguagePicker value={draft.speak_lang} onChange={(speak_lang) => set({ speak_lang })} /></Field>
         <div className="row" style={{ alignItems: "start" }}>
           <Field label="Pages that keep a day">{number("floor_pages", 1, 500)}</Field>
           <Field label="Pages you aim for">{number("goal_pages", 1, 500)}</Field>
@@ -41,7 +42,7 @@ export function Settings({ me, onMe, onSignOut }: { me: Me; onMe: (me: Me) => vo
         <div className="row"><button className="primary" disabled={busy}>{busy ? "Saving…" : "Save"}</button><span role="status" className="pencil">{saved && "Saved."}</span></div>
         <Failure message={error} />
       </form>
-      <section className="section stack">
+      <section className="card stack" style={{ maxWidth: "40rem" }}>
         <h2>{me.is_demo ? "This is a sample account" : `Signed in as ${me.handle}`}</h2>
         {me.is_demo && <p>It's deleted a day after you started. Make an account to keep what you read.</p>}
         <button type="button" disabled={leaving} onClick={() => leave(async () => { await api.logout(); onSignOut(); })}>{me.is_demo ? "Leave the sample" : "Sign out"}</button>

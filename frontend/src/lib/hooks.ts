@@ -3,16 +3,20 @@ import { ApiError } from "./api";
 
 export const messageOf = (e: unknown): string => (e instanceof Error ? e.message : "Something went wrong. Try again.");
 
-/** Loads on mount and whenever `load` changes. Keeps the old data on screen while loading again. */
+let seen = new WeakMap<() => Promise<unknown>, unknown>();
+export const forgetLoaded = () => { seen = new WeakMap(); };
+
+/** Loads on mount and whenever `load` changes. Shows what it had last time at once, so going back to a screen is instant. */
 export function useLoad<T>(load: () => Promise<T>) {
-  const [data, setData] = useState<T>();
+  const [data, show] = useState(() => seen.get(load) as T | undefined);
+  const setData = useCallback((d: T) => { seen.set(load, d); show(d); }, [load]);
   const [error, setError] = useState<string>();
   const [turn, setTurn] = useState(0);
   useEffect(() => {
     let current = true;
     load().then((d) => { if (current) { setData(d); setError(undefined); } }, (e: unknown) => { if (current) setError(messageOf(e)); });
     return () => { current = false; };
-  }, [load, turn]);
+  }, [load, turn, setData]);
   return { data, error, setData, reload: useCallback(() => setTurn((n) => n + 1), []) };
 }
 

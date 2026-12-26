@@ -74,6 +74,11 @@ async def reason_or_example_noul(caller: Caller, retelling: str, idea: str) -> f
     return await _yes(caller, "reason_or_example", {"retelling": retelling}, f"Did the reader support this idea with a reason or an example: {idea}")
 
 
+async def related_noul(caller: Caller, today: str, earlier: str, relation: str) -> float:
+    how = "make the same point" if relation == "agrees" else "disagree about the same thing"
+    return await _yes(caller, "spark_check", {"first": today, "second": earlier}, f"Do these two ideas really {how}, beyond sharing a word or a mood?")
+
+
 async def judge_ideas(caller: Caller, *, book_title: str, lens: str, retelling: str, ideas: Sequence[Mapping[str, Any]]) -> dict[str, dict[str, float]]:
     """Probabilities of recalled, partial, contradicted and absent for each idea id."""
     questions = {f"idea_{n}": {

@@ -1,112 +1,119 @@
-import { useCallback, useEffect, useRef, useState } from "react";
-import { BASE, type Me, type Today as TodayData, api } from "../lib/api";
-import { useAction, useLoad } from "../lib/hooks";
-import { Link, go } from "../lib/router";
-import { Failure, Field, Listen, Page, Verdict, Working, day, plural } from "../ui";
-import { AddBook } from "./Shelf";
+import { useEffect } from "react";
+import { Axo } from "../axo";
+import { Cover } from "../cover";
+import { BASE, type LibraryBook, type Me, type Today as TodayData, api } from "../lib/api";
+import { useLoad } from "../lib/hooks";
+import { plan, week } from "../lib/plan";
+import { Link } from "../lib/router";
+import { Bones, Failure, Icon, Listen, Meter, Page, day, minutes, plural } from "../ui";
 
 export function Today({ me, onDue }: { me: Me; onDue: (n: number) => void }) {
   const { data: t, error, reload } = useLoad(api.today);
+  const { data: library } = useLoad(api.library);
   const due = t?.due_ideas.length;
   useEffect(() => { if (due !== undefined) onDue(due); }, [due, onDue]);
-  if (!t) return <Page title="Today"><Failure message={error} retry={reload} />{!error && <Working>Finding your place.</Working>}</Page>;
-  const book = t.active_book;
+  if (!t) return <Page title="Today"><Failure message={error} retry={reload} />{!error && <Bones label="Finding your place." heights={["17rem", "7rem", "15rem"]} />}</Page>;
+  const now = plan(t);
+  const others = library?.filter((b) => b.slug !== t.active_book?.library_slug && b.done.length < b.sittings);
   return (
-    <Page title={`Today, ${day(t.local_day)}`} aside={<Margin t={t} />}>
+    <Page title={greeting(me)} aside={<Margin t={t} />}>
       <Failure message={error} retry={reload} />
-      {!book ? <>
-        <p className="reading">What are you reading?</p>
-        <AddBook me={me} onAdded={reload} />
-      </> : (
-        <section className="stack wide" aria-labelledby="book">
-          <div><h2 id="book" style={{ fontSize: "1.75rem" }}>{book.title}</h2><p className="pencil">{[book.author, t.next_page && `next up, page ${t.next_page}`].filter(Boolean).join(", ")}</p>
-            {book.lens === "hunt" && <p>Looking for: {book.hunt_question}</p>}</div>
-          {t.open_session ? <OpenSession s={t.open_session} me={me} /> : <LogPages key={`${book.id} ${t.next_page}`} bookId={book.id} next={t.next_page ?? 1} />}
-        </section>
-      )}
-      <Goal t={t} />
+      {now.action === "choose" ? <Choose library={library} /> : <Next t={t} me={me} library={library} />}
       {t.due_ideas.length > 0 && (
-        <section className="section stack"><h2>{plural(t.due_ideas.length, "idea")} to meet again</h2><p>{t.due_ideas[0]!.cue}</p><Link to="/review" className="button">Answer from memory</Link></section>
+        <section className="card nudge"><Axo mood="asleep" size={96} />
+          <div><h2>{plural(t.due_ideas.length, "idea")} to wake up</h2><p>{t.due_ideas[0]!.cue}</p><Link to="/review" className="button">Answer from memory</Link></div></section>
       )}
       {t.due_actions.length > 0 && (
-        <section className="section"><h2>You said you would</h2><ul className="lines">{t.due_actions.map((a) => <li key={a.session_id}><span>{a.action_line}</span><span className="pencil small">{day(a.local_day)}. Did you?</span></li>)}</ul></section>
+        <section className="card section"><h2>You said you would</h2><ul className="lines">{t.due_actions.map((a) => <li key={a.session_id}><span>{a.action_line}</span><span className="pencil small">{day(a.local_day)}. Did you?</span></li>)}</ul></section>
       )}
-      <Keeping />
+      {now.action !== "choose" && others && others.length > 0 && (
+        <section className="section"><div className="head"><h2>In the mood for something else?</h2><Link to="/shelf">All books</Link></div><Rail books={others} /></section>
+      )}
     </Page>
   );
 }
 
-function OpenSession({ s, me }: { s: NonNullable<TodayData["open_session"]>; me: Me }) {
-  const range = s.page_from === s.page_to ? `page ${s.page_from}` : `pages ${s.page_from} to ${s.page_to}`;
-  const told = !["logged", "capturing", "retelling"].includes(s.state);
-  return (
-    <div className="stack">
-      <p>{told ? `You're partway through ${range}.` : me.is_demo ? `Two pages are open for you: ${range}. Read them, close the book, and say what stayed.` : `You read ${range}. What stayed?`}</p>
-      <Link to={`/session/${s.id}`} className="button primary big">{told ? "Carry on" : me.is_demo ? "Open the book" : "Say what stayed"}</Link>
-    </div>
-  );
+function greeting(me: Me): string {
+  const hour = new Date().getHours();
+  const hello = hour < 4 ? "Still up" : hour < 12 ? "Good morning" : hour < 17 ? "Good afternoon" : "Good evening";
+  return me.is_demo ? hello : `${hello}, ${me.handle}`;
 }
 
-function LogPages({ bookId, next }: { bookId: string; next: number }) {
-  const [from, setFrom] = useState(next);
-  const [to, setTo] = useState(NaN);
-  const key = useRef("");
-  const { busy, error, run } = useAction();
+/** The one thing to do now. Everything else on this screen is quieter. */
+function Next({ t, me, library }: { t: TodayData; me: Me; library?: LibraryBook[] }) {
+  const { action, to, steps } = plan(t);
+  const book = t.active_book, s = t.open_session;
+  const work = library?.find((b) => b.slug === book?.library_slug);
+  const told = s && !["logged", "capturing", "retelling"].includes(s.state);
+  const question = !s && t.previously?.open_question;
+  const read = t.streak.pages_today;
   return (
-    <form className="stack wide" onSubmit={(e) => {
-      e.preventDefault();
-      key.current ||= crypto.randomUUID(); // the same tap, sent twice, logs once
-      void run(async () => go(`/session/${(await api.logPages(bookId, from, to, key.current)).id}`));
-    }}>
-      <div className="row" style={{ alignItems: "end" }}>
-        <Field label="I read from page"><input className="pages" type="number" inputMode="numeric" required min={1} max={20000} value={from || ""} onChange={(e) => { key.current = ""; setFrom(e.target.valueAsNumber); }} /></Field>
-        <Field label="to page"><input className="pages" type="number" inputMode="numeric" required min={from || 1} max={(from || 1) + 999} value={to || ""} onChange={(e) => { key.current = ""; setTo(e.target.valueAsNumber); }} /></Field>
-        <button className="primary big" disabled={busy}>{busy ? "Saving…" : "Say what stayed"}</button>
+    <section className="field-card today-hero" aria-label="Next">
+      <ol className="path">{["Read", "Say", "Keep"].map((name, i) => <li key={name} className={steps[i]}>{name}{steps[i] === "done" && <span className="sr"> (done)</span>}</li>)}</ol>
+      <div className="who">
+        {book && <Cover title={book.title} author={book.author} slug={book.library_slug} />}
+        <div className="stack" style={{ gap: "0.5rem" }}>
+          {s ? <h2>{told ? "You're nearly there" : me.is_demo ? "Two pages are open for you" : "What stayed with you?"}</h2>
+            : action === "finished" ? <h2>You finished it!</h2>
+            : question ? <><p>You left this open last time:</p><h2 className="open-question">{question}</h2></>
+            : <h2>{book?.last_page ? "Ready for the next part?" : "Let's begin"}</h2>}
+          <p>{book?.title}{work && action === "library" && `, part ${to.split("/").pop()} of ${work.sittings}`}{!work && book?.last_page && !s ? `, from page ${t.next_page}` : ""}{s && `, ${s.page_from === s.page_to ? `page ${s.page_from}` : `pages ${s.page_from} to ${s.page_to}`}`}</p>
+        </div>
       </div>
-      <p className="hint">Your pages count as soon as you tap. The rest is optional.</p>
-      <Failure message={error} />
-    </form>
+      <div className="row">
+        <Link to={to} className="button primary big">{s ? (told ? "Finish up" : me.is_demo ? "Open the book" : "Tell Axo") : action === "library" ? `Read for ${work ? minutes(work.words / work.sittings) : 2} minutes` : action === "finished" ? "Pick the next one" : "Read with Axo"}</Link>
+        {action === "own" && <Link to={`${to}?log`} className="button quiet">I already read</Link>}
+      </div>
+      <p className="small num">{t.streak.goal_met ? `${plural(read, "page")} today. That's your goal.` : t.streak.floor_met ? `${plural(read, "page")} today, so the day counts. Your goal is ${t.goal_pages}.` : `${t.floor_pages - read} ${read ? "more " : ""}${t.floor_pages - read === 1 ? "page keeps" : "pages keep"} the day.`}</p>
+    </section>
   );
 }
 
-function Goal({ t }: { t: TodayData }) {
-  const { pages_today: read, floor_met, goal_met } = t.streak;
+function Choose({ library }: { library?: LibraryBook[] }) {
   return (
-    <section className="stack wide" aria-label="Pages today">
-      <p className="num">{goal_met ? `${plural(read, "page")} today. That's your goal.` : floor_met ? `${plural(read, "page")} today. The day counts, and ${t.goal_pages - read} more makes your goal of ${t.goal_pages}.` : `${read ? `${plural(read, "page")} today.` : "Nothing logged today yet."} ${t.floor_pages - read} ${read ? "more " : ""}${t.floor_pages - read === 1 ? "page" : "pages"} keeps the day.`}</p>
-      <div className="goal" aria-hidden="true"><i style={{ width: `${Math.min(100, (100 * read) / t.goal_pages)}%` }} />{t.floor_pages < t.goal_pages && <b style={{ left: `${(100 * t.floor_pages) / t.goal_pages}%` }} />}</div>
-    </section>
+    <>
+      <section className="field-card nudge"><Axo mood="hello" size={132} />
+        <div><h2>Hi, I'm Axo.</h2><p>I've never read any of these. Pick one, read for a couple of minutes, and tell me what happens?</p></div></section>
+      {library ? <Rail books={library} /> : <Bones label="Fetching the books." heights={["16rem"]} />}
+      <section className="card nudge"><Cover title="Your book" small /><div><h2>Reading something already?</h2><p>Paper or screen, any language on the list.</p><Link to="/shelf?add" className="button"><Icon name="plus" />Add my own book</Link></div></section>
+    </>
+  );
+}
+
+export function Rail({ books }: { books: LibraryBook[] }) {
+  return (
+    <ul tabIndex={0} className="rail" aria-label="Books you can read here">{books.map((b) => {
+      const next = Array.from({ length: b.sittings }, (_, i) => i + 1).find((n) => !b.done.includes(n)) ?? 1;
+      return (
+        <li key={b.slug}><Link to={`/read/${b.slug}/${next}`} className="book">
+          <Cover title={b.title} author={b.author} slug={b.slug} />
+          <strong lang={b.lang.slice(0, 2)}>{b.title}</strong>
+          <span className="small pencil" lang={b.lang.slice(0, 2)}>{b.hook}</span>
+          {b.done.length > 0 ? <Meter of={b.done.length / b.sittings} /> : null}
+          <span className="small num">{b.done.length ? `${b.done.length} of ${b.sittings} parts read` : `${plural(b.sittings, "part")}, ${minutes(b.words / b.sittings)} minutes each`}</span>
+        </Link></li>
+      );
+    })}</ul>
   );
 }
 
 function Margin({ t }: { t: TodayData }) {
   const p = t.previously;
   const read = t.heat.filter((d) => d.pages > 0).length;
+  const days = week(t.heat);
   return (
     <>
-      {p && <section className="stack"><h2>Previously, in your words</h2><p className="reading">{p.text}</p><Listen src={`${BASE}/sessions/${p.session_id}/recap/audio`} label="Hear it" /></section>}
-      {p?.open_question && <section><h2>Still wondering</h2><p>{p.open_question}</p></section>}
-      <section>
-        <h2>{t.streak.days ? `${plural(t.streak.days, "day")} in a row` : "A fresh start"}</h2>
-        <p className="pencil small" style={{ marginBottom: "0.75rem" }}>{t.streak.rest_days ? `${plural(t.streak.rest_days, "rest day")} saved for when life happens.` : "Every five days you read earns a rest day."}</p>
-        <Heat days={t.heat} goal={t.goal_pages} />
-        <p className="pencil small" style={{ marginTop: "0.5rem" }}>Read on {plural(read, "day")} in the last 12 weeks.</p>
+      <section className="card section">
+        {t.streak.days ? <p className="streak"><b>{t.streak.days}</b> <span>{t.streak.days === 1 ? "day" : "days"} in a row</span></p> : <h2>{read ? "Pick it up again today" : "Your first week"}</h2>}
+        <ol className="week">{days.map((d, i) => <li key={d.day} className={`${d.pages ? "read" : ""} ${i === 6 ? "today" : ""}`}><i>{d.pages > 0 && <Icon name="check" />}</i><span aria-hidden="true">{d.letter}</span><span className="sr">{day(d.day)}: {plural(d.pages, "page")}</span></li>)}</ol>
+        <p className="pencil small">{t.streak.rest_days ? `${plural(t.streak.rest_days, "rest day")} saved for when life happens.` : "Two pages fill a day. Five days of reading earn one off."}</p>
       </section>
+      {p && <section className="card section"><h2>Previously, in your words</h2><p className="reading">{p.text}</p><Listen src={`${BASE}/sessions/${p.session_id}/recap/audio`} label="Hear it" /></section>}
+      {read > 1 && (
+        <section className="card section"><h2>Twelve weeks</h2>
+          <div className="heat" aria-hidden="true">{t.heat.map((d) => <i key={d.day} title={`${day(d.day)}: ${plural(d.pages, "page")}`} style={{ "--level": `${d.pages ? 35 + Math.min(65, (65 * d.pages) / t.goal_pages) : 0}%` } as React.CSSProperties} />)}</div>
+          <p className="pencil small">You read on {plural(read, "day")}.</p></section>
+      )}
     </>
-  );
-}
-
-function Heat({ days, goal }: { days: TodayData["heat"]; goal: number }) {
-  return <div className="heat" aria-hidden="true">{days.map((d) => <i key={d.day} title={`${day(d.day)}: ${plural(d.pages, "page")}`} style={{ "--level": `${d.pages ? 35 + Math.min(65, (65 * d.pages) / goal) : 0}%` } as React.CSSProperties} />)}</div>;
-}
-
-function Keeping() {
-  const { data } = useLoad(useCallback(async () => (await api.vault()).filter((i) => i.in_queue && i.last_label).slice(0, 5), []));
-  if (!data?.length) return null;
-  return (
-    <section className="section">
-      <div className="head"><h2>Coming back to you</h2><Link to="/vault">All of it</Link></div>
-      <ul className="lines">{data.map((i) => <li key={i.id}><span className="reading">{i.text_local ?? i.text}</span><span className="row small"><Verdict label={i.last_label!} /><span className="pencil">{i.book_title}{i.page_no !== null && `, p. ${i.page_no}`}</span></span></li>)}</ul>
-    </section>
   );
 }

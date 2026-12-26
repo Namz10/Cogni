@@ -117,6 +117,8 @@ class Book(BaseModel):
     hunt_question: str | None
     status: BookStatus
     created_at: datetime
+    library_slug: str | None
+    last_page: int | None
 
 
 class SessionIn(Request):
@@ -265,6 +267,48 @@ class Heard(BaseModel):
     lang: str | None
 
 
+class LibraryBook(BaseModel):
+    slug: str
+    title: str
+    author: str
+    year: int
+    lang: Lang
+    lens: Lens
+    hook: str
+    sittings: int
+    words: int
+    done: list[int]
+
+
+class Sitting(BaseModel):
+    slug: str
+    title: str
+    author: str
+    lang: Lang
+    sitting: int
+    sittings: int
+    words: int
+    page_from: int
+    pages: list[list[str]]
+
+
+class Place(BaseModel):
+    """Where a session sits in a library book."""
+
+    slug: str
+    sitting: int
+    sittings: int
+
+
+class Spark(BaseModel):
+    """A link to an idea kept from another book."""
+
+    relation: Literal["agrees", "disagrees"]
+    line: str
+    text: str
+    book_title: str
+
+
 class ReportItem(BaseModel):
     verdict_id: str
     idea_id: str
@@ -304,6 +348,8 @@ class Report(BaseModel):
     takeaway: str | None
     action_line: str | None
     open_question: str | None
+    spark: Spark | None
+    library: Place | None
 
 
 class TraceStep(BaseModel):

@@ -14,13 +14,14 @@ from typing import Any
 
 from rapidfuzz import fuzz
 
-from app.agents import examiner, recap, student
+from app.agents import examiner, recap, spark, student
 from app.clock import utcnow
 from app.db.pool import transaction
 from app.db.repos import capture as sessions
 from app.db.repos import memory, retell
 from app.domain import evidence, seal
 from app.domain.leak import GENERIC_CUE, GENERIC_QUESTION, SEMANTIC_LEAK, names_an_answer
+from app.domain.sittings import sitting_at
 from app.domain.text import normalise, spoken_language
 from app.errors import AppError, not_found
 from app.sarvam import prism, stt, translate, tts
@@ -312,7 +313,7 @@ async def stop_student(user: dict[str, Any], session_id: str) -> dict[str, Any]:
         if s["state"] == "probing":
             await sessions.update_session(conn, user["id"], session_id, s["version"], state="sealing")
         elif s["state"] not in ("sealing", "sealed"):
-            raise AppError(409, "session_wrong_state", "The student isn't here yet.")
+            raise AppError(409, "session_wrong_state", "Axo isn't here yet.")
     return await capture.view(user, session_id)
 
 
@@ -354,6 +355,7 @@ async def report(user: dict[str, Any], session_id: str) -> dict[str, Any]:
             raise not_found("session")
         said = await retell.utterances(conn, user["id"], session_id)
         items = await retell.verdicts(conn, user["id"], session_id)
+        link = await retell.spark(conn, user["id"], session_id) if s["state"] == "sealed" else None
     # Showing an idea before the reader answers about it would hand them the answer.
     waiting = set(s["probe_ideas"][s["answered"]:]) if s["state"] == "probing" else set()
     answers = {u["seq"]: u["text"] for u in said if u["role"] == "reader"}
@@ -368,6 +370,8 @@ async def report(user: dict[str, Any], session_id: str) -> dict[str, Any]:
                       for u in said if u["role"] == "student"],
         "questions_planned": len(s["probe_ideas"]),
         "suggested_question": _still_open(said, items),
+        "spark": link,
+        "library": {"slug": s["library_slug"], "sitting": sitting_at(s["page_to"]), "sittings": sitting_at(s["total_pages"])} if s["library_slug"] else None,
     }
 
 
@@ -443,8 +447,11 @@ async def close(user: dict[str, Any], session_id: str, takeaway: str, action_lin
                                          f"What did you take away from pages {s['page_from']} to {s['page_to']} of {s['book_title']}?")
         await memory.rebuild(conn, uid, user["scheduler"])
         notes = await retell.takeaways(conn, uid, s["book_id"])
+        elsewhere = await retell.kept_elsewhere(conn, uid, s["book_id"], spark.MAX_IDEAS)
     await capture.drop_copies(uid, pages)
-    text = await recap.compose(_caller(user, session_id), notes)
+    text, link = await asyncio.gather(recap.compose(_caller(user, session_id), notes), spark.find(_caller(user, session_id), ideas, elsewhere))
     async with transaction() as conn:
         await retell.set_recap(conn, uid, session_id, text)
+        if link:
+            await retell.set_spark(conn, uid, session_id, link)
     return await report(user, session_id)

@@ -1,8 +1,9 @@
 import { Suspense, lazy, useState } from "react";
+import { Axo } from "../axo";
 import { type Label, type Me, type Report as ReportData, type ReportItem, type Status, api } from "../lib/api";
 import { useAction } from "../lib/hooks";
 import { Link } from "../lib/router";
-import { Failure, Quote, VERDICTS, Verdict } from "../ui";
+import { Failure, Icon, Quote, VERDICTS, Verdict } from "../ui";
 import { Pages } from "./Pages";
 import { Seal } from "./Seal";
 import { Student } from "./Student";
@@ -14,43 +15,69 @@ interface Props { me: Me; report: ReportData; status: Status; onReport: (r: Repo
 
 export function Report({ me, report, status, onReport, onStatus }: Props) {
   const [showing, setShowing] = useState(false);
-  const open = report.state !== "sealed";
-  const ordered = [...report.items].sort((a, b) => Number(b.excerpt !== null) - Number(a.excerpt !== null) || a.page_no - b.page_no); // what was said, then what wasn't
+  const { state, items, verified_pages: verified, logged_pages: logged, hidden_count: hidden } = report;
+  const ordered = [...items].sort((a, b) => Number(b.excerpt !== null) - Number(a.excerpt !== null) || a.page_no - b.page_no); // what was said, then what wasn't
+  const student = <Student report={report} status={status} onStatus={onStatus} />;
+  const beside = items.length > 0 && (
+    <section className="section" aria-labelledby="beside">
+      <div><h2 id="beside">Your words beside the page</h2><p className="pencil small">Checked against {verified === logged ? "every page" : `${verified} of the ${logged} pages`} you read.{hidden > 0 && ` ${hidden === 1 ? "One idea waits" : `${hidden} ideas wait`} until you've had a go at Axo's questions.`}</p></div>
+      <ol className="pairs">{ordered.map((i) => <Pair key={i.idea_id} item={i} lang={me.speak_lang} open={state !== "sealed"} onReport={onReport} />)}</ol>
+    </section>
+  );
+  const heard = report.transcript && <Transcript report={report} status={status} onStatus={onStatus} />;
   return (
     <>
-      {status.step === "no_verdicts" && <p>{status.progress_msg}</p>}
-      {report.verified_pages > 0
-        ? <p>Checked against {report.verified_pages === report.logged_pages ? "every page" : `${report.verified_pages} of the ${report.logged_pages} pages`} you logged.{report.hidden_count > 0 && ` ${report.hidden_count === 1 ? "One idea is" : `${report.hidden_count} ideas are`} held back until you've had a go at the student's questions.`}</p>
-        : <p>No page photos were checked, so there is nothing to compare your words with. They're saved as you said them.</p>}
-
-      {(report.questions.length > 0 || report.state === "probing") && <Student report={report} status={status} onStatus={onStatus} />}
-
-      {report.items.length > 0 && (
-        <section aria-label="Your words beside the page">
-          <div className="pairs-head pencil small"><span>What you said</span><span>What the page says</span></div>
-          <ol className="pairs">{ordered.map((i) => <Pair key={i.idea_id} item={i} lang={me.speak_lang} open={open} onReport={onReport} />)}</ol>
-        </section>
-      )}
-
-      {report.transcript && <Transcript report={report} status={status} onStatus={onStatus} />}
-
-      {open && !report.verified_pages && status.state === "sealing" && !me.is_demo && (
-        <section className="section"><h2>Want it checked?</h2><Pages id={report.id} from={report.page_from} to={report.page_to} status={status} onStatus={onStatus} /></section>
-      )}
-
-      {report.state === "sealing" && <Seal report={report} onSealed={onReport} />}
-      {!open && (
-        <section className="section stack">
-          <h2>What you're taking with you</h2>
-          <p className="reading">{report.takeaway}</p>
-          {report.action_line && <p><span className="pencil">You'll do:</span> {report.action_line}</p>}
-          {report.open_question && <p><span className="pencil">Still wondering:</span> {report.open_question}</p>}
-          <Link to="/" className="button primary">Back to Today</Link>
-        </section>
-      )}
-
+      {state === "sealed" ? <>
+        <Finished report={report} />
+        {(beside || heard) && <details><summary>See this session again</summary><div className="section" style={{ paddingTop: "1.25rem", gap: "1.75rem" }}>{beside}{report.questions.length > 0 && student}{heard}</div></details>}
+      </> : <>
+        {(items.length > 0 || hidden > 0) && <Tally items={ordered} hidden={hidden} />}
+        {status.step === "no_verdicts" && <p>{status.progress_msg}</p>}
+        {!verified && <p>No page photos were checked, so there is nothing to compare your words with. They're saved as you said them.</p>}
+        {state === "probing" && student}
+        {beside}
+        {state === "sealing" && !verified && !me.is_demo && <section className="card section"><h2>Want it checked?</h2><Pages id={report.id} from={report.page_from} to={report.page_to} status={status} onStatus={onStatus} /></section>}
+        {state === "sealing" && <Seal report={report} onSealed={onReport} />}
+        {state === "sealing" && report.questions.length > 0 && student}
+        {heard}
+      </>}
       <div><button type="button" onClick={() => setShowing(true)}>Show the working</button></div>
       {showing && <Suspense><Trace id={report.id} onClose={() => setShowing(false)} /></Suspense>}
+    </>
+  );
+}
+
+/** One circle an idea, filling in one after the other. */
+const Tally = ({ items, hidden }: { items: ReportItem[]; hidden: number }) => (
+  <ul className="tally">
+    {items.map((i, n) => <li key={i.idea_id} className={VERDICTS[i.label].look} style={{ "--n": n } as React.CSSProperties} title={VERDICTS[i.label].text}><Icon name={VERDICTS[i.label].icon} /><span className="sr">{VERDICTS[i.label].text}</span></li>)}
+    {Array.from({ length: hidden }, (_, n) => <li key={n} className="hidden-idea" style={{ "--n": items.length + n } as React.CSSProperties} title="Waiting for Axo's question"><Icon name="unsure" /><span className="sr">Waiting for Axo's question</span></li>)}
+  </ul>
+);
+
+function Finished({ report }: { report: ReportData }) {
+  const { library, spark } = report;
+  const next = library && library.sitting < library.sittings ? library.sitting + 1 : undefined;
+  return (
+    <>
+      <section className="field-card finished">
+        <Axo mood="happy" size={180} />
+        <p className="keepsake">{report.takeaway}</p>
+        <p className="small">Axo will read this back to you next time.</p>
+      </section>
+      {spark && (
+        <section className="card section"><h2>{spark.relation === "agrees" ? "You've met this idea before" : "Two of your books disagree"}</h2>
+          <p>{spark.line}</p><blockquote>{spark.text} <cite>{spark.book_title}</cite></blockquote></section>
+      )}
+      <section className="card next-up">
+        {report.open_question && <div><p className="pencil small">Still open</p><h2>{report.open_question}</h2></div>}
+        {report.action_line && <p><span className="pencil">You said you'd</span> {report.action_line}</p>}
+        <div className="row" style={{ flexWrap: "wrap" }}>
+          {next && <Link to={`/read/${library!.slug}/${next}`} className="button primary big">Read part {next}</Link>}
+          {library && !next && <Link to="/shelf" className="button primary big">You finished it. Pick the next one</Link>}
+          <Link to="/" className={library ? "button quiet" : "button primary big"}>{next ? "That's enough for today" : "Back to Today"}</Link>
+        </div>
+      </section>
     </>
   );
 }
@@ -58,28 +85,22 @@ export function Report({ me, report, status, onReport, onStatus }: Props) {
 function Pair({ item, lang, open, onReport }: { item: ReportItem; lang: string; open: boolean; onReport: (r: ReportData) => void }) {
   const { busy, error, run } = useAction();
   return (
-    <li className="pair">
-      <div>
-        {item.excerpt ? <p className="said">{item.excerpt}</p> : <p className="unsaid">{item.label === "absent" ? "This one didn't come up." : item.label === "could_not_answer" ? "You didn't have this one yet." : "I couldn't find the exact words."}</p>}
-        {item.note && <p className="small" style={{ marginTop: "0.75rem" }}>{item.note}</p>}
+    <li className="card pair">
+      <div className="top"><h3 lang={item.text_local ? lang : "en"}>{item.text_local ?? item.text}</h3><Verdict label={item.label} /></div>
+      <div className={item.excerpt ? "sides" : undefined}>
+        {item.excerpt && <div><small>You</small><p>{item.excerpt}</p></div>}
+        {item.excerpt ? <div><small>The page</small><Quote text={item.quote} page={item.page_no} /></div> : <Quote text={item.quote} page={item.page_no} />}
       </div>
-      <Verdict label={item.label} />
-      <div>
-        <p className="idea" lang={item.text_local ? lang : "en"}>{item.text_local ?? item.text}</p>
-        <Quote text={item.quote} page={item.page_no} />
-      </div>
-      {open && (
-        <footer>
-          <details>
-            <summary className="small pencil">Cogni is wrong</summary>
-            <div className="choices" role="group" aria-label="What is the right verdict?">
-              {CHOICES.filter((c) => c !== item.label).map((c) => <button key={c} type="button" disabled={busy} onClick={() => run(async () => onReport(await api.override(item.verdict_id, c)))}>{VERDICTS[c].text}</button>)}
-            </div>
-            <Failure message={error} />
-          </details>
-        </footer>
-      )}
-      {!open && item.source === "override" && <footer className="small pencil">Your verdict.</footer>}
+      {item.note && <p>{item.note}</p>}
+      {open ? (
+        <details>
+          <summary className="small pencil">Cogni is wrong</summary>
+          <div className="choices" role="group" aria-label="What is the right verdict?">
+            {CHOICES.filter((c) => c !== item.label).map((c) => <button key={c} type="button" disabled={busy} onClick={() => run(async () => onReport(await api.override(item.verdict_id, c)))}>{VERDICTS[c].text}</button>)}
+          </div>
+          <Failure message={error} />
+        </details>
+      ) : item.source === "override" && <p className="small pencil">Your verdict.</p>}
     </li>
   );
 }
@@ -89,7 +110,7 @@ function Transcript({ report, status, onStatus }: { report: ReportData; status: 
   const { busy, error, run } = useAction();
   const canFix = (report.state === "probing" || report.state === "sealing") && status.step !== "student_thinking" && !report.questions.some((q) => q.answer);
   return (
-    <section className="section">
+    <section className="card section">
       <h2>What I heard</h2>
       {text === undefined ? <>
         <p className="reading">{report.transcript}</p>

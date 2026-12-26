@@ -8,13 +8,13 @@ The rules behind this are in [build_plan.md §5](build_plan.md#5-leaderboard-gam
 | Category | Target | Done so far | Still to do |
 |---|---|---|---|
 | Progress stage | 50 | Started: 10 | Pick **Building** in the 26 Dec update. Pick **Shipped** once the final submission is in |
-| Sarvam products | 45 | Six in the code: 105B, Prism, Saaras, Bulbul, Document AI, Translate | Push, then tick all six in the update |
-| Build streak | 40 | 25 Dec | A real commit pushed on **26, 27, 28 and 29 Dec**. Missing one day loses 5 plus the bonus 15 |
-| Project score | up to 50 | Core loop and web app built | Real phone test, polish |
+| Sarvam products | 45 | All six tick-boxes used on the live site, 26 Dec: 105B, Prism, Saaras, Bulbul, Document AI, Translate | Tick all six in the update |
+| Build streak | 40 | 25 and 26 Dec | A real commit pushed on **27, 28 and 29 Dec**. Missing one day loses 5 plus the bonus 15 |
+| Project score | up to 50 | Days 1 to 3 built: loop, library, redesign, evaluation | Real phone, real voice, a few real readers |
 | Indian languages | 20 | Whole loop run in all ten ([results](eval/languages.json)) | Name all ten in the update |
-| Live link | 10 | https://cogni-tau-six.vercel.app, checked 25 Dec, opens without a login | Put it in the 26 Dec update |
+| Live link | 10 | https://cogni-tau-six.vercel.app, checked 26 Dec with real Sarvam calls, opens without a login | Put it in the 26 Dec update |
 | Demo video | 10 | | 28 Dec |
-| README | 5 | Setup steps and live link, on `day-1` | Merge to `main`, which is what visitors see first |
+| README | 5 | Rewritten with pictures, architecture and results, on `day-3` | Merge to `main`, which is what visitors see first |
 | Social posts | 100 | 0 of 25 | Five a day. An unused day can't be made up |
 | Product feedback form | 10 | | [Send it](https://tally.so/r/EqK2bo) once, from [FEEDBACK.md](FEEDBACK.md) |
 
@@ -33,15 +33,17 @@ The rules behind this are in [build_plan.md §5](build_plan.md#5-leaderboard-gam
 Sarvam products to tick: Sarvam 105B, Prism, Saaras, Bulbul, Mayura/Translate, Document AI.
 
 ```text
-Cogni's full loop now works, on the web and on a phone screen.
+Cogni's core feature works, and you can try it on the live link.
 
-Read, close the book, and say what stayed in any mix of languages. Cogni puts your words next to the sentence on the page: kept, partly, didn't come up, or the page differs. Then a student who has never seen the book asks up to three questions, and you finish with one sentence of your own. Ideas come back later as questions.
+Read, close the book, and say what stayed in any mix of languages. Cogni puts your words next to the sentence on the page: kept, partly, didn't come up, or the page differs. Then Axo, an axolotl who has never seen the book, asks up to three questions, and you finish with one sentence of your own. Ideas come back later as questions.
+
+New today: four complete stories and essays to read inside the app in two-minute parts, including one in Hindi, a full redesign in light and dark, and links between books.
 
 Try it without signing up: https://cogni-tau-six.vercel.app
 
 How it uses Sarvam:
 - Document AI reads page photos
-- Sarvam 105B finds ideas, each with a quote that code checks against the page, and plays the student
+- Sarvam 105B finds ideas, each with a quote that code checks against the page, and plays Axo
 - Saaras v4 transcribes mixed speech, helped by names from the page
 - Prism judges every verdict and checks that questions don't give the answer away
 - Bulbul reads the questions and recap aloud
@@ -49,7 +51,7 @@ How it uses Sarvam:
 
 Languages run through the whole loop: English, Hindi, Bengali, Gujarati, Kannada, Malayalam, Marathi, Odia, Punjabi, Tamil, Telugu.
 
-Measured, on small sets labelled by us: Prism's top choice matched 58 of 61 labels. Numbers and limits are in eval/log.md.
+Measured on 184 retellings labelled by an AI assistant, not yet by a person: Cogni decided 163 and got 158 right. It never wrongly told a reader they were mistaken. Limits are in eval/results.md.
 ```
 
 ### Sun 27 Dec, stage: Building
@@ -131,11 +133,11 @@ So far I've tested clean printed pages. Real phone photos are next, then retelli
 1. [ ]
 
 ```text
-Cogni is live. Read two pages of Meditations, close the book, and say what you remember.
+Cogni is live, and it has books in it now.
 
-It shows what you kept, what you mixed up, and the exact sentence that proves it. No sign-up.
+Read two minutes of Sherlock Holmes, Tagore or Premchand. Close the book. Tell an axolotl what stayed with you, in Hinglish if you like.
 
-https://cogni-tau-six.vercel.app
+No sign-up: https://cogni-tau-six.vercel.app
 
 @SarvamAI @SarvamForDevs #SarvamYearEndHackathon
 ```
@@ -143,9 +145,9 @@ https://cogni-tau-six.vercel.app
 2. [ ]
 
 ```text
-The student in my reading app has never read the book.
+Axo, the student in my reading app, has never read the book.
 
-It gets your words, the title and one cue. No page text, no quotes. So it can ask a real question without giving the answer away.
+It gets your words, the title and one cue. No page text, no quotes. So its questions are real ones.
 
 You can open the exact JSON it was sent.
 
@@ -165,11 +167,11 @@ I graded 22 answers. 9 of 17 verdicts were right. I changed what Prism is shown:
 4. [ ]
 
 ```text
-Spaced repetition is only as good as the question.
+Today's bug: I retold a story well and my app said none of it came up.
 
-7 of my 15 review questions were "What else mattered in that part?" Useless a week later.
+The ideas it was checking were true, but nobody would mention them. A poker. A sum of money.
 
-Now each question gets a second try that can't leak the answer. 1 of 14 is vague.
+Now it asks: what would a friend tell you about this page?
 
 @SarvamAI @SarvamForDevs #SarvamYearEndHackathon
 ```
@@ -201,11 +203,12 @@ Cogni says "Didn't come up", never "You missed this". Silence doesn't lower your
 2. [ ]
 
 ```text
-I graded 61 labelled pairs of book ideas and retellings in English, Hindi and a mix.
+184 retellings of book pages in English, Hindi and a mix. Which model should judge?
 
-Prism's top choice was right 58 times. Sarvam 105B, asked to do the same job, 50.
+Sarvam Prism: 97% right when it decides, and it says "can't tell" for the rest.
+Sarvam 105B picking a label: 88%.
 
-Small set, my own labels. Enough to pick the judge.
+Small set, AI labels.
 
 @SarvamAI @SarvamForDevs #SarvamYearEndHackathon
 ```
@@ -341,7 +344,7 @@ The model suggests a quote, code finds it on the page. The model copies your wor
 
 In Cogni you choose the language the student asks in. I ran the whole loop in English and ten Indian languages: speak, transcribe, judge, ask.
 
-No wrong verdicts. A cautious "can't tell" in five.
+28 of 33 verdicts right, 5 a cautious "can't tell", none wrong.
 
 @SarvamAI @SarvamForDevs #SarvamYearEndHackathon
 ```

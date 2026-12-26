@@ -28,7 +28,13 @@ export interface Me {
 }
 export interface Book {
   id: string; title: string; author: string | null; total_pages: number | null; book_lang: Lang; lens: Lens; hunt_question: string | null;
-  status: BookStatus; created_at: string;
+  status: BookStatus; created_at: string; library_slug: string | null; last_page: number | null;
+}
+export interface LibraryBook {
+  slug: string; title: string; author: string; year: number; lang: Lang; lens: Lens; hook: string; sittings: number; words: number; done: number[];
+}
+export interface Sitting {
+  slug: string; title: string; author: string; lang: Lang; sitting: number; sittings: number; words: number; page_from: number; pages: string[][];
 }
 export type NewBook = Pick<Book, "title" | "author" | "book_lang" | "lens" | "hunt_question">;
 export interface Today {
@@ -57,6 +63,8 @@ export interface Report {
   id: string; state: SessionState; book_title: string; page_from: number; page_to: number; logged_pages: number; verified_pages: number;
   hunt_question: string | null; transcript: string | null; items: ReportItem[]; hidden_count: number; questions: Question[];
   questions_planned: number; suggested_question: string | null; takeaway: string | null; action_line: string | null; open_question: string | null;
+  spark: { relation: "agrees" | "disagrees"; line: string; text: string; book_title: string } | null;
+  library: { slug: string; sitting: number; sittings: number } | null;
 }
 export interface Trace {
   steps: { agent: string; step: number; tool: string | null; summary: string | null }[];
@@ -135,6 +143,10 @@ export const api = {
   books: () => call<Book[]>("GET", "/books"),
   addBook: (book: NewBook) => call<Book>("POST", "/books", book),
   updateBook: (id: string, changes: Partial<Book>) => call<Book>("PATCH", `/books/${id}`, changes),
+
+  library: () => call<LibraryBook[]>("GET", "/library"),
+  sitting: (slug: string, n: number) => call<Sitting>("GET", `/library/${slug}/${n}`),
+  finishSitting: (slug: string, n: number, key: string) => call<{ id: string }>("POST", `/library/${slug}/${n}/finish`, undefined, key),
 
   logPages: (book_id: string, page_from: number, page_to: number, key: string) => call<{ id: string }>("POST", "/sessions", { book_id, page_from, page_to }, key),
   status: (id: string) => call<Status>("GET", `/sessions/${id}/status`),
