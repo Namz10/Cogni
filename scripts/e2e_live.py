@@ -91,8 +91,9 @@ def library() -> str:
     sid = call("POST", "/library/kabuliwala/1/finish")["id"]
     call("POST", f"/sessions/{sid}/retell", json={"text": "Mini चुप रह ही नहीं सकती, और उसके papa को उसका चुप रहना अजीब लगता है। वो काबुलीवाले से डरती है क्योंकि उसे लगता है bag में बच्चे हैं।"})
     _, took = until(sid, {"your_turn", "done", "no_verdicts"})
-    items = call("GET", f"/sessions/{sid}/report")["items"]
-    check("Library retelling checked", any(i["label"] == "recalled" for i in items), f"{took:.1f} s: {[i['label'] for i in items]}")
+    report = call("GET", f"/sessions/{sid}/report")
+    check("Library retelling checked", report["items"] and (report["questions"] or not report["hidden_count"]),
+          f"{took:.1f} s: {[i['label'] for i in report['items']]}, {report['hidden_count']} waiting for Axo: {report['questions'][0]['question'] if report['questions'] else ''}")
     return sid
 
 

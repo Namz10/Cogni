@@ -47,7 +47,7 @@
 .shelf-item select { min-height: 44px; font: 600 0.9375rem/1.2 var(--show); }
 @media (min-width: 720px) { .rail { margin-inline: 0; padding-inline: 0; grid-auto-columns: minmax(9.25rem, 12rem); } .plank { grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); } .today-hero .who .cover { width: 7rem; } }
 
-@media (min-width: 1060px) { .rail { grid-auto-columns: minmax(8.5rem, 1fr); max-width: 52rem; } }
+@media (min-width: 1060px) { .rail { grid-auto-columns: minmax(7.5rem, 1fr); max-width: 52rem; } }
 
 /* Reading */
 .reader { min-height: 100dvh; display: grid; grid-template-rows: auto 1fr; background: var(--paper); }

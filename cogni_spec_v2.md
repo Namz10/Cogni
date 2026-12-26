@@ -1409,6 +1409,11 @@ Length and format are not yet announced. Plan for about 2 minutes 30. Use *Medit
 | D41 | **The sample opens its two pages first** | Start at the microphone | Nobody can retell pages they haven't read |
 | D42 | **No router, state or data-fetching library** | React Router, TanStack Query | Six screens; the whole app is 87 KB of JavaScript, gzipped |
 | D43 | **Dark `--mark` is `#5C4D12`, light `--pencil` is `#62666D`** | §14.1's first values | The first dark `--mark` failed WCAG AA for text (3.73, needs 4.5), and the first `--pencil` only just passed (4.55) (`scripts/check_contrast.py`) |
+| D44 | **New look, from the logo** (replaces §14's palette, fonts and "no mascot" rule): beige and aubergine themes, lavender field, Baloo 2, Mukta, Literata. See `DESIGN.md` | "The margin of a well-used book" | The builder found the first version plain and text-heavy; the mascot is the student, so it has a job |
+| D45 | **A built-in library**: four complete public-domain works in two-minute sittings, ideas checked in advance by the same Archivist | Only the reader's own books | Reading can start in one tap, with nothing to photograph or wait for |
+| D46 | **Spark is in** (§7.7): 105B proposes one link, code and Prism (≥ 0.75, untuned) must agree, otherwise nothing is shown | Leave it for later | Planned as optional for Day 3; the library makes a second book likely |
+| D47 | **Verdict bars stay at 0.55 / 0.70 after 184 labels** | 0.45 / 0.55, the best fit on all of them | The difference is within the noise, and "the page differs" should need more certainty |
+| D48 | **For stories, core ideas are what a friend would tell** | Any provable event | Provable details nobody mentions made good retellings look empty |
 
 ---
 

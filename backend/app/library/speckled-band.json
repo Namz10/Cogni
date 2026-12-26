@@ -24,16 +24,44 @@
    "words": 523,
    "ideas": [
     {
+     "text": "The lady who received the promise of secrecy died prematurely.",
+     "quote": "the untimely death of the lady to whom the pledge was given",
+     "page_no": 1,
+     "kind": "event",
+     "importance": 3,
+     "in_queue": true,
+     "cue": "What freed Watson to tell the story now?",
+     "answer_terms": [
+      "untimely death"
+     ],
+     "verify_score": 100.0
+    },
+    {
      "text": "Holmes refused to take on investigations that were not unusual or fantastic.",
      "quote": "he refused to associate himself with any investigation which did not tend towards the unusual, and even the fantastic",
      "page_no": 1,
      "kind": "claim",
-     "importance": 3,
-     "in_queue": true,
-     "cue": "What kind of cases did Holmes refuse to work on?",
+     "importance": 2,
+     "in_queue": false,
+     "cue": "What kind of cases did Holmes choose to work on?",
      "answer_terms": [
       "unusual",
       "fantastic"
+     ],
+     "verify_score": 100.0
+    },
+    {
+     "text": "The Roylott family of Stoke Moran in Surrey is well known.",
+     "quote": "the well-known Surrey family of the Roylotts of Stoke Moran",
+     "page_no": 1,
+     "kind": "event",
+     "importance": 2,
+     "in_queue": false,
+     "cue": "Which family is associated with the case that has more singular features than any other?",
+     "answer_terms": [
+      "Roylotts",
+      "Stoke Moran",
+      "Surrey"
      ],
      "verify_score": 100.0
     },
@@ -52,29 +80,16 @@
      "verify_score": 100.0
     },
     {
-     "text": "Mrs. Hudson woke Holmes, who then woke Watson in retaliation.",
-     "quote": "Mrs. Hudson has been knocked up, she retorted upon me, and I on you",
+     "text": "A young lady arrived in a state of excitement and is waiting in the sitting-room.",
+     "quote": "a young lady has arrived in a considerable state of excitement, who insists upon seeing me. She is waiting now in the sitting-room",
      "page_no": 2,
      "kind": "event",
-     "importance": 2,
-     "in_queue": false,
-     "cue": "What chain of waking up does Holmes describe?",
+     "importance": 3,
+     "in_queue": true,
+     "cue": "What urgent matter brought someone to Holmes and Watson so early in the morning?",
      "answer_terms": [
-      "Mrs. Hudson",
-      "knocked up"
-     ],
-     "verify_score": 100.0
-    },
-    {
-     "text": "Watson took great pleasure in following Holmes through his professional investigations.",
-     "quote": "I had no keener pleasure than in following Holmes in his professional investigations",
-     "page_no": 2,
-     "kind": "claim",
-     "importance": 2,
-     "in_queue": false,
-     "cue": "What did Watson enjoy most about working with Holmes?",
-     "answer_terms": [
-      "keener pleasure"
+      "young lady",
+      "sitting-room"
      ],
      "verify_score": 100.0
     },
@@ -83,8 +98,8 @@
      "quote": "A lady dressed in black and heavily veiled, who had been sitting in the window, rose as we entered",
      "page_no": 2,
      "kind": "event",
-     "importance": 1,
-     "in_queue": false,
+     "importance": 3,
+     "in_queue": true,
      "cue": "What did the woman at the window look like?",
      "answer_terms": [
       "black",
@@ -95,14 +110,18 @@
    ],
    "keyterms": [
     "Sherlock Holmes",
+    "Roylotts",
+    "Stoke Moran",
+    "Surrey",
     "Dr. Grimesby Roylott"
    ],
-   "rejected_count": 8,
-   "proposed": 20,
+   "rejected_count": 12,
+   "proposed": 31,
    "rejected": {
-    "span": 5,
-    "support": 3,
-    "duplicate": 2,
+    "span": 8,
+    "support": 4,
+    "over_limit": 4,
+    "duplicate": 4,
     "repeat": 5
    },
    "trace": [
@@ -129,6 +148,24 @@
      4,
      "propose_ideas",
      "proposed 6, accepted 0, rejected 6 (support, repeat)"
+    ],
+    [
+     "archivist",
+     1,
+     "get_book_terms",
+     "0 terms"
+    ],
+    [
+     "archivist",
+     2,
+     "propose_ideas",
+     "proposed 8, accepted 5, rejected 3 (span)"
+    ],
+    [
+     "archivist",
+     3,
+     "propose_ideas",
+     "proposed 3, accepted 1, rejected 2 (support, over limit)"
     ]
    ]
   },
@@ -152,6 +189,48 @@
    "words": 494,
    "ideas": [
     {
+     "text": "The woman looks agitated and frightened, like a hunted animal, with a grey drawn face.",
+     "quote": "her face all drawn and grey, with restless frightened eyes, like those of some hunted animal",
+     "page_no": 3,
+     "kind": "example",
+     "importance": 3,
+     "in_queue": true,
+     "cue": "How does Holmes see the woman's appearance when she removes her veil?",
+     "answer_terms": [
+      "drawn",
+      "grey",
+      "hunted animal"
+     ],
+     "verify_score": 100.0
+    },
+    {
+     "text": "Holmes notices a return ticket in the palm of the woman's left glove.",
+     "quote": "I observe the second half of a return ticket in the palm of your left glove",
+     "page_no": 3,
+     "kind": "reason",
+     "importance": 2,
+     "in_queue": false,
+     "cue": "How does Holmes know the woman arrived by train this morning?",
+     "answer_terms": [
+      "return ticket",
+      "left glove"
+     ],
+     "verify_score": 100.0
+    },
+    {
+     "text": "Holmes tells the woman not to fear and comforts her by patting her forearm.",
+     "quote": "You must not fear,\" said he soothingly, bending forward and patting her forearm",
+     "page_no": 3,
+     "kind": "event",
+     "importance": 2,
+     "in_queue": false,
+     "cue": "What does Holmes do to reassure the woman after she says she is terrified?",
+     "answer_terms": [
+      "patting her forearm"
+     ],
+     "verify_score": 99.36
+    },
+    {
      "text": "The woman says she has no one to turn to except one person who cares for her but can offer little help.",
      "quote": "I have no one to turn to-none, save only one, who cares for me, and he, poor fellow, can be of little aid",
      "page_no": 4,
@@ -166,18 +245,18 @@
      "verify_score": 100.0
     },
     {
-     "text": "Holmes soothes the woman by bending forward and patting her forearm.",
-     "quote": "You must not fear,\" said he soothingly, bending forward and patting her forearm",
-     "page_no": 3,
-     "kind": "event",
-     "importance": 2,
-     "in_queue": false,
-     "cue": "What does Holmes do to try to calm the woman?",
+     "text": "The woman says she will be married in a month or six weeks and then have control of her own income.",
+     "quote": "in a month or six weeks I shall be married, with the control of my own income",
+     "page_no": 4,
+     "kind": "claim",
+     "importance": 3,
+     "in_queue": true,
+     "cue": "What does the woman say about her ability to pay Holmes now and in the future?",
      "answer_terms": [
-      "soothingly",
-      "patting her forearm"
+      "control of my own income",
+      "married"
      ],
-     "verify_score": 99.36
+     "verify_score": 100.0
     },
     {
      "text": "The woman says she heard of Holmes from Mrs. Farintosh, whom Holmes had previously helped.",
@@ -186,7 +265,7 @@
      "kind": "event",
      "importance": 2,
      "in_queue": false,
-     "cue": "Who told the woman about Holmes?",
+     "cue": "Who told the woman to seek Holmes's help?",
      "answer_terms": [
       "Mrs. Farintosh"
      ],
@@ -196,11 +275,12 @@
    "keyterms": [
     "Sherlock Holmes"
    ],
-   "rejected_count": 4,
-   "proposed": 14,
+   "rejected_count": 15,
+   "proposed": 38,
    "rejected": {
-    "support": 2,
-    "span": 2
+    "support": 11,
+    "span": 4,
+    "duplicate": 10
    },
    "trace": [
     [
@@ -220,6 +300,30 @@
      3,
      "propose_ideas",
      "proposed 7, accepted 3, rejected 4 (support, span)"
+    ],
+    [
+     "archivist",
+     1,
+     "get_book_terms",
+     "0 terms"
+    ],
+    [
+     "archivist",
+     2,
+     "propose_ideas",
+     "proposed 8, accepted 5, rejected 3 (support, span)"
+    ],
+    [
+     "archivist",
+     3,
+     "propose_ideas",
+     "proposed 8, accepted 0, rejected 8 (support, duplicate, span)"
+    ],
+    [
+     "archivist",
+     4,
+     "propose_ideas",
+     "proposed 8, accepted 1, rejected 7 (support, duplicate)"
     ]
    ]
   },
@@ -240,6 +344,21 @@
    "words": 486,
    "ideas": [
     {
+     "text": "The visitor asks Holmes to advise her on how to navigate the dangers surrounding her.",
+     "quote": "You may advise me how to walk amid the dangers which encompass me",
+     "page_no": 5,
+     "kind": "claim",
+     "importance": 2,
+     "in_queue": false,
+     "cue": "What does the visitor ask Holmes to help her do?",
+     "answer_terms": [
+      "advise",
+      "dangers",
+      "encompass me"
+     ],
+     "verify_score": 100.0
+    },
+    {
      "text": "Holmes recalls a past case about an opal tiara.",
      "quote": "Farintosh,\" said he. \"Ah yes, I recall the case; it was concerned with an opal tiara",
      "page_no": 5,
@@ -254,44 +373,79 @@
      "verify_score": 100.0
     },
     {
-     "text": "Helen Stoner says her fears are vague and her suspicions depend on small points that might seem trivial to another.",
-     "quote": "my fears are so vague, and my suspicions depend so entirely upon small points, which might seem trivial to another",
-     "page_no": 5,
-     "kind": "reason",
-     "importance": 2,
-     "in_queue": false,
-     "cue": "Why does Helen Stoner feel her situation is horrible?",
+     "text": "Helen Stoner lives with her stepfather, who belongs to the Roylotts of Stoke Moran, an old Saxon family.",
+     "quote": "my stepfather, who is the last survivor of one of the oldest Saxon families in England, the Roylotts of Stoke Moran",
+     "page_no": 6,
+     "kind": "claim",
+     "importance": 3,
+     "in_queue": true,
+     "cue": "Which relative does the girl from the story reside with, given his lineage?",
      "answer_terms": [
-      "fears are so vague",
-      "small points",
-      "trivial"
+      "Helen Stoner",
+      "stepfather",
+      "Roylotts",
+      "Stoke Moran"
      ],
      "verify_score": 100.0
     },
     {
-     "text": "Helen Stoner asks Holmes to advise her on how to walk amid the dangers which encompass her.",
-     "quote": "You may advise me how to walk amid the dangers which encompass me",
-     "page_no": 5,
+     "text": "The Roylott family fortune was reduced to a few acres and a mortgaged two-hundred-year-old house.",
+     "quote": "Nothing was left save a few acres of ground, and the two-hundred-year-old house, which is itself crushed under a heavy mortgage",
+     "page_no": 6,
      "kind": "claim",
-     "importance": 1,
-     "in_queue": false,
-     "cue": "What does Helen Stoner ask Holmes to help her with?",
+     "importance": 3,
+     "in_queue": true,
+     "cue": "What remains of the Roylott family estate?",
      "answer_terms": [
-      "walk amid the dangers",
-      "encompass me"
+      "few acres",
+      "two-hundred-year-old house",
+      "mortgage"
+     ],
+     "verify_score": 100.0
+    },
+    {
+     "text": "The Roylott family was once among the richest in England.",
+     "quote": "The family was at one time among the richest in England",
+     "page_no": 6,
+     "kind": "claim",
+     "importance": 3,
+     "in_queue": true,
+     "cue": "How wealthy were the Roylotts in the past?",
+     "answer_terms": [
+      "richest",
+      "England"
+     ],
+     "verify_score": 100.0
+    },
+    {
+     "text": "He afterwards returned to England a morose and disappointed man.",
+     "quote": "afterwards returned to England a morose and disappointed man",
+     "page_no": 6,
+     "kind": "event",
+     "importance": 2,
+     "in_queue": false,
+     "cue": "What was the stepfather's state when he came back to England?",
+     "answer_terms": [
+      "morose",
+      "disappointed"
      ],
      "verify_score": 100.0
     }
    ],
    "keyterms": [
+    "Roylotts",
+    "Saxon",
     "Farintosh",
     "opal tiara"
    ],
-   "rejected_count": 5,
-   "proposed": 16,
+   "rejected_count": 18,
+   "proposed": 40,
    "rejected": {
-    "span": 2,
-    "support": 3
+    "span": 7,
+    "support": 11,
+    "repeat": 1,
+    "duplicate": 6,
+    "over_limit": 1
    },
    "trace": [
     [
@@ -311,6 +465,30 @@
      3,
      "propose_ideas",
      "proposed 8, accepted 3, rejected 5 (span, support)"
+    ],
+    [
+     "archivist",
+     1,
+     "get_book_terms",
+     "0 terms"
+    ],
+    [
+     "archivist",
+     2,
+     "propose_ideas",
+     "proposed 8, accepted 2, rejected 6 (span, support)"
+    ],
+    [
+     "archivist",
+     3,
+     "propose_ideas",
+     "proposed 8, accepted 2, rejected 6 (support, repeat, duplicate)"
+    ],
+    [
+     "archivist",
+     4,
+     "propose_ideas",
+     "proposed 8, accepted 1, rejected 7 (support, duplicate)"
     ]
    ]
   },
@@ -327,22 +505,6 @@
    "words": 435,
    "ideas": [
     {
-     "text": "Dr. Roylott married the narrator's mother, who was the young widow of Major-General Stoner of the Bengal Artillery, while he was in India.",
-     "quote": "Dr. Roylott was in India he married my mother, Mrs. Stoner, the young widow of Major-General Stoner, of the Bengal Artillery",
-     "page_no": 7,
-     "kind": "event",
-     "importance": 3,
-     "in_queue": true,
-     "cue": "Where did the subject encounter his future stepfather?",
-     "answer_terms": [
-      "Dr. Roylott",
-      "Mrs. Stoner",
-      "Major-General Stoner",
-      "Bengal Artillery"
-     ],
-     "verify_score": 100.0
-    },
-    {
      "text": "The mother died eight years ago in a railway accident near Crewe shortly after the family returned to England.",
      "quote": "Shortly after our return to England my mother died-she was killed eight years ago in a railway accident near Crewe",
      "page_no": 7,
@@ -354,6 +516,52 @@
       "killed",
       "railway accident",
       "near Crewe"
+     ],
+     "verify_score": 100.0
+    },
+    {
+     "text": "Dr. Roylott married Mrs. Stoner, who was the young widow of Major-General Stoner of the Bengal Artillery, after being in India.",
+     "quote": "When Dr. Roylott was in India he married my mother, Mrs. Stoner, the young widow of Major-General Stoner, of the Bengal Artillery",
+     "page_no": 7,
+     "kind": "event",
+     "importance": 3,
+     "in_queue": true,
+     "cue": "What did the physician who raised the serpent do in India?",
+     "answer_terms": [
+      "Dr. Roylott",
+      "Mrs. Stoner",
+      "Major-General Stoner",
+      "Bengal Artillery"
+     ],
+     "verify_score": 100.0
+    },
+    {
+     "text": "The narrator and her sister Julia were twins who were only two years old when their mother remarried.",
+     "quote": "My sister Julia and I were twins, and we were only two years old at the time of my mother's re-marriage",
+     "page_no": 7,
+     "kind": "event",
+     "importance": 2,
+     "in_queue": false,
+     "cue": "How did the narrator and her sister begin their lives together?",
+     "answer_terms": [
+      "twins",
+      "two years old",
+      "Julia"
+     ],
+     "verify_score": 100.0
+    },
+    {
+     "text": "Mrs. Stoner provided that each twin would receive an annual sum if she married.",
+     "quote": "with a provision that a certain annual sum should be allowed to each of us in the event of our marriage",
+     "page_no": 7,
+     "kind": "claim",
+     "importance": 2,
+     "in_queue": false,
+     "cue": "What did Mrs. Stoner stipulate regarding the twins' inheritance upon wedlock?",
+     "answer_terms": [
+      "annual sum",
+      "each of us",
+      "marriage"
      ],
      "verify_score": 100.0
     },
@@ -370,19 +578,37 @@
       "ferocious quarrels"
      ],
      "verify_score": 100.0
+    },
+    {
+     "text": "The narrator's stepfather underwent a terrible change around the time they moved to Stoke Moran.",
+     "quote": "a terrible change came over our stepfather about this time",
+     "page_no": 8,
+     "kind": "event",
+     "importance": 3,
+     "in_queue": true,
+     "cue": "What happened to the narrator's mother's husband around the move to Stoke Moran?",
+     "answer_terms": [
+      "terrible change",
+      "stepfather"
+     ],
+     "verify_score": 100.0
     }
    ],
    "keyterms": [
-    "Stoke Moran",
+    "Dr. Roylott",
     "Mrs. Stoner",
     "Major-General Stoner",
-    "Bengal Artillery"
+    "Bengal Artillery",
+    "Julia",
+    "Stoke Moran"
    ],
-   "rejected_count": 7,
-   "proposed": 24,
+   "rejected_count": 10,
+   "proposed": 34,
    "rejected": {
-    "span": 7,
-    "repeat": 6
+    "span": 10,
+    "over_limit": 1,
+    "repeat": 6,
+    "duplicate": 3
    },
    "trace": [
     [
@@ -402,6 +628,18 @@
      3,
      "propose_ideas",
      "proposed 8, accepted 1, rejected 7 (repeat, span)"
+    ],
+    [
+     "archivist",
+     1,
+     "get_book_terms",
+     "0 terms"
+    ],
+    [
+     "archivist",
+     2,
+     "propose_ideas",
+     "proposed 10, accepted 6, rejected 4 (span, over limit)"
     ]
    ]
   },
@@ -428,16 +666,72 @@
    "words": 523,
    "ideas": [
     {
-     "text": "The sisters had to do all the household work themselves because no servant would stay with them.",
+     "text": "Julia died at thirty with prematurely white hair, just as the narrator's hair has whitened.",
+     "quote": "She was but thirty at the time of her death, and yet her hair had already begun to whiten, even as mine has",
+     "page_no": 9,
+     "kind": "event",
+     "importance": 2,
+     "in_queue": false,
+     "cue": "How did Julia's appearance at death reflect the sisters' shared condition?",
+     "answer_terms": [
+      "thirty",
+      "hair had already begun to whiten"
+     ],
+     "verify_score": 100.0
+    },
+    {
+     "text": "The narrator and her sister Julia had to do all the housework because no servant would stay with them.",
      "quote": "No servant would stay with us, and for a long time we did all the work of the house",
      "page_no": 9,
      "kind": "event",
      "importance": 2,
      "in_queue": false,
-     "cue": "Why did Helen and Julia have to do all the housework?",
+     "cue": "Why were the narrator and Julia left to handle the household duties?",
      "answer_terms": [
-      "servant",
-      "work of the house"
+      "no servant",
+      "all the work of the house"
+     ],
+     "verify_score": 100.0
+    },
+    {
+     "text": "Julia heard a low clear whistle around three in the morning for several nights and it woke her because she is a light sleeper.",
+     "quote": "I have always, about three in the morning, heard a low, clear whistle. I am a light sleeper, and it has awakened me",
+     "page_no": 10,
+     "kind": "event",
+     "importance": 3,
+     "in_queue": true,
+     "cue": "What strange sound did Julia begin hearing in the nights before her death?",
+     "answer_terms": [
+      "low, clear whistle",
+      "three in the morning"
+     ],
+     "verify_score": 100.0
+    },
+    {
+     "text": "Julia left her room and came into the narrator's room to talk about her upcoming wedding.",
+     "quote": "She left her room, therefore, and came into mine, where she sat for some time, chatting about her approaching wedding",
+     "page_no": 10,
+     "kind": "event",
+     "importance": 3,
+     "in_queue": true,
+     "cue": "Why did Julia come into the narrator's room on the fatal night?",
+     "answer_terms": [
+      "approaching wedding"
+     ],
+     "verify_score": 100.0
+    },
+    {
+     "text": "The inhabited wing of the manor-house has ground-floor bedrooms and sitting-rooms in a central block.",
+     "quote": "The bedrooms in this wing are on the ground floor, the sitting-rooms being in the central block of the buildings",
+     "page_no": 10,
+     "kind": "definition",
+     "importance": 3,
+     "in_queue": true,
+     "cue": "What is the layout of the inhabited part of the manor-house?",
+     "answer_terms": [
+      "ground floor",
+      "sitting-rooms",
+      "central block"
      ],
      "verify_score": 100.0
     },
@@ -446,8 +740,8 @@
      "quote": "Of these bedrooms the first is Dr. Roylott's, the second my sister's, and the third my own",
      "page_no": 10,
      "kind": "definition",
-     "importance": 2,
-     "in_queue": false,
+     "importance": 3,
+     "in_queue": true,
      "cue": "How are the three bedrooms arranged in the inhabited wing?",
      "answer_terms": [
       "Dr. Roylott",
@@ -455,26 +749,14 @@
       "Helen"
      ],
      "verify_score": 100.0
-    },
-    {
-     "text": "Julia had heard a low, clear whistle about three in the morning for the last few nights.",
-     "quote": "Because during the last few nights I have always, about three in the morning, heard a low, clear whistle",
-     "page_no": 10,
-     "kind": "event",
-     "importance": 2,
-     "in_queue": false,
-     "cue": "What strange sound did Julia hear at about three in the morning?",
-     "answer_terms": [
-      "low, clear whistle"
-     ],
-     "verify_score": 100.0
     }
    ],
    "keyterms": [],
-   "rejected_count": 5,
-   "proposed": 15,
+   "rejected_count": 7,
+   "proposed": 23,
    "rejected": {
-    "support": 5
+    "support": 7,
+    "duplicate": 3
    },
    "trace": [
     [
@@ -488,6 +770,18 @@
      2,
      "propose_ideas",
      "proposed 8, accepted 3, rejected 5 (support)"
+    ],
+    [
+     "archivist",
+     1,
+     "get_book_terms",
+     "0 terms"
+    ],
+    [
+     "archivist",
+     2,
+     "propose_ideas",
+     "proposed 8, accepted 6, rejected 2 (support)"
     ]
    ]
   },
@@ -512,45 +806,17 @@
    "words": 508,
    "ideas": [
     {
-     "text": "They had no feeling of security unless their doors were locked.",
-     "quote": "We had no feeling of security unless our doors were locked",
-     "page_no": 11,
-     "kind": "reason",
-     "importance": 3,
-     "in_queue": true,
-     "cue": "Why did the sisters lock their doors at night?",
-     "answer_terms": [
-      "security",
-      "locked"
-     ],
-     "verify_score": 100.0
-    },
-    {
-     "text": "A wild scream of a terrified woman burst forth amid the hubbub of the gale.",
+     "text": "A terrified woman screamed during a wild storm.",
      "quote": "Suddenly, amid all the hubbub of the gale, there burst forth the wild scream of a terrified woman",
      "page_no": 11,
      "kind": "event",
      "importance": 3,
      "in_queue": true,
-     "cue": "What sound burst forth during the storm?",
+     "cue": "What sudden sound did the narrator hear during the storm?",
      "answer_terms": [
       "scream",
-      "terrified woman",
-      "gale"
-     ],
-     "verify_score": 100.0
-    },
-    {
-     "text": "It was the band! The speckled band!",
-     "quote": "Oh, my God! Helen! It was the band! The speckled band!",
-     "page_no": 12,
-     "kind": "event",
-     "importance": 3,
-     "in_queue": true,
-     "cue": "What else mattered in that part?",
-     "answer_terms": [
-      "band",
-      "speckled band"
+      "gale",
+      "terrified"
      ],
      "verify_score": 100.0
     },
@@ -559,13 +825,55 @@
      "quote": "her face blanched with terror, her hands groping for help, her whole figure swaying to and fro like that of a drunkard",
      "page_no": 11,
      "kind": "event",
-     "importance": 2,
-     "in_queue": false,
+     "importance": 3,
+     "in_queue": true,
      "cue": "What did the woman's face show?",
      "answer_terms": [
       "blanched",
       "groping",
       "swaying"
+     ],
+     "verify_score": 100.0
+    },
+    {
+     "text": "The dying sister cried out that the cause was the speckled band.",
+     "quote": "Oh, my God! Helen! It was the band! The speckled band!",
+     "page_no": 12,
+     "kind": "claim",
+     "importance": 3,
+     "in_queue": true,
+     "cue": "What phrase did the dying sister cry out?",
+     "answer_terms": [
+      "speckled band",
+      "band"
+     ],
+     "verify_score": 100.0
+    },
+    {
+     "text": "The stepfather came quickly from his room in a dressing-gown after being called.",
+     "quote": "I rushed out, calling loudly for my stepfather, and I met him hastening from his room in his dressing-gown",
+     "page_no": 12,
+     "kind": "event",
+     "importance": 3,
+     "in_queue": true,
+     "cue": "How did the man enter the room?",
+     "answer_terms": [
+      "stepfather",
+      "dressing-gown"
+     ],
+     "verify_score": 100.0
+    },
+    {
+     "text": "The sister died without regaining consciousness despite medical efforts.",
+     "quote": "all efforts were in vain, for she slowly sank and died without having recovered her consciousness",
+     "page_no": 12,
+     "kind": "event",
+     "importance": 2,
+     "in_queue": false,
+     "cue": "What was the final outcome for the sister despite medical aid?",
+     "answer_terms": [
+      "died",
+      "unconscious"
      ],
      "verify_score": 100.0
     },
@@ -582,28 +890,19 @@
       "Doctor's room"
      ],
      "verify_score": 100.0
-    },
-    {
-     "text": "A vague feeling of impending misfortune impressed the narrator.",
-     "quote": "A vague feeling of impending misfortune impressed me",
-     "page_no": 11,
-     "kind": "event",
-     "importance": 2,
-     "in_queue": false,
-     "cue": "How did the narrator feel about the approaching events?",
-     "answer_terms": [
-      "impending misfortune"
-     ],
-     "verify_score": 100.0
     }
    ],
-   "keyterms": [],
-   "rejected_count": 10,
-   "proposed": 22,
+   "keyterms": [
+    "Helen"
+   ],
+   "rejected_count": 19,
+   "proposed": 38,
    "rejected": {
-    "support": 5,
-    "span": 5,
-    "repeat": 6
+    "support": 13,
+    "span": 6,
+    "repeat": 8,
+    "duplicate": 2,
+    "over_limit": 3
    },
    "trace": [
     [
@@ -629,6 +928,30 @@
      4,
      "propose_ideas",
      "proposed 6, accepted 1, rejected 5 (repeat)"
+    ],
+    [
+     "archivist",
+     1,
+     "get_book_terms",
+     "0 terms"
+    ],
+    [
+     "archivist",
+     2,
+     "propose_ideas",
+     "proposed 8, accepted 4, rejected 4 (support, span)"
+    ],
+    [
+     "archivist",
+     3,
+     "propose_ideas",
+     "proposed 4, accepted 1, rejected 3 (support)"
+    ],
+    [
+     "archivist",
+     4,
+     "propose_ideas",
+     "proposed 4, accepted 0, rejected 4 (support, repeat)"
     ]
    ]
   },
@@ -658,43 +981,59 @@
    "words": 395,
    "ideas": [
     {
-     "text": "The sister died of pure fear and nervous shock, though the cause of her fright is unknown.",
-     "quote": "It is my belief that she died of pure fear and nervous shock, though what it was that frightened her I cannot imagine",
-     "page_no": 14,
-     "kind": "claim",
+     "text": "The sister was alone when she died and showed no signs of physical violence.",
+     "quote": "It is certain, therefore, that my sister was quite alone when she met her end. Besides, there were no marks of any violence upon her",
+     "page_no": 13,
+     "kind": "event",
      "importance": 3,
      "in_queue": true,
-     "cue": "What does the witness believe caused the sister's death?",
+     "cue": "What do we know about who was with the sister and whether she was physically harmed?",
      "answer_terms": [
-      "pure fear",
-      "nervous shock"
+      "quite alone",
+      "no marks of any violence"
      ],
      "verify_score": 100.0
     },
     {
-     "text": "The door was fastened from inside and the windows had barred shutters.",
+     "text": "The door was bolted from the inside and the windows were blocked by shutters with iron bars.",
      "quote": "the door had been fastened upon the inner side, and the windows were blocked by old-fashioned shutters with broad iron bars",
      "page_no": 13,
      "kind": "event",
      "importance": 3,
      "in_queue": true,
-     "cue": "What prevented the prisoner from leaving through the door?",
+     "cue": "How was the room secured when the sister died?",
      "answer_terms": [
-      "fastened",
-      "iron bars"
+      "fastened upon the inner side",
+      "old-fashioned shutters with broad iron bars"
      ],
      "verify_score": 100.0
     },
     {
-     "text": "The walls and floor were solid with no hidden passages.",
-     "quote": "The walls were carefully sounded, and were shown to be quite solid all round, and the flooring was also thoroughly examined, with the same result",
+     "text": "The sister was found holding a burnt match and a matchbox in her hands.",
+     "quote": "In her right hand was found the charred stump of a match, and in her left a match-box",
      "page_no": 13,
      "kind": "event",
      "importance": 3,
      "in_queue": true,
-     "cue": "What did sounding the walls and examining the floor reveal?",
+     "cue": "What items was the sister found holding in her hands?",
      "answer_terms": [
-      "solid"
+      "charred stump of a match",
+      "match-box"
+     ],
+     "verify_score": 100.0
+    },
+    {
+     "text": "Dr. Roylott's conduct was notorious, yet no satisfactory cause of death was found.",
+     "quote": "for Dr. Roylott's conduct had long been notorious in the county, but he was unable to find any satisfactory cause of death",
+     "page_no": 13,
+     "kind": "event",
+     "importance": 2,
+     "in_queue": false,
+     "cue": "What aspect of the snake handler's reputation is highlighted in the narrative?",
+     "answer_terms": [
+      "Dr. Roylott",
+      "notorious",
+      "satisfactory cause of death"
      ],
      "verify_score": 100.0
     },
@@ -703,8 +1042,8 @@
      "quote": "The chimney is wide, but is barred up by four large staples",
      "page_no": 13,
      "kind": "event",
-     "importance": 3,
-     "in_queue": true,
+     "importance": 2,
+     "in_queue": false,
      "cue": "What prevented anyone from using the chimney to enter the room?",
      "answer_terms": [
       "four large staples"
@@ -712,41 +1051,31 @@
      "verify_score": 100.0
     },
     {
-     "text": "The witness thought the phrase might be delirium or a band of people.",
-     "quote": "Sometimes I have thought that it was merely the wild talk of delirium, sometimes that it may have referred to some band of people",
+     "text": "The sister's death is believed to have resulted from fear and nervous shock.",
+     "quote": "It is my belief that she died of pure fear and nervous shock, though what it was that frightened her I cannot imagine",
      "page_no": 14,
      "kind": "claim",
-     "importance": 2,
-     "in_queue": false,
-     "cue": "What two explanations did the witness offer for the phrase 'speckled band'?",
+     "importance": 3,
+     "in_queue": true,
+     "cue": "What does the speaker believe caused the sister's death?",
      "answer_terms": [
-      "delirium",
-      "band of people"
-     ],
-     "verify_score": 100.0
-    },
-    {
-     "text": "Holmes shook his head like a man who is far from being satisfied.",
-     "quote": "Holmes shook his head like a man who is far from being satisfied",
-     "page_no": 14,
-     "kind": "event",
-     "importance": 2,
-     "in_queue": false,
-     "cue": "How did Holmes react to the witness's explanations?",
-     "answer_terms": [
-      "far from being satisfied"
+      "pure fear and nervous shock"
      ],
      "verify_score": 100.0
     }
    ],
-   "keyterms": [],
-   "rejected_count": 12,
-   "proposed": 24,
+   "keyterms": [
+    "night-dress",
+    "Dr. Roylott"
+   ],
+   "rejected_count": 18,
+   "proposed": 38,
    "rejected": {
-    "span": 8,
+    "span": 14,
+    "duplicate": 4,
     "support": 4,
     "repeat": 5,
-    "over_limit": 1
+    "over_limit": 5
    },
    "trace": [
     [
@@ -772,6 +1101,24 @@
      4,
      "propose_ideas",
      "proposed 8, accepted 1, rejected 7 (repeat, support, over limit)"
+    ],
+    [
+     "archivist",
+     1,
+     "get_book_terms",
+     "0 terms"
+    ],
+    [
+     "archivist",
+     2,
+     "propose_ideas",
+     "proposed 8, accepted 3, rejected 5 (span)"
+    ],
+    [
+     "archivist",
+     3,
+     "propose_ideas",
+     "proposed 6, accepted 3, rejected 3 (duplicate, span)"
     ]
    ]
   },
@@ -832,70 +1179,82 @@
      "verify_score": 100.0
     },
     {
-     "text": "Holmes found five livid spots on the lady's wrist that looked like finger and thumb marks.",
-     "quote": "Five little livid spots, the marks of four fingers and a thumb, were printed upon the white wrist",
-     "page_no": 16,
-     "kind": "example",
-     "importance": 2,
-     "in_queue": false,
-     "cue": "What physical evidence did Holmes discover on the visitor's hand?",
-     "answer_terms": [
-      "livid spots",
-      "marks",
-      "white wrist"
-     ],
-     "verify_score": 100.0
-    },
-    {
-     "text": "The stepfather did not oppose the narrator's upcoming spring marriage.",
+     "text": "The lady's stepfather has accepted her engagement to Percy Armitage and the wedding is planned for spring.",
      "quote": "My stepfather has offered no opposition to the match, and we are to be married in the course of the spring",
      "page_no": 15,
      "kind": "event",
-     "importance": 1,
+     "importance": 2,
      "in_queue": false,
-     "cue": "What was the stepfather's attitude toward the narrator's engagement?",
+     "cue": "What is the stepfather's attitude toward the lady's upcoming marriage?",
      "answer_terms": [
-      "offered no opposition",
-      "married in the course of the spring"
+      "stepfather",
+      "no opposition",
+      "married",
+      "spring"
      ],
      "verify_score": 100.0
     },
     {
-     "text": "Holmes asked whether they could inspect the rooms at Stoke Moran without the stepfather's knowledge.",
-     "quote": "would it be possible for us to see over these rooms without the knowledge of your stepfather",
+     "text": "Holmes finds livid marks of four fingers and a thumb on the lady's white wrist.",
+     "quote": "Five little livid spots, the marks of four fingers and a thumb, were printed upon the white wrist",
+     "page_no": 16,
+     "kind": "example",
+     "importance": 3,
+     "in_queue": true,
+     "cue": "Which detail in the description of the lady's arm indicated Holmes's conclusion about her assailant's grip?",
+     "answer_terms": [
+      "livid spots",
+      "four fingers",
+      "thumb",
+      "wrist"
+     ],
+     "verify_score": 100.0
+    },
+    {
+     "text": "Holmes and Watson decide to both come to Stoke Moran.",
+     "quote": "Then we shall both come",
      "page_no": 16,
      "kind": "event",
      "importance": 3,
      "in_queue": true,
-     "cue": "Did Holmes inquire about entering the stepfather's quarters at the estate?",
+     "cue": "Who agrees to travel to Stoke Moran together?",
      "answer_terms": [
-      "Stoke Moran",
-      "see over these rooms"
+      "Holmes",
+      "Watson",
+      "come"
      ],
      "verify_score": 100.0
     },
     {
-     "text": "The narrator got a dog-cart at the Crown Inn opposite the building.",
-     "quote": "got a dog-cart at the Crown Inn, which is opposite",
-     "page_no": 15,
+     "text": "The lady says her stepfather will probably be away all day on important business.",
+     "quote": "he spoke of coming into town to-day upon some most important business. It is probable that he will be away all day",
+     "page_no": 16,
      "kind": "event",
-     "importance": 1,
+     "importance": 2,
      "in_queue": false,
-     "cue": "Where did the narrator get a dog-cart before driving to Leatherhead?",
+     "cue": "When does the lady say her stepfather will be away?",
      "answer_terms": [
-      "Crown Inn"
+      "important business",
+      "away all day"
      ],
      "verify_score": 100.0
     }
    ],
-   "keyterms": [],
-   "rejected_count": 4,
-   "proposed": 18,
+   "keyterms": [
+    "Armitage",
+    "Percy Armitage",
+    "Crane Water",
+    "Reading",
+    "west wing"
+   ],
+   "rejected_count": 13,
+   "proposed": 35,
    "rejected": {
-    "span": 2,
-    "support": 2,
+    "span": 6,
+    "support": 7,
+    "duplicate": 5,
     "repeat": 7,
-    "over_limit": 1
+    "over_limit": 4
    },
    "trace": [
     [
@@ -933,6 +1292,30 @@
      6,
      "propose_ideas",
      "proposed 4, accepted 1, rejected 3 (repeat, over limit)"
+    ],
+    [
+     "archivist",
+     1,
+     "get_book_terms",
+     "0 terms"
+    ],
+    [
+     "archivist",
+     2,
+     "propose_ideas",
+     "proposed 9, accepted 3, rejected 6 (span, support)"
+    ],
+    [
+     "archivist",
+     3,
+     "propose_ideas",
+     "invalid arguments: ideas.0.importance: Field required"
+    ],
+    [
+     "archivist",
+     4,
+     "propose_ideas",
+     "proposed 8, accepted 3, rejected 5 (support, span, duplicate)"
     ]
    ]
   },
@@ -964,6 +1347,32 @@
    "words": 499,
    "ideas": [
     {
+     "text": "The lady says her heart is lightened after telling her trouble to Holmes.",
+     "quote": "My heart is lightened already since I have confided my trouble to you",
+     "page_no": 17,
+     "kind": "event",
+     "importance": 2,
+     "in_queue": false,
+     "cue": "What change occurs in the lady once she confesses her trouble to Holmes?",
+     "answer_terms": [
+      "heart is lightened"
+     ],
+     "verify_score": 100.0
+    },
+    {
+     "text": "Watson says he sees many objections to any such theory.",
+     "quote": "I see many objections to any such theory",
+     "page_no": 17,
+     "kind": "claim",
+     "importance": 2,
+     "in_queue": false,
+     "cue": "What does Watson think about the gipsy theory?",
+     "answer_terms": [
+      "objections"
+     ],
+     "verify_score": 100.0
+    },
+    {
      "text": "Dr. Roylott confronts Holmes and Watson because he has traced his stepdaughter to their location and demands to know what she has told them.",
      "quote": "My stepdaughter has been here. I have traced her. What has she been saying to you?",
      "page_no": 18,
@@ -975,6 +1384,20 @@
       "stepdaughter",
       "traced",
       "what has she been saying"
+     ],
+     "verify_score": 100.0
+    },
+    {
+     "text": "The intruder identifies himself as Dr. Grimesby Roylott of Stoke Moran.",
+     "quote": "I am Dr. Grimesby Roylott, of Stoke Moran",
+     "page_no": 18,
+     "kind": "event",
+     "importance": 2,
+     "in_queue": false,
+     "cue": "Who does the huge man say he is?",
+     "answer_terms": [
+      "Dr. Grimesby Roylott",
+      "Stoke Moran"
      ],
      "verify_score": 100.0
     },
@@ -1006,31 +1429,21 @@
       "cross bar"
      ],
      "verify_score": 100.0
-    },
-    {
-     "text": "Watson says he sees many objections to any such theory.",
-     "quote": "I see many objections to any such theory",
-     "page_no": 17,
-     "kind": "claim",
-     "importance": 2,
-     "in_queue": false,
-     "cue": "What does Watson think about the gipsy theory?",
-     "answer_terms": [
-      "objections"
-     ],
-     "verify_score": 100.0
     }
    ],
    "keyterms": [
+    "thick black veil",
     "Dr. Grimesby Roylott",
     "Stoke Moran"
    ],
-   "rejected_count": 11,
-   "proposed": 16,
+   "rejected_count": 25,
+   "proposed": 40,
    "rejected": {
-    "span": 7,
-    "support": 4,
-    "repeat": 1
+    "span": 14,
+    "support": 11,
+    "repeat": 5,
+    "duplicate": 3,
+    "over_limit": 1
    },
    "trace": [
     [
@@ -1074,6 +1487,36 @@
      6,
      null,
      "stopped: out of steps"
+    ],
+    [
+     "archivist",
+     1,
+     "get_book_terms",
+     "0 terms"
+    ],
+    [
+     "archivist",
+     2,
+     "propose_ideas",
+     "invalid arguments: ideas.0.page: Field required; ideas.1.page: Field required; ideas.2.page: Field required; ideas.3.page: Field required; ideas.4.page: Field required"
+    ],
+    [
+     "archivist",
+     3,
+     "propose_ideas",
+     "proposed 8, accepted 2, rejected 6 (span, support)"
+    ],
+    [
+     "archivist",
+     4,
+     "propose_ideas",
+     "proposed 8, accepted 2, rejected 6 (support, repeat)"
+    ],
+    [
+     "archivist",
+     5,
+     "propose_ideas",
+     "proposed 8, accepted 1, rejected 7 (span, duplicate, support, repeat)"
     ]
    ]
   },
@@ -1102,6 +1545,19 @@
    "words": 563,
    "ideas": [
     {
+     "text": "Holmes straightens the bent poker back to its original shape.",
+     "quote": "As he spoke he picked up the steel poker and, with a sudden effort, straightened it out again",
+     "page_no": 19,
+     "kind": "event",
+     "importance": 3,
+     "in_queue": true,
+     "cue": "What does Holmes do with the twisted poker after the visitor leaves?",
+     "answer_terms": [
+      "straightened it out"
+     ],
+     "verify_score": 100.0
+    },
+    {
      "text": "The visitor seizes the poker and bends it into a curve with his huge brown hands.",
      "quote": "He stepped swiftly forward, seized the poker, and bent it into a curve with his huge brown hands",
      "page_no": 19,
@@ -1117,58 +1573,43 @@
      "verify_score": 100.0
     },
     {
-     "text": "Holmes picks up the steel poker and straightens it out again with a sudden effort.",
-     "quote": "As he spoke he picked up the steel poker and, with a sudden effort, straightened it out again",
+     "text": "The visitor warns Holmes not to interfere and reveals he traced Miss Stoner to the house.",
+     "quote": "Don't you dare to meddle with my affairs. I know that Miss Stoner has been here. I traced her!",
      "page_no": 19,
-     "kind": "event",
+     "kind": "claim",
+     "importance": 2,
+     "in_queue": false,
+     "cue": "What threat does the visitor make about Miss Stoner and his own reach?",
+     "answer_terms": [
+      "trace her",
+      "meddle with my affairs"
+     ],
+     "verify_score": 100.0
+    },
+    {
+     "text": "The visitor calls Holmes a meddler.",
+     "quote": "You are Holmes, the meddler",
+     "page_no": 19,
+     "kind": "claim",
+     "importance": 2,
+     "in_queue": false,
+     "cue": "What insulting label does the visitor first give Holmes?",
+     "answer_terms": [
+      "meddler"
+     ],
+     "verify_score": 100.0
+    },
+    {
+     "text": "Holmes asks Watson to carry a revolver because their opponent can bend steel pokers.",
+     "quote": "slip your revolver into your pocket. An Eley's No. 2 is an excellent argument with gentlemen who can twist steel pokers into knots",
+     "page_no": 20,
+     "kind": "reason",
      "importance": 3,
      "in_queue": true,
-     "cue": "What does Holmes do to the twisted poker after the visitor leaves?",
+     "cue": "What weapon does Holmes want Watson to bring for their meeting?",
      "answer_terms": [
-      "steel poker",
-      "straightened it out again"
-     ],
-     "verify_score": 100.0
-    },
-    {
-     "text": "The visitor calls Holmes a meddler and scoundrel after learning his identity.",
-     "quote": "I know you, you scoundrel! I have heard of you before. You are Holmes, the meddler",
-     "page_no": 19,
-     "kind": "event",
-     "importance": 2,
-     "in_queue": false,
-     "cue": "What insult does the visitor use when he recognizes Holmes?",
-     "answer_terms": [
-      "meddler",
-      "scoundrel"
-     ],
-     "verify_score": 100.0
-    },
-    {
-     "text": "Each daughter can claim an income of £250 if she marries.",
-     "quote": "Each daughter can claim an income of £ 250, in case of marriage",
-     "page_no": 20,
-     "kind": "claim",
-     "importance": 2,
-     "in_queue": false,
-     "cue": "What income can each daughter claim if she marries?",
-     "answer_terms": [
-      "£ 250",
-      "in case of marriage"
-     ],
-     "verify_score": 100.0
-    },
-    {
-     "text": "Holmes says an Eley’s No. 2 revolver is an excellent argument against gentlemen who can twist steel pokers into knots.",
-     "quote": "An Eley's No. 2 is an excellent argument with gentlemen who can twist steel pokers into knots",
-     "page_no": 20,
-     "kind": "claim",
-     "importance": 2,
-     "in_queue": false,
-     "cue": "What weapon does Holmes suggest Watson carry, and why?",
-     "answer_terms": [
-      "Eley’s No. 2",
-      "twist steel pokers into knots"
+      "revolver",
+      "Eley's No. 2"
      ],
      "verify_score": 100.0
     },
@@ -1177,8 +1618,8 @@
      "quote": "this is too serious for dawdling, especially as the old man is aware that we are interesting ourselves in his affairs",
      "page_no": 20,
      "kind": "reason",
-     "importance": 2,
-     "in_queue": false,
+     "importance": 3,
+     "in_queue": true,
      "cue": "Why does Holmes say they must act quickly rather than dawdle?",
      "answer_terms": [
       "too serious for dawdling",
@@ -1188,18 +1629,24 @@
     }
    ],
    "keyterms": [
-    "poker",
     "steel poker",
+    "Miss Stoner",
     "Holmes",
+    "poker",
+    "Eley's No. 2",
+    "£ 250",
     "meddler",
     "scoundrel",
     "Eley’s No. 2"
    ],
-   "rejected_count": 3,
-   "proposed": 9,
+   "rejected_count": 13,
+   "proposed": 30,
    "rejected": {
-    "span": 2,
-    "support": 1
+    "span": 9,
+    "repeat": 4,
+    "duplicate": 5,
+    "support": 4,
+    "over_limit": 2
    },
    "trace": [
     [
@@ -1213,6 +1660,30 @@
      2,
      "propose_ideas",
      "proposed 9, accepted 6, rejected 3 (span, support)"
+    ],
+    [
+     "archivist",
+     1,
+     "propose_ideas",
+     "invalid arguments: ideas: List should have at most 12 items after validation, not 88"
+    ],
+    [
+     "archivist",
+     2,
+     "propose_ideas",
+     "proposed 7, accepted 4, rejected 3 (span)"
+    ],
+    [
+     "archivist",
+     3,
+     "propose_ideas",
+     "proposed 7, accepted 1, rejected 6 (repeat, span)"
+    ],
+    [
+     "archivist",
+     4,
+     "propose_ideas",
+     "proposed 7, accepted 1, rejected 6 (duplicate, span, support)"
     ]
    ]
   },
@@ -1237,39 +1708,41 @@
    "words": 409,
    "ideas": [
     {
-     "text": "Watson noticed a strange contrast between the sweet promise of spring and the sinister quest they were engaged in.",
-     "quote": "To me at least there was a strange contrast between the sweet promise of the spring and this sinister quest upon which we were engaged",
-     "page_no": 21,
-     "kind": "reason",
-     "importance": 3,
-     "in_queue": true,
-     "cue": "What contrast did Watson observe about the weather and their mission?",
-     "answer_terms": [
-      "sweet promise of spring",
-      "sinister quest"
-     ],
-     "verify_score": 100.0
-    },
-    {
-     "text": "The driver confirmed that the house was the home of Dr. Grimesby Roylott.",
-     "quote": "Yes, sir, that be the house of Dr. Grimesby Roylott,\" remarked the driver",
+     "text": "They catch a train for Leatherhead at Waterloo.",
+     "quote": "At Waterloo we were fortunate in catching a train for Leatherhead",
      "page_no": 21,
      "kind": "event",
      "importance": 3,
      "in_queue": true,
-     "cue": "Who did the driver identify as the owner of the house they were approaching?",
+     "cue": "Where do Holmes and Watson catch a train from?",
      "answer_terms": [
-      "Dr. Grimesby Roylott"
+      "Waterloo",
+      "Leatherhead"
      ],
-     "verify_score": 99.31
+     "verify_score": 100.0
+    },
+    {
+     "text": "Holmes sits with his arms folded, hat pulled down, and chin sunk, lost in deep thought.",
+     "quote": "his arms folded, his hat pulled down over his eyes, and his chin sunk upon his breast, buried in the deepest thought",
+     "page_no": 21,
+     "kind": "event",
+     "importance": 3,
+     "in_queue": true,
+     "cue": "How is Holmes sitting in the trap before he suddenly starts?",
+     "answer_terms": [
+      "arms folded",
+      "hat pulled down over his eyes",
+      "chin sunk upon his breast"
+     ],
+     "verify_score": 100.0
     },
     {
      "text": "An old mansion with grey gables and a high roof-tree jutted out from among the branches of a grove.",
      "quote": "From amid the branches there jutted out the grey gables and high roof-tree of a very old mansion",
      "page_no": 21,
      "kind": "event",
-     "importance": 2,
-     "in_queue": false,
+     "importance": 3,
+     "in_queue": true,
      "cue": "What features did the dwelling possess?",
      "answer_terms": [
       "grey gables",
@@ -1279,16 +1752,17 @@
      "verify_score": 100.0
     },
     {
-     "text": "Miss Stoner hurried forward to meet them with a face that showed her joy.",
-     "quote": "Our client of the morning had hurried forward to meet us with a face which spoke her joy",
-     "page_no": 22,
-     "kind": "event",
+     "text": "Watson feels a strange contrast between the pleasant spring weather and the sinister nature of their quest.",
+     "quote": "To me at least there was a strange contrast between the sweet promise of the spring and this sinister quest upon which we were engaged",
+     "page_no": 21,
+     "kind": "claim",
      "importance": 2,
      "in_queue": false,
-     "cue": "How did Miss Stoner appear when she came forward to meet Holmes and Watson?",
+     "cue": "What contrast does Watson notice about the day's atmosphere and their mission?",
      "answer_terms": [
-      "hurried forward",
-      "face which spoke her joy"
+      "strange contrast",
+      "sweet promise of the spring",
+      "sinister quest"
      ],
      "verify_score": 100.0
     },
@@ -1307,37 +1781,40 @@
      "verify_score": 100.0
     },
     {
-     "text": "You see that we have been as good as our word.",
-     "quote": "You see that we have been as good as our word",
+     "text": "Miss Stoner hurries forward to meet them with a joyful face.",
+     "quote": "Our client of the morning had hurried forward to meet us with a face which spoke her joy",
      "page_no": 22,
      "kind": "event",
      "importance": 1,
      "in_queue": false,
-     "cue": "What did Holmes say to Miss Stoner about their previous visit?",
+     "cue": "How does Miss Stoner appear when she meets Holmes and Watson?",
      "answer_terms": [
-      "as good as our word"
+      "hurried forward",
+      "face which spoke her joy"
      ],
      "verify_score": 100.0
     }
    ],
    "keyterms": [
+    "Dr. Grimesby Roylott",
+    "Miss Stoner",
+    "Dr. Roylott",
     "spring",
     "sinister quest",
-    "Dr. Grimesby Roylott",
     "driver",
     "Stoke Moran",
     "grey gables",
     "high roof-tree",
-    "Miss Stoner",
-    "Dr. Roylott",
     "Holmes"
    ],
-   "rejected_count": 7,
-   "proposed": 16,
+   "rejected_count": 16,
+   "proposed": 40,
    "rejected": {
-    "support": 4,
-    "span": 3,
-    "duplicate": 3
+    "span": 7,
+    "support": 9,
+    "duplicate": 9,
+    "repeat": 5,
+    "over_limit": 4
    },
    "trace": [
     [
@@ -1363,6 +1840,30 @@
      4,
      "propose_ideas",
      "proposed 8, accepted 2, rejected 6 (span, support, duplicate)"
+    ],
+    [
+     "archivist",
+     1,
+     "get_book_terms",
+     "0 terms"
+    ],
+    [
+     "archivist",
+     2,
+     "propose_ideas",
+     "proposed 8, accepted 4, rejected 4 (span, support)"
+    ],
+    [
+     "archivist",
+     3,
+     "propose_ideas",
+     "proposed 8, accepted 1, rejected 7 (duplicate, span, support)"
+    ],
+    [
+     "archivist",
+     4,
+     "propose_ideas",
+     "proposed 8, accepted 1, rejected 7 (repeat, span, over limit)"
     ]
    ]
   },
@@ -1390,30 +1891,16 @@
    "words": 524,
    "ideas": [
     {
-     "text": "Miss Stoner believes the supposed repairs were only a pretext to change her sleeping room.",
-     "quote": "it was an excuse to move me from my room",
-     "page_no": 24,
+     "text": "Holmes tells Miss Stoner to lock herself in from Roylott tonight.",
+     "quote": "You must lock yourself up from him to-night",
+     "page_no": 23,
      "kind": "claim",
      "importance": 3,
      "in_queue": true,
-     "cue": "What does Miss Stoner think the real reason was for altering her chamber?",
+     "cue": "What does Holmes advise Miss Stoner to do for her safety this evening?",
      "answer_terms": [
-      "excuse",
-      "move"
-     ],
-     "verify_score": 100.0
-    },
-    {
-     "text": "Holmes advises Miss Stoner to lock herself in from Dr. Roylott for the night.",
-     "quote": "lock yourself up from him to-night",
-     "page_no": 23,
-     "kind": "claim",
-     "importance": 2,
-     "in_queue": false,
-     "cue": "What does Holmes tell Miss Stoner to do to stay safe tonight?",
-     "answer_terms": [
-      "lock",
-      "up"
+      "lock herself up",
+      "to-night"
      ],
      "verify_score": 100.0
     },
@@ -1422,8 +1909,8 @@
      "quote": "like the claws of a crab, thrown out on each side",
      "page_no": 23,
      "kind": "example",
-     "importance": 1,
-     "in_queue": false,
+     "importance": 3,
+     "in_queue": true,
      "cue": "How does the narrator describe the shape of the building's wings?",
      "answer_terms": [
       "claws",
@@ -1432,39 +1919,75 @@
      "verify_score": 100.0
     },
     {
-     "text": "Holmes says no one could pass these shutters if they were bolted.",
-     "quote": "No one could pass these shutters if they were bolted",
-     "page_no": 24,
-     "kind": "reason",
-     "importance": 3,
-     "in_queue": true,
-     "cue": "What does Holmes determine about the shutters once they are bolted?",
+     "text": "Holmes warns that Roylott may find someone more cunning than himself on his track.",
+     "quote": "He must guard himself, for he may find that there is someone more cunning than himself upon his track",
+     "page_no": 23,
+     "kind": "claim",
+     "importance": 2,
+     "in_queue": false,
+     "cue": "What does Holmes tell Roylott to watch out for?",
      "answer_terms": [
-      "No one could pass these shutters"
+      "guard himself",
+      "more cunning",
+      "upon his track"
      ],
      "verify_score": 100.0
     },
     {
-     "text": "There were no signs of any workmen at the moment of the visit.",
-     "quote": "there were no signs of any workmen at the moment of our visit",
-     "page_no": 23,
-     "kind": "event",
-     "importance": 2,
-     "in_queue": false,
-     "cue": "What is notable about the repair work at the building when Holmes and Watson arrive?",
+     "text": "Holmes notes that no one could pass through the shutters if they were bolted.",
+     "quote": "No one could pass these shutters if they were bolted",
+     "page_no": 24,
+     "kind": "claim",
+     "importance": 3,
+     "in_queue": true,
+     "cue": "What made the locked window impossible to use?",
      "answer_terms": [
-      "no signs of any workmen"
+      "pass these shutters",
+      "bolted"
      ],
      "verify_score": 100.0
+    },
+    {
+     "text": "Miss Stoner says the wall repairs were an excuse to move her from her room.",
+     "quote": "There were none. I believe that it was an excuse to move me from my room",
+     "page_no": 24,
+     "kind": "claim",
+     "importance": 2,
+     "in_queue": false,
+     "cue": "Why does Miss Stoner think the repairs were actually done?",
+     "answer_terms": [
+      "excuse",
+      "move me from my room"
+     ],
+     "verify_score": 100.0
+    },
+    {
+     "text": "The corridor windows are very small and too narrow for anyone to pass through.",
+     "quote": "There are windows in it, of course?\" \"Yes, but very small ones. Too narrow for anyone to pass through",
+     "page_no": 24,
+     "kind": "claim",
+     "importance": 2,
+     "in_queue": false,
+     "cue": "What is true about the windows in the corridor?",
+     "answer_terms": [
+      "very small ones",
+      "too narrow for anyone to pass through"
+     ],
+     "verify_score": 97.51
     }
    ],
-   "keyterms": [],
-   "rejected_count": 9,
-   "proposed": 24,
+   "keyterms": [
+    "Holmes",
+    "Miss Stoner"
+   ],
+   "rejected_count": 11,
+   "proposed": 32,
    "rejected": {
+    "span": 2,
     "support": 9,
-    "duplicate": 4,
-    "repeat": 6
+    "duplicate": 7,
+    "repeat": 6,
+    "over_limit": 2
    },
    "trace": [
     [
@@ -1496,6 +2019,18 @@
      5,
      "propose_ideas",
      "proposed 8, accepted 0, rejected 8 (support, repeat, duplicate)"
+    ],
+    [
+     "archivist",
+     1,
+     "get_book_terms",
+     "0 terms"
+    ],
+    [
+     "archivist",
+     2,
+     "propose_ideas",
+     "proposed 8, accepted 6, rejected 2 (span)"
     ]
    ]
   },
@@ -1522,6 +2057,33 @@
    "words": 460,
    "ideas": [
     {
+     "text": "The wall panelling is made of brown worm-eaten oak.",
+     "quote": "the panelling of the walls were of brown, worm-eaten oak",
+     "page_no": 25,
+     "kind": "claim",
+     "importance": 3,
+     "in_queue": true,
+     "cue": "What material are the walls made of?",
+     "answer_terms": [
+      "worm-eaten oak"
+     ],
+     "verify_score": 100.0
+    },
+    {
+     "text": "Holmes refused to examine the third chamber.",
+     "quote": "Holmes refused to examine the third chamber",
+     "page_no": 25,
+     "kind": "event",
+     "importance": 2,
+     "in_queue": false,
+     "cue": "Why did Holmes skip the third bedroom? What did he do instead?",
+     "answer_terms": [
+      "third chamber",
+      "second"
+     ],
+     "verify_score": 100.0
+    },
+    {
      "text": "The room has a small side door leading into a whitewashed corridor that opens to three bedrooms.",
      "quote": "A small side door led into the whitewashed corridor from which the three bedrooms opened",
      "page_no": 25,
@@ -1537,19 +2099,18 @@
      "verify_score": 100.0
     },
     {
-     "text": "Holmes refused to examine the third chamber and passed at once to the second.",
-     "quote": "Holmes refused to examine the third chamber, so we passed at once to the second",
-     "page_no": 25,
-     "kind": "event",
+     "text": "Holmes says the bell-rope is a dummy.",
+     "quote": "Why, it's a dummy,\" said he",
+     "page_no": 26,
+     "kind": "claim",
      "importance": 3,
      "in_queue": true,
-     "cue": "What did Holmes do with the first room?",
+     "cue": "What did Holmes say about the rope by the bed?",
      "answer_terms": [
-      "refused to examine",
-      "third chamber",
-      "second"
+      "dummy",
+      "bell-rope"
      ],
-     "verify_score": 100.0
+     "verify_score": 98.11
     },
     {
      "text": "It is not even attached to a wire.",
@@ -1565,58 +2126,35 @@
      "verify_score": 100.0
     },
     {
-     "text": "It goes to the housekeeper’s room.",
-     "quote": "It goes to the housekeeper's room",
-     "page_no": 25,
-     "kind": "claim",
-     "importance": 2,
-     "in_queue": false,
-     "cue": "Where does the bell-rope in the bedroom lead?",
-     "answer_terms": [
-      "housekeeper's room"
-     ],
-     "verify_score": 100.0
-    },
-    {
-     "text": "A builder must be a fool to open a ventilator into another room.",
+     "text": "Holmes says it is foolish to open a ventilator into another room.",
      "quote": "what a fool a builder must be to open a ventilator into another room",
      "page_no": 26,
-     "kind": "claim",
-     "importance": 2,
-     "in_queue": false,
-     "cue": "Why is the bathroom duct a concern?",
-     "answer_terms": [
-      "ventilator into another room"
-     ],
-     "verify_score": 100.0
-    },
-    {
-     "text": "It is a dummy, said he.",
-     "quote": "Why, it's a dummy,\" said he",
-     "page_no": 26,
-     "kind": "claim",
+     "kind": "reason",
      "importance": 3,
      "in_queue": true,
-     "cue": "What did Holmes discover when he tugged the bell-rope?",
+     "cue": "Why does Holmes call the builder a fool?",
      "answer_terms": [
-      "dummy"
+      "ventilator",
+      "another room"
      ],
-     "verify_score": 98.11
+     "verify_score": 100.0
     }
    ],
    "keyterms": [
+    "Holmes",
     "whitewashed corridor",
     "Miss Stoner",
     "ventilator",
     "bell-rope"
    ],
-   "rejected_count": 9,
-   "proposed": 21,
+   "rejected_count": 18,
+   "proposed": 35,
    "rejected": {
-    "span": 7,
-    "support": 2,
-    "duplicate": 1,
-    "repeat": 5
+    "span": 12,
+    "support": 6,
+    "repeat": 6,
+    "duplicate": 4,
+    "over_limit": 1
    },
    "trace": [
     [
@@ -1654,6 +2192,36 @@
      6,
      "propose_ideas",
      "proposed 7, accepted 1, rejected 6 (repeat, span)"
+    ],
+    [
+     "archivist",
+     1,
+     "get_book_terms",
+     "0 terms"
+    ],
+    [
+     "archivist",
+     2,
+     "propose_ideas",
+     "invalid arguments: ideas: List should have at most 12 items after validation, not 93"
+    ],
+    [
+     "archivist",
+     3,
+     "propose_ideas",
+     "proposed 6, accepted 0, rejected 6 (span, support)"
+    ],
+    [
+     "archivist",
+     4,
+     "propose_ideas",
+     "proposed 6, accepted 4, rejected 2 (support)"
+    ],
+    [
+     "archivist",
+     5,
+     "propose_ideas",
+     "proposed 2, accepted 0, rejected 2 (support, repeat)"
     ]
    ]
   },
@@ -1704,30 +2272,69 @@
      "verify_score": 100.0
     },
     {
-     "text": "Holmes warns that Miss Stoner’s life may depend on her following his advice.",
+     "text": "Holmes asks if there is a cat inside the safe.",
+     "quote": "There isn't a cat in it, for example?",
+     "page_no": 27,
+     "kind": "event",
+     "importance": 3,
+     "in_queue": true,
+     "cue": "What unusual question does Holmes ask about the safe?",
+     "answer_terms": [
+      "cat"
+     ],
+     "verify_score": 100.0
+    },
+    {
+     "text": "Holmes warns Miss Stoner that her life depends on following his advice.",
      "quote": "Your life may depend upon your compliance",
      "page_no": 28,
      "kind": "claim",
      "importance": 3,
      "in_queue": true,
-     "cue": "What warning does Holmes give regarding Miss Stoner?",
+     "cue": "What serious warning does Holmes give Miss Stoner before they leave?",
      "answer_terms": [
-      "life may depend",
+      "life",
       "compliance"
      ],
      "verify_score": 100.0
     },
     {
-     "text": "Holmes says he has seen enough and asks permission to walk out on the lawn.",
-     "quote": "I think that I have seen enough now, Miss Stoner, and with your permission we shall walk out upon the lawn",
+     "text": "A small dog lash hangs on one corner of the bed.",
+     "quote": "The object which had caught his eye was a small dog lash hung on one corner of the bed",
      "page_no": 28,
      "kind": "event",
+     "importance": 3,
+     "in_queue": true,
+     "cue": "What item on the bed catches Holmes's eye?",
+     "answer_terms": [
+      "dog lash"
+     ],
+     "verify_score": 100.0
+    },
+    {
+     "text": "Holmes's face is grim and his brow is dark.",
+     "quote": "I had never seen my friend's face so grim or his brow so dark",
+     "page_no": 28,
+     "kind": "event",
+     "importance": 2,
+     "in_queue": false,
+     "cue": "How does Holmes appear after he finishes examining the room?",
+     "answer_terms": [
+      "grim",
+      "dark"
+     ],
+     "verify_score": 100.0
+    },
+    {
+     "text": "Watson says the lash is common but he does not know why it is tied.",
+     "quote": "It's a common enough lash. But I don't know why it should be tied",
+     "page_no": 28,
+     "kind": "reason",
      "importance": 1,
      "in_queue": false,
-     "cue": "What does Holmes tell Miss Stoner before they leave the inner apartment?",
+     "cue": "Why does Watson say the lash is common in the subject?",
      "answer_terms": [
-      "seen enough",
-      "walk out upon the lawn"
+      "tied"
      ],
      "verify_score": 100.0
     }
@@ -1737,11 +2344,14 @@
     "ventilators",
     "Miss Stoner"
    ],
-   "rejected_count": 5,
-   "proposed": 14,
+   "rejected_count": 18,
+   "proposed": 38,
    "rejected": {
-    "span": 3,
-    "support": 2
+    "span": 7,
+    "support": 11,
+    "duplicate": 4,
+    "repeat": 3,
+    "over_limit": 1
    },
    "trace": [
     [
@@ -1755,6 +2365,30 @@
      2,
      "propose_ideas",
      "proposed 8, accepted 3, rejected 5 (span, support)"
+    ],
+    [
+     "archivist",
+     1,
+     "get_book_terms",
+     "0 terms"
+    ],
+    [
+     "archivist",
+     2,
+     "propose_ideas",
+     "proposed 8, accepted 2, rejected 6 (span, support)"
+    ],
+    [
+     "archivist",
+     3,
+     "propose_ideas",
+     "proposed 8, accepted 1, rejected 7 (support, duplicate, span, repeat)"
+    ],
+    [
+     "archivist",
+     4,
+     "propose_ideas",
+     "proposed 8, accepted 3, rejected 5 (support, duplicate, span, repeat)"
     ]
    ]
   },
@@ -1788,30 +2422,30 @@
    "words": 489,
    "ideas": [
     {
-     "text": "Holmes and Watson must spend the night in Miss Stoner's room.",
+     "text": "Holmes and Watson plan to spend the night in Miss Stoner's room.",
      "quote": "both my friend and I must spend the night in your room",
      "page_no": 29,
      "kind": "event",
      "importance": 3,
      "in_queue": true,
-     "cue": "What arrangement does Holmes make for the night in Miss Stoner's room?",
+     "cue": "What do Holmes and Watson arrange to do at Stoke Moran?",
      "answer_terms": [
       "spend the night",
-      "your room"
+      "Miss Stoner's room"
      ],
      "verify_score": 100.0
     },
     {
-     "text": "Miss Stoner must pretend to have a headache and stay in her room when her stepfather returns.",
-     "quote": "You must confine yourself to your room, on pretence of a headache, when your stepfather comes back",
+     "text": "Holmes states that he and Watson will investigate the noise disturbing Miss Stoner.",
+     "quote": "We shall spend the night in your room, and we shall investigate the cause of this noise",
      "page_no": 29,
-     "kind": "event",
+     "kind": "claim",
      "importance": 3,
      "in_queue": true,
-     "cue": "What instruction does Holmes give Miss Stoner about her behavior when her stepfather comes back?",
+     "cue": "What does Holmes say he and Watson will do in Miss Stoner's room?",
      "answer_terms": [
-      "confine yourself",
-      "pretence of a headache"
+      "investigate",
+      "noise"
      ],
      "verify_score": 100.0
     },
@@ -1831,66 +2465,67 @@
      "verify_score": 100.0
     },
     {
-     "text": "Holmes and Watson will spend the night in Miss Stoner's room to investigate the disturbing noise.",
-     "quote": "We shall spend the night in your room, and we shall investigate the cause of this noise which has disturbed you",
-     "page_no": 29,
-     "kind": "event",
-     "importance": 3,
-     "in_queue": true,
-     "cue": "What do Holmes and Watson do in Miss Stoner's room?",
-     "answer_terms": [
-      "spend the night",
-      "investigate the cause of this noise"
-     ],
-     "verify_score": 100.0
-    },
-    {
-     "text": "Holmes tells Watson he has scruples about taking him that night because there is a distinct element of danger.",
+     "text": "Holmes tells Watson he has doubts about bringing him because of danger.",
      "quote": "I have really some scruples as to taking you to-night. There is a distinct element of danger",
      "page_no": 30,
-     "kind": "reason",
-     "importance": 2,
-     "in_queue": false,
-     "cue": "Why does Holmes express hesitation about bringing Watson with him that night?",
+     "kind": "claim",
+     "importance": 3,
+     "in_queue": true,
+     "cue": "What concern does Holmes express to Watson before they enter the manor?",
      "answer_terms": [
       "scruples",
-      "distinct element of danger"
+      "danger"
      ],
      "verify_score": 100.0
     },
     {
-     "text": "From the Crown Inn window, Holmes and Watson can see the avenue gate and the inhabited wing of Stoke Moran Manor House.",
-     "quote": "from our window we could command a view of the avenue gate, and of the inhabited wing of Stoke Moran Manor House",
+     "text": "Dr. Roylott arrives at Stoke Moran in a trap with a boy driver.",
+     "quote": "Dr. Grimesby Roylott drive past, his huge form looming up beside the little figure of the lad who drove him",
      "page_no": 30,
      "kind": "event",
      "importance": 2,
      "in_queue": false,
-     "cue": "Which parts of Stoke Moran Manor House were visible from the Crown Inn window?",
+     "cue": "How does Dr. Roylott arrive at the manor?",
      "answer_terms": [
-      "command a view",
-      "avenue gate",
-      "inhabited wing"
+      "drive past",
+      "trap"
+     ],
+     "verify_score": 100.0
+    },
+    {
+     "text": "Holmes believes Julia Stoner's death had a physical rather than a purely fright-based cause.",
+     "quote": "I think that there was probably some more tangible cause",
+     "page_no": 30,
+     "kind": "claim",
+     "importance": 2,
+     "in_queue": false,
+     "cue": "What does Holmes suspect caused Julia Stoner's death?",
+     "answer_terms": [
+      "tangible cause"
      ],
      "verify_score": 100.0
     }
    ],
    "keyterms": [
-    "Miss Stoner",
     "Crown",
+    "Holmes",
+    "Miss Stoner",
+    "Dr. Grimesby Roylott",
+    "Stoke Moran",
     "stepfather",
     "shutters",
     "hasp",
     "lamp",
-    "Holmes",
     "Watson",
     "Crown Inn",
     "Stoke Moran Manor House"
    ],
-   "rejected_count": 1,
-   "proposed": 8,
+   "rejected_count": 3,
+   "proposed": 16,
    "rejected": {
-    "over_limit": 1,
-    "support": 1
+    "support": 3,
+    "over_limit": 4,
+    "duplicate": 3
    },
    "trace": [
     [
@@ -1904,6 +2539,30 @@
      2,
      "propose_ideas",
      "proposed 8, accepted 6, rejected 2 (over limit, support)"
+    ],
+    [
+     "archivist",
+     1,
+     "get_book_terms",
+     "0 terms"
+    ],
+    [
+     "archivist",
+     2,
+     "propose_ideas",
+     "invalid arguments: ideas: List should have at most 12 items after validation, not 69"
+    ],
+    [
+     "archivist",
+     3,
+     "propose_ideas",
+     "invalid arguments: ideas.0.page: Field required; ideas.1.page: Field required; ideas.2.page: Field required; ideas.3.page: Field required; ideas.4.page: Field required"
+    ],
+    [
+     "archivist",
+     4,
+     "propose_ideas",
+     "proposed 8, accepted 6, rejected 2 (support)"
     ]
    ]
   },
@@ -1941,12 +2600,40 @@
    "words": 482,
    "ideas": [
     {
+     "text": "A ventilator is made, a cord is hung, and a lady who sleeps in the bed dies.",
+     "quote": "A ventilator is made, a cord is hung, and a lady who sleeps in the bed dies",
+     "page_no": 31,
+     "kind": "reason",
+     "importance": 3,
+     "in_queue": true,
+     "cue": "How does the equipment in the room cause the patient's death?",
+     "answer_terms": [
+      "ventilator",
+      "cord",
+      "lady who sleeps in the bed dies"
+     ],
+     "verify_score": 100.0
+    },
+    {
+     "text": "Holmes says he already knew they would find a ventilator at Stoke Moran before arriving.",
+     "quote": "I knew that we should find a ventilator before ever we came to Stoke Moran",
+     "page_no": 31,
+     "kind": "claim",
+     "importance": 2,
+     "in_queue": false,
+     "cue": "What did Holmes know about the rooms before he arrived at Stoke Moran?",
+     "answer_terms": [
+      "ventilator"
+     ],
+     "verify_score": 100.0
+    },
+    {
      "text": "Holmes asks Watson if he also noticed the ventilator between the two rooms.",
      "quote": "You saw the ventilator, too?",
      "page_no": 31,
      "kind": "event",
-     "importance": 3,
-     "in_queue": true,
+     "importance": 2,
+     "in_queue": false,
      "cue": "What small architectural feature between the rooms does Holmes first ask Watson about?",
      "answer_terms": [
       "ventilator"
@@ -1954,43 +2641,61 @@
      "verify_score": 100.0
     },
     {
-     "text": "Holmes points out a suspicious sequence of three events: the ventilator's creation, the cord's installation, and a woman's death.",
-     "quote": "A ventilator is made, a cord is hung, and a lady who sleeps in the bed dies",
-     "page_no": 31,
+     "text": "Holmes states that when a doctor turns to crime he is the most dangerous criminal because he has nerve and knowledge.",
+     "quote": "When a doctor does go wrong he is the first of criminals. He has nerve and he has knowledge",
+     "page_no": 32,
      "kind": "claim",
      "importance": 3,
      "in_queue": true,
-     "cue": "What three events does Holmes list as suspiciously connected in time?",
+     "cue": "What two qualities does Holmes say make a criminal doctor especially dangerous?",
      "answer_terms": [
-      "ventilator",
-      "cord",
-      "lady",
-      "dies"
+      "nerve",
+      "knowledge"
      ],
      "verify_score": 100.0
     },
     {
-     "text": "Watson acknowledges that Holmes seems to have perceived more in the rooms than he himself did.",
-     "quote": "You speak of danger. You have evidently seen more in these rooms than was visible to me",
-     "page_no": 31,
-     "kind": "event",
-     "importance": 1,
+     "text": "The lady could not move her bed. It must always be in the same relative position to the ventilator and to the rope.",
+     "quote": "The lady could not move her bed. It must always be in the same relative position to the ventilator and to the rope",
+     "page_no": 32,
+     "kind": "reason",
+     "importance": 2,
      "in_queue": false,
-     "cue": "What does Watson admit about Holmes's perception of the rooms?",
+     "cue": "Why was the lady unable to change the position of her bed?",
      "answer_terms": [
-      "danger"
+      "bed clamped to the floor",
+      "ventilator",
+      "rope"
+     ],
+     "verify_score": 100.0
+    },
+    {
+     "text": "At about nine o'clock the light among the trees was extinguished and everything became dark toward the Manor House.",
+     "quote": "About nine o'clock the light among the trees was extinguished, and all was dark in the direction of the Manor House",
+     "page_no": 32,
+     "kind": "event",
+     "importance": 2,
+     "in_queue": false,
+     "cue": "What happened to the glow between the trunks around nine?",
+     "answer_terms": [
+      "light among the trees",
+      "extinguished"
      ],
      "verify_score": 100.0
     }
    ],
    "keyterms": [
+    "Stoke Moran",
+    "Manor House",
     "ventilator"
    ],
-   "rejected_count": 5,
-   "proposed": 14,
+   "rejected_count": 10,
+   "proposed": 28,
    "rejected": {
-    "span": 1,
-    "support": 4
+    "support": 9,
+    "duplicate": 2,
+    "over_limit": 4,
+    "span": 1
    },
    "trace": [
     [
@@ -2004,6 +2709,24 @@
      2,
      "propose_ideas",
      "proposed 8, accepted 3, rejected 5 (span, support)"
+    ],
+    [
+     "archivist",
+     1,
+     "get_book_terms",
+     "0 terms"
+    ],
+    [
+     "archivist",
+     2,
+     "propose_ideas",
+     "proposed 8, accepted 3, rejected 5 (support)"
+    ],
+    [
+     "archivist",
+     3,
+     "propose_ideas",
+     "proposed 6, accepted 3, rejected 3 (duplicate, over limit)"
     ]
    ]
   },
@@ -2045,17 +2768,43 @@
      "verify_score": 100.0
     },
     {
-     "text": "Holmes tells the landlord they are making a late visit to an acquaintance and might spend the night there.",
-     "quote": "we were going on a late visit to an acquaintance, and that it was possible that we might spend the night there",
-     "page_no": 33,
-     "kind": "event",
+     "text": "Holmes tells the narrator to keep his pistol ready.",
+     "quote": "Have your pistol ready in case we should need it",
+     "page_no": 34,
+     "kind": "reason",
+     "importance": 3,
+     "in_queue": true,
+     "cue": "Why does Holmes want the narrator to keep his weapon ready?",
+     "answer_terms": [
+      "pistol"
+     ],
+     "verify_score": 100.0
+    },
+    {
+     "text": "Holmes warns that the narrator's life may depend on staying awake.",
+     "quote": "Do not go asleep; your very life may depend upon it",
+     "page_no": 34,
+     "kind": "claim",
+     "importance": 3,
+     "in_queue": true,
+     "cue": "What does Holmes caution regarding the narrator's remaining conscious?",
+     "answer_terms": [
+      "sleep",
+      "life"
+     ],
+     "verify_score": 100.0
+    },
+    {
+     "text": "Holmes warns that any noise would ruin their plans.",
+     "quote": "The least sound would be fatal to our plans",
+     "page_no": 34,
+     "kind": "claim",
      "importance": 2,
      "in_queue": false,
-     "cue": "What excuse does Holmes give the landlord for his absence?",
+     "cue": "What did Holmes say would ruin their plans if it happened?",
      "answer_terms": [
-      "late visit",
-      "acquaintance",
-      "spend the night"
+      "sound",
+      "fatal"
      ],
      "verify_score": 100.0
     },
@@ -2073,29 +2822,30 @@
      "verify_score": 100.0
     },
     {
-     "text": "Holmes warns Watson not to fall asleep and to keep his pistol ready because their lives may depend on it.",
-     "quote": "Do not go asleep; your very life may depend upon it. Have your pistol ready in case we should need it",
+     "text": "Holmes places a long thin cane on the bed beside him.",
+     "quote": "Holmes had brought up a long thin cane, and this he placed upon the bed beside him",
      "page_no": 34,
-     "kind": "reason",
+     "kind": "event",
      "importance": 2,
      "in_queue": false,
-     "cue": "What two precautions does Holmes tell Watson to take during the vigil?",
+     "cue": "What item did Holmes place on the bed beside himself?",
      "answer_terms": [
-      "do not go asleep",
-      "pistol ready",
-      "very life may depend upon it"
+      "cane"
      ],
      "verify_score": 100.0
     }
    ],
-   "keyterms": [],
-   "rejected_count": 7,
-   "proposed": 22,
+   "keyterms": [
+    "ventilator"
+   ],
+   "rejected_count": 15,
+   "proposed": 42,
    "rejected": {
-    "span": 5,
-    "support": 2,
-    "duplicate": 3,
-    "repeat": 1
+    "span": 9,
+    "support": 6,
+    "repeat": 4,
+    "duplicate": 9,
+    "over_limit": 1
    },
    "trace": [
     [
@@ -2121,6 +2871,36 @@
      4,
      "propose_ideas",
      "proposed 7, accepted 0, rejected 7 (support, span, duplicate, repeat)"
+    ],
+    [
+     "archivist",
+     1,
+     "get_book_terms",
+     "0 terms"
+    ],
+    [
+     "archivist",
+     2,
+     "propose_ideas",
+     "invalid arguments: ideas.0.page: Field required; ideas.1.page: Field required; ideas.2.page: Field required; ideas.3.page: Field required; ideas.4.page: Field required"
+    ],
+    [
+     "archivist",
+     3,
+     "propose_ideas",
+     "proposed 8, accepted 4, rejected 4 (span, support)"
+    ],
+    [
+     "archivist",
+     4,
+     "propose_ideas",
+     "proposed 6, accepted 0, rejected 6 (span, repeat, duplicate, support)"
+    ],
+    [
+     "archivist",
+     5,
+     "propose_ideas",
+     "proposed 6, accepted 0, rejected 6 (span, duplicate, repeat, support)"
     ]
    ]
   },
@@ -2141,15 +2921,43 @@
    "words": 445,
    "ideas": [
     {
-     "text": "A catlike whine from outside indicates that the cheetah is loose.",
-     "quote": "a long drawn catlike whine, which told us that the cheetah was indeed at liberty",
+     "text": "Holmes springs from the bed, strikes a match, and lashes the bell-pull with his cane.",
+     "quote": "Holmes sprang from the bed, struck a match, and lashed furiously with his cane at the bell-pull",
+     "page_no": 35,
+     "kind": "event",
+     "importance": 3,
+     "in_queue": true,
+     "cue": "How does Holmes react the instant he hears the gentle sound?",
+     "answer_terms": [
+      "bell-pull",
+      "cane"
+     ],
+     "verify_score": 100.0
+    },
+    {
+     "text": "A gentle, soothing sound like steam escaping from a kettle becomes audible.",
+     "quote": "a very gentle, soothing sound, like that of a small jet of steam escaping continually from a kettle",
      "page_no": 35,
      "kind": "event",
      "importance": 2,
      "in_queue": false,
-     "cue": "What animal was confirmed to be free by a sound at the window?",
+     "cue": "What gentle sound does Watson hear before Holmes reacts?",
      "answer_terms": [
-      "cheetah"
+      "jet of steam",
+      "kettle"
+     ],
+     "verify_score": 100.0
+    },
+    {
+     "text": "Holmes strikes the chamber door twice without any reply from within.",
+     "quote": "Twice he struck at the chamber door without any reply from within",
+     "page_no": 36,
+     "kind": "event",
+     "importance": 3,
+     "in_queue": true,
+     "cue": "What does Holmes do to the entry to Holmes's room?",
+     "answer_terms": [
+      "chamber door"
      ],
      "verify_score": 100.0
     },
@@ -2158,12 +2966,26 @@
      "quote": "Take your pistol, and we will enter Dr. Roylott's room",
      "page_no": 36,
      "kind": "event",
-     "importance": 2,
-     "in_queue": false,
+     "importance": 3,
+     "in_queue": true,
      "cue": "What does Holmes instruct Watson to do before they go into the next room?",
      "answer_terms": [
       "pistol",
       "Dr. Roylott's room"
+     ],
+     "verify_score": 100.0
+    },
+    {
+     "text": "A hoarse yell of pain and fear and anger mingles in one dreadful shriek.",
+     "quote": "a hoarse yell of pain and fear and anger all mingled in the one dreadful shriek",
+     "page_no": 36,
+     "kind": "event",
+     "importance": 3,
+     "in_queue": true,
+     "cue": "What dreadful sound breaks the silence after Holmes stares at the ventilator?",
+     "answer_terms": [
+      "hoarse yell",
+      "dreadful shriek"
      ],
      "verify_score": 100.0
     },
@@ -2183,14 +3005,18 @@
     }
    ],
    "keyterms": [
+    "Dr. Roylott",
     "catlike whine",
-    "cheetah",
-    "Dr. Roylott"
+    "cheetah"
    ],
-   "rejected_count": 5,
-   "proposed": 15,
+   "rejected_count": 14,
+   "proposed": 35,
    "rejected": {
-    "support": 5
+    "span": 6,
+    "repeat": 4,
+    "support": 8,
+    "duplicate": 1,
+    "over_limit": 3
    },
    "trace": [
     [
@@ -2210,6 +3036,30 @@
      3,
      "propose_ideas",
      "proposed 8, accepted 3, rejected 5 (support)"
+    ],
+    [
+     "archivist",
+     1,
+     "get_book_terms",
+     "0 terms"
+    ],
+    [
+     "archivist",
+     2,
+     "propose_ideas",
+     "proposed 8, accepted 3, rejected 5 (span)"
+    ],
+    [
+     "archivist",
+     3,
+     "propose_ideas",
+     "proposed 6, accepted 0, rejected 6 (span, repeat, support)"
+    ],
+    [
+     "archivist",
+     4,
+     "propose_ideas",
+     "proposed 6, accepted 3, rejected 3 (support, duplicate)"
     ]
    ]
   },
@@ -2230,30 +3080,32 @@
    "words": 620,
    "ideas": [
     {
-     "text": "Roylott wore a yellow band with brownish speckles tightly bound around his head.",
-     "quote": "a peculiar yellow band, with brownish speckles, which seemed to be bound tightly round his head",
+     "text": "Dr. Roylott wore a yellow band with brownish speckles bound tightly around his head.",
+     "quote": "Round his brow he had a peculiar yellow band, with brownish speckles, which seemed to be bound tightly round his head",
      "page_no": 37,
      "kind": "event",
      "importance": 3,
      "in_queue": true,
-     "cue": "What did Roylott have around his head when Holmes and Watson entered?",
+     "cue": "What strange headgear was Dr. Roylott wearing when he was found dead?",
      "answer_terms": [
       "yellow band",
-      "brownish speckles"
+      "brownish speckles",
+      "bound tightly round his head"
      ],
      "verify_score": 100.0
     },
     {
-     "text": "A snake emerged from Roylott's hair.",
+     "text": "A loathsome serpent with a squat diamond-shaped head and puffed neck reared itself from Dr. Roylott's hair.",
      "quote": "there reared itself from among his hair the squat diamond-shaped head and puffed neck of a loathsome serpent",
      "page_no": 37,
      "kind": "event",
-     "importance": 3,
-     "in_queue": true,
-     "cue": "What suddenly appeared from Roylott's hair as Watson stepped forward?",
+     "importance": 2,
+     "in_queue": false,
+     "cue": "What creature emerged from Dr. Roylott's hair?",
      "answer_terms": [
       "squat diamond-shaped head",
-      "puffed neck"
+      "puffed neck",
+      "loathsome serpent"
      ],
      "verify_score": 100.0
     },
@@ -2262,29 +3114,75 @@
      "quote": "Violence does, in truth, recoil upon the violent, and the schemer falls into the pit which he digs for another",
      "page_no": 37,
      "kind": "claim",
-     "importance": 3,
-     "in_queue": true,
+     "importance": 2,
+     "in_queue": false,
      "cue": "What did Holmes say about violence and the schemer?",
      "answer_terms": [
       "violence recoils",
       "schemer falls into the pit"
      ],
      "verify_score": 100.0
+    },
+    {
+     "text": "Dr. Roylott sat with his bare ankles protruding and his feet thrust into red heelless Turkish slippers.",
+     "quote": "his bare ankles protruding beneath, and his feet thrust into red heelless Turkish slippers",
+     "page_no": 37,
+     "kind": "event",
+     "importance": 1,
+     "in_queue": false,
+     "cue": "What did Dr. Roylott's lower legs and feet look like?",
+     "answer_terms": [
+      "bare ankles",
+      "red heelless Turkish slippers"
+     ],
+     "verify_score": 100.0
+    },
+    {
+     "text": "Sherlock Holmes told Watson the remaining facts of the case as they travelled back the next day.",
+     "quote": "The little which I had yet to learn of the case was told me by Sherlock Holmes as we travelled back next day",
+     "page_no": 38,
+     "kind": "event",
+     "importance": 2,
+     "in_queue": false,
+     "cue": "When did Holmes explain his reasoning to Watson?",
+     "answer_terms": [
+      "travelled back next day"
+     ],
+     "verify_score": 100.0
+    },
+    {
+     "text": "Holmes admitted he had come to an entirely erroneous conclusion because it is dangerous to reason from insufficient data.",
+     "quote": "he, \"come to an entirely erroneous conclusion which shows, my dear Watson, how dangerous it always is to reason from insufficient data",
+     "page_no": 38,
+     "kind": "claim",
+     "importance": 2,
+     "in_queue": false,
+     "cue": "What mistake did Holmes acknowledge he had made at the start of the investigation?",
+     "answer_terms": [
+      "entirely erroneous conclusion",
+      "reason from insufficient data"
+     ],
+     "verify_score": 97.4
     }
    ],
    "keyterms": [
-    "Roylott",
+    "Dr. Grimesby Roylott",
     "speckled band",
+    "swamp adder",
+    "iron safe",
+    "Sherlock Holmes",
+    "Roylott",
     "serpent",
     "Holmes"
    ],
-   "rejected_count": 10,
-   "proposed": 23,
+   "rejected_count": 18,
+   "proposed": 39,
    "rejected": {
-    "span": 8,
+    "span": 16,
+    "repeat": 10,
+    "over_limit": 2,
     "support": 2,
-    "repeat": 9,
-    "duplicate": 1
+    "duplicate": 3
    },
    "trace": [
     [
@@ -2310,6 +3208,24 @@
      4,
      "propose_ideas",
      "proposed 7, accepted 0, rejected 7 (repeat)"
+    ],
+    [
+     "archivist",
+     1,
+     "get_book_terms",
+     "0 terms"
+    ],
+    [
+     "archivist",
+     2,
+     "propose_ideas",
+     "proposed 8, accepted 2, rejected 6 (span)"
+    ],
+    [
+     "archivist",
+     3,
+     "propose_ideas",
+     "proposed 8, accepted 4, rejected 4 (span, repeat, over limit)"
     ]
    ]
   },
@@ -2327,59 +3243,97 @@
    "words": 399,
    "ideas": [
     {
-     "text": "The killer trained the snake to return to him by using milk.",
+     "text": "The snake was trained to return to its owner when summoned, probably using milk.",
      "quote": "He had trained it, probably by the use of the milk which we saw, to return to him when summoned",
      "page_no": 39,
-     "kind": "event",
+     "kind": "claim",
      "importance": 3,
      "in_queue": true,
-     "cue": "How did the killer make sure the snake came back to him instead of staying with the victim?",
+     "cue": "How did the killer make sure the snake came back to him after being sent through the ventilator?",
      "answer_terms": [
       "trained",
       "milk",
-      "return"
+      "return to him when summoned"
      ],
      "verify_score": 100.0
     },
     {
-     "text": "The metallic clang Miss Stoner heard was the stepfather closing his safe on the snake.",
+     "text": "The investigator heard the creature hiss, then lit the light and attacked it.",
+     "quote": "I heard the creature hiss as I have no doubt that you did also, and I instantly lit the light and attacked it",
+     "page_no": 40,
+     "kind": "event",
+     "importance": 3,
+     "in_queue": true,
+     "cue": "What did the investigator do after hearing the serpent?",
+     "answer_terms": [
+      "creature hiss",
+      "lit the light",
+      "attacked it"
+     ],
+     "verify_score": 100.0
+    },
+    {
+     "text": "The snake flew upon the first person it saw after being roused by blows of the cane.",
+     "quote": "Some of the blows of my cane came home and roused its snakish temper, so that it flew upon the first person it saw",
+     "page_no": 40,
+     "kind": "event",
+     "importance": 3,
+     "in_queue": true,
+     "cue": "How did the snake end up killing Dr. Grimesby Roylott?",
+     "answer_terms": [
+      "turn upon its master",
+      "blows of my cane",
+      "first person it saw"
+     ],
+     "verify_score": 100.0
+    },
+    {
+     "text": "The metallic clang was caused by the stepfather closing the safe door on the snake.",
      "quote": "The metallic clang heard by Miss Stoner was obviously caused by her stepfather hastily closing the door of his safe upon its terrible occupant",
      "page_no": 40,
      "kind": "event",
      "importance": 2,
      "in_queue": false,
-     "cue": "Which object produced the noise Miss Stoner noticed?",
+     "cue": "What caused the noise when the stepfather interacted with the safe?",
      "answer_terms": [
       "metallic clang",
-      "safe",
-      "stepfather"
+      "closing the door of his safe",
+      "terrible occupant"
      ],
      "verify_score": 100.0
     },
     {
-     "text": "Holmes heard the creature hiss, lit the light, and attacked it.",
-     "quote": "I heard the creature hiss as I have no doubt that you did also, and I instantly lit the light and attacked it",
+     "text": "The safe, the saucer of milk, and the loop of whipcord finally removed all remaining doubts.",
+     "quote": "The sight of the safe, the saucer of milk, and the loop of whipcord were enough to finally dispel any doubts which may have remained",
      "page_no": 40,
-     "kind": "event",
+     "kind": "claim",
      "importance": 2,
      "in_queue": false,
-     "cue": "What did Holmes do after hearing the creature's warning?",
+     "cue": "What three items finally convinced the investigator of the truth?",
      "answer_terms": [
-      "hiss",
-      "lit the light",
-      "attacked"
+      "safe",
+      "saucer of milk",
+      "loop of whipcord"
      ],
      "verify_score": 100.0
     }
    ],
    "keyterms": [
+    "ventilator",
+    "milk",
+    "whipcord",
+    "Miss Stoner",
+    "Dr. Grimesby Roylott",
+    "cane",
     "snake"
    ],
-   "rejected_count": 6,
-   "proposed": 17,
+   "rejected_count": 15,
+   "proposed": 37,
    "rejected": {
-    "span": 4,
-    "support": 2
+    "span": 11,
+    "support": 4,
+    "repeat": 6,
+    "duplicate": 3
    },
    "trace": [
     [
@@ -2393,6 +3347,30 @@
      2,
      "propose_ideas",
      "proposed 9, accepted 3, rejected 6 (span, support)"
+    ],
+    [
+     "archivist",
+     1,
+     "get_book_terms",
+     "0 terms"
+    ],
+    [
+     "archivist",
+     2,
+     "propose_ideas",
+     "proposed 8, accepted 4, rejected 4 (span)"
+    ],
+    [
+     "archivist",
+     3,
+     "propose_ideas",
+     "proposed 4, accepted 0, rejected 4 (support, span, repeat)"
+    ],
+    [
+     "archivist",
+     4,
+     "propose_ideas",
+     "proposed 8, accepted 1, rejected 7 (support, repeat, span)"
     ]
    ]
   }

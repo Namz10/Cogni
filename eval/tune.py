@@ -102,7 +102,7 @@ def write():
     proposed, kept = sum(p["proposed"] for p in parts), sum(len(p["ideas"]) for p in parts)
     speech, probes, languages = load("stt.json"), load("probes_result.json"), load("languages.json")
     terms = sum(len(r["terms"]) for r in speech)
-    names = {"span": "the quote is not on the page", "support": "the quote doesn't back the idea up", "repeat": "already refused once", "duplicate": "same as another idea", "over_limit": "more than a sitting needs"}
+    names = {"span": "the quote is not on the page", "support": "the quote doesn't back the idea up", "repeat": "already refused once", "duplicate": "same as another idea", "over_limit": "true, but more than a sitting needs"}
     text = f"""# How well does Cogni judge?
 
 Written by `python eval/tune.py` from saved runs. Live calls to Sarvam, 25 and 26 December 2026.
@@ -143,12 +143,13 @@ The app uses {TAU["recalled"]:.2f} / {TAU["contradicted"]:.2f}. Picking on every
 
 ## Are the ideas really on the page?
 
-The built-in library went through the same page reader as a photo: {len(works)} works, {len(parts)} sittings. It proposed {proposed} ideas and **{kept} survived**.
+The built-in library went through the same page reader as a photo: {len(works)} works, {len(parts)} sittings. It proposed {proposed} ideas over all readings, and
+**{kept} are in the books**. For the three stories, ideas that passed every check in either of two readings were pooled, and the six that plain retellings mention most were kept.
 {len([1 for p in parts if len(p["ideas"]) >= 3])} of {len(parts)} sittings have three or more. Code checks that each quote is on the page, word for word; Prism checks that the quote backs the idea up.
 
 {table(("Refused because", "Ideas"), [(names.get(k, k), n) for k, n in why.most_common()])}
 
-Some ideas were refused in runs that were rate limited, so they are counted as proposed but have no reason here.
+A few ideas were refused in runs that were rate limited, so the reasons do not add up exactly.
 
 ## The rest
 

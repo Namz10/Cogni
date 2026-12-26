@@ -25,61 +25,6 @@
    "words": 500,
    "ideas": [
     {
-     "text": "The narrator finds it unnatural and unbearable when Mini is quiet.",
-     "quote": "To see Mini quiet is unnatural, and I cannot bear it long",
-     "page_no": 1,
-     "kind": "claim",
-     "importance": 3,
-     "in_queue": true,
-     "cue": "How does the narrator feel when Mini is silent?",
-     "answer_terms": [
-      "unnatural",
-      "bear"
-     ],
-     "verify_score": 100.0
-    },
-    {
-     "text": "The Cabuliwallah asks where the little girl is as he is about to leave.",
-     "quote": "As he was about to leave, he asked: \"And where is the little girl, sir?",
-     "page_no": 2,
-     "kind": "event",
-     "importance": 2,
-     "in_queue": false,
-     "cue": "What question does the Cabuliwallah ask before leaving?",
-     "answer_terms": [
-      "little girl"
-     ],
-     "verify_score": 100.0
-    },
-    {
-     "text": "The narrator thinks of Mini as his little sister in the law.",
-     "quote": "My dear little sister in the law!\" I murmured involuntarily to myself",
-     "page_no": 1,
-     "kind": "claim",
-     "importance": 1,
-     "in_queue": false,
-     "cue": "What relation does the narrator privately think Mini is to him?",
-     "answer_terms": [
-      "sister in the law"
-     ],
-     "verify_score": 100.0
-    },
-    {
-     "text": "Bhola claims that rain is caused by an elephant in the clouds blowing water from its trunk.",
-     "quote": "Bhola says there is an elephant in the clouds, blowing water out of his trunk, and that is why it rains!",
-     "page_no": 1,
-     "kind": "example",
-     "importance": 1,
-     "in_queue": false,
-     "cue": "What explanation does Bhola give for why it rains?",
-     "answer_terms": [
-      "elephant",
-      "clouds",
-      "trunk"
-     ],
-     "verify_score": 100.0
-    },
-    {
      "text": "Mini cannot live without chattering.",
      "quote": "My five years' old daughter Mini cannot live without chattering",
      "page_no": 1,
@@ -94,17 +39,71 @@
      "verify_score": 100.0
     },
     {
-     "text": "Mini had a blind belief that the big man's bag contained two or three other children like herself.",
+     "text": "The narrator finds it unnatural and unbearable when Mini is quiet.",
+     "quote": "To see Mini quiet is unnatural, and I cannot bear it long",
+     "page_no": 1,
+     "kind": "claim",
+     "importance": 2,
+     "in_queue": false,
+     "cue": "How does the narrator feel when Mini is silent?",
+     "answer_terms": [
+      "unnatural",
+      "bear"
+     ],
+     "verify_score": 100.0
+    },
+    {
+     "text": "Mini reports that Ramdayal misnames a crow as a krow.",
+     "quote": "Father! Ramdayal the door-keeper calls a crow a krow! He doesn't know anything, does he?",
+     "page_no": 1,
+     "kind": "event",
+     "importance": 2,
+     "in_queue": false,
+     "cue": "What mistake does Mini bring to her father about a bird?",
+     "answer_terms": [
+      "Ramdayal",
+      "crow",
+      "krow"
+     ],
+     "verify_score": 100.0
+    },
+    {
+     "text": "Mini believes the Cabuliwallah's bag contains other children.",
      "quote": "She had a blind belief that inside the bag, which the big man carried, there were perhaps two or three other children like herself",
+     "page_no": 2,
+     "kind": "claim",
+     "importance": 3,
+     "in_queue": true,
+     "cue": "What does Mini imagine is inside the Cabuliwallah's sack?",
+     "answer_terms": [
+      "bag",
+      "children"
+     ],
+     "verify_score": 100.0
+    },
+    {
+     "text": "The Cabuliwallah asks the narrator about the little girl before departing.",
+     "quote": "As he was about to leave, he asked: \"And where is the little girl, sir?",
      "page_no": 2,
      "kind": "event",
      "importance": 3,
      "in_queue": true,
-     "cue": "Why did Mini run to her mother when the Cabuliwallah looked up?",
+     "cue": "What final question does the Cabuliwallah pose to the narrator?",
      "answer_terms": [
-      "terror",
-      "bag",
-      "children"
+      "little girl"
+     ],
+     "verify_score": 100.0
+    },
+    {
+     "text": "Mini spots a Cabuliwallah in the street and calls out to him.",
+     "quote": "when all of a sudden Mini left her play, and ran to the window, crying, \"A Cabuliwallah! a Cabuliwallah!",
+     "page_no": 2,
+     "kind": "event",
+     "importance": 2,
+     "in_queue": false,
+     "cue": "What does Mini shout when she sees the man in the street?",
+     "answer_terms": [
+      "Cabuliwallah"
      ],
      "verify_score": 100.0
     }
@@ -114,13 +113,14 @@
     "Bhola",
     "Mini"
    ],
-   "rejected_count": 6,
-   "proposed": 16,
+   "rejected_count": 17,
+   "proposed": 36,
    "rejected": {
-    "span": 5,
-    "duplicate": 3,
-    "over_limit": 1,
-    "support": 1
+    "span": 14,
+    "support": 3,
+    "duplicate": 8,
+    "repeat": 1,
+    "over_limit": 4
    },
    "trace": [
     [
@@ -152,6 +152,30 @@
      5,
      "propose_ideas",
      "proposed 8, accepted 2, rejected 6 (duplicate, span, over limit, support)"
+    ],
+    [
+     "archivist",
+     1,
+     "get_book_terms",
+     "0 terms"
+    ],
+    [
+     "archivist",
+     2,
+     "propose_ideas",
+     "proposed 8, accepted 3, rejected 5 (span, support)"
+    ],
+    [
+     "archivist",
+     3,
+     "propose_ideas",
+     "proposed 6, accepted 1, rejected 5 (span, duplicate)"
+    ],
+    [
+     "archivist",
+     4,
+     "propose_ideas",
+     "proposed 6, accepted 1, rejected 5 (span, duplicate, repeat)"
     ]
    ]
   },
@@ -178,12 +202,26 @@
    "words": 460,
    "ideas": [
     {
-     "text": "Mini initially refused the Cabuliwallah's offered nuts and raisins and clung to her father instead.",
-     "quote": "She stood by my chair, and looked at the Cabuliwallah and his bag. He offered her nuts and raisins, but she would not be tempted",
+     "text": "Mini's mother confronted the child about where she got an eight-anna bit.",
+     "quote": "her mother catching sight of the bright round object, had pounced on the child with: \"Where did you get that eight-anna bit?",
      "page_no": 3,
      "kind": "event",
      "importance": 3,
      "in_queue": true,
+     "cue": "What did Mini's mother ask her when she saw the coin?",
+     "answer_terms": [
+      "where did you get",
+      "eight-anna bit"
+     ],
+     "verify_score": 99.19
+    },
+    {
+     "text": "Mini initially refused the Cabuliwallah's offered nuts and raisins and clung to her father instead.",
+     "quote": "She stood by my chair, and looked at the Cabuliwallah and his bag. He offered her nuts and raisins, but she would not be tempted",
+     "page_no": 3,
+     "kind": "event",
+     "importance": 2,
+     "in_queue": false,
      "cue": "What did Mini do when the Cabuliwallah first offered her treats?",
      "answer_terms": [
       "refused",
@@ -193,61 +231,47 @@
      "verify_score": 100.0
     },
     {
-     "text": "Mini found the Cabuliwallah to be a patient listener comparable only to her father.",
-     "quote": "my small daughter had never found so patient a listener, save her father",
-     "page_no": 3,
-     "kind": "event",
-     "importance": 3,
-     "in_queue": true,
-     "cue": "What quality did Mini find in the Cabuliwallah that she also associated with her dad?",
-     "answer_terms": [
-      "patient listener",
-      "father"
-     ],
-     "verify_score": 100.0
-    },
-    {
-     "text": "The Cabuliwallah overcame Mini's initial fear by giving her nuts and almonds.",
-     "quote": "The Cabuliwallah had overcome the child's first terror by a judicious bribery of nuts and almonds",
+     "text": "The Cabuliwallah overcame Mini's first terror by giving her nuts and almonds, and they became great friends.",
+     "quote": "The Cabuliwallah had overcome the child's first terror by a judicious bribery of nuts and almonds, and the two were now great friends",
      "page_no": 4,
      "kind": "event",
      "importance": 3,
      "in_queue": true,
-     "cue": "How did the Cabuliwallah calm the girl's early fear?",
+     "cue": "How did the Cabuliwallah overcome Mini's initial fear of him?",
      "answer_terms": [
-      "overcome",
       "first terror",
-      "judicious bribery of nuts and almonds"
+      "judicious bribery",
+      "nuts and almonds",
+      "great friends"
      ],
      "verify_score": 100.0
     },
     {
-     "text": "The Cabuliwallah accepted an eight-anna bit from the narrator without objection and put it in his pocket.",
-     "quote": "The man accepted the money without demur, and slipped it into his pocket",
-     "page_no": 3,
+     "text": "The Cabuliwallah asks Mini when she is going to the father-in-law's house.",
+     "quote": "Well, little one, and when are you going to the father-in-law's house?",
+     "page_no": 4,
      "kind": "event",
-     "importance": 2,
-     "in_queue": false,
-     "cue": "How did the Cabuliwallah react when given the eight-anna bit?",
+     "importance": 3,
+     "in_queue": true,
+     "cue": "What does the Cabuliwallah ask Mini about her future visits?",
      "answer_terms": [
-      "accepted without demur",
-      "slipped it into his pocket"
+      "father-in-law's house"
      ],
      "verify_score": 100.0
     },
     {
-     "text": "Mini's mother confronted the child about where she got an eight-anna bit.",
-     "quote": "her mother catching sight of the bright round object, had pounced on the child with: \"Where did you get that eight-anna bit?",
-     "page_no": 3,
+     "text": "The Cabuliwallah replies to Mini's question with \"An elephant!\" in the nasal accents of the mountaineer.",
+     "quote": "And he would reply, in the nasal accents of the mountaineer: \"An elephant!",
+     "page_no": 4,
      "kind": "event",
-     "importance": 2,
-     "in_queue": false,
-     "cue": "What did Mini's mother ask her when she saw the coin?",
+     "importance": 3,
+     "in_queue": true,
+     "cue": "What does the Cabuliwallah say when Mini asks what is in his bag?",
      "answer_terms": [
-      "where did you get",
-      "eight-anna bit"
+      "An elephant",
+      "nasal accents of the mountaineer"
      ],
-     "verify_score": 99.19
+     "verify_score": 100.0
     },
     {
      "text": "Mini asked the Cabuliwallah what he had in his bag.",
@@ -256,7 +280,7 @@
      "kind": "example",
      "importance": 2,
      "in_queue": false,
-     "cue": "What else mattered in that part?",
+     "cue": "Why did Mini approach the Cabuliwallah?",
      "answer_terms": [
       "what have you got in your bag"
      ],
@@ -264,16 +288,18 @@
     }
    ],
    "keyterms": [
-    "Cabuliwallah",
     "Mini",
+    "Cabuliwallah",
     "eight-anna bit",
     "mother"
    ],
-   "rejected_count": 3,
-   "proposed": 9,
+   "rejected_count": 6,
+   "proposed": 20,
    "rejected": {
-    "span": 1,
-    "support": 2
+    "span": 4,
+    "over_limit": 7,
+    "support": 2,
+    "duplicate": 1
    },
    "trace": [
     [
@@ -287,6 +313,30 @@
      2,
      "propose_ideas",
      "proposed 9, accepted 6, rejected 3 (span, support)"
+    ],
+    [
+     "archivist",
+     1,
+     "get_book_terms",
+     "0 terms"
+    ],
+    [
+     "archivist",
+     2,
+     "propose_ideas",
+     "invalid arguments: ideas.0.page: Field required; ideas.1.page: Field required; ideas.2.page: Field required; ideas.3.page: Field required; ideas.4.page: Field required"
+    ],
+    [
+     "archivist",
+     3,
+     "propose_ideas",
+     "proposed 8, accepted 5, rejected 3 (span)"
+    ],
+    [
+     "archivist",
+     4,
+     "propose_ideas",
+     "proposed 3, accepted 1, rejected 2 (over limit)"
     ]
    ]
   },
@@ -309,28 +359,16 @@
    "words": 566,
    "ideas": [
     {
-     "text": "Mini laughs and her formidable friend joins her laughter.",
-     "quote": "Mini would go off into peals of laughter, in which her formidable friend would join",
+     "text": "Mini's mother warns the narrator to beware of the Cabuliwallah.",
+     "quote": "Mini's mother would intervene, imploring me to \"beware of that man",
      "page_no": 5,
      "kind": "event",
      "importance": 2,
      "in_queue": false,
-     "cue": "What happens when Mini imagines the Cabuliwallah thrashing his father-in-law?",
+     "cue": "What does Mini's mother ask the narrator to do regarding the pedlar?",
      "answer_terms": [
-      "peals of laughter"
-     ],
-     "verify_score": 100.0
-    },
-    {
-     "text": "The narrator leads a vegetable existence and a call to travel would strike him like a thunderbolt.",
-     "quote": "I lead such a vegetable existence, that a call to travel would fall upon me like a thunderbolt",
-     "page_no": 5,
-     "kind": "reason",
-     "importance": 2,
-     "in_queue": false,
-     "cue": "What is the narrator's condition?",
-     "answer_terms": [
-      "vegetable existence"
+      "beware",
+      "imploring"
      ],
      "verify_score": 100.0
     },
@@ -339,11 +377,25 @@
      "quote": "At the very name of another country, my heart would go out to it",
      "page_no": 5,
      "kind": "reason",
-     "importance": 3,
-     "in_queue": true,
+     "importance": 2,
+     "in_queue": false,
      "cue": "What does the narrator feel at the very name of another country?",
      "answer_terms": [
       "heart would go out"
+     ],
+     "verify_score": 100.0
+    },
+    {
+     "text": "Once a year in mid-January, Rahmun the Cabuliwallah returns to his country.",
+     "quote": "Once a year in the middle of January Rahmun, the Cabuliwallah, was in the habit of returning to his country",
+     "page_no": 6,
+     "kind": "event",
+     "importance": 3,
+     "in_queue": true,
+     "cue": "When does Rahmun usually go back to his home country and what does he do before leaving?",
+     "answer_terms": [
+      "January",
+      "collecting his debts"
      ],
      "verify_score": 100.0
     },
@@ -362,20 +414,6 @@
      "verify_score": 100.0
     },
     {
-     "text": "She always jumps to the conclusion that they are either thieves or drunkards.",
-     "quote": "she always jumps to the conclusion that they are either thieves, or drunkards",
-     "page_no": 6,
-     "kind": "example",
-     "importance": 2,
-     "in_queue": false,
-     "cue": "What does Mini's mother conclude when she hears a noise or sees people coming?",
-     "answer_terms": [
-      "thieves",
-      "drunkards"
-     ],
-     "verify_score": 100.0
-    },
-    {
      "text": "When he could not come in the morning, he would appear in the evening.",
      "quote": "when he could not come in the morning, he would appear in the evening",
      "page_no": 6,
@@ -387,21 +425,40 @@
       "appear in the evening"
      ],
      "verify_score": 100.0
+    },
+    {
+     "text": "Mini's mother jumps to the conclusion that approaching people or noises are thieves, drunkards, snakes, or tigers.",
+     "quote": "she always jumps to the conclusion that they are either thieves, or drunkards, or snakes, or tigers",
+     "page_no": 6,
+     "kind": "claim",
+     "importance": 2,
+     "in_queue": false,
+     "cue": "What does Mini's mother conclude when she hears a noise or sees people approaching?",
+     "answer_terms": [
+      "thieves",
+      "drunkards",
+      "snakes",
+      "tigers"
+     ],
+     "verify_score": 100.0
     }
    ],
    "keyterms": [
-    "Mini",
-    "Cabuliwallah",
-    "Calcutta",
     "Mini's mother",
+    "Cabuliwallah",
+    "Rahmun",
+    "Mini",
+    "Calcutta",
     "Cabul"
    ],
-   "rejected_count": 9,
-   "proposed": 17,
+   "rejected_count": 24,
+   "proposed": 38,
    "rejected": {
-    "span": 7,
-    "support": 2,
-    "duplicate": 2
+    "span": 13,
+    "support": 11,
+    "repeat": 2,
+    "duplicate": 3,
+    "over_limit": 3
    },
    "trace": [
     [
@@ -427,6 +484,30 @@
      4,
      "propose_ideas",
      "proposed 8, accepted 4, rejected 4 (support, duplicate, span)"
+    ],
+    [
+     "archivist",
+     1,
+     "get_book_terms",
+     "0 terms"
+    ],
+    [
+     "archivist",
+     2,
+     "propose_ideas",
+     "proposed 8, accepted 2, rejected 6 (span, support)"
+    ],
+    [
+     "archivist",
+     3,
+     "propose_ideas",
+     "proposed 7, accepted 1, rejected 6 (support, span)"
+    ],
+    [
+     "archivist",
+     4,
+     "propose_ideas",
+     "proposed 6, accepted 1, rejected 5 (support, repeat)"
     ]
    ]
   },
@@ -446,45 +527,78 @@
    "words": 501,
    "ideas": [
     {
-     "text": "Rahmun is arrested and led away bound between two policemen while boys watch.",
-     "quote": "Rahmun being led away bound between two policemen, and behind them a crowd of curious boys",
+     "text": "Rahmun is led away bound between two policemen with blood-stained clothes.",
+     "quote": "saw Rahmun being led away bound between two policemen, and behind them a crowd of curious boys. There were blood-stains on the clothes",
      "page_no": 7,
      "kind": "event",
      "importance": 3,
      "in_queue": true,
-     "cue": "What happens to Rahmun when the narrator looks out the window?",
+     "cue": "What did the guards do to the injured man?",
      "answer_terms": [
+      "Rahmun",
       "bound",
-      "policemen",
-      "curious boys"
+      "blood-stains",
+      "Rampuri shawl"
      ],
      "verify_score": 100.0
     },
     {
-     "text": "Rahmun is sentenced to several years in prison on a charge of murderous assault.",
+     "text": "Mini greets the Cabuliwallah with joy, calming the narrator's unease about the strange man.",
+     "quote": "suddenly to surprise this tall, loose-garmented, much bebagged man; but when Mini would run in smiling, with her, \"O! Cabuliwallah! Cabuliwallah!",
+     "page_no": 7,
+     "kind": "event",
+     "importance": 2,
+     "in_queue": false,
+     "cue": "What effect does the child's greeting have on the stranger's presence in the house?",
+     "answer_terms": [
+      "Mini",
+      "Cabuliwallah",
+      "O! Cabuliwallah! Cabuliwallah!"
+     ],
+     "verify_score": 100.0
+    },
+    {
+     "text": "Rahmun receives a sentence of several years in prison for murderous assault.",
      "quote": "On a charge of murderous assault, Rahmun was sentenced to some years' imprisonment",
      "page_no": 8,
      "kind": "event",
      "importance": 3,
      "in_queue": true,
-     "cue": "What sentence does Rahmun receive after his arrest?",
+     "cue": "What punishment does Rahmun receive after the assault charge?",
      "answer_terms": [
       "murderous assault",
-      "sentenced",
+      "sentence",
       "imprisonment"
      ],
      "verify_score": 100.0
     },
     {
-     "text": "Mini forgets her old friend the Cabuliwallah as she grows older.",
-     "quote": "Even my light-hearted Mini, I am ashamed to say, forgot her old friend",
+     "text": "Mini's marriage is arranged to take place during the Puja Holidays as Durga returns to Kailas.",
+     "quote": "we had made arrangements for our Mini's marriage. It was to take place during the Puja Holidays. With Durga returning to Kailas",
      "page_no": 8,
      "kind": "event",
      "importance": 3,
      "in_queue": true,
-     "cue": "What does the narrator say Mini does as she grows older and spends time with girls?",
+     "cue": "Why does the text link the wedding to the goddess's seasonal return?",
      "answer_terms": [
-      "forgot her old friend"
+      "Mini's marriage",
+      "Puja Holidays",
+      "Kailas"
+     ],
+     "verify_score": 100.0
+    },
+    {
+     "text": "Mini forgets her old friend as new companions fill her life.",
+     "quote": "Even my light-hearted Mini, I am ashamed to say, forgot her old friend. New companions filled her life",
+     "page_no": 8,
+     "kind": "event",
+     "importance": 3,
+     "in_queue": true,
+     "cue": "How does Mini's relationship with her father change as she grows older?",
+     "answer_terms": [
+      "Mini",
+      "forgot",
+      "father's room"
      ],
      "verify_score": 100.0
     },
@@ -501,51 +615,29 @@
       "hands are bound"
      ],
      "verify_score": 97.3
-    },
-    {
-     "text": "Mini cannot discuss the elephant with Rahmun because he has no bag under his arm today.",
-     "quote": "He had no bag under his arm today, so she could not discuss the elephant with him",
-     "page_no": 8,
-     "kind": "event",
-     "importance": 1,
-     "in_queue": false,
-     "cue": "Why does Mini skip asking about the elephant when she meets Rahmun?",
-     "answer_terms": [
-      "no bag under his arm"
-     ],
-     "verify_score": 100.0
-    },
-    {
-     "text": "It was once more autumn and arrangements were made for Mini's marriage.",
-     "quote": "It was once more autumn and we had made arrangements for our Mini's marriage",
-     "page_no": 8,
-     "kind": "event",
-     "importance": 3,
-     "in_queue": true,
-     "cue": "What event did the family organize for Mini?",
-     "answer_terms": [
-      "Mini's marriage",
-      "autumn",
-      "Puja Holidays"
-     ],
-     "verify_score": 100.0
     }
    ],
    "keyterms": [
     "Rahmun",
     "Cabuliwallah",
+    "loose-garmented",
+    "bebagged",
     "Mini",
+    "Puja Holidays",
+    "Kailas",
+    "Rampuri shawl",
     "Ali",
     "father-in-law",
-    "elephant",
-    "Puja Holidays"
+    "elephant"
    ],
-   "rejected_count": 7,
-   "proposed": 17,
+   "rejected_count": 16,
+   "proposed": 34,
    "rejected": {
-    "span": 2,
-    "support": 5,
-    "duplicate": 4
+    "span": 7,
+    "support": 9,
+    "duplicate": 9,
+    "repeat": 2,
+    "over_limit": 1
    },
    "trace": [
     [
@@ -565,6 +657,30 @@
      3,
      "propose_ideas",
      "proposed 8, accepted 1, rejected 7 (duplicate, span, support)"
+    ],
+    [
+     "archivist",
+     1,
+     "get_book_terms",
+     "0 terms"
+    ],
+    [
+     "archivist",
+     2,
+     "propose_ideas",
+     "proposed 7, accepted 2, rejected 5 (span, support)"
+    ],
+    [
+     "archivist",
+     3,
+     "propose_ideas",
+     "proposed 5, accepted 1, rejected 4 (support, duplicate, span)"
+    ],
+    [
+     "archivist",
+     4,
+     "propose_ideas",
+     "proposed 5, accepted 2, rejected 3 (repeat, support)"
     ]
    ]
   },
@@ -587,17 +703,32 @@
    "words": 450,
    "ideas": [
     {
-     "text": "The narrator's daughter Mini is getting married this night.",
+     "text": "Mini is to be married this night.",
      "quote": "My Mini was to be married to-night",
      "page_no": 9,
      "kind": "event",
      "importance": 3,
      "in_queue": true,
-     "cue": "What major family event is happening in the narrator's house on this morning?",
+     "cue": "What major family event is happening in the narrator's house this evening?",
      "answer_terms": [
       "Mini",
       "married",
       "to-night"
+     ],
+     "verify_score": 100.0
+    },
+    {
+     "text": "Rahmun appears changed, lacking his bag, long hair, and former vigour.",
+     "quote": "He had no bag, nor the long hair, nor the same vigour that he used to have",
+     "page_no": 9,
+     "kind": "example",
+     "importance": 3,
+     "in_queue": true,
+     "cue": "How does the narrator notice that Rahmun has changed from his earlier visits?",
+     "answer_terms": [
+      "bag",
+      "long hair",
+      "vigour"
      ],
      "verify_score": 100.0
     },
@@ -616,17 +747,16 @@
      "verify_score": 100.0
     },
     {
-     "text": "Rahmun appears changed, lacking his bag, long hair, and former vigour.",
-     "quote": "He had no bag, nor the long hair, nor the same vigour that he used to have",
-     "page_no": 9,
-     "kind": "example",
-     "importance": 2,
-     "in_queue": false,
-     "cue": "How does the narrator notice that Rahmun has changed from his earlier visits?",
+     "text": "Rahmun says he brought things for the little one.",
+     "quote": "I brought these few things, sir, for the little one",
+     "page_no": 10,
+     "kind": "event",
+     "importance": 3,
+     "in_queue": true,
+     "cue": "What did Rahmun say he carried for the child?",
      "answer_terms": [
-      "bag",
-      "long hair",
-      "vigour"
+      "brought",
+      "things"
      ],
      "verify_score": 100.0
     },
@@ -640,20 +770,6 @@
      "cue": "What does Rahmun assume about Mini's current state when he arrives?",
      "answer_terms": [
       "still the same"
-     ],
-     "verify_score": 100.0
-    },
-    {
-     "text": "Rahmun had imagined that he and Mini would laugh and talk together as before.",
-     "quote": "He had imagined too that they would laugh and talk together, just as of old",
-     "page_no": 10,
-     "kind": "example",
-     "importance": 2,
-     "in_queue": false,
-     "cue": "What did Rahmun picture happening between himself and Mini?",
-     "answer_terms": [
-      "laugh",
-      "talk together"
      ],
      "verify_score": 100.0
     },
@@ -674,16 +790,20 @@
     }
    ],
    "keyterms": [
+    "Mini",
     "Bhairavi",
+    "bag",
+    "long hair",
     "Calcutta",
     "Cabuliwallah",
-    "Rahmun",
-    "Mini"
+    "Rahmun"
    ],
-   "rejected_count": 2,
-   "proposed": 8,
+   "rejected_count": 10,
+   "proposed": 22,
    "rejected": {
-    "support": 2
+    "support": 10,
+    "duplicate": 3,
+    "over_limit": 3
    },
    "trace": [
     [
@@ -697,6 +817,30 @@
      2,
      "propose_ideas",
      "proposed 8, accepted 6, rejected 2 (support)"
+    ],
+    [
+     "archivist",
+     1,
+     "get_book_terms",
+     "0 terms"
+    ],
+    [
+     "archivist",
+     2,
+     "propose_ideas",
+     "proposed 8, accepted 3, rejected 5 (support)"
+    ],
+    [
+     "archivist",
+     3,
+     "propose_ideas",
+     "invalid arguments: ideas.0.importance: Field required; ideas.1.importance: Field required; ideas.2.importance: Field required; ideas.3.importance: Field required; ideas.4.importance: Field required"
+    ],
+    [
+     "archivist",
+     4,
+     "propose_ideas",
+     "proposed 6, accepted 3, rejected 3 (support)"
     ]
    ]
   },
@@ -720,16 +864,46 @@
    "words": 528,
    "ideas": [
     {
-     "text": "Rahmun worries he will not find his daughter as he used to know her and wonders what might have happened to her in eight years.",
-     "quote": "Assuredly he would not find her, as he used to know her. And besides, what might not have happened to her in these eight years?",
-     "page_no": 12,
-     "kind": "claim",
-     "importance": 2,
-     "in_queue": false,
-     "cue": "What worries Rahmun about meeting his daughter again after eight years?",
+     "text": "The narrator summons Mini to meet the Cabuliwallah despite objections.",
+     "quote": "I sent for Mini immediately from the inner apartment. Many difficulties were raised, but I would not listen",
+     "page_no": 11,
+     "kind": "event",
+     "importance": 3,
+     "in_queue": true,
+     "cue": "How does the narrator respond when people object to calling Mini?",
      "answer_terms": [
-      "not find her as he used to know her",
-      "what might not have happened"
+      "sent for Mini immediately",
+      "would not listen"
+     ],
+     "verify_score": 100.0
+    },
+    {
+     "text": "The hand impression reminds the narrator of his own daughter Mini.",
+     "quote": "That impression of the hand of his little Parbati in her distant mountain home reminded me of my own little Mini",
+     "page_no": 11,
+     "kind": "reason",
+     "importance": 3,
+     "in_queue": true,
+     "cue": "What object causes the narrator to think of his own daughter?",
+     "answer_terms": [
+      "impression of the hand",
+      "Parbati",
+      "Mini"
+     ],
+     "verify_score": 100.0
+    },
+    {
+     "text": "The narrator gives Rahmun money and tells him to return to his daughter in Afghanistan.",
+     "quote": "I took out a bank-note, and gave it to him, saying: \"Go back to your own daughter, Rahmun, in your own country",
+     "page_no": 12,
+     "kind": "event",
+     "importance": 3,
+     "in_queue": true,
+     "cue": "What does the narrator give Rahmun and what does he urge him to do?",
+     "answer_terms": [
+      "bank-note",
+      "go back to your own daughter",
+      "your own country"
      ],
      "verify_score": 100.0
     },
@@ -752,8 +926,8 @@
      "quote": "his daughter too must have grown in this long time, and that he would have to make friends with her anew",
      "page_no": 12,
      "kind": "event",
-     "importance": 3,
-     "in_queue": true,
+     "importance": 2,
+     "in_queue": false,
      "cue": "What does Rahmun realize after Mini leaves?",
      "answer_terms": [
       "grown",
@@ -762,34 +936,36 @@
      "verify_score": 100.0
     },
     {
-     "text": "The narrator takes out a bank-note and gives it to Rahmun, telling him to go back to his own daughter.",
-     "quote": "took out a bank-note, and gave it to him, saying: \"Go back to your own daughter",
+     "text": "Rahmun worries he will not find his daughter as he used to know her and wonders what might have happened to her in eight years.",
+     "quote": "Assuredly he would not find her, as he used to know her. And besides, what might not have happened to her in these eight years?",
      "page_no": 12,
-     "kind": "event",
-     "importance": 3,
-     "in_queue": true,
-     "cue": "What does the narrator give Rahmun before he leaves?",
+     "kind": "claim",
+     "importance": 2,
+     "in_queue": false,
+     "cue": "What worries Rahmun about meeting his daughter again after eight years?",
      "answer_terms": [
-      "bank-note",
-      "go back to your own daughter"
+      "not find her as he used to know her",
+      "what might not have happened"
      ],
-     "verify_score": 98.11
+     "verify_score": 100.0
     }
    ],
    "keyterms": [
-    "Rahmun",
-    "eight years",
     "Mini",
+    "Rahmun",
+    "Afghanistan",
+    "Parbati",
     "Cabuliwallah",
-    "Afghanistan"
+    "eight years"
    ],
-   "rejected_count": 12,
-   "proposed": 20,
+   "rejected_count": 19,
+   "proposed": 38,
    "rejected": {
-    "span": 6,
-    "support": 6,
-    "repeat": 3,
-    "duplicate": 1
+    "span": 10,
+    "support": 9,
+    "repeat": 8,
+    "duplicate": 2,
+    "over_limit": 3
    },
    "trace": [
     [
@@ -827,6 +1003,36 @@
      6,
      "propose_ideas",
      "proposed 6, accepted 0, rejected 6 (support, repeat, duplicate)"
+    ],
+    [
+     "archivist",
+     1,
+     "get_book_terms",
+     "0 terms"
+    ],
+    [
+     "archivist",
+     2,
+     "propose_ideas",
+     "invalid arguments: ideas.7.page: Field required"
+    ],
+    [
+     "archivist",
+     3,
+     "propose_ideas",
+     "proposed 7, accepted 3, rejected 4 (span)"
+    ],
+    [
+     "archivist",
+     4,
+     "propose_ideas",
+     "proposed 7, accepted 1, rejected 6 (support, repeat)"
+    ],
+    [
+     "archivist",
+     5,
+     "propose_ideas",
+     "proposed 4, accepted 2, rejected 2 (support)"
     ]
    ]
   }

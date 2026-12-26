@@ -208,7 +208,9 @@ _LENS = {
     "absorb": "The reader wants to know this book. Look for its claims, the reasons behind them, and telling examples.",
     "hunt": "The reader is reading for one question, given below. Propose ONLY ideas that help answer it. "
             "If the pages do not answer it, propose nothing and call commit_ideas.",
-    "story": "This is a story or a life. Look for events, motives and what changes. Use only what these pages say. "
+    "story": "This is a story or a life. First think how a friend would tell someone these pages in five sentences: who comes or acts, what they do or find out, "
+             "what they want or fear, what changes. Those are the core ideas, from the beginning, the middle and the end. Clothes, food, furniture, sums of money "
+             "and passing remarks are never core. Call people by the names the pages give them, not 'the narrator' or 'the woman'. Use only what these pages say. "
              "Never mention, hint at or guess what happens later, even if you know the book.",
 }
 

@@ -92,7 +92,8 @@ function heading(r: ReportData): string {
   const kept = r.items.filter((i) => i.label === "recalled" || i.label === "recalled_after_cue").length;
   const partly = r.items.filter((i) => i.label === "partial").length;
   if (kept) return `You kept ${kept} of ${plural(shown + r.hidden_count, "idea")}${partly ? `, and part of ${partly === 1 ? "another" : `${partly} more`}` : ""}`;
-  return partly ? `You kept part of ${plural(partly, "idea")}` : "None of these came up this time";
+  if (partly) return `You kept part of ${plural(partly, "idea")}`;
+  return r.hidden_count ? "Axo wants to hear more" : "None of these came up this time";
 }
 
 /** Someone trying the sample hasn't read the book, so it opens first. */

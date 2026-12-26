@@ -62,18 +62,19 @@ The app uses 0.55 / 0.70. Picking on everything would give 0.45 / 0.55, so they 
 
 ## Are the ideas really on the page?
 
-The built-in library went through the same page reader as a photo: 4 works, 37 sittings. It proposed 570 ideas and **182 survived**.
+The built-in library went through the same page reader as a photo: 4 works, 37 sittings. It proposed 1076 ideas over all readings, and
+**218 are in the books**. For the three stories, ideas that passed every check in either of two readings were pooled, and the six that plain retellings mention most were kept.
 37 of 37 sittings have three or more. Code checks that each quote is on the page, word for word; Prism checks that the quote backs the idea up.
 
 | Refused because | Ideas |
 |---|---|
-| the quote is not on the page | 115 |
-| the quote doesn't back the idea up | 104 |
-| already refused once | 64 |
-| same as another idea | 28 |
-| more than a sitting needs | 7 |
+| the quote is not on the page | 237 |
+| the quote doesn't back the idea up | 219 |
+| same as another idea | 134 |
+| already refused once | 112 |
+| true, but more than a sitting needs | 86 |
 
-Some ideas were refused in runs that were rate limited, so they are counted as proposed but have no reason here.
+A few ideas were refused in runs that were rate limited, so the reasons do not add up exactly.
 
 ## The rest
 
