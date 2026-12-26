@@ -1,0 +1,41 @@
+/* Drawn with the app's own fonts and colours. To rebuild the images: node docs/diagrams/render.mjs */
+@import "../../frontend/node_modules/@fontsource-variable/baloo-2/wght.css";
+@import "../../frontend/node_modules/@fontsource/mukta/latin-400.css";
+@import "../../frontend/node_modules/@fontsource/mukta/latin-600.css";
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #f5efe4; color: #35204a; font: 19px/1.35 Mukta, sans-serif; }
+main { width: 1200px; padding: 36px; background: #f5efe4; }
+h2, b { font-family: "Baloo 2 Variable", sans-serif; font-weight: 700; }
+h2 { font-size: 27px; line-height: 1.1; display: inline-block; margin-right: 14px; }
+b { display: block; font-size: 21px; line-height: 1.2; }
+.sub { display: inline-block; color: #665673; }
+.band { border-radius: 28px; padding: 24px 28px 28px; }
+.leaf { background: #fffaf2; border: 2px solid #ddd1c0; }
+.field { background: #dfcdf2; }
+.row { display: grid; gap: 14px; margin-top: 16px; }
+.five { grid-template-columns: repeat(5, 1fr); } .four { grid-template-columns: repeat(4, 1fr); } .two { grid-template-columns: 1fr 1fr; } .seven { grid-template-columns: repeat(7, 1fr); }
+.row > div, .db { border-radius: 18px; padding: 14px 16px; background: #eae1d1; }
+.five > div { text-align: center; font: 600 20px "Baloo 2 Variable"; }
+.field .two > div, .db { background: #fffaf2; border: 3px solid #44265a; }
+.split { display: grid; grid-template-columns: 1fr 70px 270px; align-items: stretch; margin-top: 16px; }
+.split .row { margin: 0; }
+.both { position: relative; } .both::before { content: ""; position: absolute; top: 50%; left: 14px; right: 14px; height: 4px; margin-top: -2px; background: #44265a; }
+.db { background: #35204a; color: #f2eaf8; border-color: #35204a; }
+.agents > div { background: #74479f; color: #fff; padding: 18px; }
+.agents .axo { background: #35204a; }
+.rules { background: #f7d65a; border: 3px solid #44265a; border-radius: 18px; padding: 16px 20px; display: grid; grid-template-columns: 190px 1fr; align-items: center; }
+.rules b { font-size: 25px; } .rules ul { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 4px 24px; }
+.gate { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-top: 16px; background: #fffaf2; border: 3px solid #44265a; border-radius: 18px; padding: 12px 20px; }
+.seven > div { font-size: 17px; padding: 14px 12px; } .seven b { font-size: 18px; }
+.arrow { height: 52px; position: relative; display: flex; align-items: center; justify-content: center; }
+.arrow i { width: 4px; height: 34px; background: #44265a; position: relative; }
+.arrow i::after { content: ""; position: absolute; left: 50%; bottom: -8px; transform: translateX(-50%); border: 9px solid transparent; border-top: 12px solid #44265a; border-bottom: 0; }
+.arrow span { position: absolute; left: calc(50% + 22px); font-weight: 600; }
+.steps ol { list-style: none; display: grid; grid-template-columns: repeat(7, 1fr); gap: 26px; }
+.steps li { position: relative; background: #dfcdf2; border: 3px solid #44265a; border-radius: 18px; padding: 14px 12px; font-size: 17px; line-height: 1.3; min-height: 142px; }
+.steps li b { font-size: 20px; margin-bottom: 4px; }
+.steps .maybe { background: #fffaf2; border-style: dashed; border-color: #877597; }
+.steps .done { background: #35204a; color: #f2eaf8; border-color: #35204a; }
+.steps li:not(:last-child)::after { content: ""; position: absolute; right: -22px; top: 50%; margin-top: -9px; border: 9px solid transparent; border-left: 12px solid #44265a; border-right: 0; }
+.steps p { margin-top: 18px; color: #665673; font-size: 19px; }
+.agents { margin-top: 4px; }

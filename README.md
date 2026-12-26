@@ -69,58 +69,14 @@ direct question changes it.
 
 ## How it's built
 
-```mermaid
-flowchart LR
-  subgraph phone["Browser: React, installable, saved ideas work offline"]
-    UI["Reader, recorder,<br/>report, review"]
-  end
-  subgraph vercel["Vercel, Frankfurt: FastAPI"]
-    API["Routes<br/>sign-in, limits, ownership"]
-    SM["Session steps<br/>one lease, one version"]
-    subgraph agents["Agents"]
-      ARC["Archivist<br/>finds ideas + quotes"]
-      EXA["Examiner<br/>compares"]
-      STU["Axo, the student<br/>never sees the page"]
-      SPK["Spark<br/>links two books"]
-    end
-    DOM["Rules in plain code<br/>quotes, leaks, bars,<br/>streaks, scheduling"]
-    GW["Gateway<br/>spend caps, retries,<br/>8 calls at once"]
-  end
-  DB[("Neon Postgres<br/>Frankfurt")]
-  SAR["Sarvam<br/>7 products"]
-
-  UI -- "polls while work is running" --> API --> SM --> agents
-  agents -- "every proposal" --> DOM
-  SM <--> DB
-  agents --> GW --> SAR
-
-  classDef brand fill:#74479C,stroke:#35204A,color:#ffffff
-  classDef soft fill:#E0CEF2,stroke:#74479C,color:#35204A
-  classDef gold fill:#FBD75B,stroke:#35204A,color:#35204A
-  class ARC,EXA,STU,SPK brand
-  class UI,API,SM,GW,DB soft
-  class DOM,SAR gold
-```
+<img src="docs/diagrams/architecture.png" alt="Cogni's architecture. The browser asks how work is going. On Vercel, routes and session steps save to Neon Postgres and run four agents: Archivist, Examiner, Axo and Spark. Models propose, code decides, and one gateway makes every call to seven Sarvam products.">
 
 ### A session never gets lost
 
 Serverless functions stop when they've replied, so there is no background worker. The browser asks "how is it going?", and each question moves the
 work one step under a lease. Everything is in Postgres, so a closed tab or a killed function carries on where it stopped.
 
-```mermaid
-stateDiagram-v2
-  direction LR
-  [*] --> logged: pages saved, the day counts
-  logged --> capturing: page photos
-  logged --> retelling: close the book
-  capturing --> retelling
-  retelling --> judging: speech or text
-  judging --> probing: Axo has a question
-  judging --> sealing
-  probing --> sealing: answered, or enough
-  sealing --> sealed: your own sentence
-  sealed --> [*]
-```
+<img src="docs/diagrams/session.png" alt="A session goes from logged, to capturing if there are photos, retelling, judging, probing if Axo has a question, sealing, and sealed.">
 
 ### The agents
 
