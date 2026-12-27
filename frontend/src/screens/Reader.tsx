@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Axo } from "../axo";
 import { api } from "../lib/api";
 import { useAction, useLoad } from "../lib/hooks";
 import { go } from "../lib/router";
@@ -53,9 +52,8 @@ export function Reader({ slug, n }: { slug: string; n: number }) {
               ))}
             </div>
             <footer className="shut">
-              <Axo mood="curious" size={150} />
-              <h2>So? What happened?</h2>
-              <p>Close the book first. Axo wants it in your words.</p>
+              <h2>What do you remember?</h2>
+              <p>Close the book, then say it in your own words. Cogni compares it with these pages and shows what you left out.</p>
               <button type="button" className="primary big" disabled={busy} onClick={close}>{busy ? "Closing…" : "Close the book"}</button>
               <Failure message={failed} />
             </footer>

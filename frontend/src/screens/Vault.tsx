@@ -1,10 +1,9 @@
 import { useDeferredValue, useState } from "react";
-import { Axo } from "../axo";
 import { Cover } from "../cover";
 import { BASE, type VaultIdea, api } from "../lib/api";
 import { useAction, useLoad } from "../lib/hooks";
 import { Link } from "../lib/router";
-import { Bones, Confirm, Failure, Field, Page, Quote, Verdict, day, plural } from "../ui";
+import { Badge, Bones, Confirm, Failure, Field, Page, Quote, Verdict, day, plural } from "../ui";
 
 export function Vault() {
   const { data: ideas, error, setData, reload } = useLoad(api.vault);
@@ -18,7 +17,7 @@ export function Vault() {
       <Failure message={error} retry={reload} />
       {!ideas && !error && <Bones label="Opening what you kept." heights={["3rem", "10rem", "12rem"]} />}
       {ideas?.length === 0 && (
-        <section className="field-card finished"><Axo mood="curious" size={180} /><h2>Nothing here yet</h2>
+        <section className="field-card finished"><Badge icon="vault" /><h2>Nothing here yet</h2>
           <p>Every idea you keep lands here, with the sentence from the page that proves it.</p><Link to="/" className="button primary big">Read for two minutes</Link></section>
       )}
       {ideas && ideas.length > 0 && <>

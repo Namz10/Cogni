@@ -15,12 +15,19 @@ in an Indian language, or in both at once. Many own paper books they stopped hal
 
 ## Product purpose
 
-Cogni makes the two minutes after closing a book worth having. The reader says what stayed, sees it beside the page, explains the shaky part to Axo, and keeps
-one sentence of their own. It works if someone opens the book again tomorrow, and can still talk about it in a month.
+Two purposes: remember what you read, and get back to the book and finish it.
+
+Two features, which share nothing:
+
+- **Check my memory.** The reader says what they read, in any language. Cogni compares it with their own pages and shows what they remembered and what they left out, with the
+  book's words. It asks nothing.
+- **Talk to Axo.** A friend who has never read the book. The reader goes first, and Axo reacts, asks, and offers another way to see it. It checks nothing.
+
+It works if someone opens the book again tomorrow, and can still talk about it in a month.
 
 ## Positioning
 
-The one reading app where you do the talking. The listener really hasn't read the book, and every verdict comes with the sentence that proves it.
+The one reading app where you do the talking. Every verdict comes with the sentence that proves it, and the friend really hasn't read the book.
 
 ## Brand personality
 
@@ -36,17 +43,18 @@ Warm, curious, honest. Axo is a friend who wants to know what happens next, neve
 ## Anti-references
 
 - Guilt: broken streaks, sad mascots, "we miss you".
-- School: scores out of ten, red crosses, "you missed this".
+- School: scores out of ten, red crosses, questions with a right answer.
 - Summary apps that read the book so you don't have to.
 - White, grey, card-grid dashboards.
 
 ## Design principles
 
-1. **One next thing.** Every screen has one obvious action. Today never offers a menu of equals.
+1. **Say what it's for.** A new reader can name both features after one look at Home. Every other screen has one obvious action, and a returning reader's book comes first.
 2. **Show the page, not the score.** A verdict without its quote is an opinion.
 3. **Doubt out loud.** "Can't tell" is a proper answer. Never round it up.
 4. **Reading always counts.** Logging pages and the day's streak work with every AI service down.
-5. **Never say what only the page can prove.** No feature may tell the reader something about the book without a quote.
+5. **Checking and chatting never mix.** No verdicts from Axo, no Axo in a check.
+6. **Never say what only the page can prove.** No feature may tell the reader something about the book without a quote.
 
 ## Accessibility
 

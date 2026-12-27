@@ -3,7 +3,7 @@ import { type Label, api } from "../lib/api";
 import { useLoad } from "../lib/hooks";
 import { Failure, Icon, VERDICTS, Working, plural } from "../ui";
 
-const WHO: Record<string, string> = { archivist: "Archivist, reads the page", listener: "Listener, writes down your words", examiner: "Examiner, compares them", student: "Student, asks" };
+const WHO: Record<string, string> = { archivist: "Archivist, reads the page", listener: "Listener, writes down your words", examiner: "Examiner, compares them" };
 const percent = (p: number) => `${Math.round(p * 100)}%`;
 
 export default function Trace({ id, onClose }: { id: string; onClose: () => void }) {
@@ -16,19 +16,11 @@ export default function Trace({ id, onClose }: { id: string; onClose: () => void
       <div className="main">
         <div className="head"><h1 id="working-title">The working</h1><button type="button" onClick={() => dialog.current?.close()}><Icon name="close" />Close</button></div>
         <Failure message={error} />
-        {!t && !error && <Working mood="reading">Fetching this session's record.</Working>}
+        {!t && !error && <Working>Fetching this session's record.</Working>}
         {t && <>
           <section className="section">
-            <h2>All the student was given</h2>
-            <p>This is the complete context sent to the student model. No page text, no ideas, no verdicts.</p>
-            {t.student_contexts.length === 0 && <p className="pencil">The student hasn't asked anything in this session.</p>}
-            {t.student_contexts.map((c) => c.sent
-              ? <figure key={c.turn} className="field"><figcaption className="small pencil">Question {c.turn + 1}</figcaption><pre>{JSON.stringify(c.sent, null, 2)}</pre></figure>
-              : <p key={c.turn} className="pencil">Question {c.turn + 1} was a fixed one: no model wrote it.</p>)}
-          </section>
-          <section className="section">
             <h2>How each verdict was reached</h2>
-            <p>Prism scores every possible verdict. Code accepts the top one only if it clears a threshold, and otherwise says it can't tell.</p>
+            <p>Prism scores every possible verdict. Code accepts the top one only if it clears a threshold, and otherwise says it can't tell. Torn between remembered and partly, it says partly.</p>
             <div className="scroll"><table>
               <thead><tr><th>Idea</th><th>Verdict</th><th className="right">Top score</th><th className="right">Needed</th></tr></thead>
               <tbody>{t.verdicts.map((v) => {

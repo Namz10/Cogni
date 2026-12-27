@@ -1,0 +1,72 @@
+import { useRef, useState } from "react";
+import { Cover } from "../cover";
+import { type Book, type Me, api } from "../lib/api";
+import { useAction, useLoad } from "../lib/hooks";
+import { sittingAt } from "../lib/plan";
+import { Link, go } from "../lib/router";
+import { Steps } from "../session/Session";
+import { Bones, Failure, Field, Icon, Page } from "../ui";
+import { AddBook } from "./Shelf";
+
+const nextPart = (b: Book) => `/read/${b.library_slug}/${b.last_page && b.last_page < b.total_pages! ? sittingAt(b.last_page + 1) : 1}`;
+
+/** The first step of a check: which book. */
+export function CheckWhich({ me }: { me: Me }) {
+  const { data: books, error, reload } = useLoad(api.books);
+  const { data: today } = useLoad(api.today);
+  const [adding, setAdding] = useState(false);
+  const open = today?.open_session, title = books?.find((b) => b.id === open?.book_id)?.title;
+  const own = books?.filter((b) => !b.library_slug), here = books?.filter((b) => b.library_slug);
+  const form = adding || (own?.length === 0 && !here?.length && !open);
+  return (
+    <Page title="Which book did you read?" before={<Steps at={0} />}>
+      <Failure message={error} retry={reload} />
+      {!books && !error && <Bones label="Fetching your books." heights={["5rem", "5rem"]} />}
+      {open && title && <Link to={`/session/${open.id}`} className="card pickbook"><Cover title={title} slug={books?.find((b) => b.id === open.book_id)?.library_slug} small /><span><strong>Go on with today's check</strong><br /><span className="pencil">{title}, pages {open.page_from} to {open.page_to}</span></span><Icon name="next" /></Link>}
+      {own && own.length > 0 && <ul className="picks">{own.map((b) => (
+        <li key={b.id}><Link to={`/check/${b.id}`} className="pickbook"><Cover title={b.title} small /><span><strong>{b.title}</strong><br /><span className="pencil small num">{b.last_page ? `Up to page ${b.last_page}` : "Not started"}</span></span><Icon name="next" /></Link></li>
+      ))}</ul>}
+      {books && (form ? <AddBook me={me} onAdded={(b) => go(`/check/${b.id}`)} onCancel={own?.length ? () => setAdding(false) : undefined} />
+        : <div><button type="button" onClick={() => setAdding(true)}><Icon name="plus" />Another book</button></div>)}
+      {here && here.length > 0 && <section className="section"><h2>Reading it inside Cogni?</h2><p className="pencil">Cogni already has these pages. Read the next part, and the check starts when you close the book.</p>
+        <ul className="picks">{here.map((b) => <li key={b.id}><Link to={nextPart(b)} className="pickbook"><Cover title={b.title} slug={b.library_slug} small /><strong>{b.title}</strong><Icon name="next" /></Link></li>)}</ul></section>}
+      {books?.length === 0 && <p className="pencil">No book with you? <Link to="/">Read one here</Link>, in parts of two or three minutes.</p>}
+    </Page>
+  );
+}
+
+/** Still the first step: which pages. Photos of them come next. */
+export function CheckPages({ id }: { id: string }) {
+  const { data: books, error, reload } = useLoad(api.books);
+  const book = books?.find((b) => b.id === id);
+  if (!book) return <Page title="Which pages did you read?" before={<Steps at={0} />}><Failure message={error ?? (books ? "That book isn't on your shelf." : undefined)} retry={error ? reload : undefined} />{!books && !error && <Bones label="Opening your book." heights={["14rem"]} />}</Page>;
+  return (
+    <Page title="Which pages did you read?" before={<Steps at={0} />}>
+      <p className="pencil"><cite>{book.title}</cite></p>
+      <PageNumbers book={book} />
+      <div><Link to={`/with/${id}`} className="button quiet">Not read them yet? Set a timer</Link></div>
+    </Page>
+  );
+}
+
+function PageNumbers({ book }: { book: Book }) {
+  const [from, setFrom] = useState((book.last_page ?? 0) + 1);
+  const [to, setTo] = useState(NaN);
+  const key = useRef("");
+  const { busy, error, run } = useAction();
+  return (
+    <form className="field-card stack wide" onSubmit={(e) => {
+      e.preventDefault();
+      key.current ||= crypto.randomUUID(); // the same tap, sent twice, logs once
+      void run(async () => go(`/session/${(await api.logPages(book.id, from, to, key.current)).id}`, { replace: true }));
+    }}>
+      <div className="row" style={{ alignItems: "end" }}>
+        <Field label="From page"><input className="pages" type="number" inputMode="numeric" required min={1} max={20000} value={from || ""} onChange={(e) => { key.current = ""; setFrom(e.target.valueAsNumber); }} /></Field>
+        <Field label="To page"><input className="pages" type="number" inputMode="numeric" autoFocus required min={from || 1} max={(from || 1) + 999} value={to || ""} onChange={(e) => { key.current = ""; setTo(e.target.valueAsNumber); }} /></Field>
+      </div>
+      <p className="small">They count towards your day as soon as you go on.</p>
+      <Failure message={error} />
+      <button className="primary big" style={{ justifySelf: "start" }} disabled={busy}>{busy ? "Saving…" : "Next"}</button>
+    </form>
+  );
+}

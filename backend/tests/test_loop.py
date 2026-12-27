@@ -1,14 +1,11 @@
-"""Phase 2.1 and 2.2: retell, judge, answer the student, seal. Real routes, SDK and database; only Sarvam's servers are fake."""
+"""Check my memory: retell, judge, show, seal. Real routes, SDK and database; only Sarvam's servers are fake."""
 
-import ast
 import json
 import secrets
-from pathlib import Path
 
 import pytest
 from fake_sarvam import FakeSarvam
 
-from app.agents import student
 from app.db.repos import capture as sessions
 from app.db.repos import memory
 from app.services import loop
@@ -48,7 +45,7 @@ def start(new_client, query):
 async def settle(c, polls=8):
     for _ in range(polls):
         s = (await c.get(f"{c.at}/status")).json()
-        if s["step"] not in ("transcribing", "judging", "student_thinking", "reading_pages", "finding_ideas"):
+        if s["step"] not in ("transcribing", "judging", "reading_pages", "finding_ideas"):
             return s
     raise AssertionError(f"still working: {s}")
 
@@ -115,7 +112,7 @@ async def test_failed_speech_keeps_the_recording_and_silence_asks_again(start, s
     assert (s["state"], s["step"]) == ("retelling", "say_again") and "It's saved" in s["progress_msg"]
     sarvam.speech_status, sarvam.heard = 200, {b"clip": RETELLING}
     assert (await c.post(f"{c.at}/retell", json={"chunks": 1})).status_code == 200  # no need to speak again
-    assert (await settle(c))["state"] in ("probing", "sealing")
+    assert (await settle(c))["state"] == "sealing"
     d = await start()
     await speak(d, WAV + b"silence")
     assert "didn't hear any words" in (await settle(d))["progress_msg"]
@@ -152,7 +149,7 @@ async def test_prism_receives_quote_and_lens(start, sarvam):
     assert f"the {CANARY} quote about Idea one" in judged["questions"]["idea_0"]["instructions"]
 
 
-async def test_absent_unprobed_no_rating_and_minor_ideas_stay_out_of_the_queue(start, sarvam, query):
+async def test_silence_gets_no_rating_and_minor_ideas_stay_out_of_the_queue(start, sarvam, query):
     c = await start([("Core kept", 3), ("Minor missing", 1), ("Minor shaky", 2)])
     sarvam.labels = {"Minor missing": "absent", "Minor shaky": "partial"}
     await tell(c)
@@ -170,7 +167,6 @@ async def test_excerpts_are_the_readers_own_words(start, sarvam, copied, shown):
     c = await start([("Idea one", 3)])
     sarvam.labels = {"Idea one": "contradicted"}
     await tell(c)
-    await c.post(f"{c.at}/student/stop")
     item = (await report(c))["items"][0]
     assert (item["excerpt"], item["note"]) == (shown, "You said X; the page says Y.")
 
@@ -202,7 +198,6 @@ async def test_override_chains_previous_event(start, sarvam, query):
     c = await start()
     sarvam.labels = {"Idea one": "contradicted"}
     await tell(c)
-    await c.post(f"{c.at}/student/stop")
     verdict = (await report(c))["items"][0]["verdict_id"]
     for _ in range(2):  # a double tap counts once
         r = await c.post(f"/verdicts/{verdict}/override", json={"label": "recalled", "note": "I said that"})
@@ -222,125 +217,51 @@ async def test_ideas_are_shown_in_the_readers_language(start, sarvam):
     assert sarvam.translated[0]["target_language_code"] == "ta-IN"
 
 
-# The student
+# The results
 
-async def test_student_never_receives_source(start, sarvam):
-    c = await start([(f"Idea {CANARY} {n}", 3) for n in range(3)])
-    sarvam.labels = {"Idea": "partial"}
+async def test_a_check_shows_everything_at_once_and_asks_nothing(start, sarvam):
+    c = await start([("Kept idea", 3), ("Missed idea", 3), ("Wrong idea", 2), ("Doubtful idea", 1)])
+    sarvam.labels = {"Missed idea": "absent", "Wrong idea": "contradicted", "Doubtful idea": "partial"}
+    s = await tell(c)
+    assert (s["state"], s["step"]) == ("sealing", "done")
+    r = await report(c)
+    assert {i["text"]: i["label"] for i in r["items"]} == {"Kept idea": "recalled", "Missed idea": "absent", "Wrong idea": "contradicted", "Doubtful idea": "partial"}
+    assert all(CANARY in i["quote"] and i["page_no"] for i in r["items"])  # a pointer to the page for every one, missed ones above all
+    assert r["questions"] == [] and not any("ask" in json.dumps(b.get("tools") or []) for b in sarvam.chats)
+    for path in ("answers", "student/stop"):
+        assert (await c.post(f"{c.at}/{path}", json={})).status_code in (404, 405)
+
+
+async def test_the_open_question_comes_from_the_most_important_thing_left_out(start, sarvam, query):
+    c = await start([("Core kept", 3), ("Core wrong", 3), ("Minor missed", 1)])
+    sarvam.labels = {"Core wrong": "contradicted", "Minor missed": "absent"}
     await tell(c)
-    for turn in range(3):
-        assert (await settle(c))["step"] == "your_turn"
-        assert (await c.post(f"{c.at}/answers", json={"turn": turn, "text": "I am not sure about that"})).status_code == 200
-    assert (await settle(c))["state"] == "sealing"
-    assert len(sarvam.student_requests) == 3 and CANARY not in json.dumps(sarvam.student_requests, ensure_ascii=False)
-    trace = (await c.get(f"{c.at}/trace")).json()
-    sent = json.loads(sarvam.student_requests[-1]["messages"][1]["content"])
-    assert trace["student_contexts"][-1]["sent"] == sent and set(sent) == {"title", "reader_utterances", "current_cue"}
-    assert CANARY not in json.dumps(trace["student_contexts"]) and trace["total_inr"] > 0
-
-
-def test_student_imports_no_repo():
-    source = Path(student.__file__).read_text(encoding="utf-8")
-    imported = {n for node in ast.walk(ast.parse(source)) if isinstance(node, ast.Import | ast.ImportFrom)
-                for n in ([node.module or ""] if isinstance(node, ast.ImportFrom) else [a.name for a in node.names])}
-    assert not [n for n in imported if n.startswith(("app.db", "app.services", "psycopg"))]
-    assert set(student.StudentContext.__dataclass_fields__) == {"title", "reader_utterances", "current_cue"}
-
-
-async def test_leak_check_catches_paraphrase_and_indic(start, sarvam):
-    leaks = {"क्या हाथ मिलकर काम करते हैं?", "You think cooperation is natural."}
-    sarvam.nouls["question"] = lambda body: 0.9 if body["state"]["question"] in leaks else 0.02
-    sarvam.student = {"understanding": "You think cooperation is natural.", "question": "क्या हाथ मिलकर काम करते हैं?"}
-    sarvam.labels = {"Idea one": "partial"}
-    c = await start()
-    await tell(c)
-    asked = (await report(c))["questions"][0]
-    assert asked["question"] == "Can you walk me through what you mean by that, with an example?" and asked["understanding"] is None
-    sarvam.student = {"understanding": "ok", "question": f"Is it about the {CANARY}?"}  # names an answer word outright
+    assert (await report(c))["suggested_question"] == "What about part 2?"  # left out comes before got differently
+    await query("UPDATE ideas SET cue = 'What else mattered in that part?' WHERE id = %s", (c.ideas[2],))
+    assert (await report(c))["suggested_question"] == "What about part 1?"  # a vague question is no reason to come back
     d = await start()
     await tell(d)
-    assert CANARY not in (await report(d))["questions"][0]["question"]
+    assert (await report(d))["suggested_question"] is None
 
 
-async def test_a_vague_cue_becomes_the_readers_own_sentence(start, sarvam, query):
-    c = await start([("Idea one", 3)])
-    sarvam.labels = {"Idea one": "contradicted"}
-    await query("UPDATE ideas SET cue = 'What else mattered in that part?', answer_terms = '[\"rude people\"]' WHERE id = %s", (c.ideas[0],))
-    sarvam.student = {"understanding": "Marcus expects rude people.", "question": "Why does he expect rude people?"}  # the reader said it first
-    await tell(c)
-    sent = (await c.get(f"{c.at}/trace")).json()["student_contexts"][0]["sent"]
-    assert sent["current_cue"] == 'What did you mean by "Marcus expects rude people"?'
-    assert (await report(c))["questions"][0]["question"] == "Why does he expect rude people?"
-
-
-async def test_leaky_cue_never_reaches_the_student(start, sarvam):
-    sarvam.nouls["question"] = lambda body: 0.9 if body["state"]["question"] == "What about part 0?" else 0.02
-    sarvam.labels = {"Idea one": "partial"}
+async def test_a_session_left_in_the_old_question_step_goes_on_to_its_results(start, sarvam, query):
     c = await start()
     await tell(c)
-    assert json.loads(sarvam.student_requests[0]["messages"][1]["content"])["current_cue"] == "What else mattered in that part?"
-
-
-async def test_student_outage_falls_back_to_the_checked_cue(start, sarvam):
-    c = await start()
-    sarvam.labels, sarvam.chat_status = {"Idea one": "partial"}, 500
-    sarvam.student = {"wrong": "shape"}
-    await tell(c)
-    assert (await report(c))["questions"][0]["question"] == "What about part 0?"
-
-
-async def test_the_report_hides_an_idea_until_the_reader_has_answered(start, sarvam):
-    c = await start([("Secret idea", 3), ("Known idea", 1)])
-    sarvam.labels = {"Secret idea": "absent"}
-    await tell(c)
-    r = await c.get(f"{c.at}/report")
-    assert "Secret idea" not in r.text and r.json()["hidden_count"] == 1 and [i["text"] for i in r.json()["items"]] == ["Known idea"]
-    assert "Secret idea" not in (await c.get(f"{c.at}/trace")).text
-    assert (await c.get("/vault")).json() == []  # and the Vault can't be used to peek
-    await c.post(f"{c.at}/answers", json={"turn": 0, "text": "It is about nature"})
-    assert "Secret idea" in (await c.get(f"{c.at}/report")).text
-
-
-async def test_post_probe_excludes_student_cue(start, sarvam, query):
-    c = await start()
-    sarvam.labels = {"Idea one": "absent"}
-    sarvam.student = {"understanding": "Something about hands.", "question": "What do hands and feet have to do with it?"}
-    await tell(c)
-    sarvam.labels = {"Idea one": "no_answer"}
-    await c.post(f"{c.at}/answers", json={"turn": 0, "text": "I don't know"})
-    probe = sarvam.decisions[-1]
-    assert probe["state"] == {"question": "What do hands and feet have to do with it?", "reader_answer": "I don't know"}
-    assert "its words are not the reader's" in probe["questions"]["probe"]["instructions"]
-    last = (await query("SELECT verdict, rating, cued FROM review_events WHERE idea_id = %s ORDER BY created_at DESC LIMIT 1", (c.ideas[0],)))[0]
-    assert last == {"verdict": "could_not_answer", "rating": 1, "cued": True}
-
-
-async def test_an_uncertain_answer_does_not_erase_what_was_known(start, sarvam, query):
-    c = await start()
-    sarvam.labels = {"Idea one": "partial"}
-    await tell(c)
-    sarvam.probability = 0.4
-    await c.post(f"{c.at}/answers", json={"turn": 0, "text": "Hmm, maybe"})
-    assert (await report(c))["items"][0]["label"] == "partial"
-    assert len(await query("SELECT 1 FROM review_events WHERE idea_id = %s", (c.ideas[0],))) == 1
-
-
-async def test_answers_count_once_and_in_order(start, sarvam, query):
-    c = await start([("Idea one", 3), ("Idea two", 3)])
-    sarvam.labels = {"Idea": "partial"}
-    await tell(c)
-    assert (await c.post(f"{c.at}/answers", json={"turn": 1, "text": "early"})).json()["error"]["code"] == "session_wrong_state"
-    for _ in range(2):
-        assert (await c.post(f"{c.at}/answers", json={"turn": 0, "text": "my answer"})).status_code == 200
-    assert len(await query("SELECT 1 FROM utterances WHERE session_id = %s AND role = 'reader' AND seq > 0", (c.session["id"],))) == 1
+    await query("UPDATE reading_sessions SET state = 'probing' WHERE id = %s", (c.session["id"],))
+    await query("INSERT INTO utterances (id, session_id, role, seq, text, input) VALUES (%s, %s, 'student', 1, 'Why is that?', 'generated')", (secrets.token_hex(8), c.session["id"]))
+    assert (await c.get(f"{c.at}/status")).json()["state"] == "sealing"
+    r = await report(c)
+    assert r["items"] and r["questions"] == [{"question": "Why is that?", "answer": None}]
+    assert (await c.get("/today")).json()["open_session"]["state"] == "sealing"
+    assert (await c.post(f"{c.at}/seal", json={"takeaway": "Other people cannot really harm who I am"})).json()["state"] == "sealed"
 
 
 async def test_tts_routing(start, sarvam):
-    for lang, model, question in (("hi-IN", "bulbul:v4-flash", "ऐसा क्यों होता है?"), ("ml-IN", "bulbul:v3", "എന്തുകൊണ്ട് അങ്ങനെ?"), ("od-IN", "bulbul:v3", "କାହିଁକି ଏମିତି?")):
-        c = await start(speak_lang=lang)
-        sarvam.labels, sarvam.student = {"Idea one": "partial"}, {"understanding": "ok", "question": question}
-        await tell(c)
-        r = await c.get(f"{c.at}/questions/0/audio")
+    for lang, model, kept in (("hi-IN", "bulbul:v4-flash", "गुस्से में दूसरों को नहीं खुद को देखना है"), ("ml-IN", "bulbul:v3", "മറ്റുള്ളവർ എന്നെ ശരിക്കും വേദനിപ്പിക്കില്ല എന്ന് ഞാൻ ഓർക്കും"),
+                              ("od-IN", "bulbul:v3", "ଅନ୍ୟମାନେ ମୋତେ ପ୍ରକୃତରେ କ୍ଷତି କରିପାରିବେ ନାହିଁ ବୋଲି ମନେ ରଖିବି")):
+        c = await start(ideas=(), speak_lang=lang)
+        assert (await c.post(f"{c.at}/seal", json={"takeaway": kept})).status_code == 200
+        r = await c.get(f"{c.at}/recap/audio")
         assert (r.content, r.headers["content-type"], r.headers["cache-control"]) == (b"ID3sound", "audio/mpeg", "private, max-age=86400")
         assert (sarvam.spoken[-1]["model"], sarvam.spoken[-1]["language_code"]) == (model, lang)
 
@@ -389,12 +310,11 @@ async def test_previously_and_the_cliffhanger(start, sarvam, query):
     c = await start()
     sarvam.labels = {"Idea one": "partial"}
     await tell(c)
-    await c.post(f"{c.at}/student/stop")
     sarvam.chats.clear()
     first = "People act badly when they cannot tell good from evil"
-    assert (await c.post(f"{c.at}/seal", json={"takeaway": first})).json()["open_question"] == sarvam.student["question"]
+    assert (await c.post(f"{c.at}/seal", json={"takeaway": first, "open_question": "Why can't they?"})).json()["open_question"] == "Why can't they?"
     p = (await c.get("/today")).json()["previously"]
-    assert (p["text"], p["open_question"]) == (first, sarvam.student["question"]) and sarvam.chats == []  # one note needs no model
+    assert (p["text"], p["open_question"]) == (first, "Why can't they?") and sarvam.chats == []  # one note needs no model
     assert (await c.get(f"{c.at}/recap/audio")).content == b"ID3sound"
 
     async def another(takeaway):
@@ -430,8 +350,8 @@ async def test_nobody_else_can_touch_a_session(start, sarvam):
     c, other = await start(), await start()
     await tell(c)
     for method, path, body in (("get", "status", None), ("get", "report", None), ("get", "trace", None), ("post", "retell", {"text": "x"}), ("patch", "transcript", {"text": "x"}),
-                               ("post", "answers", {"turn": 0, "text": "x"}), ("post", "student/stop", None), ("post", "seal", {"takeaway": "six words are needed to seal"}),
-                               ("get", "questions/0/audio", None), ("get", "recap/audio", None)):
+                               ("post", "seal", {"takeaway": "six words are needed to seal"}),
+                               ("get", "recap/audio", None)):
         r = await other.request(method, f"{c.at}/{path}", json=body)
         assert r.status_code == 404, path
     assert (await other.post(f"{c.at}/audio?seq=0", files={"file": ("a.wav", WAV, "audio/wav")})).status_code == 404

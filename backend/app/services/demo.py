@@ -1,6 +1,6 @@
 """The 90-second sample. Its two pages were read and checked by the real pipeline (scripts/make_demo.py) and saved here.
 
-Nothing after that is recorded: transcription, verdicts, the student and its voice all run live.
+Nothing after that is recorded: transcription and verdicts run live.
 """
 
 from __future__ import annotations

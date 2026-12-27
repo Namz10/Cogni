@@ -20,7 +20,7 @@ Every colour is a token in `frontend/src/styles/base.css`, written once for both
 
 **The highlighter rule.** Yellow behind text means one thing: these words are on the page. Never decoration.
 
-**One field per screen.** Lavender says where to look. If two areas are lavender, one of them is wrong.
+**One field per screen.** Lavender says where to look. Home has one only when there is a book to carry on; the two features below it are equal, so both are plain cards. If two areas are lavender, one of them is wrong.
 
 ## Type
 
@@ -39,8 +39,8 @@ Phones get a bottom bar and one column. From 1060 px, a dark side rail carries t
 
 ## Axo
 
-Axo is the student, so it appears where it is listening, asking, or pleased with what you said. It has moods, not opinions: it is never sad about a missed
-day and never disappointed by an answer. It is drawn in code (`frontend/src/axo.tsx`), so it follows the theme.
+Axo lives in one place: Talk to Axo, with its card on Home and its part of the front page. It never appears in a check, a review, a timer or a loading screen, because
+someone who sees Axo beside a verdict will think Axo is the one judging. A browser test fails if it does. It has moods, not opinions: it is never disappointed by an answer. It is drawn in code (`frontend/src/axo.tsx`), so it follows the theme.
 
 ## Motion
 
@@ -49,5 +49,5 @@ really finished. With reduced motion switched on, all of it stops.
 
 ## Words
 
-Plain and short, the way a friend talks. Say what happened and what to do next. Never "Oops", never "You missed".
-"Didn't come up", "Page differs" and "Can't tell" are fixed terms; use them as they are.
+Plain and short. Say what happened and what to do next. Never "Oops". A result says "You left out", which is a fact, and never scolds.
+The two features have fixed names: "Check my memory" and "Talk to Axo". Results have fixed headings: "You remembered", "You left out", "The book says it differently", "Couldn't tell".

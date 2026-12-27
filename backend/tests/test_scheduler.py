@@ -73,6 +73,12 @@ def test_thresholds_turn_doubt_into_unsure():
     assert ev.judge({"contradicted": 0.69, "absent": 0.31}).label == "unsure"
 
 
+def test_torn_between_remembered_and_partly_still_gives_credit():
+    assert ev.judge({"recalled": 0.44, "partial": 0.44, "contradicted": 0.02, "absent": 0.10}).label == "partial"
+    assert ev.judge({"recalled": 0.13, "partial": 0.49, "contradicted": 0.03, "absent": 0.35}).label == "unsure"  # may well have been left out
+    assert ev.judge({"recalled": 0.02, "partial": 0.22, "contradicted": 0.39, "absent": 0.37}).label == "unsure"
+
+
 def test_backlog_keeps_minor_ideas_out_of_queue():
     assert ev.should_queue(3) and ev.should_queue(3, "absent")
     assert not ev.should_queue(2) and not ev.should_queue(1, "recalled")

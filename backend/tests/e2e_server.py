@@ -1,6 +1,6 @@
 """The whole app on one local port, for browser tests: the built frontend, the real API and a real Postgres. Only Sarvam's servers are scripted.
 
-python backend/tests/e2e_server.py [port]. Build the frontend first. Nothing here is deployed: the control routes under /__test exist only in this file.
+python backend/tests/e2e_server.py [port] [--real]. Build the frontend first. With --real, Sarvam is real too, and costs money: scripts/e2e_live.py can then run against it. Nothing here is deployed: the control routes under /__test exist only in this file.
 """
 
 import asyncio
@@ -12,6 +12,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(ROOT / "backend"), str(ROOT / "backend" / "tests")]
 PORT = int(sys.argv[1]) if len(sys.argv) > 1 else 8020
+REAL = "--real" in sys.argv
 
 import pgserver  # noqa: E402
 import psycopg  # noqa: E402
@@ -20,8 +21,9 @@ server = pgserver.get_server(ROOT / "scratch" / f"e2edb-{PORT}", cleanup_mode="s
 with psycopg.connect(server.get_uri(), autocommit=True) as conn:  # this folder belongs to this script, so every run starts empty
     conn.execute("DROP SCHEMA public CASCADE")
     conn.execute("CREATE SCHEMA public")
-os.environ.update(DATABASE_URL=server.get_uri(), DATABASE_URL_DIRECT=server.get_uri(), SARVAM_API_KEY="test-key-not-real", CASSETTE="off", ENV="development",
-                  GLOBAL_DAILY_CAP_INR="1000")
+os.environ.update(DATABASE_URL=server.get_uri(), DATABASE_URL_DIRECT=server.get_uri(), CASSETTE="off", ENV="development")
+if not REAL:
+    os.environ.update(SARVAM_API_KEY="test-key-not-real", GLOBAL_DAILY_CAP_INR="1000")
 
 import httpx  # noqa: E402
 import uvicorn  # noqa: E402
@@ -38,7 +40,7 @@ from app.sarvam.gateway import gateway  # noqa: E402
 from app.services import uploads  # noqa: E402
 
 PAGE = "We are made for co-operation, like feet, like hands, like eyelids. To act against one another, then, is contrary to nature."
-QUESTIONS = ("Wait, why would he do that?", "What made you think so?", "Who gets hurt if that's true?")
+REPLIES = ("Oh, I like her already. Why is she so scared of him?", "Hm, that's sweet. What do you think he sees in her?", "I can picture that. Has a stranger ever surprised you like that?")
 SAID = "Mini बहुत बातें करती है, and she is scared of the Cabuliwallah because of the bag he carries. फिर वो दोस्त बन गए।"
 
 
@@ -49,7 +51,7 @@ class Sarvam(FakeSarvam):
 
     async def _handle(self, request: httpx.Request) -> httpx.Response:
         await asyncio.sleep(self.pace)
-        if self.chat_status != 200 and not request.url.path.endswith(("speech-to-text", "text-to-speech")):
+        if self.chat_status != 200 and not request.url.path.endswith(("speech-to-text", "text-to-speech", "text-to-speech/stream")):
             return httpx.Response(self.chat_status, json={"error": {"message": "no", "code": "x"}})
         return await super()._handle(request)
 
@@ -64,8 +66,6 @@ class Sarvam(FakeSarvam):
         tools = {t["function"]["name"] for t in body.get("tools") or []}
         if "propose_ideas" in tools and not any(m["role"] == "tool" for m in body["messages"]):
             calls = tool_calls(("propose_ideas", {"ideas": [idea("To act against one another, then, is contrary to nature", self.first_page)]}))
-        if "ask" in tools:
-            calls = tool_calls(("ask", {"understanding": "So they became friends.", "question": QUESTIONS[len(self.student_requests) % 3]}))
         return super()._say(body, calls, content)
 
     first_page = 1
@@ -74,6 +74,7 @@ class Sarvam(FakeSarvam):
 def fresh() -> Sarvam:
     fake = Sarvam({n: PAGE for n in range(1, 7)})
     fake.heard = {b"": SAID}
+    fake.axo = lambda _: REPLIES[(len(fake.axo_requests) - 1) % 3]
     fake.recap = "Mini talked to everyone, and was afraid of the Cabuliwallah until he made her laugh."
     gateway._client = AsyncSarvamAI(api_subscription_key="test-key-not-real", httpx_client=httpx.AsyncClient(transport=httpx.MockTransport(fake._handle)))
     return fake
@@ -83,8 +84,9 @@ async def no_wait(_: float) -> None:
     pass
 
 
-gateway._sleep = no_wait
-sarvam = fresh()
+if not REAL:
+    gateway._sleep = no_wait
+    sarvam = fresh()
 files: dict[str, bytes] = {}
 
 
@@ -128,7 +130,7 @@ async def columns(db) -> list[tuple[str, str]]:
     """Every date of what the reader did. Sign-ins stay valid."""
     cur = await db.execute("""SELECT c.table_name, c.column_name FROM information_schema.columns c JOIN information_schema.tables t USING (table_schema, table_name)
         WHERE c.table_schema = 'public' AND t.table_type = 'BASE TABLE' AND c.data_type IN ('date', 'timestamp with time zone')
-          AND c.table_name IN ('reading_sessions', 'idea_memory', 'review_events', 'ideas', 'day_plans')""")
+          AND c.table_name IN ('reading_sessions', 'idea_memory', 'review_events', 'ideas', 'day_plans', 'talks', 'talk_turns')""")
     return [(r["table_name"], r["column_name"]) for r in await cur.fetchall()]
 
 

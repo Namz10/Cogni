@@ -17,7 +17,7 @@ export const LANGUAGES = {
 export type Lang = keyof typeof LANGUAGES;
 export type Lens = "absorb" | "hunt" | "story";
 export type BookStatus = "reading" | "finished" | "paused" | "quit";
-export type SessionState = "logged" | "capturing" | "retelling" | "judging" | "probing" | "sealing" | "sealed";
+export type SessionState = "logged" | "capturing" | "retelling" | "judging" | "sealing" | "sealed";
 export type Label =
   | "recalled" | "partial" | "contradicted" | "absent" | "unsure"
   | "recalled_after_cue" | "still_contradicted" | "could_not_answer";
@@ -49,8 +49,7 @@ export interface Today {
 }
 export interface Status {
   state: SessionState;
-  step: "idle" | "reading_pages" | "finding_ideas" | "done" | "no_source" | "transcribing" | "judging" | "student_thinking" | "your_turn"
-    | "say_again" | "no_verdicts" | "sealed";
+  step: "idle" | "reading_pages" | "finding_ideas" | "done" | "no_source" | "transcribing" | "judging" | "say_again" | "no_verdicts" | "sealed";
   progress_msg: string; ideas_count: number; rejected_count: number; retold: boolean; clips: number;
   retake_request: { page_no: number; reason: "blurred" | "dark" | "cut_off" | "no_text" } | null;
 }
@@ -58,11 +57,11 @@ export interface ReportItem {
   verdict_id: string; idea_id: string; label: Label; source: "initial" | "probe" | "override"; excerpt: string | null; note: string | null;
   text: string; text_local: string | null; quote: string; page_no: number; core: boolean;
 }
-export interface Question { turn: number; question: string; understanding: string | null; answer: string | null }
+export interface Question { question: string; answer: string | null }
 export interface Report {
   id: string; state: SessionState; book_title: string; page_from: number; page_to: number; logged_pages: number; verified_pages: number;
-  hunt_question: string | null; transcript: string | null; items: ReportItem[]; hidden_count: number; questions: Question[];
-  questions_planned: number; suggested_question: string | null; takeaway: string | null; action_line: string | null; open_question: string | null;
+  hunt_question: string | null; transcript: string | null; items: ReportItem[]; questions: Question[];
+  suggested_question: string | null; takeaway: string | null; action_line: string | null; open_question: string | null;
   spark: { relation: "agrees" | "disagrees"; line: string; text: string; book_title: string } | null;
   library: { slug: string; sitting: number; sittings: number } | null;
 }
@@ -70,7 +69,6 @@ export interface Trace {
   steps: { agent: string; step: number; tool: string | null; summary: string | null }[];
   calls: { purpose: string; product: string; calls: number; est_inr: number; median_ms: number | null }[];
   total_inr: number; rejected_count: number; keyterms: string[];
-  student_contexts: { turn: number; sent: { title: string; reader_utterances: string[]; current_cue: string } | null }[];
   verdicts: { text: string; label: Label; source: string; probabilities: Record<string, number> | null; threshold: number | null }[];
 }
 export interface DueReview { idea_id: string; book_id: string; book_title: string; origin: "page" | "own_words"; form: string; question: string }
@@ -82,6 +80,9 @@ export interface VaultIdea {
   id: string; book_id: string; book_title: string; text: string; text_local: string | null; quote: string | null; page_no: number | null;
   origin: "page" | "own_words"; importance: number; in_queue: boolean; due_at: string | null; last_label: Label | null; local_day: string;
 }
+export interface TalkTurn { n: number; said: string; reply: string | null }
+export interface Talk { id: string; title: string; book_id: string | null; updated_at: string; turns: TalkTurn[] }
+export interface TalkLine { id: string; title: string; book_id: string | null; updated_at: string; turns: number; last_said: string }
 export type SelfRating = "forgot" | "partly" | "kept";
 
 export class ApiError extends Error {
@@ -161,13 +162,17 @@ export const api = {
   retell: (id: string, said: { text: string } | { chunks: number }) => call<Status>("POST", `/sessions/${id}/retell`, said),
   fixTranscript: (id: string, text: string) => call<Status>("PATCH", `/sessions/${id}/transcript`, { text }),
   report: (id: string) => call<Report>("GET", `/sessions/${id}/report`),
-  answer: (id: string, turn: number, text: string, input: "voice" | "typed") => call<Status>("POST", `/sessions/${id}/answers`, { turn, text, input }),
-  stopStudent: (id: string) => call<Status>("POST", `/sessions/${id}/student/stop`),
   override: (verdictId: string, label: Label) => call<Report>("POST", `/verdicts/${verdictId}/override`, { label }),
   seal: (id: string, takeaway: string, action_line: string | null, open_question: string | null) =>
     call<Report>("POST", `/sessions/${id}/seal`, { takeaway, action_line, open_question }),
   trace: (id: string) => call<Trace>("GET", `/sessions/${id}/trace`),
   listen: (clip: Blob, sessionId?: string) => call<{ text: string; lang: string | null }>("POST", "/speech", fileForm(clip, "clip", sessionId ? { session_id: sessionId } : {})),
+
+  talks: () => call<TalkLine[]>("GET", "/talks"),
+  talk: (id: string) => call<Talk>("GET", `/talks/${id}`),
+  startTalk: (about: { book_id: string } | { title: string }) => call<Talk>("POST", "/talks", about),
+  hear: (id: string, clip: Blob) => call<{ text: string }>("POST", `/talks/${id}/hear`, fileForm(clip, "clip")),
+  say: (id: string, n: number, text: string) => call<TalkTurn>("POST", `/talks/${id}/turns`, { n, text }),
 
   due: () => call<DueReview[]>("GET", "/reviews/due"),
   review: (ideaId: string, answer: { text?: string; self_rating?: SelfRating }, key: string) => call<Reviewed>("POST", `/reviews/${ideaId}`, answer, key),

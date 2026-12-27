@@ -19,15 +19,6 @@ RECALL_CRITERIA = {
     "absent": "The retelling does not address this idea at all",
 }
 
-# Prism reads the option names too: with the verdict names as options it was right less often (eval/probes.py).
-PROBE_CRITERIA = {
-    "explained": "The answer states this idea, in any words or language, including when it corrects an earlier mistake",
-    "partial": "The answer touches part of this idea, or is vague or unsure about it",
-    "conflicts": "The answer states something that conflicts with this idea",
-    "no_answer": "The answer is only yes, no, I don't know, or is about something else",
-}
-_PROBE_LABELS = {"explained": "recalled_after_cue", "partial": "partial", "conflicts": "still_contradicted", "no_answer": "could_not_answer"}
-
 
 async def _ask(caller: Caller, purpose: str, state: dict[str, Any], questions: dict[str, dict[str, Any]]) -> dict[str, dict[str, Any]]:
     request = {"model": MODEL, "state": state, "questions": questions}
@@ -89,10 +80,7 @@ async def judge_ideas(caller: Caller, *, book_title: str, lens: str, retelling: 
     return {str(i["id"]): dict(answers[f"idea_{n}"]["probabilities"]) for n, i in enumerate(ideas)}
 
 
-async def judge_probe(caller: Caller, *, question: str, answer: str, idea: Mapping[str, Any]) -> dict[str, float]:
-    """Grade an answer to the student. The earlier retelling is left out: with it, a corrected mistake still counted against the reader."""
-    answers = await _ask(caller, "judge_probe", {"question": question, "reader_answer": answer}, {"probe": {
-        "type": "choice", "criteria": PROBE_CRITERIA,
-        "instructions": f'Idea: {idea["text"]} (Source quote: "{idea["quote"]}"). How does reader_answer treat this idea? '
-                        "The question is context: its words are not the reader's."}})
-    return {_PROBE_LABELS[k]: p for k, p in answers["probe"]["probabilities"].items()}
+async def unsaid_noul(caller: Caller, said: str, reply: str) -> float:
+    """About Axo's words, never the reader's: does Axo name something from the book that it wasn't told?"""
+    return await _yes(caller, "axo_check", {"what_the_reader_said": said, "friends_reply": reply},
+                      "Does the friend's reply mention a particular person, thing or event of the story that the reader has not mentioned?")

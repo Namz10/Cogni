@@ -10,16 +10,15 @@ const today = (over: Partial<Today>, pages = 0): Today => ({
 const session = (state: "retelling" | "sealing") => ({ id: "s", book_id: "b", page_from: 1, page_to: 2, state });
 
 test("there is always exactly one next thing to do", () => {
-  expect(plan(today({}))).toEqual({ action: "choose", to: "/shelf", steps: ["now", "todo", "todo"] });
+  expect(plan(today({}))).toEqual({ action: "choose", to: "/shelf" });
   expect(plan(today({ active_book: book }))).toMatchObject({ action: "own", to: "/with/b" });
   expect(plan(today({ active_book: { ...book, library_slug: "kabuliwala" }, next_page: 5 }))).toMatchObject({ action: "library", to: "/read/kabuliwala/3" });
   expect(plan(today({ active_book: { ...book, library_slug: "kabuliwala" }, next_page: null }))).toMatchObject({ action: "finished" });
 });
 
 test("an unfinished session comes before anything new", () => {
-  expect(plan(today({ active_book: book, open_session: session("retelling") }, 2))).toEqual({ action: "resume", to: "/session/s", steps: ["done", "now", "todo"] });
-  expect(plan(today({ active_book: book, open_session: session("sealing") }, 2)).steps).toEqual(["done", "done", "now"]);
-  expect(plan(today({ active_book: book }, 2)).steps).toEqual(["done", "done", "done"]);
+  expect(plan(today({ active_book: book, open_session: session("retelling") }, 2))).toEqual({ action: "resume", to: "/session/s" });
+  expect(plan(today({ active_book: book, open_session: session("sealing") }, 2)).to).toBe("/session/s");
 });
 
 test("pages belong to the same sitting as on the server", () => {

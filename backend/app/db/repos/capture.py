@@ -10,16 +10,15 @@ from psycopg import AsyncConnection
 from psycopg.types.json import Jsonb
 
 Conn = AsyncConnection[dict[str, Any]]
-_SESSION = """s.id, s.book_id, s.state, s.version, s.page_from, s.page_to, s.lens, s.hunt_question, s.keyterms, s.verified_pages,
+# "probing" was the step where a check asked questions. Such a session goes on to its results.
+_SESSION = """s.id, s.book_id, CASE WHEN s.state = 'probing' THEN 'sealing' ELSE s.state END AS state, s.version, s.page_from, s.page_to, s.lens, s.hunt_question, s.keyterms, s.verified_pages,
   s.extract_attempts, s.rejected_count, s.capture_note, s.retake_request, s.lease_until > now() AS leased,
   b.title AS book_title, b.book_lang, b.library_slug, b.total_pages,
   (SELECT count(*) FROM ideas i WHERE i.session_id = s.id AND i.origin = 'page' AND i.deleted_at IS NULL) AS ideas_count,
   s.retold_at IS NOT NULL AS retold, COALESCE(EXTRACT(EPOCH FROM now() - s.retold_at), 0)::float8 AS retold_seconds,
-  s.retell_note, s.judge_attempts, s.probe_ideas, s.takeaway, s.open_question, s.pages_counted, s.action_line,
+  s.retell_note, s.judge_attempts, s.takeaway, s.open_question, s.pages_counted, s.action_line,
   (SELECT count(*) FROM audio_chunks a WHERE a.session_id = s.id) AS clips,
-  EXISTS (SELECT 1 FROM utterances u WHERE u.session_id = s.id AND u.seq = 0) AS has_retelling,
-  (SELECT count(*) FROM utterances u WHERE u.session_id = s.id AND u.role = 'student') AS asked,
-  (SELECT count(*) FROM utterances u WHERE u.session_id = s.id AND u.role = 'reader' AND u.seq > 0) AS answered"""
+  EXISTS (SELECT 1 FROM utterances u WHERE u.session_id = s.id AND u.seq = 0) AS has_retelling"""
 
 
 async def session(conn: Conn, user_id: str, session_id: str, *, lock: bool = False) -> dict[str, Any] | None:
@@ -31,9 +30,9 @@ async def session(conn: Conn, user_id: str, session_id: str, *, lock: bool = Fal
 async def update_session(conn: Conn, user_id: str, session_id: str, version: int, **changes: Any) -> bool:
     """Optimistic lock: applies only if nobody changed the session since `version` was read."""
     columns = ("state", "verified_pages", "keyterms", "retake_request", "capture_note", "rejected_count", "extract_attempts",
-               "judge_attempts", "retell_note", "probe_ideas", "takeaway", "action_line", "open_question", "sealed_at")
+               "judge_attempts", "retell_note", "takeaway", "action_line", "open_question", "sealed_at")
     assert changes.keys() <= set(columns)
-    values = [Jsonb(v) if k in ("keyterms", "retake_request", "probe_ideas") and v is not None else v for k, v in changes.items()]
+    values = [Jsonb(v) if k in ("keyterms", "retake_request") and v is not None else v for k, v in changes.items()]
     sets = "".join(f", {k} = %s" for k in changes)
     cur = await conn.execute(
         f"UPDATE reading_sessions SET version = version + 1, lease_until = NULL{sets} WHERE user_id = %s AND id = %s AND version = %s",  # noqa: S608

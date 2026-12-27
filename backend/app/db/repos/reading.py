@@ -6,7 +6,8 @@ from typing import Any
 from psycopg import AsyncConnection
 
 Conn = AsyncConnection[dict[str, Any]]
-COLUMNS = "id, book_id, state, page_from, page_to, pages_counted, verified_pages, is_reread, lens, hunt_question, local_day, version, created_at"
+_STATE = "CASE WHEN state = 'probing' THEN 'sealing' ELSE state END AS state"  # an old step, see capture.py
+COLUMNS = f"id, book_id, {_STATE}, page_from, page_to, pages_counted, verified_pages, is_reread, lens, hunt_question, local_day, version, created_at"
 
 
 async def create(conn: Conn, user_id: str, session: dict[str, Any]) -> dict[str, Any]:
@@ -44,5 +45,5 @@ async def history(conn: Conn, user_id: str) -> list[dict[str, Any]]:
 async def latest_open(conn: Conn, user_id: str, local_day: date) -> dict[str, Any] | None:
     """Today's unfinished session, so a closed tab can pick it up again."""
     return await (await conn.execute(
-        """SELECT id, book_id, page_from, page_to, state FROM reading_sessions
+        f"""SELECT id, book_id, page_from, page_to, {_STATE} FROM reading_sessions
            WHERE user_id = %s AND local_day = %s AND state <> 'sealed' ORDER BY created_at DESC LIMIT 1""", (user_id, local_day))).fetchone()

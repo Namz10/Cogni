@@ -1,7 +1,7 @@
 {
   "name": "Cogni",
   "short_name": "Cogni",
-  "description": "Read for two minutes, say what stayed, and keep it.",
+  "description": "Remember what you read, and finish the book.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#f5efe4",
