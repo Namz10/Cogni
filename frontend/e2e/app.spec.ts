@@ -137,3 +137,20 @@ test("the keyboard alone is enough", async ({ page, isMobile }) => {
   await page.keyboard.press("Enter");
   await expect(page.getByRole("heading", { name: "What stayed with you?" })).toBeFocused();
 });
+
+test("a full shelf never freezes a screen that shows covers", async ({ page }) => {
+  await signUp(page);
+  const made = await page.evaluate(async () => {
+    const headers = { "Content-Type": "application/json", "X-Cogni-Request": "1" };
+    const read = await fetch("/api/v1/library/kabuliwala/1/finish", { method: "POST", headers: { ...headers, "Idempotency-Key": crypto.randomUUID() } });
+    const books = await Promise.all([1, 2, 3, 4, 5].map((n) => fetch("/api/v1/books", { method: "POST", headers, body: JSON.stringify({ title: `A long enough title, number ${n}`, author: "Someone", book_lang: "en-IN", lens: "absorb", hunt_question: null }) })));
+    return [read, ...books].every((r) => r.ok);
+  });
+  expect(made).toBe(true);
+  for (const [path, shown] of [["/shelf", ".plank li:nth-child(6)"], ["/", ".cover"]] as const) {
+    await page.goto(path);
+    await page.locator(shown).first().waitFor({ state: "attached" });
+    const usable = await page.evaluate(() => new Promise<number>((done) => requestAnimationFrame(() => setTimeout(() => done(performance.now()), 0)))); // since this page began to load
+    expect(usable, `${path} took ${Math.round(usable)} ms to be usable`).toBeLessThan(2000);
+  }
+});
