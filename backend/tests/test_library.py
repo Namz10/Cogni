@@ -5,7 +5,6 @@ import json
 import pytest
 from fake_sarvam import FakeSarvam
 
-from app.agents import student
 from app.domain.sittings import pages_of, sitting_at
 from app.domain.verifier import verify_quote
 from app.services import library
@@ -21,7 +20,7 @@ def sarvam(monkeypatch, database):
 async def settle(c, at):
     for _ in range(8):
         s = (await c.get(f"{at}/status")).json()
-        if s["step"] not in ("transcribing", "judging", "student_thinking"):
+        if s["step"] not in ("transcribing", "judging"):
             return s
     raise AssertionError(s)
 
@@ -31,8 +30,7 @@ async def read_and_seal(c, slug, sitting, takeaway="I want to remember how caref
     assert r.status_code == 201, r.text
     at = f"/sessions/{r.json()['id']}"
     assert (await c.post(f"{at}/retell", json={"text": "I remember most of what happened in this part of the story."})).status_code == 200
-    if (await settle(c, at))["state"] == "probing":
-        await c.post(f"{at}/student/stop")
+    await settle(c, at)
     sealed = await c.post(f"{at}/seal", json={"takeaway": takeaway})
     assert sealed.status_code == 200, sealed.text
     return sealed.json()
@@ -117,20 +115,3 @@ async def test_spark_needs_prism_to_agree_and_real_ideas(sarvam, new_client):
     assert (await read_and_seal(c, "kabuliwala", 1))["spark"] is None
     sarvam.link, sarvam.nouls["first"] = {"today": 1, "earlier": 1, "relation": "agrees", "line": "They share a word."}, 0.4
     assert (await read_and_seal(c, "kabuliwala", 2))["spark"] is None
-
-
-async def test_the_student_never_speaks_of_its_instructions(sarvam, new_client):
-    """Seen live: "current_cue पूछ रहा है कि..." """
-    sarvam.labels = {"Idea": "absent"}
-    sarvam.student = {"understanding": "You said a lot.", "question": "But the current_cue asks what happened next?"}
-    c = await new_client()
-    at = f"/sessions/{(await c.post('/library/kabuliwala/1/finish')).json()['id']}"
-    await c.post(f"{at}/retell", json={"text": "I don't remember very much of this part, honestly."})
-    assert (await settle(c, at))["step"] == "your_turn"
-    asked = (await c.get(f"{at}/report")).json()["questions"][0]
-    assert "cue" not in asked["question"] and asked["understanding"] is None and len(sarvam.student_requests) == 2
-
-
-def test_machinery_words():
-    assert all(student._MACHINERY.search(t) for t in ("current_cue पूछ रहा है", "the Current Cue", "reader_utterances says", "this JSON"))
-    assert not any(student._MACHINERY.search(t) for t in ("Why did they rescue her?", "क्या वह बचाव था?", "What did the barbecue mean?"))

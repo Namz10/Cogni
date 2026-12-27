@@ -1,5 +1,4 @@
 import { type ReactNode, useEffect, useRef, useState } from "react";
-import { Axo, type Mood } from "./axo";
 import type { Label } from "./lib/api";
 import { messageOf } from "./lib/hooks";
 import { type Theme, setTheme, useTheme } from "./lib/theme";
@@ -28,6 +27,10 @@ const PATHS = {
   sun: "M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6L19 19M5 19l1.4-1.4M17.6 6.4L19 5",
   moon: "M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z",
   auto: "M12 4a8 8 0 1 0 0 16zM12 4a8 8 0 0 1 0 16",
+  sound: "M4 10v4h4l5 4V6L8 10zM16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11",
+  silent: "M4 10v4h4l5 4V6L8 10zM17 10l4 4M21 10l-4 4",
+  talk: "M4 5h16v11H11l-5 4v-4H4z",
+  book: "M12 7c-2-1.5-5-2-8-1.5v12c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-12c-3-.5-6 0-8 1.5zM12 7v12",
   text: "M4 19l5-13 5 13M5.8 14.5h6.4M15 19l3-8 3 8M16 16.5h4",
 } as const;
 export type IconName = keyof typeof PATHS;
@@ -58,8 +61,11 @@ export const Failure = ({ message, retry }: { message?: string; retry?: () => vo
   ? <div className="error" role="alert"><Icon name="alert" /><p>{message} {retry && <button type="button" className="quiet" onClick={retry}>Try again</button>}</p></div>
   : null;
 
-/** Something is happening, and Axo says what. */
-export const Working = ({ children, mood = "thinking" }: { children: ReactNode; mood?: Mood }) => <div className="working" role="status"><Axo mood={mood} size={72} /><p>{children}</p></div>;
+/** Something is happening. */
+export const Busy = () => <span className="busy" aria-hidden="true"><i /><i /><i /><i /></span>;
+export const Working = ({ children }: { children: ReactNode }) => <div className="working" role="status"><Busy /><p>{children}</p></div>;
+
+export const Badge = ({ icon }: { icon: IconName }) => <span className="badge"><Icon name={icon} /></span>;
 
 /** The shape of a screen that is on its way. */
 export const Bones = ({ label, heights }: { label: string; heights: string[] }) => (

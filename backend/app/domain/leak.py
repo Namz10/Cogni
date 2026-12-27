@@ -8,7 +8,6 @@ from app.domain.text import normalise, words
 
 SEMANTIC_LEAK = 0.70
 GENERIC_CUE = "What else mattered in that part?"
-GENERIC_QUESTION = "Can you walk me through what you mean by that, with an example?"
 
 
 def names_an_answer(text: str, answer_terms: Iterable[str]) -> bool:

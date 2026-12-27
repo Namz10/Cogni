@@ -12,7 +12,7 @@ from pathlib import Path
 
 HERE = Path(__file__).parent
 sys.path.insert(0, str(HERE.parent / "backend"))
-from app.domain.evidence import TAU  # noqa: E402
+from app.domain.evidence import CAME_UP, TAU, judge  # noqa: E402
 
 LABELS = ("recalled", "partial", "contradicted", "absent")
 
@@ -78,11 +78,23 @@ def calibration():
 
 
 def confusion():
-    def decided(r):
-        top = max(r["prism"], key=r["prism"].get)
-        return top if r["prism"][top] >= TAU[top] else "can't tell"
-    seen = Counter((r["truth"], decided(r)) for r in ROWS)
+    seen = Counter((r["truth"], {"unsure": "can't tell"}.get(label := judge(r["prism"]).label, label)) for r in ROWS)
     return [(f"**{t}**", *(seen[t, p] for p in (*LABELS, "can't tell"))) for t in LABELS]
+
+
+def came_up():
+    """What the rule for a tie between "recalled" and "partial" does: the ideas it turns from "can't tell" into "partly", by their true label."""
+    tied = [r for r in ROWS if judge(r["prism"]).label == "partial" and r["prism"]["partial"] < TAU["partial"]]
+    return Counter(r["truth"] for r in tied)
+
+
+def in_every_language(rows):
+    said = Counter("right" if label == truth else "partly" if (truth, label) == ("recalled", "partial") else "can't tell" if label == "unsure" else "wrong"
+                   for r in rows for truth, label in r.get("labels", {}).items())
+    unsure = said["can't tell"]
+    aloud = sum(r.get("reply_in_language", False) for r in rows)
+    return (f"{len(rows)} languages, 3 ideas each: {said['right']} of {said.total()} right, {said['partly']} remembered ideas shown as \"partly\", {unsure} can't tell, "
+            f"{said['wrong']} wrong. Axo answered out loud, in the reader's language, in {aloud} of {len(rows)}")
 
 
 def library():
@@ -100,12 +112,12 @@ def write():
     new = [r for r in ROWS if r["set"] == "fresh" and r["passage"] not in {x["passage"] for x in ROWS if x["set"] == "first"}]
     works, parts, why = library()
     proposed, kept = sum(p["proposed"] for p in parts), sum(len(p["ideas"]) for p in parts)
-    speech, probes, languages = load("stt.json"), load("probes_result.json"), load("languages.json")
+    speech, languages = load("stt.json"), load("languages.json")
     terms = sum(len(r["terms"]) for r in speech)
     names = {"span": "the quote is not on the page", "support": "the quote doesn't back the idea up", "repeat": "already refused once", "duplicate": "same as another idea", "over_limit": "true, but more than a sitting needs"}
     text = f"""# How well does Cogni judge?
 
-Written by `python eval/tune.py` from saved runs. Live calls to Sarvam, 25 and 26 December 2026.
+Written by `python eval/tune.py` from saved runs. Live calls to Sarvam, 25 to 27 December 2026.
 
 **Read this first.** Claude wrote every label, before seeing any model output. No person has checked them. The voices are synthetic. The sets are small,
 so a difference of two or three answers means little.
@@ -129,6 +141,10 @@ On those, Prism decided {share(fresh["decided"], fresh["labels"])} and was right
 ### What it says against what is true
 
 {table(("Truth", *LABELS, "can't tell"), confusion())}
+
+Since 27 December a tie counts. When "recalled" and "partial" together reach {CAME_UP:.2f}, but neither is sure alone, the reader sees "partly", because the idea did come up.
+Here that covers {came_up().total()} ideas: {came_up()["recalled"]} the reader did recall, {came_up()["partial"]} they recalled in part and {came_up()["absent"] + came_up()["contradicted"]} they left out or got wrong.
+The bar was picked on these same labels, so expect a little less on new ones. Only the table just above uses the rule. The other numbers on this page leave it out.
 
 ### Is a high score worth trusting?
 
@@ -154,10 +170,8 @@ A few ideas were refused in runs that were rate limited, so the reasons do not a
 ## The rest
 
 {table(("What", "Result", "Script"), [
-    ("Answers to the student, wording chosen on these", f"{probes['cases']['summary']['decided_right']} right of {probes['cases']['summary']['decided']} decided, {probes['cases']['summary']['cases']} cases", "`probes.py`"),
-    ("Answers to the student, fresh", f"{probes['fresh']['summary']['decided_right']} right of {probes['fresh']['summary']['decided']} decided, {probes['fresh']['summary']['cases']} cases", "`probes.py`"),
     ("Names from the book heard correctly", f"{sum(len(r['with']['found']) for r in speech)} of {terms} with the book's own terms, {sum(len(r['without']['found']) for r in speech)} without. Too easy with a synthetic voice to show much", "`stt.py`"),
-    ("The whole loop in every language", f"{len(languages) if isinstance(languages, list) else 11} languages, 3 ideas each: 28 of 33 right, 5 can't tell, none wrong", "`languages.py`")])}
+    ("The whole loop in every language", in_every_language(languages), "`languages.py`")])}
 
 ## What these numbers can't tell you
 

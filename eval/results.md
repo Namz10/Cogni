@@ -1,6 +1,6 @@
 # How well does Cogni judge?
 
-Written by `python eval/tune.py` from saved runs. Live calls to Sarvam, 25 and 26 December 2026.
+Written by `python eval/tune.py` from saved runs. Live calls to Sarvam, 25 to 27 December 2026.
 
 **Read this first.** Claude wrote every label, before seeing any model output. No person has checked them. The voices are synthetic. The sets are small,
 so a difference of two or three answers means little.
@@ -31,10 +31,14 @@ On those, Prism decided 104 of 123 (85%) and was right on 102 of 104 (98%), with
 
 | Truth | recalled | partial | contradicted | absent | can't tell |
 |---|---|---|---|---|---|
-| **recalled** | 50 | 0 | 0 | 1 | 10 |
+| **recalled** | 50 | 8 | 0 | 1 | 2 |
 | **partial** | 0 | 4 | 0 | 2 | 4 |
 | **contradicted** | 0 | 0 | 26 | 2 | 3 |
 | **absent** | 0 | 0 | 0 | 78 | 4 |
+
+Since 27 December a tie counts. When "recalled" and "partial" together reach 0.70, but neither is sure alone, the reader sees "partly", because the idea did come up.
+Here that covers 8 ideas: 8 the reader did recall, 0 they recalled in part and 0 they left out or got wrong.
+The bar was picked on these same labels, so expect a little less on new ones. Only the table just above uses the rule. The other numbers on this page leave it out.
 
 ### Is a high score worth trusting?
 
@@ -80,10 +84,8 @@ A few ideas were refused in runs that were rate limited, so the reasons do not a
 
 | What | Result | Script |
 |---|---|---|
-| Answers to the student, wording chosen on these | 17 right of 17 decided, 22 cases | `probes.py` |
-| Answers to the student, fresh | 12 right of 13 decided, 14 cases | `probes.py` |
 | Names from the book heard correctly | 13 of 13 with the book's own terms, 12 without. Too easy with a synthetic voice to show much | `stt.py` |
-| The whole loop in every language | 11 languages, 3 ideas each: 28 of 33 right, 5 can't tell, none wrong | `languages.py` |
+| The whole loop in every language | 11 languages, 3 ideas each: 27 of 33 right, 6 remembered ideas shown as "partly", 0 can't tell, 0 wrong. Axo answered out loud, in the reader's language, in 11 of 11 | `languages.py` |
 
 ## What these numbers can't tell you
 

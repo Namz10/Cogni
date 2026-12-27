@@ -26,15 +26,15 @@ class FakeSarvam:
         self.parse_calls = self.running_polls = self.failing_jobs = 0
         self.script = []  # tool calls per Archivist step; once empty, the model commits
         self.chats, self.decisions, self.languages = [], [], []
-        self.nouls = {"quote": 0.97, "question": 0.03, "idea": 0.9, "first": 0.9}  # by the key in state
+        self.nouls = {"quote": 0.97, "question": 0.03, "idea": 0.9, "first": 0.9, "friends_reply": 0.05}  # by the key in state
         self.chat_status = self.speech_status = 200
         self.heard = {}  # transcript by audio bytes
         self.transcribed, self.spoken, self.translated = [], [], []
         self.labels = {}  # top label by a phrase in the question; anything else is recalled
         self.probability = 0.95
-        self.student = {"understanding": "You said people are difficult.", "question": "Why do you think that happens?"}
+        self.axo, self.axo_requests = "Oh, that sounds sad. Why do you think that happens?", []
         self.pointed_words = "marcus expects rude  people"
-        self.student_requests, self.recap = [], "A recap."
+        self.recap = "A recap."
         self.link = {"today": 0, "earlier": 0, "relation": "agrees", "line": ""}
 
     def patch(self, monkeypatch):
@@ -74,6 +74,9 @@ class FakeSarvam:
             text = next((t for audio, t in self.heard.items() if audio in request.content), "")
             return httpx.Response(200, json={"request_id": "r", "transcript": text, "language_code": "hi-IN"})
         body = json.loads(request.content)
+        if path.endswith("/text-to-speech/stream"):
+            self.spoken.append(body)
+            return httpx.Response(self.speech_status, content=b"\x00\x01" * 4000 if self.speech_status == 200 else b"{}")
         if path.endswith("/text-to-speech"):
             self.spoken.append(body)
             return httpx.Response(200, json={"request_id": "r", "audios": [base64.b64encode(b"ID3sound").decode()]})
@@ -92,9 +95,9 @@ class FakeSarvam:
         if self.chat_status != 200:
             return httpx.Response(self.chat_status, json={"error": {"message": "no", "code": "x"}})
         tools = {t["function"]["name"] for t in body.get("tools") or []}
-        if "ask" in tools:
-            self.student_requests.append(body)
-            return self._say(body, tool_calls(("ask", self.student)))
+        if body["model"] == "sarvam-105b-conversations":
+            self.axo_requests.append(body)
+            return self._say(body, [], self.axo(body) if callable(self.axo) else self.axo)
         if "link" in tools:
             return self._say(body, tool_calls(("link", self.link)))
         if "point_out" in tools:

@@ -17,41 +17,25 @@ export async function signUp(page: Page) {
   const name = `reader${Date.now().toString(36)}${process.pid}${made++}`.slice(0, 30), password = crypto.randomUUID();
   await page.route("**/api/v1/auth/*", (r) => r.continue({ headers: { ...r.request().headers(), "x-real-ip": name } })); // sign-ups are limited per address
   await page.goto("/");
-  await page.getByRole("button", { name: "Make a free account" }).click();
+  await page.getByRole("button", { name: "Make a free account" }).first().click();
   await page.getByLabel("Name").fill(name);
   await page.getByLabel("Password").fill(password);
-  await page.getByLabel("Talk to me in").selectOption("en-IN");
+  await page.getByLabel("Your language").selectOption("en-IN");
   await page.getByRole("button", { name: "Make my account" }).click();
-  await expect(page.getByRole("heading", { name: "Hi, I'm Axo." })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "What do you want to do?" })).toBeVisible();
   return { name, password };
 }
 
 export async function readSitting(page: Page, n: number) {
   await expect(page.getByText(`Part ${n} of`)).toBeVisible();
   await page.getByRole("button", { name: "Close the book" }).click();
-  await expect(page.getByRole("heading", { name: "What stayed with you?" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Start speaking" })).toBeVisible();
 }
 
 export async function type(page: Page, text: string) {
   await page.getByRole("button", { name: "Type instead" }).click();
-  await page.getByLabel("Write it the way you'd tell a friend").fill(text);
-  await page.getByRole("button", { name: "That's what stayed" }).click();
-}
-
-/** Answers whatever Axo asks until it is satisfied. */
-export async function answerAxo(page: Page) {
-  const seal = page.getByRole("heading", { name: "One sentence to keep" });
-  const answer = page.getByLabel("Your answer");
-  for (let i = 0; i < 4; i++) {
-    await expect(seal.or(answer)).toBeVisible();
-    if (await seal.isVisible()) return i;
-    const question = await page.locator(".bubble .question").innerText();
-    await answer.fill("Because she had only heard stories about him, and the bag frightened her.");
-    await page.getByRole("button", { name: "Tell Axo" }).click();
-    await expect(page.locator(".bubble .question", { hasText: question })).toHaveCount(0);
-  }
-  await expect(seal).toBeVisible();
-  return 4;
+  await page.getByLabel("What do you remember from these pages?").fill(text);
+  await page.getByRole("button", { name: "Check it" }).click();
 }
 
 export async function keep(page: Page, takeaway: string, question?: string) {
@@ -76,3 +60,9 @@ export async function sound(page: Page, name: string) {
 }
 
 export const later = (page: Page, days: number) => page.request.post("/__test/later", { data: { days }, headers: { "X-Cogni-Request": "1" } });
+
+/** Axo belongs to Talk to Axo. On any screen of the check there must be no sign of it. */
+export async function noAxo(page: Page) {
+  await expect(page.locator("main")).not.toContainText("Axo");
+  await expect(page.locator(".axo")).toHaveCount(0);
+}

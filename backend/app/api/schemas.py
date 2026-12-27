@@ -10,7 +10,7 @@ from pydantic import AfterValidator, BaseModel, ConfigDict, Field, StringConstra
 
 Lens = Literal["absorb", "hunt", "story"]
 BookStatus = Literal["reading", "finished", "paused", "quit"]
-SessionState = Literal["logged", "capturing", "retelling", "judging", "probing", "sealing", "sealed"]
+SessionState = Literal["logged", "capturing", "retelling", "judging", "sealing", "sealed"]
 Lang = Literal["en-IN", "hi-IN", "bn-IN", "gu-IN", "kn-IN", "ml-IN", "mr-IN", "od-IN", "pa-IN", "ta-IN", "te-IN"]
 _TIMEZONES = frozenset(available_timezones())
 
@@ -212,8 +212,7 @@ class RetakeRequest(BaseModel):
 
 class SessionStatus(BaseModel):
     state: SessionState
-    step: Literal["idle", "reading_pages", "finding_ideas", "done", "no_source", "transcribing", "judging", "student_thinking", "your_turn",
-                  "say_again", "no_verdicts", "sealed"]
+    step: Literal["idle", "reading_pages", "finding_ideas", "done", "no_source", "transcribing", "judging", "say_again", "no_verdicts", "sealed"]
     progress_msg: str
     ideas_count: int
     rejected_count: int
@@ -243,12 +242,6 @@ class RetellIn(Request):
 
 class TranscriptIn(Request):
     text: Said
-
-
-class AnswerIn(Request):
-    turn: Annotated[int, Field(ge=0, le=2)]
-    text: Answer
-    input: Source = "typed"
 
 
 class OverrideIn(Request):
@@ -324,9 +317,7 @@ class ReportItem(BaseModel):
 
 
 class Question(BaseModel):
-    turn: int
     question: str
-    understanding: str | None
     answer: str | None
 
 
@@ -341,9 +332,7 @@ class Report(BaseModel):
     hunt_question: str | None
     transcript: str | None
     items: list[ReportItem]
-    hidden_count: int
     questions: list[Question]
-    questions_planned: int
     suggested_question: str | None
     takeaway: str | None
     action_line: str | None
@@ -367,17 +356,6 @@ class TraceCall(BaseModel):
     median_ms: int | None
 
 
-class SentToStudent(BaseModel):
-    title: str
-    reader_utterances: list[str]
-    current_cue: str
-
-
-class TraceContext(BaseModel):
-    turn: int
-    sent: SentToStudent | None
-
-
 class TraceVerdict(BaseModel):
     text: str
     label: Label
@@ -392,7 +370,6 @@ class TraceOut(BaseModel):
     total_inr: float
     rejected_count: int
     keyterms: list[str]
-    student_contexts: list[TraceContext]
     verdicts: list[TraceVerdict]
 
 
@@ -443,3 +420,47 @@ class VaultIdea(BaseModel):
 class IdeaPatch(Request):
     text: Annotated[str, StringConstraints(strip_whitespace=True, min_length=10, max_length=300)] | None = None
     in_queue: bool | None = None
+
+
+class TalkIn(Request):
+    """A book from the shelf, or the title of any other."""
+    book_id: Annotated[str, StringConstraints(max_length=64)] | None = None
+    title: Line | None = None
+
+    @model_validator(mode="after")
+    def _one_of_them(self) -> TalkIn:
+        if (self.book_id is None) == (self.title is None):
+            raise ValueError("send a book_id or a title")
+        return self
+
+
+class TalkTurnIn(Request):
+    n: Annotated[int, Field(ge=0, le=100_000)]
+    text: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=4000)]
+
+
+class TalkTurn(BaseModel):
+    n: int
+    said: str
+    reply: str | None  # None when Axo couldn't answer. Send the turn again
+
+
+class Talk(BaseModel):
+    id: str
+    title: str
+    book_id: str | None
+    updated_at: datetime
+    turns: list[TalkTurn]
+
+
+class TalkLine(BaseModel):
+    id: str
+    title: str
+    book_id: str | None
+    updated_at: datetime
+    turns: int
+    last_said: str
+
+
+class Spoken(BaseModel):
+    text: str  # empty when there were no words

@@ -1,44 +1,51 @@
 import { Suspense, lazy, useState } from "react";
-import { Axo } from "../axo";
 import { type Label, type Me, type Report as ReportData, type ReportItem, type Status, api } from "../lib/api";
 import { useAction } from "../lib/hooks";
 import { Link } from "../lib/router";
-import { Failure, Icon, Quote, VERDICTS, Verdict } from "../ui";
+import { Badge, Failure, Quote, VERDICTS, Verdict } from "../ui";
 import { Pages } from "./Pages";
 import { Seal } from "./Seal";
-import { Student } from "./Student";
 
 const Trace = lazy(() => import("./Trace"));
 const CHOICES: Label[] = ["recalled", "partial", "contradicted", "absent"];
+const TELLING = new Set<Label>(["recalled_after_cue", "partial", "still_contradicted", "could_not_answer"]); // where the heading above doesn't already say it
 
 interface Props { me: Me; report: ReportData; status: Status; onReport: (r: ReportData) => void; onStatus: (s: Status) => void }
 
+const GROUPS: { name: string; labels: Label[]; about?: string }[] = [
+  { name: "You remembered", labels: ["recalled", "recalled_after_cue", "partial"] },
+  { name: "You left out", labels: ["absent", "could_not_answer"], about: "These are on your pages, and you didn't mention them. The main ones come back as questions in Review." },
+  { name: "The book says it differently", labels: ["contradicted", "still_contradicted"] },
+  { name: "Couldn't tell", labels: ["unsure"], about: "You came near these, but not clearly enough for Cogni to judge." },
+];
+
 export function Report({ me, report, status, onReport, onStatus }: Props) {
   const [showing, setShowing] = useState(false);
-  const { state, items, verified_pages: verified, logged_pages: logged, hidden_count: hidden } = report;
-  const ordered = [...items].sort((a, b) => Number(b.excerpt !== null) - Number(a.excerpt !== null) || a.page_no - b.page_no); // what was said, then what wasn't
-  const student = <Student report={report} status={status} onStatus={onStatus} />;
-  const beside = items.length > 0 && (
-    <section className="section" aria-labelledby="beside">
-      <div><h2 id="beside">Your words beside the page</h2><p className="pencil small">Checked against {verified === logged ? "every page" : `${verified} of the ${logged} pages`} you read.{hidden > 0 && ` ${hidden === 1 ? "One idea waits" : `${hidden} ideas wait`} until you've had a go at Axo's questions.`}</p></div>
-      <ol className="pairs">{ordered.map((i) => <Pair key={i.idea_id} item={i} lang={me.speak_lang} open={state !== "sealed"} onReport={onReport} />)}</ol>
+  const { state, items, verified_pages: verified, logged_pages: logged } = report;
+  const results = GROUPS.map((g) => ({ ...g, items: items.filter((i) => g.labels.includes(i.label)) })).filter((g) => g.items.length).map((g) => (
+    <section key={g.name} className="section results">
+      <div><h2>{g.name} <span className="pencil num">{g.items.length}</span></h2>{g.about && <p className="pencil small">{g.about}</p>}</div>
+      <ol className="pairs">{g.items.map((i) => <Pair key={i.idea_id} item={i} lang={me.speak_lang} open={state !== "sealed"} onReport={onReport} />)}</ol>
     </section>
-  );
-  const heard = report.transcript && <Transcript report={report} status={status} onStatus={onStatus} />;
+  ));
+  const checked = items.length > 0 && <p className="pencil">Checked against {verified === logged ? (logged === 1 ? "the page" : "every page") : `${verified} of the ${logged} pages`} you read.</p>;
+  const heard = report.transcript && <Transcript report={report} onStatus={onStatus} />;
   return (
     <>
       {state === "sealed" ? <>
         <Finished report={report} />
-        {(beside || heard) && <details><summary>See this session again</summary><div className="section" style={{ paddingTop: "1.25rem", gap: "1.75rem" }}>{beside}{report.questions.length > 0 && student}{heard}</div></details>}
+        {(items.length > 0 || heard) && <details><summary>See this check again</summary><div className="section" style={{ paddingTop: "1.25rem", gap: "1.75rem" }}>{checked}{results}<Asked report={report} />{heard}</div></details>}
       </> : <>
-        {(items.length > 0 || hidden > 0) && <Tally items={ordered} hidden={hidden} />}
+        {checked}
         {status.step === "no_verdicts" && <p>{status.progress_msg}</p>}
-        {!verified && <p>No page photos were checked, so there is nothing to compare your words with. They're saved as you said them.</p>}
-        {state === "probing" && student}
-        {beside}
-        {state === "sealing" && !verified && !me.is_demo && <section className="card section"><h2>Want it checked?</h2><Pages id={report.id} from={report.page_from} to={report.page_to} status={status} onStatus={onStatus} /></section>}
-        {state === "sealing" && <Seal report={report} onSealed={onReport} />}
-        {state === "sealing" && report.questions.length > 0 && student}
+        {!verified && (
+          <section className="card section"><h2>Nothing to check this against yet</h2>
+            <p>Cogni has your words, but not the pages, so it can't say what you remembered or left out.{!me.is_demo && " Add them and it will."}</p>
+            {!me.is_demo && <Pages id={report.id} from={report.page_from} to={report.page_to} status={status} onStatus={onStatus} />}</section>
+        )}
+        {results}
+        <Seal report={report} onSealed={onReport} />
+        <Asked report={report} />
         {heard}
       </>}
       <div><button type="button" onClick={() => setShowing(true)}>Show the working</button></div>
@@ -47,12 +54,10 @@ export function Report({ me, report, status, onReport, onStatus }: Props) {
   );
 }
 
-/** One circle an idea, filling in one after the other. */
-const Tally = ({ items, hidden }: { items: ReportItem[]; hidden: number }) => (
-  <ul className="tally">
-    {items.map((i, n) => <li key={i.idea_id} className={VERDICTS[i.label].look} style={{ "--n": n } as React.CSSProperties} title={VERDICTS[i.label].text}><Icon name={VERDICTS[i.label].icon} /><span className="sr">{VERDICTS[i.label].text}</span></li>)}
-    {Array.from({ length: hidden }, (_, n) => <li key={n} className="hidden-idea" style={{ "--n": items.length + n } as React.CSSProperties} title="Waiting for Axo's question"><Icon name="unsure" /><span className="sr">Waiting for Axo's question</span></li>)}
-  </ul>
+/** Checks made before 28 December 2026 also asked questions. */
+const Asked = ({ report }: { report: ReportData }) => report.questions.length > 0 && (
+  <section className="card section"><h2>Questions you were asked</h2>
+    <ul className="lines">{report.questions.map((q, n) => <li key={n}><strong>{q.question}</strong><span>{q.answer ?? "(left open)"}</span></li>)}</ul></section>
 );
 
 function Finished({ report }: { report: ReportData }) {
@@ -61,9 +66,9 @@ function Finished({ report }: { report: ReportData }) {
   return (
     <>
       <section className="field-card finished">
-        <Axo mood="happy" size={180} />
+        <Badge icon="check" />
         <p className="keepsake">{report.takeaway}</p>
-        <p className="small">Axo will read this back to you next time.</p>
+        <p className="small">You'll hear this again when you carry on with the book.</p>
       </section>
       {spark && (
         <section className="card section"><h2>{spark.relation === "agrees" ? "You've met this idea before" : "Two of your books disagree"}</h2>
@@ -75,7 +80,7 @@ function Finished({ report }: { report: ReportData }) {
         <div className="row" style={{ flexWrap: "wrap" }}>
           {next && <Link to={`/read/${library!.slug}/${next}`} className="button primary big">Read part {next}</Link>}
           {library && !next && <Link to="/shelf" className="button primary big">You finished it. Pick the next one</Link>}
-          <Link to="/" className={library ? "button quiet" : "button primary big"}>{next ? "That's enough for today" : "Back to Today"}</Link>
+          <Link to="/" className={library ? "button quiet" : "button primary big"}>{next ? "That's enough for today" : "Back to Home"}</Link>
         </div>
       </section>
     </>
@@ -86,10 +91,10 @@ function Pair({ item, lang, open, onReport }: { item: ReportItem; lang: string; 
   const { busy, error, run } = useAction();
   return (
     <li className="card pair">
-      <div className="top"><h3 lang={item.text_local ? lang : "en"}>{item.text_local ?? item.text}</h3><Verdict label={item.label} /></div>
+      <div className="top"><h3 lang={item.text_local ? lang : "en"}>{item.text_local ?? item.text}</h3>{TELLING.has(item.label) && <Verdict label={item.label} />}</div>
       <div className={item.excerpt ? "sides" : undefined}>
-        {item.excerpt && <div><small>You</small><p>{item.excerpt}</p></div>}
-        {item.excerpt ? <div><small>The page</small><Quote text={item.quote} page={item.page_no} /></div> : <Quote text={item.quote} page={item.page_no} />}
+        {item.excerpt && <div><small>You said</small><p>{item.excerpt}</p></div>}
+        {item.excerpt ? <div><small>The book says</small><Quote text={item.quote} page={item.page_no} /></div> : <Quote text={item.quote} page={item.page_no} />}
       </div>
       {item.note && <p>{item.note}</p>}
       {open ? (
@@ -105,16 +110,15 @@ function Pair({ item, lang, open, onReport }: { item: ReportItem; lang: string; 
   );
 }
 
-function Transcript({ report, status, onStatus }: { report: ReportData; status: Status; onStatus: (s: Status) => void }) {
+function Transcript({ report, onStatus }: { report: ReportData; onStatus: (s: Status) => void }) {
   const [text, setText] = useState<string>();
   const { busy, error, run } = useAction();
-  const canFix = (report.state === "probing" || report.state === "sealing") && status.step !== "student_thinking" && !report.questions.some((q) => q.answer);
   return (
     <section className="card section">
-      <h2>What I heard</h2>
+      <h2>What Cogni heard</h2>
       {text === undefined ? <>
         <p className="reading">{report.transcript}</p>
-        {canFix && <div><button type="button" onClick={() => setText(report.transcript ?? "")}>Fix what I heard</button></div>}
+        {report.state === "sealing" && <div><button type="button" onClick={() => setText(report.transcript ?? "")}>Fix my words</button></div>}
       </> : (
         <form className="stack wide" onSubmit={(e) => { e.preventDefault(); void run(async () => { onStatus(await api.fixTranscript(report.id, text)); setText(undefined); }); }}>
           <label className="field"><span className="sr">Your words</span><textarea required maxLength={6000} value={text} onChange={(e) => setText(e.target.value)} /></label>

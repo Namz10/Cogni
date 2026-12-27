@@ -12,7 +12,7 @@ import json
 import logging
 import random
 import time
-from collections.abc import Awaitable, Callable
+from collections.abc import AsyncIterator, Awaitable, Callable
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -103,6 +103,39 @@ class Gateway:
 
     async def _send(self, caller: Caller, purpose: str, product: str, reserve: float, send: Send,
                     price: Callable[[dict[str, Any]], Cost], timeout: float) -> dict[str, Any]:
+        async def run(client: AsyncSarvamAI, options: dict[str, Any]) -> dict[str, Any]:
+            return (await send(client, options)).model_dump(mode="json")
+
+        call_id, started, body = await self._attempt(caller, purpose, product, reserve, run, timeout)
+        await self._finish(call_id, started, 200, price(body))
+        return body
+
+    async def stream(self, caller: Caller, *, purpose: str, product: str, cost: Cost, timeout: float,
+                     send: Callable[[AsyncSarvamAI, dict[str, Any]], AsyncIterator[bytes]]) -> AsyncIterator[bytes]:
+        """Pass a reply on as it arrives. Waits for the first piece, so a failure is still an ordinary error. Never recorded to a cassette."""
+        if get_settings().cassette == "replay":
+            raise AppError(503, "cassette_missing", f"No recording for {purpose}.")
+
+        async def run(client: AsyncSarvamAI, options: dict[str, Any]) -> tuple[bytes, AsyncIterator[bytes]]:
+            pieces = send(client, options)
+            return await anext(pieces, b""), pieces
+
+        # Not under `_slots`: listening lasts as long as the reader's connection, and must not hold up other work.
+        call_id, started, (first, rest) = await self._attempt(caller, purpose, product, cost.inr, run, timeout)
+        await self._finish(call_id, started, 200, cost)  # known in advance, and still owed if the reader stops listening
+
+        async def pieces() -> AsyncIterator[bytes]:
+            yield first
+            try:
+                async for piece in rest:
+                    yield piece
+            except (ApiError, httpx.HTTPError) as e:
+                log.warning("sarvam %s stopped early: %s", purpose, type(e).__name__)  # the words are on screen anyway
+        return pieces()
+
+    async def _attempt[T](self, caller: Caller, purpose: str, product: str, reserve: float,
+                          run: Callable[[AsyncSarvamAI, dict[str, Any]], Awaitable[T]], timeout: float) -> tuple[int, float, T]:
+        """Reserve the cost, then send, politely trying again. A failure is logged and raised as our own error."""
         client = self._sarvam()
         call_id = await self._reserve(caller, purpose, product, reserve)
         # The SDK retries by default, including statuses we must not repeat, so turn that off.
@@ -110,7 +143,7 @@ class Gateway:
         started = time.perf_counter()
         for attempt in range(1, MAX_ATTEMPTS + 1):
             try:
-                body = (await send(client, options)).model_dump(mode="json")
+                return call_id, started, await run(client, options)
             except ApiError as e:
                 status = e.status_code or 0
                 if status in RETRY_STATUSES and attempt < MAX_ATTEMPTS:
@@ -129,8 +162,6 @@ class Gateway:
                 await self._finish(call_id, started, 200, None)
                 log.warning("sarvam %s: reply did not match the SDK's types", purpose)
                 raise AppError(502, "ai_bad_reply", "The AI service sent something we couldn't read.") from None
-            await self._finish(call_id, started, 200, price(body))
-            return body
         raise AssertionError("unreachable")
 
     async def _reserve(self, caller: Caller, purpose: str, product: str, inr: float) -> int:
@@ -165,7 +196,7 @@ class Gateway:
 
     async def chat(self, caller: Caller, *, purpose: str, messages: list[dict[str, Any]], model: str = "sarvam-105b",
                    reasoning_effort: str = "none", temperature: float = 0.2, max_tokens: int = 2000,
-                   tools: list[dict[str, Any]] | None = None, tool_choice: Any = None) -> ChatReply:
+                   tools: list[dict[str, Any]] | None = None, tool_choice: Any = None, timeout: float = 90) -> ChatReply:
         request: dict[str, Any] = {"model": model, "messages": messages, "reasoning_effort": reasoning_effort,
                                    "temperature": temperature, "max_tokens": max_tokens}
         if tools:
@@ -183,7 +214,7 @@ class Gateway:
             return Cost(u["total_tokens"], u["prompt_tokens"] * INR_CHAT_IN + u["completion_tokens"] * INR_CHAT_OUT)
 
         body = await self.call(caller, purpose=purpose, product=model, request=request, send=send, price=price,
-                               reserve=size * INR_CHAT_IN + max_tokens * INR_CHAT_OUT, timeout=90)
+                               reserve=size * INR_CHAT_IN + max_tokens * INR_CHAT_OUT, timeout=timeout)
         choice = body["choices"][0]
         message = choice["message"]
         calls = [ToolCall(c["id"], c["function"]["name"], c["function"]["arguments"]) for c in message.get("tool_calls") or []]

@@ -58,8 +58,6 @@ def _view(s: dict[str, Any], pages: Sequence[dict[str, Any]]) -> dict[str, Any]:
         message = "Finding the ideas worth keeping." if not waiting else "Still reading your pages." if slow else "Reading your pages."
     elif s["state"] == "judging":
         step, message = ("judging", "Comparing your words with the page.") if s["has_retelling"] else ("transcribing", "Writing down what you said.")
-    elif s["state"] == "probing":
-        step, message = ("your_turn", "Axo has a question.") if s["asked"] > s["answered"] else ("student_thinking", "Axo is thinking about what you said.")
     elif s["state"] == "sealed":
         step, message = "sealed", "Sealed."
     elif s["retell_note"]:
@@ -112,8 +110,6 @@ async def upload(user: dict[str, Any], session_id: str, files: list[bytes], page
             return _view(s, existing)  # the same upload sent twice
         if s["state"] not in CAN_ADD_PAGES:
             raise AppError(409, "session_wrong_state", "Pages can't be added right now.")
-        if s["asked"]:
-            raise AppError(409, "session_wrong_state", "Axo has already asked about this. Add photos next time.")
         if any(not s["page_from"] <= n <= s["page_to"] for n in page_nos):
             raise AppError(422, "page_outside_session", f"You logged pages {s['page_from']} to {s['page_to']}. Use page numbers in that range.")
         retake = s["retake_request"]

@@ -1,7 +1,7 @@
 """The library: complete public-domain works in sittings of two or three minutes.
 
 Each sitting's ideas were found and checked once, by the real Archivist (scripts/make_library.py). So closing the book
-costs nothing and needs no wait. What the reader says next is transcribed, judged and questioned live.
+costs nothing and needs no wait. What the reader says next is transcribed and judged live.
 """
 
 from __future__ import annotations

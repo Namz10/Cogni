@@ -127,9 +127,6 @@ async def test_demo_lifecycle(new_client, sarvam, later):
     assert before["items"] == [] and before["verified_pages"] == 2  # nothing is judged in advance
     sarvam.labels = {ideas[0]["text"]: "partial", ideas[1]["text"]: "contradicted"}
     await c.post(f"{c.at}/retell", json={"text": demo.seed()["sample_text"]})
-    for turn in range(2):
-        assert (await settle(c))["step"] == "your_turn"
-        await c.post(f"{c.at}/answers", json={"turn": turn, "text": "They cannot tell good from evil"})
     assert (await settle(c))["state"] == "sealing"
     sealed_report = (await c.post(f"{c.at}/seal", json={"takeaway": TAKEAWAY, "open_question": "Why be kind to them?"})).json()
     assert len(sealed_report["items"]) == len(ideas)

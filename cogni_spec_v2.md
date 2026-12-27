@@ -12,6 +12,8 @@
 | Stack | Python 3.12, FastAPI, SQLite; React, TypeScript, Vite |
 | Status | Design locked. Ready for Day 1 spikes |
 
+**Changed on 27 December 2026.** Checking what you remember and talking to Axo are now two separate features. Wherever this file says the student asks about gaps, probes, or appears in a session, D49 to D54 in §24 replace it.
+
 **How to read this file.** MUST means the build is wrong without it. SHOULD means drop it only with a reason written in the decision log (§24). **[VERIFY]** marks anything that has to be tested against the live API before code depends on it.
 
 **What changed from v1.0:** Aligned §1 hackathon scoring and §10 API details with live Sarvam docs; fixed the N5 keyterm-timing bug, Prism missing-quote bug, mixed-script `codemix` handling, post-probe re-grading gap, backlog explosion, DB schema omissions, and eval overfitting; elevated the "read more" hook (speak-first default + P0 cliffhanger `"Previously"` + lightweight cross-book spark); removed forced Coach agent bloat; added a zero-signup 90-second Demo Sandbox for judges; locked all 15 pending decisions directly into their sections and §24. Everything else from v1.0 is preserved verbatim.
@@ -1414,6 +1416,12 @@ Length and format are not yet announced. Plan for about 2 minutes 30. Use *Medit
 | D46 | **Spark is in** (§7.7): 105B proposes one link, code and Prism (≥ 0.75, untuned) must agree, otherwise nothing is shown | Leave it for later | Planned as optional for Day 3; the library makes a second book likely |
 | D47 | **Verdict bars stay at 0.55 / 0.70 after 184 labels** | 0.45 / 0.55, the best fit on all of them | The difference is within the noise, and "the page differs" should need more certainty |
 | D48 | **For stories, core ideas are what a friend would tell** | Any provable event | Provable details nobody mentions made good retellings look empty |
+| D49 | **Checking and talking are two separate features** (replaces N3, §7.3 to §7.5 and §9.4). "Check my memory" is dictation, compared with the pages, with every idea shown at once. "Talk to Axo" is a conversation, and checks nothing. They share no route, table or state | Axo asks about the gaps in a retelling | Readers couldn't tell what the app was for, and a friend who is really testing you isn't a friend |
+| D50 | **Axo gets the title and the talk, and nothing else.** Prism checks each reply for things of the book the reader hasn't mentioned. If it finds one, Axo tries again, up to twice, asking about the reader instead. If the check is slow, Axo answers anyway | A cue that passed a leak check | There is no page text left to leak, but the model remembers famous books by itself |
+| D51 | **Hands-free turns**: 0.6 s of quiet sends off what was said, 1.5 s ends the turn, and the microphone closes after a minute of nobody speaking | A send button; Sarvam's realtime socket | One tap for a whole conversation, and Vercel's functions can't hold a socket |
+| D52 | **Axo's voice is streamed as raw sound** and played with Web Audio | MP3 in an `<audio>` element | It starts about half a second sooner, and iPhones won't play a streamed MP3 without a length |
+| D53 | **Torn between "recalled" and "partial" counts as "partial"** when together they reach 0.70 | "Can't tell" | With no follow-up question, 10 of 61 remembered ideas got no credit. Now 2 do, and still nothing left out is shown as remembered |
+| D54 | **Home shows both features side by side**, under the book to carry on (replaces "one next thing" there) | One button | A new reader has to see what the app does before they can want it |
 
 ---
 

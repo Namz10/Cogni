@@ -165,10 +165,9 @@ blockquote cite { font: 0.9375rem/1 var(--ui); font-variant-numeric: tabular-num
 .axo .smile { fill: #b2607f; }
 .axo .phones path { fill: none; stroke-width: 17; }
 .axo .phones rect { fill: #8e63b5; }
-.axo .book > path:first-child { fill: #fffaf2; }
 .axo .dots circle { fill: var(--skin); animation: dot 1.4s infinite both; }
 .axo .dots circle:nth-child(2) { animation-delay: 0.2s; } .axo .dots circle:nth-child(3) { animation-delay: 0.4s; }
-.axo .zzz path { stroke: var(--violet); stroke-width: 4; }
+.axo .mouth { transform-box: fill-box; transform-origin: 50% 30%; animation: talk 260ms ease-in-out infinite alternate; }
 .axo .eyes { transform-box: fill-box; transform-origin: 50% 50%; }
 .axo .eye { transform-box: fill-box; transform-origin: 50% 50%; animation: blink 5.2s infinite; }
 .axo .body { transform-origin: 50% 100%; animation: breathe 4.2s ease-in-out infinite alternate; }
@@ -177,6 +176,7 @@ blockquote cite { font: 0.9375rem/1 var(--ui); font-variant-numeric: tabular-num
 @keyframes sway { to { rotate: -5deg; } }
 @keyframes breathe { to { transform: scale(1.012, 0.985); } }
 @keyframes blink { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(0.1); } }
+@keyframes talk { from { transform: scaleY(0.35); } }
 @keyframes wave { to { rotate: 14deg; } }
 @keyframes dot { 0%, 60%, 100% { transform: translateY(0); } 30% { transform: translateY(-5px); } }
 @keyframes hop { 0%, 100% { transform: none; } 18% { transform: scale(1.05, 0.93); } 48% { transform: translateY(-16px) scale(0.98, 1.03); } 78% { transform: scale(1.03, 0.96); } }
@@ -202,6 +202,10 @@ blockquote cite { font: 0.9375rem/1 var(--ui); font-variant-numeric: tabular-num
 
 /* Waiting: say what is happening, and show the shape of what is coming */
 .working { display: flex; align-items: center; gap: 1rem; }
+.busy { display: inline-flex; flex: none; align-items: center; gap: 5px; height: 2.75rem; }
+.busy i { width: 7px; height: 100%; border-radius: 4px; background: var(--violet); animation: busy 700ms ease-in-out infinite alternate; }
+.busy i:nth-child(2) { animation-delay: -500ms; } .busy i:nth-child(3) { animation-delay: -250ms; } .busy i:nth-child(4) { animation-delay: -600ms; }
+@keyframes busy { from { transform: scaleY(0.25); } }
 .bones { display: grid; gap: 1rem; }
 .bones i { display: block; border-radius: 22px; background: var(--well); animation: bones 1.4s ease-in-out infinite alternate; }
 @keyframes bones { to { opacity: 0.5; } }

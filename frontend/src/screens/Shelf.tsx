@@ -6,7 +6,7 @@ import { sittingAt } from "../lib/plan";
 import { Link, go, smoothly } from "../lib/router";
 import { Bones, Failure, Field, Icon, Meter, Page } from "../ui";
 import { LanguagePicker } from "./Landing";
-import { Rail } from "./Today";
+import { Rail } from "./Home";
 
 const STATUS: Record<BookStatus, string> = { reading: "Reading", paused: "Paused", finished: "Finished", quit: "Let go" };
 const LENSES: [Lens, string, string][] = [
@@ -15,7 +15,7 @@ const LENSES: [Lens, string, string][] = [
   ["story", "For the story", "What happened, to whom, and why."],
 ];
 
-function AddBook({ me, onAdded, onCancel }: { me: Me; onAdded: (b: Book) => void; onCancel?: () => void }) {
+export function AddBook({ me, onAdded, onCancel }: { me: Me; onAdded: (b: Book) => void; onCancel?: () => void }) {
   const [book, setBook] = useState<NewBook>({ title: "", author: null, book_lang: me.speak_lang, lens: "absorb", hunt_question: null });
   const { busy, error, run } = useAction();
   const set = (changes: Partial<NewBook>) => setBook({ ...book, ...changes });
@@ -40,7 +40,7 @@ function AddBook({ me, onAdded, onCancel }: { me: Me; onAdded: (b: Book) => void
   );
 }
 
-const nextFor = (b: Book) => b.library_slug ? `/read/${b.library_slug}/${b.last_page && b.last_page < b.total_pages! ? sittingAt(b.last_page + 1) : 1}` : `/with/${b.id}`;
+const nextFor = (b: Book) => b.library_slug ? `/read/${b.library_slug}/${b.last_page && b.last_page < b.total_pages! ? sittingAt(b.last_page + 1) : 1}` : `/check/${b.id}`;
 
 export function Shelf({ me }: { me: Me }) {
   const { data: books, error, setData, reload } = useLoad(api.books);
@@ -53,7 +53,7 @@ export function Shelf({ me }: { me: Me }) {
   return (
     <Page title="Books">
       <Failure message={error ?? failed} retry={error ? reload : undefined} />
-      {adding ? <AddBook me={me} onAdded={(b) => go(`/with/${b.id}`)} onCancel={() => toggle(false)} />
+      {adding ? <AddBook me={me} onAdded={(b) => go(`/check/${b.id}`)} onCancel={() => toggle(false)} />
         : <div><button type="button" className="primary big" onClick={() => toggle(true)}><Icon name="plus" />Add my own book</button></div>}
       {!books && !error && <Bones label="Fetching your books." heights={["16rem"]} />}
       {books && books.length > 0 && (

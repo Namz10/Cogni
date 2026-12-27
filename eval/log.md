@@ -199,3 +199,56 @@ Drills: Sarvam down, the daily cap reached, speech recognition failing, an unrea
 
 - A real phone, a human voice, a photo of a real page, or a person other than the builder.
 - Whether anyone remembers more. That needs weeks.
+
+## 27 Dec 2026: checking and talking become two features
+
+Axo no longer asks questions inside a check. `eval/probes.py` tested those questions, so it's gone with them; its results stay in the entries above.
+
+### Talk to Axo: does it act like it hasn't read the book?
+
+`eval/axo.py`: 112 live replies, fourteen well-known books, English, Hindi and Marathi. Claude read every reply; the script's word search finds only words someone thought of.
+
+| Run | Slips | What changed next |
+|---|---|---|
+| 1 | 3 (word search found 1) | Firmer prompt; Prism now checks each reply for things the reader hadn't mentioned, and Axo tries again |
+| 2 | 1 | Axo still told a Hindi reader "you left nothing out", so the prompt says it can't know |
+| 3 | 2 | 22 replies went out unchecked, because the test itself hit Sarvam's rate limit. The test is now slower |
+| 4, all checked | **4** | The check caught them, but the second try said the same word again. It was given the slip and told to avoid it |
+| 5, all checked | 2 | Showing Axo the slip planted the word. Now a retry doesn't show it, leaves out the title, and asks about the reader instead. Two retries, not one |
+| 6 | **0** | 10 unchecked at the rate limit. 7 asked two questions, 2 ran over 40 words, 2 paid the reader a mild compliment |
+
+- The check itself: 17 of 17 real or planted slips scored above 0.5, and 2 of 109 clean replies did. It takes about 0.1 s.
+- On the sentence that slipped most, a retry still slips about one time in eight (2 of 16). With two retries it should be rare, but it isn't impossible.
+- If the check is slow or down, Axo answers without it.
+
+### The check has to stand on its own
+
+Without Axo's follow-up, "can't tell" was the last word. A plain Hinglish retelling of a library part that held three of its ideas got credit for none.
+Prism was torn between "recalled" and "partial", so neither cleared the bar. We tried four wordings of the question on all 184 labels; the present one was best and stays.
+What helped was a rule: when the two together reach 0.70, the reader sees "partly".
+
+| 184 labels | Before | Now |
+|---|---|---|
+| Ideas the reader did tell, shown as "can't tell" | 10 of 61 | 2 of 61 |
+| Ideas left out, shown as remembered | 0 | 0 |
+
+The rule was chosen on the same labels it's scored on. It gives "partly" for things fully remembered, which is less than they deserve but no longer nothing.
+
+### Every language
+
+`eval/languages.py`: speech, verdicts, Axo's reply and its streamed voice ran in all eleven. Of 33 verdicts, 27 were right, 6 gave "partly" for a remembered idea, none were wrong.
+
+### Speed, and the whole app
+
+`scripts/e2e_live.py` against a server on this laptop, with a throwaway database and real Sarvam calls: 18 of 18 checks. **Not yet run on the live site.**
+
+| From the end of a turn (1.5 s of quiet), 20 spoken turns | Median | Slowest | Target |
+|---|---|---|---|
+| Axo's words | 0.51 s | 1.14 s | 1.5 s |
+| Axo's voice starts | 0.73 s | 2.08 s | 2 s |
+
+An hour earlier the medians were 0.96 and 1.14 s, so expect that much spread. The turns were spoken by Bulbul, one or two at a time.
+
+Tests: 204 on the server, 19 in the frontend, and 27 browser journeys and drills on desktop and phone. One of those plays a made-up voice into Chrome's microphone and holds six turns from a single tap.
+
+**Still not tested:** a real iPhone, a real voice in a noisy room, and whether Vercel passes the voice on as it's made or holds it back until it's complete.

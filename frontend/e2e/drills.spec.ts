@@ -1,5 +1,5 @@
 import { type APIRequestContext, expect, test } from "@playwright/test";
-import { answerAxo, keep, later, readSitting, signUp, sound, type, watch } from "./helpers";
+import { keep, later, readSitting, signUp, sound, type, watch } from "./helpers";
 
 // Things that go wrong, and what the reader sees. One at a time: they share a server whose Sarvam we break.
 test.describe.configure({ mode: "serial" });
@@ -41,7 +41,7 @@ test("speech recognition fails: the recording is kept and typing still works", a
   await expect(page.getByRole("alert")).toBeVisible({ timeout: 30_000 });
   if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/drill-speech.png`, fullPage: true });
   await type(page, TOLD);
-  await expect(page.getByRole("heading", { name: "Your words beside the page" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: /^You remembered|^None of these/ })).toBeVisible();
 });
 
 test("a photo with no readable page is asked for again", async ({ page, request }) => {
@@ -50,11 +50,10 @@ test("a photo with no readable page is asked for again", async ({ page, request 
   await page.goto("/shelf?add");
   await page.getByLabel("Title").fill("Letters from a Stoic");
   await page.getByRole("button", { name: "Add this book" }).click();
-  await page.getByRole("button", { name: "I already read" }).click();
   await page.getByLabel("To page").fill("2");
-  await page.getByRole("button", { name: "Tell Axo what stayed" }).click();
+  await page.getByRole("button", { name: "Next" }).click();
   await page.getByLabel("Choose page photos or a PDF").setInputFiles({ name: "p.jpg", mimeType: "image/jpeg", buffer: await page.screenshot({ type: "jpeg" }) });
-  await page.getByRole("button", { name: "Check these pages" }).click();
+  await page.getByRole("button", { name: "Use these pages" }).click();
   await expect(page.locator("main")).toContainText(/Take it again|again|couldn't read|didn't find/i, { timeout: 20_000 });
   if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/drill-photo.png`, fullPage: true });
 });
@@ -67,8 +66,7 @@ test("the connection drops: the reader is told, and what they kept still opens",
   await type(page, TOLD);
   await expect(page.getByRole("alert")).toContainText("offline");
   await context.setOffline(false);
-  await page.getByRole("button", { name: "That's what stayed" }).click(); // the words are still in the box
-  await answerAxo(page);
+  await page.getByRole("button", { name: "Check it" }).click(); // the words are still in the box
   await keep(page, "Fear of a stranger can turn into friendship over one shared joke.");
   await page.goto("/vault");
   await expect(page.locator(".ideas > li").first()).toBeVisible();
@@ -86,12 +84,11 @@ test("five days later: ideas come back as questions, and missed days are not a s
   await page.goto("/read/kabuliwala/1");
   await readSitting(page, 1);
   await type(page, TOLD);
-  await answerAxo(page);
   await keep(page, "Fear of a stranger can turn into friendship over one shared joke.");
   await later(page, 5);
   await page.goto("/");
-  await expect(page.getByRole("heading", { name: /ideas? to wake up/ })).toBeVisible();
-  await sound(page, "today-due");
+  await expect(page.getByRole("heading", { name: /ideas? to review/ })).toBeVisible();
+  await sound(page, "home-due");
   await page.getByRole("link", { name: "Answer from memory" }).click();
   await expect(page.getByLabel("What do you remember?")).toBeVisible();
   await sound(page, "review");

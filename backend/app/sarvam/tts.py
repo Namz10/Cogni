@@ -1,8 +1,9 @@
-"""Bulbul: reads the student's questions and the reader's own recap aloud."""
+"""Bulbul: reads the reader's own recap aloud, and is Axo's voice."""
 
 from __future__ import annotations
 
 import base64
+from collections.abc import AsyncIterator
 from typing import Any
 
 from pydantic import BaseModel
@@ -11,6 +12,7 @@ from sarvamai import AsyncSarvamAI
 from app.sarvam.gateway import Caller, Cost, gateway
 
 MAX_CHARS = 300
+SAMPLE_RATE = 24_000
 V4, V3 = "bulbul:v4-flash", "bulbul:v3"
 INR_PER_CHAR = {V4: 2 / 1000, V3: 3 / 1000}
 # v4 voices belong to one language each. The installed SDK has none for Malayalam and Odia, so those use v3.
@@ -24,9 +26,7 @@ VOICES = {
 
 async def speak(caller: Caller, text: str, lang: str) -> bytes:
     """MP3 audio. Long text is cut at a word, never refused."""
-    if len(text) > MAX_CHARS:
-        text = text[:MAX_CHARS].rsplit(" ", 1)[0]
-    model, speaker = VOICES[lang]
+    text, (model, speaker) = _cut(text), VOICES[lang]
 
     async def send(client: AsyncSarvamAI, options: dict[str, Any]) -> BaseModel:
         return await client.text_to_speech.convert(text=text, language_code=lang, model=model, speaker=speaker,  # type: ignore[no-any-return]
@@ -36,3 +36,18 @@ async def speak(caller: Caller, text: str, lang: str) -> bytes:
     body = await gateway.call(caller, purpose="speak", product=model, request={"text": text, "lang": lang, "speaker": speaker},
                               reserve=inr, send=send, price=lambda _: Cost(len(text), inr), timeout=30)
     return base64.b64decode("".join(body["audios"]))
+
+
+async def stream(caller: Caller, text: str, lang: str) -> AsyncIterator[bytes]:
+    """Raw 16-bit mono samples at SAMPLE_RATE, as they are made. Speech starts about half a second sooner than with `speak`."""
+    text, (model, speaker) = _cut(text), VOICES[lang]
+
+    def send(client: AsyncSarvamAI, options: dict[str, Any]) -> AsyncIterator[bytes]:
+        return client.text_to_speech.convert_stream(text=text, language_code=lang, model=model, speaker=speaker,  # type: ignore[no-any-return]
+                                                    output_audio_codec="linear16", speech_sample_rate=SAMPLE_RATE, request_options=options)  # type: ignore[arg-type]
+
+    return await gateway.stream(caller, purpose="axo_voice", product=model, send=send, cost=Cost(len(text), len(text) * INR_PER_CHAR[model]), timeout=30)
+
+
+def _cut(text: str) -> str:
+    return text if len(text) <= MAX_CHARS else text[:MAX_CHARS].rsplit(" ", 1)[0]

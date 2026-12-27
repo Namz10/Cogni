@@ -1,10 +1,9 @@
 import { useEffect, useRef, useState } from "react";
-import { Axo } from "../axo";
 import { type DueReview, type Me, type Reviewed, type SelfRating, api } from "../lib/api";
 import { useAction, useLoad } from "../lib/hooks";
 import { Link, smoothly } from "../lib/router";
 import { Dictate } from "../session/Recorder";
-import { Bones, Failure, Page, Quote, Verdict, day, plural } from "../ui";
+import { Badge, Bones, Failure, Page, Quote, Verdict, day, plural } from "../ui";
 
 const RATINGS: [SelfRating, string][] = [["forgot", "It was gone"], ["partly", "Some of it"], ["kept", "I had it"]];
 
@@ -21,10 +20,10 @@ export function Review({ me, onDue }: { me: Me; onDue: (n: number) => void }) {
       <Failure message={error} retry={reload} />
       {!due && !error && <Bones label="Seeing what's due." heights={["18rem"]} />}
       {due && !now && (
-        <section className="field-card finished"><Axo mood={at ? "happy" : "asleep"} size={190} />
-          <h2>{at ? `${plural(at, "idea")} still with you` : "Nothing to wake up"}</h2>
+        <section className="field-card finished"><Badge icon={at ? "check" : "review"} />
+          <h2>{at ? `${plural(at, "idea")} still with you` : "Nothing to review yet"}</h2>
           <p>{at ? "That's all for today. They'll be back before they fade." : "Ideas come back here a day or more after you meet them."}</p>
-          <Link to="/" className="button primary big">{at ? "Back to Today" : "Read something"}</Link></section>
+          <Link to="/" className="button primary big">{at ? "Back to Home" : "Read something"}</Link></section>
       )}
       {due && now && <>
         <div className="dots-row" role="img" aria-label={`${at + 1} of ${due.length}`}>{due.map((d, i) => <i key={d.idea_id} className={i < at ? "done" : i === at ? "now" : ""} />)}</div>

@@ -1,4 +1,4 @@
-"""What the reader said, what the student asked, and the verdicts. Every query is limited to one reader."""
+"""What the reader said, and the verdicts. Every query is limited to one reader."""
 
 from __future__ import annotations
 
@@ -47,22 +47,17 @@ async def mark_retold(conn: Conn, user_id: str, session_id: str, done: bool, not
         (done, note, done, user_id, session_id))
 
 
-async def add_utterance(conn: Conn, user_id: str, session_id: str, seq: int, role: str, text: str, source: str, *, lang: str | None = None,
-                        idea_id: str | None = None, understanding: str | None = None, context: dict[str, Any] | None = None) -> None:
+async def add_utterance(conn: Conn, user_id: str, session_id: str, seq: int, role: str, text: str, source: str, *, lang: str | None = None) -> None:
     await conn.execute(
-        """INSERT INTO utterances (id, session_id, idea_id, role, seq, text, lang, input, understanding, context)
-           SELECT gen_random_uuid()::text, id, %s, %s, %s, %s, %s, %s, %s, %s FROM reading_sessions WHERE user_id = %s AND id = %s
+        """INSERT INTO utterances (id, session_id, role, seq, text, lang, input)
+           SELECT gen_random_uuid()::text, id, %s, %s, %s, %s, %s FROM reading_sessions WHERE user_id = %s AND id = %s
            ON CONFLICT (session_id, seq) DO UPDATE SET text = EXCLUDED.text, lang = EXCLUDED.lang, input = EXCLUDED.input""",
-        (idea_id, role, seq, text, lang, source, understanding, Jsonb(context) if context else None, user_id, session_id))
+        (role, seq, text, lang, source, user_id, session_id))
 
 
 async def utterances(conn: Conn, user_id: str, session_id: str) -> list[dict[str, Any]]:
     return await (await conn.execute(
-        f"SELECT seq, role, text, lang, input, idea_id, understanding, context FROM utterances WHERE {_MINE} ORDER BY seq", (user_id, session_id))).fetchall()
-
-
-async def forget_dialogue(conn: Conn, user_id: str, session_id: str) -> None:
-    await conn.execute(f"DELETE FROM utterances WHERE {_MINE} AND seq > 0", (user_id, session_id))
+        f"SELECT seq, role, text, lang, input FROM utterances WHERE {_MINE} ORDER BY seq", (user_id, session_id))).fetchall()
 
 
 async def page_ideas(conn: Conn, user_id: str, session_id: str) -> list[dict[str, Any]]:
@@ -84,7 +79,7 @@ async def set_verdict(conn: Conn, user_id: str, session_id: str, idea_id: str, l
 async def verdicts(conn: Conn, user_id: str, session_id: str) -> list[dict[str, Any]]:
     return await (await conn.execute(
         """SELECT v.id AS verdict_id, v.idea_id, v.label, v.source, v.probabilities_json AS probabilities, v.threshold, v.transcript_excerpt AS excerpt,
-                  v.evidence_note AS note, i.text, i.text_local, i.quote, i.page_no, i.importance
+                  v.evidence_note AS note, i.text, i.text_local, i.quote, i.page_no, i.importance, i.cue
            FROM verdicts v JOIN ideas i ON i.id = v.idea_id
            WHERE v.user_id = %s AND v.session_id = %s AND v.is_current AND i.deleted_at IS NULL ORDER BY i.importance DESC, i.page_no, i.id""",
         (user_id, session_id))).fetchall()

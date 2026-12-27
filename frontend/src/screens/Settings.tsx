@@ -25,7 +25,7 @@ export function Settings({ me, onMe, onSignOut }: { me: Me; onMe: (me: Me) => vo
     <Page title="Settings">
       <section className="card" style={{ maxWidth: "40rem" }}><ThemePicker /></section>
       <form className="card stack wide" style={{ maxWidth: "40rem", gap: "1.5rem" }} onSubmit={(e) => { e.preventDefault(); void save(); }}>
-        <Field label="Talk to me in" hint="Axo asks, and reads aloud, in this language. You can answer in any."><LanguagePicker value={draft.speak_lang} onChange={(speak_lang) => set({ speak_lang })} /></Field>
+        <Field label="Your language" hint="Cogni writes and reads aloud in this one. You can speak in any."><LanguagePicker value={draft.speak_lang} onChange={(speak_lang) => set({ speak_lang })} /></Field>
         <div className="row" style={{ alignItems: "start" }}>
           <Field label="Pages that keep a day">{number("floor_pages", 1, 500)}</Field>
           <Field label="Pages you aim for">{number("goal_pages", 1, 500)}</Field>

@@ -74,7 +74,7 @@ export function Pages({ id, from, to, status, onStatus }: { id: string; from: nu
           <Field label="How many pages"><input className="pages" type="number" inputMode="numeric" min={1} max={Math.min(MAX, to - from + 1)} value={count || ""} onChange={(e) => setCount(e.target.valueAsNumber)} /></Field>
         </div>
       )}
-      {(shots.length > 0 || pdf) && <button type="button" className="primary" style={{ justifySelf: "start" }} disabled={busy} onClick={send}>{busy ? "Sending…" : "Check these pages"}</button>}
+      {(shots.length > 0 || pdf) && <button type="button" className="primary" style={{ justifySelf: "start" }} disabled={busy} onClick={send}>{busy ? "Sending…" : "Use these pages"}</button>}
       <Failure message={error} />
       <p className="hint">Up to {MAX} pages. Sarvam reads them for Cogni under its own data terms. Cogni deletes its copy of the photos once they are read, and the page text when you finish.</p>
     </div>
