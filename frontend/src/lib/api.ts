@@ -87,6 +87,10 @@ export interface VaultIdea {
 export interface TalkTurn { n: number; said: string; reply: string | null }
 export interface Talk { id: string; title: string; book_id: string | null; updated_at: string; turns: TalkTurn[] }
 export interface TalkLine { id: string; title: string; book_id: string | null; updated_at: string; turns: number; last_said: string }
+export interface Doubt {
+  id: string; book_id: string; question: string; answer: string; found: boolean; quote: string | null; page_no: number | null; sitting: number | null; created_at: string;
+}
+export interface DoubtRoom { book: Book; parts_read: number; pages: number[]; reading: number; unreadable: number[]; doubts: Doubt[] }
 export type SelfRating = "forgot" | "partly" | "kept";
 
 export class ApiError extends Error {
@@ -135,6 +139,14 @@ function fileForm(file: Blob, name: string, extra: Record<string, string> = {}):
   return form;
 }
 
+function pagesForm(files: Blob[], pageNos: number[], pdfPages?: number[]): FormData {
+  const form = new FormData();
+  files.forEach((f, i) => form.append("files", f, `page${i + 1}`));
+  pageNos.forEach((n) => form.append("page_nos", String(n)));
+  pdfPages?.forEach((n) => form.append("pdf_pages", String(n)));
+  return form;
+}
+
 export const api = {
   me: () => call<Me>("GET", "/me"),
   demo: (speak_lang: Lang, tz: string) => call<Me>("POST", "/auth/demo", { speak_lang, tz }),
@@ -152,19 +164,13 @@ export const api = {
   library: () => call<LibraryBook[]>("GET", "/library"),
   sitting: (slug: string, n: number) => call<Sitting>("GET", `/library/${slug}/${n}`),
   findBook: (title: string, author: string | null) => call<{ matches: FoundBook[]; protected: boolean }>("POST", "/library/find", { title, author }),
-  openBook: (b: FoundBook) => call<Book>("POST", "/library/open", { ref: b.ref, title: b.title, author: b.author || null }),
+  openBook: (ref: string) => call<Book>("POST", "/library/open", { ref }),
   prepareSitting: (slug: string, n: number) => call<void>("POST", `/library/${slug}/${n}/prepare`),
   finishSitting: (slug: string, n: number, key: string, unchecked = false) => call<{ id: string }>("POST", `/library/${slug}/${n}/finish${unchecked ? "?unchecked=true" : ""}`, undefined, key),
 
   logPages: (book_id: string, page_from: number, page_to: number, key: string) => call<{ id: string }>("POST", "/sessions", { book_id, page_from, page_to }, key),
   status: (id: string) => call<Status>("GET", `/sessions/${id}/status`),
-  sendPages: (id: string, files: Blob[], pageNos: number[], pdfPages?: number[]) => {
-    const form = new FormData();
-    files.forEach((f, i) => form.append("files", f, `page${i + 1}`));
-    pageNos.forEach((n) => form.append("page_nos", String(n)));
-    pdfPages?.forEach((n) => form.append("pdf_pages", String(n)));
-    return call<Status>("POST", `/sessions/${id}/pages`, form);
-  },
+  sendPages: (id: string, ...pages: Parameters<typeof pagesForm>) => call<Status>("POST", `/sessions/${id}/pages`, pagesForm(...pages)),
   sendAudio: (id: string, seq: number, clip: Blob) => call<void>("POST", `/sessions/${id}/audio?seq=${seq}`, fileForm(clip, `clip${seq}`)),
   retell: (id: string, said: { text: string } | { chunks: number }) => call<Status>("POST", `/sessions/${id}/retell`, said),
   fixTranscript: (id: string, text: string) => call<Status>("PATCH", `/sessions/${id}/transcript`, { text }),
@@ -180,6 +186,13 @@ export const api = {
   startTalk: (about: { book_id: string } | { title: string }) => call<Talk>("POST", "/talks", about),
   hear: (id: string, clip: Blob) => call<{ text: string }>("POST", `/talks/${id}/hear`, fileForm(clip, "clip")),
   say: (id: string, n: number, text: string) => call<TalkTurn>("POST", `/talks/${id}/turns`, { n, text }),
+
+  doubts: (bookId: string) => call<DoubtRoom>("GET", `/books/${bookId}/doubts`),
+  showPages: (bookId: string, ...pages: Parameters<typeof pagesForm>) => call<DoubtRoom>("POST", `/books/${bookId}/doubts/pages`, pagesForm(...pages)),
+  hearDoubt: (bookId: string, clip: Blob, sitting?: number) => call<{ text: string }>("POST", `/books/${bookId}/doubts/hear`, fileForm(clip, "clip", sitting ? { sitting: String(sitting) } : {})),
+  ask: (bookId: string, question: string, place?: { sitting: number; spot: [number, number] }) => call<Doubt>("POST", `/books/${bookId}/doubts`, { question, ...place }),
+  simpler: (id: string) => call<Doubt>("POST", `/doubts/${id}/simpler`),
+  forgetDoubt: (id: string) => call<void>("DELETE", `/doubts/${id}`),
 
   due: () => call<DueReview[]>("GET", "/reviews/due"),
   review: (ideaId: string, answer: { text?: string; self_rating?: SelfRating }, key: string) => call<Reviewed>("POST", `/reviews/${ideaId}`, answer, key),

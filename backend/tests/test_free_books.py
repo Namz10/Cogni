@@ -86,7 +86,7 @@ async def test_find_open_read_and_check_a_free_book(sarvam, mirror, new_client):
     assert found["matches"][0]["ref"].startswith("pg-") and found["matches"][0]["title"] == "Pride and Prejudice" and not found["protected"]
     assert not sarvam.chats and not mirror["asked"]  # looking costs nothing and fetches nothing
     ref = found["matches"][0]["ref"]
-    book = await c.post("/library/open", json={"ref": ref, "title": "x"})
+    book = await c.post("/library/open", json={"ref": ref})
     assert book.status_code == 201 and book.json()["library_slug"] == ref and book.json()["total_pages"] == 8
     assert mirror["asked"][0].url.host == "mirror.cs.odu.edu" and "Cogni" in mirror["asked"][0].headers["User-Agent"]
 
@@ -100,7 +100,7 @@ async def test_find_open_read_and_check_a_free_book(sarvam, mirror, new_client):
 
     asked = len(sarvam.chats)
     other = await new_client()
-    await other.post("/library/open", json={"ref": ref, "title": "x"})
+    await other.post("/library/open", json={"ref": ref})
     assert (await other.post(f"/library/{ref}/1/finish")).json()["state"] == "retelling"
     assert len(sarvam.chats) == asked and len(mirror["asked"]) == 1  # fetched once, prepared once, shared by all
 
@@ -112,7 +112,7 @@ async def test_find_open_read_and_check_a_free_book(sarvam, mirror, new_client):
 async def test_opening_a_part_prepares_the_next_two_once(sarvam, mirror, new_client, query):
     c = await new_client()
     await query("DELETE FROM works")
-    await c.post("/library/open", json={"ref": "pg-84", "title": "x"})
+    await c.post("/library/open", json={"ref": "pg-84"})
     found = [[idea(q, page, f"Something {q} says") for q in ("The old captain counted the lamps", "along the harbour wall and wrote down", "ship that failed to come home")] for page in (1, 3, 5)]
     sarvam.script = [tool_calls(("propose_ideas", {"ideas": i})) if step == 0 else tool_calls(("commit_ideas", {})) for i in found for step in (0, 1)]
     ready = "SELECT n FROM work_parts WHERE slug = 'pg-84' AND prepared IS NOT NULL ORDER BY n"
@@ -130,7 +130,7 @@ async def test_when_sarvam_is_down_the_book_stays_open_and_closing_can_be_tried_
     monkeypatch.setattr(library, "WAIT_SECONDS", 0.5)
     c = await new_client()
     await query("DELETE FROM works")
-    await c.post("/library/open", json={"ref": "pg-84", "title": "x"})
+    await c.post("/library/open", json={"ref": "pg-84"})
     sarvam.chat_status = 500
     assert (await c.get("/library/pg-84/1")).status_code == 200
     r = await c.post("/library/pg-84/1/finish")
@@ -145,7 +145,7 @@ async def test_when_sarvam_is_down_the_book_stays_open_and_closing_can_be_tried_
 async def test_a_part_that_gives_nothing_is_not_tried_for_ever(sarvam, mirror, new_client, query, monkeypatch):
     c = await new_client()
     await query("DELETE FROM works")
-    await c.post("/library/open", json={"ref": "pg-84", "title": "x"})
+    await c.post("/library/open", json={"ref": "pg-84"})
     monkeypatch.setattr(library.asyncio, "sleep", lambda _: _nothing())
     assert (await c.post("/library/pg-84/1/finish")).json()["state"] == "logged"
     assert len(sarvam.chats) <= 2 * library.MAX_ATTEMPTS * 2
@@ -157,14 +157,14 @@ async def _nothing():
 
 async def test_nobody_signed_out_can_fetch_or_prepare(new_client):
     stranger = await new_client(kind=None)
-    for path, body in (("find", {"title": "x"}), ("open", {"ref": "pg-84", "title": "x"}), ("pg-84/1/prepare", None)):
+    for path, body in (("find", {"title": "x"}), ("open", {"ref": "pg-84"}), ("pg-84/1/prepare", None)):
         assert (await stranger.post(f"/library/{path}", json=body)).status_code == 401
 
 
 async def test_a_spent_allowance_still_counts_the_pages(sarvam, mirror, new_client, query, env):
     c = await new_client()
     await query("DELETE FROM works")
-    await c.post("/library/open", json={"ref": "pg-84", "title": "x"})
+    await c.post("/library/open", json={"ref": "pg-84"})
     env(DAILY_USER_CAP_INR=0.0001)
     r = await c.post("/library/pg-84/1/finish")
     assert r.status_code == 201 and r.json()["state"] == "logged" and r.json()["streak"]["pages_today"] == 2
@@ -175,11 +175,11 @@ async def test_books_that_are_not_free_are_said_so(sarvam, mirror, new_client):
     sarvam.recap = "I don't know that one"  # the AI is no help, which must not matter
     assert (await c.post("/library/find", json={"title": "Atomic Habits", "author": "James Clear"})).json() == {"matches": [], "protected": False}
     assert (await c.post("/library/find", json={"title": "The Mysterious Affair at Styles", "author": "Agatha Christie"})).json() == {"matches": [], "protected": True}
-    assert (await c.post("/library/open", json={"ref": "pg-863", "title": "x"})).status_code == 404  # nor by its number
+    assert (await c.post("/library/open", json={"ref": "pg-863"})).status_code == 404  # nor by its number
     for ref in ("pg-", "pg-99999999", "nope", "../demo"):
-        assert (await c.post("/library/open", json={"ref": ref, "title": "x"})).status_code in (404, 422)
+        assert (await c.post("/library/open", json={"ref": ref})).status_code in (404, 422)
     mirror["html"] = page(chapter("CHAPTER I"), "This is a COPYRIGHTED Project Gutenberg eBook")
-    assert (await c.post("/library/open", json={"ref": "pg-1400", "title": "x"})).json()["error"]["code"] == "book_protected"
+    assert (await c.post("/library/open", json={"ref": "pg-1400"})).json()["error"]["code"] == "book_protected"
 
 
 async def test_the_ai_only_corrects_the_search(sarvam, new_client):
@@ -195,14 +195,14 @@ async def test_the_second_mirror_is_tried_and_redirects_are_not_followed(sarvam,
     c = await new_client()
     await query("DELETE FROM works")
     mirror["status"] = lambda r: 302 if "odu" in r.url.host else 200
-    assert (await c.post("/library/open", json={"ref": "pg-84", "title": "x"})).status_code == 201
+    assert (await c.post("/library/open", json={"ref": "pg-84"})).status_code == 201
     assert [r.url.host for r in mirror["asked"]] == ["mirror.cs.odu.edu", "gutenberg.pglaf.org"]
     mirror["status"] = 500
-    assert (await c.post("/library/open", json={"ref": "pg-1400", "title": "x"})).json()["error"]["code"] == "book_unreachable"
+    assert (await c.post("/library/open", json={"ref": "pg-1400"})).json()["error"]["code"] == "book_unreachable"
 
 
 async def test_new_books_are_limited_each_day(sarvam, mirror, new_client, query):
     sample = await new_client("demo")
-    assert (await sample.post("/library/open", json={"ref": "pg-84", "title": "x"})).status_code == 201
-    assert (await sample.post("/library/open", json={"ref": "pg-1342", "title": "x"})).status_code == 429
-    assert (await sample.post("/library/open", json={"ref": "kabuliwala", "title": "x"})).status_code == 201  # Cogni's own are always open
+    assert (await sample.post("/library/open", json={"ref": "pg-84"})).status_code == 201
+    assert (await sample.post("/library/open", json={"ref": "pg-1342"})).status_code == 429
+    assert (await sample.post("/library/open", json={"ref": "kabuliwala"})).status_code == 201  # Cogni's own are always open

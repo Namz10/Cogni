@@ -1,6 +1,7 @@
 import { type FormEvent, useEffect, useState } from "react";
 import { Axo } from "../axo";
 import { Cover } from "../cover";
+import { Jugnu } from "../jugnu";
 import { LANGUAGES, type Lang, type Me, api } from "../lib/api";
 import { useAction } from "../lib/hooks";
 import { smoothly } from "../lib/router";
@@ -55,9 +56,21 @@ export function Landing({ onSignIn }: { onSignIn: (me: Me, to?: string) => void 
           <Failure message={error} />
         </div>
         <ol className="does" aria-label="What Cogni does">
+          <li className="card"><Jugnu glow="lit" size={72} /><div><h2>Ask Jugnu</h2><p>Stuck on a word or a hidden meaning? Jugnu makes it simple, from the pages you've read. No spoilers.</p></div></li>
           <li className="card"><Badge icon="mic" /><div><h2>Check my memory</h2><p>Say what you read. Cogni compares it with your pages and shows what you missed.</p></div></li>
           <li className="card"><Axo mood="curious" size={72} /><div><h2>Talk to Axo</h2><p>A curious friend who has never read your book. Explain it, get asked questions, see it from another side. Nothing is checked.</p></div></li>
         </ol>
+      </section>
+
+      <section className="band" aria-labelledby="ask" style={{ paddingBottom: 0 }}>
+        <div className="stack"><h2 id="ask">Ask Jugnu</h2>
+          <p className="lede">Tap the line that stopped you, or add a photo of the page. Ask in your own mix of languages. These are Jugnu's real answers, four parts into <cite>Pride and Prejudice</cite>.</p></div>
+        <ul className="proof two-up">
+          <li className="card"><p className="pencil" lang="hi-Latn">Mrs Bennet ke nerves wali baat, Mr Bennet mazaak kar rahe hain kya?</p><p className="told" lang="hi-Latn">Haan, Mr. Bennet mazaak kar rahe hain. Mrs. Bennet jab bhi pareshan hoti hain, wo apne 'nerves' ki baat karti hain. Mr. Bennet ise seriously nahi lete.</p>
+            <p className="reading"><mark>I have a high respect for your nerves. They are my old friends.</mark></p></li>
+          <li className="card"><p className="pencil">Darcy seems rude. Is he secretly a good man?</p><p className="told">I only know the pages you've read, so I can't say what comes later. Ask me about anything on them.</p>
+            <p className="pencil small">Jugnu never gets the pages you haven't read, or the name of the book.</p></li>
+        </ul>
       </section>
 
       <section className="band" aria-labelledby="check">
@@ -97,7 +110,7 @@ export function Landing({ onSignIn }: { onSignIn: (me: Me, to?: string) => void 
 
       <section className="band" aria-labelledby="books" style={{ paddingTop: 0 }}>
         <div className="stack"><h2 id="books">No book with you?</h2>
-          <p className="lede">Four complete works are inside, in parts of two or three minutes.</p></div>
+          <p className="lede">Name any free classic and read it here, in parts of a few minutes. These four are ready now.</p></div>
         <ul tabIndex={0} className="rail" aria-label="Books inside Cogni">
           <li className="book"><Cover title="The Speckled Band" author="Arthur Conan Doyle" slug="speckled-band" /></li>
           <li className="book"><Cover title="The Cabuliwallah" author="Rabindranath Tagore" slug="kabuliwala" /></li>

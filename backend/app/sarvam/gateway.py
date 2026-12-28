@@ -34,7 +34,8 @@ MAX_IN_FLIGHT = 8  # the rest wait here, not in the queue for our 3 database con
 CASSETTES = Path(__file__).resolve().parents[2] / "tests" / "cassettes" / "live"  # gitignored
 
 # Published pay-as-you-go prices, 25 Dec 2026. The 105B prices are introductory until 31 Dec 2026.
-INR_CHAT_IN, INR_CHAT_OUT = 10 / 1e6, 25 / 1e6
+INR_CHAT = {"gemma4": (35 / 1e6, 90 / 1e6)}  # Token Factory
+INR_CHAT_IN, INR_CHAT_OUT = 10 / 1e6, 25 / 1e6  # Sarvam's own models
 INR_PRISM_IN = 4 / 1e6
 
 
@@ -197,8 +198,10 @@ class Gateway:
     async def chat(self, caller: Caller, *, purpose: str, messages: list[dict[str, Any]], model: str = "sarvam-105b",
                    reasoning_effort: str = "none", temperature: float = 0.2, max_tokens: int = 2000,
                    tools: list[dict[str, Any]] | None = None, tool_choice: Any = None, timeout: float = 90) -> ChatReply:
-        request: dict[str, Any] = {"model": model, "messages": messages, "reasoning_effort": reasoning_effort,
-                                   "temperature": temperature, "max_tokens": max_tokens}
+        request: dict[str, Any] = {"model": model, "messages": messages, "temperature": temperature, "max_tokens": max_tokens}
+        if model.startswith("sarvam"):
+            request["reasoning_effort"] = reasoning_effort  # the others think only when asked to
+        inr_in, inr_out = INR_CHAT.get(model, (INR_CHAT_IN, INR_CHAT_OUT))
         if tools:
             request["tools"] = tools
         if tool_choice:
@@ -211,10 +214,10 @@ class Gateway:
 
         def price(body: dict[str, Any]) -> Cost:
             u = body["usage"]
-            return Cost(u["total_tokens"], u["prompt_tokens"] * INR_CHAT_IN + u["completion_tokens"] * INR_CHAT_OUT)
+            return Cost(u["total_tokens"], u["prompt_tokens"] * inr_in + u["completion_tokens"] * inr_out)
 
         body = await self.call(caller, purpose=purpose, product=model, request=request, send=send, price=price,
-                               reserve=size * INR_CHAT_IN + max_tokens * INR_CHAT_OUT, timeout=timeout)
+                               reserve=size * inr_in + max_tokens * inr_out, timeout=timeout)
         choice = body["choices"][0]
         message = choice["message"]
         calls = [ToolCall(c["id"], c["function"]["name"], c["function"]["arguments"]) for c in message.get("tool_calls") or []]

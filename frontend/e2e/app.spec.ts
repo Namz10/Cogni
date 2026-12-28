@@ -7,7 +7,7 @@ test("a new reader sees what Cogni does, reads, checks their memory, keeps a lin
   test.setTimeout(120_000); // twelve screens, each checked in both themes
   const clean = watch(page);
   const me = await signUp(page);
-  for (const name of ["Check my memory", "Talk to Axo"]) {
+  for (const name of ["Ask Jugnu", "Check my memory", "Talk to Axo"]) {
     const box = (await page.getByRole("link", { name }).boundingBox())!;
     expect(box.y + box.height, `${name} is on the first screen`).toBeLessThan(isMobile ? 2 * 844 : 860); // a phone may need one short scroll
   }

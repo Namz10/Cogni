@@ -71,6 +71,11 @@ async def part(conn: capture.Conn, slug: str, sitting: int) -> dict[str, Any]:
     return found
 
 
+def parts_of(slug: str) -> list[dict[str, Any]]:
+    """Every part of one of the four."""
+    return list(_work(slug)["parts"])
+
+
 def _place(row: dict[str, Any]) -> dict[str, Any]:
     return {k: row[k] for k in ("chapter", "chapter_part", "chapter_parts")}
 
@@ -123,7 +128,7 @@ async def find(user: dict[str, Any], title: str, author: str | None) -> dict[str
     return {"matches": list({m["ref"]: m for m in matches}.values())[:3], "protected": protected and not matches}
 
 
-async def open_book(user: dict[str, Any], ref: str, title: str, author: str | None) -> dict[str, Any]:
+async def open_book(user: dict[str, Any], ref: str) -> dict[str, Any]:
     """Put a found book on the reader's shelf, fetching its text if nobody has read it here before."""
     async with transaction() as conn:
         if (mine := await books.by_slug(conn, user["id"], ref)) is not None:

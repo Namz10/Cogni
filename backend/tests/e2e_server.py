@@ -5,6 +5,7 @@ python backend/tests/e2e_server.py [port] [--real]. Build the frontend first. Wi
 
 import asyncio
 import json
+import logging
 import os
 import re
 import shutil
@@ -78,6 +79,9 @@ def fresh() -> Sarvam:
     fake = Sarvam({n: PAGE for n in range(1, 7)})
     fake.heard = {b"": SAID}
     fake.axo = lambda _: REPLIES[(len(fake.axo_requests) - 1) % 3]
+    fake.doubt = lambda body: {"found": True, "answer": "Like a small lamp in a dark room, it helps you see one thing at a time. Here it means the work is shared.",
+                               "quote": " ".join((re.search(r"stuck on:\n(.+)", body["messages"][1]["content"]) or re.search(r"<page[^>]*>\n(.+)", body["messages"][1]["content"]))[1].split()[:12])}
+    fake.doubt_kinds = {"in the end": "ahead"}
     fake.recap = "Mini talked to everyone, and was afraid of the Cabuliwallah until he made her laugh."
     gateway._client = AsyncSarvamAI(api_subscription_key="test-key-not-real", httpx_client=httpx.AsyncClient(transport=httpx.MockTransport(fake._handle)))
     return fake
@@ -137,7 +141,7 @@ async def columns(db) -> list[tuple[str, str]]:
     """Every date of what the reader did. Sign-ins stay valid."""
     cur = await db.execute("""SELECT c.table_name, c.column_name FROM information_schema.columns c JOIN information_schema.tables t USING (table_schema, table_name)
         WHERE c.table_schema = 'public' AND t.table_type = 'BASE TABLE' AND c.data_type IN ('date', 'timestamp with time zone')
-          AND c.table_name IN ('reading_sessions', 'idea_memory', 'review_events', 'ideas', 'day_plans', 'talks', 'talk_turns')""")
+          AND c.table_name IN ('reading_sessions', 'idea_memory', 'review_events', 'ideas', 'day_plans', 'talks', 'talk_turns', 'doubts', 'doubt_pages')""")
     return [(r["table_name"], r["column_name"]) for r in await cur.fetchall()]
 
 
@@ -153,5 +157,7 @@ async def web(path: str) -> Response:
 
 
 if __name__ == "__main__":
+    logging.basicConfig(format="%(name)s: %(message)s")
+    logging.getLogger("cogni.jugnu").setLevel("DEBUG" if REAL else "WARNING")
     migrate(server.get_uri())
     asyncio.run(uvicorn.Server(uvicorn.Config(app, host="127.0.0.1", port=PORT, log_level=os.environ.get("E2E_LOG", "warning"))).serve(), loop_factory=asyncio.SelectorEventLoop)

@@ -51,7 +51,7 @@ function Timer({ s, onStop }: { s: Started; onStop: () => void }) {
         <div><Icon name={done ? "check" : "book"} /><p className="time" role="timer">{clock(passed)}</p></div>
       </div>
       <p role="status">{done ? "That's your time. Stop here, or finish the chapter." : "Put the phone down if you like. The time keeps running."}</p>
-      <button type="button" className="primary big" onClick={onStop}>I've stopped reading</button>
+      <div className="row" style={{ justifyContent: "center" }}><button type="button" className="primary big" onClick={onStop}>I've stopped reading</button><Link to={`/ask/${s.book}`} className="button">Ask Jugnu</Link></div>
     </section>
   );
 }

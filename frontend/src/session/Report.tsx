@@ -41,7 +41,7 @@ export function Report({ me, report, status, onReport, onStatus }: Props) {
         {!verified && (
           <section className="card section"><h2>Nothing to check this against yet</h2>
             <p>Cogni has your words, but not the pages, so it can't say what you remembered or left out.{!me.is_demo && " Add them and it will."}</p>
-            {!me.is_demo && <Pages id={report.id} from={report.page_from} to={report.page_to} status={status} onStatus={onStatus} />}</section>
+            {!me.is_demo && <Pages from={report.page_from} to={report.page_to} retake={status.retake_request} send={async (...sent) => onStatus(await api.sendPages(report.id, ...sent))} />}</section>
         )}
         {results}
         <Seal report={report} onSealed={onReport} />

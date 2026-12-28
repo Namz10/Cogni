@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
+import { Ask, AskWhich } from "./ask/Ask";
 import { ApiError, type Me, api, onSignedOut } from "./lib/api";
 import { forgetLoaded, messageOf } from "./lib/hooks";
 import { forget } from "./lib/offline";
@@ -47,11 +48,13 @@ function SignedIn({ me, onMe, onSignOut }: { me: Me; onMe: (me: Me) => void; onS
   const sitting = /^\/read\/([\w-]+)\/(\d+)$/.exec(path);
   const own = /^\/with\/([\w-]+)$/.exec(path)?.[1];
   const checking = /^\/check(?:\/([\w-]+))?$/.exec(path);
+  const asking = /^\/ask(?:\/([\w-]+))?$/.exec(path);
   const talking = /^\/talk(?:\/([\w-]+))?$/.exec(path);
-  // While reading, checking or talking, everything else steps out of the way.
+  // While reading, asking, checking or talking, everything else steps out of the way.
   if (sitting) return <Reader key={path} slug={sitting[1]!} n={Number(sitting[2])} />;
   if (own) return <Shell focus due={due}><Companion id={own} /></Shell>;
   if (checking) return <Shell focus due={due}>{checking[1] ? <CheckPages id={checking[1]} /> : <CheckWhich me={me} />}</Shell>;
+  if (asking) return <Shell focus due={due}>{asking[1] ? <Ask key={asking[1]} id={asking[1]} /> : <AskWhich me={me} />}</Shell>;
   if (talking) return <Shell focus due={due}>{talking[1] ? <Talk key={talking[1]} id={talking[1]} /> : <Choose />}</Shell>;
   if (session) return <Shell focus due={due}><Session key={session} id={session} me={me} /></Shell>;
   return (

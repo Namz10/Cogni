@@ -73,7 +73,7 @@ async def find_book(body: FindIn, user: Reader) -> dict[str, Any]:
 
 @router.post("/library/open", status_code=201, response_model=Book)
 async def open_book(body: OpenIn, user: Reader) -> dict[str, Any]:
-    return await library.open_book(user, body.ref, body.title, body.author)
+    return await library.open_book(user, body.ref)
 
 
 @router.post("/library/{slug}/{sitting}/prepare", status_code=204)

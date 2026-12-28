@@ -69,3 +69,4 @@ def open_book(html: str) -> list[Part]:
 
 def _unreadable() -> AppError:
     return AppError(422, "book_unreadable", "We found this book, but its free copy doesn't open cleanly in Cogni. You can still add photos or a PDF of the pages you read.")
+

@@ -1,6 +1,7 @@
-import { useEffect } from "react";
+import { type ReactNode, useEffect } from "react";
 import { Axo } from "../axo";
 import { Cover } from "../cover";
+import { Jugnu } from "../jugnu";
 import { BASE, type LibraryBook, type Me, type Today, api } from "../lib/api";
 import { useLoad } from "../lib/hooks";
 import { placeName, plan, week } from "../lib/plan";
@@ -18,7 +19,7 @@ export function Home({ me, onDue }: { me: Me; onDue: (n: number) => void }) {
     <Page title={greeting(me)} aside={<Margin t={t} />}>
       <Failure message={error} retry={reload} />
       {plan(t).action !== "choose" && <CarryOn t={t} me={me} library={library} />}
-      <section className="section"><h2>What do you want to do?</h2><Two /></section>
+      <section className="section"><h2>What do you want to do?</h2><Three /></section>
       {books && books.length > 0 && (
         <section className="section"><div className="head"><h2>No book with you? Read one here.</h2><Link to="/shelf?add">Find any other book</Link></div><Rail books={books} /></section>
       )}
@@ -26,24 +27,24 @@ export function Home({ me, onDue }: { me: Me; onDue: (n: number) => void }) {
   );
 }
 
-/** The two things Cogni does. They share nothing, so neither card mentions the other. */
-const Two = () => (
-  <div className="two">
-    <section className="card feature">
-      <div className="look" aria-hidden="true">
-        <div><p className="pencil small">You left out</p><p className="reading"><mark>we are made for co-operation, like feet, like hands, like eyelids</mark></p></div>
-      </div>
-      <h3>Check my memory</h3>
-      <p>Say what you read. Cogni compares it with your pages and shows what you missed.</p>
-      <Link to="/check" className="button primary big">Check my memory</Link>
-    </section>
-    <section className="card feature">
-      <div className="look" aria-hidden="true"><Axo mood="curious" size={118} /><p className="axos">Wait, why did he do that?</p></div>
-      <h3>Talk to Axo</h3>
-      <p>Axo is a curious friend who has never read your book. Explain it, get asked questions, see it from another side. Nothing is checked.</p>
-      <Link to="/talk" className="button primary big">Talk to Axo</Link>
-    </section>
+/** The three things Cogni does. They share nothing, so no card mentions another. */
+const Three = () => (
+  <div className="three">
+    <Feature to="/ask" name="Ask Jugnu" when="While you read" look={<><Jugnu glow="lit" size={92} /><p className="reading">What does <mark>melancholy</mark> mean here?</p></>}>
+      Stuck on a word, a long sentence or a hidden meaning? Jugnu makes it simple, from the pages you've read. No spoilers.</Feature>
+    <Feature to="/check" name="Check my memory" when="After you read" look={<div><p className="pencil small">You left out</p><p className="reading"><mark>we are made for co-operation, like feet, like hands</mark></p></div>}>
+      Say what you read. Cogni compares it with your pages and shows what you missed.</Feature>
+    <Feature to="/talk" name="Talk to Axo" when="Any time" look={<><Axo mood="curious" size={92} /><p className="axos">Wait, why did he do that?</p></>}>
+      Axo is a curious friend who has never read your book. Explain it, get asked questions, see it from another side. Nothing is checked.</Feature>
   </div>
+);
+
+const Feature = ({ to, name, when, look, children }: { to: string; name: string; when: string; look: ReactNode; children: ReactNode }) => (
+  <section className="card feature">
+    <div className="look" aria-hidden="true">{look}</div>
+    <div className="what"><p className="when">{when}</p><h3><Link to={to}>{name}</Link></h3><p>{children}</p></div>
+    <span className="go" aria-hidden="true"><Icon name="next" /></span>
+  </section>
 );
 
 function greeting(me: Me): string {

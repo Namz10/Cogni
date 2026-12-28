@@ -86,7 +86,7 @@ export function Session({ id, me }: { id: string; me: Me }) {
         <section className="field-card section">
           <p>Your words will be checked against these.</p>
           {(status.retake_request || status.step === "no_source") && <p><strong>{status.progress_msg}</strong></p>}
-          <Pages id={id} from={report.page_from} to={report.page_to} status={status} onStatus={(s) => { update(s); show(false); }} />
+          <Pages from={report.page_from} to={report.page_to} retake={status.retake_request} send={async (...sent) => { update(await api.sendPages(id, ...sent)); show(false); }} />
           <div><button type="button" className="quiet" onClick={() => show(false)}>I'll add them later</button></div>
         </section>
       </Page>

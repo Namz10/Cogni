@@ -316,8 +316,6 @@ class FoundBooks(BaseModel):
 
 class OpenIn(Request):
     ref: Annotated[str, StringConstraints(pattern=r"^[\w-]{1,80}$")]
-    title: Line
-    author: Line | None = None
 
 
 class Place(BaseModel):
@@ -496,6 +494,39 @@ class TalkLine(BaseModel):
     updated_at: datetime
     turns: int
     last_said: str
+
+
+class DoubtIn(Request):
+    question: Annotated[str, StringConstraints(strip_whitespace=True, min_length=2, max_length=800)]
+    sitting: Annotated[int, Field(ge=1, le=20_000)] | None = None  # the part that is open, when asking while reading
+    spot: Annotated[list[Annotated[int, Field(ge=0, le=5_000)]], Field(min_length=2, max_length=2)] | None = None  # the page and paragraph that were tapped
+
+    @model_validator(mode="after")
+    def _spot_needs_a_part(self) -> DoubtIn:
+        if self.spot is not None and self.sitting is None:
+            raise ValueError("spot needs a sitting")
+        return self
+
+
+class Doubt(BaseModel):
+    id: str
+    book_id: str
+    question: str
+    answer: str
+    found: bool  # false for a fixed reply: nothing on the pages answers it
+    quote: str | None
+    page_no: int | None
+    sitting: int | None
+    created_at: datetime
+
+
+class DoubtRoom(BaseModel):
+    book: Book
+    parts_read: int  # of a book that is read here
+    pages: list[int]  # of the reader's own book, ready to ask about
+    reading: int  # pages still being read
+    unreadable: list[int]
+    doubts: list[Doubt]
 
 
 class Spoken(BaseModel):

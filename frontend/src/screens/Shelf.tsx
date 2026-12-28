@@ -25,7 +25,7 @@ export function FindBook({ me, onCancel }: { me: Me; onCancel: () => void }) {
   const { busy, error, run } = useAction();
   if (own) return <AddBook me={me} title={title} author={author} onAdded={(b) => go(`/check/${b.id}`)} onCancel={() => smoothly(() => setOwn(false))} />;
   const find = () => run(async () => { const f = await api.findBook(title, author || null); smoothly(() => setFound(f)); });
-  const open = (b: FoundBook) => run(async () => { setOpening(b); try { go(nextPart(await api.openBook(b))); } finally { setOpening(undefined); } });
+  const open = (b: FoundBook) => run(async () => { setOpening(b); try { go(nextPart(await api.openBook(b.ref))); } finally { setOpening(undefined); } });
   const change = (set: (v: string) => void) => (e: React.ChangeEvent<HTMLInputElement>) => { set(e.target.value); setFound(undefined); };
   return (
     <section className="card section" aria-label="Add a book">

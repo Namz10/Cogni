@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { type Status, api } from "../lib/api";
+import type { Status } from "../lib/api";
 import { useAction } from "../lib/hooks";
 import { shrink } from "../lib/photos";
 import { Failure, Field, Icon } from "../ui";
@@ -8,12 +8,17 @@ const MAX = 6;
 const REASONS = { blurred: "was blurred", dark: "was too dark", cut_off: "was cut off", no_text: "had no text I could read" };
 interface Shot { image: Blob; url: string; page: number }
 
-/** Adds page photos, so the retelling can be checked against what the page really says. */
-export function Pages({ id, from, to, status, onStatus }: { id: string; from: number; to: number; status: Status; onStatus: (s: Status) => void }) {
-  const retake = status.retake_request;
+interface Props {
+  from: number; to: number; retake?: Status["retake_request"]; anyPage?: boolean; keeps?: string;
+  send: (files: Blob[], pageNos: number[], pdfPages?: number[]) => Promise<unknown>;
+}
+
+/** Photos or a PDF of the reader's own pages. With `anyPage`, they say which pages these are; otherwise the pages were logged already. */
+export function Pages({ from, to, retake, anyPage = false, keeps = "the page text when you finish", send: onSend }: Props) {
   const [shots, setShots] = useState<Shot[]>([]);
   const [pdf, setPdf] = useState<File>();
   const [first, setFirst] = useState(1);
+  const [printed, setPrinted] = useState(from);
   const [count, setCount] = useState(Math.min(MAX, to - from + 1));
   const { busy, error, run } = useAction();
   const urls = useRef<string[]>([]);
@@ -39,10 +44,10 @@ export function Pages({ id, from, to, status, onStatus }: { id: string; from: nu
   });
 
   const send = () => run(async () => {
-    const pages = pdf ? Array.from({ length: count }, (_, i) => from + i) : shots.map((s) => s.page);
+    const pages = pdf ? Array.from({ length: count }, (_, i) => (anyPage ? printed : from) + i) : shots.map((s) => s.page);
     if (new Set(pages).size < pages.length) throw new Error("Two photos have the same page number. Each needs its own.");
-    if (pages.some((p) => !(p >= from && p <= to))) throw new Error(`You logged pages ${from} to ${to}. Use page numbers in that range.`);
-    onStatus(await api.sendPages(id, pdf ? [pdf] : shots.map((s) => s.image), pages, pdf && pages.map((_, i) => first + i)));
+    if (pages.some((p) => !(p >= (anyPage ? 1 : from) && p <= to))) throw new Error(anyPage ? "Give the page number printed on each page." : `You logged pages ${from} to ${to}. Use page numbers in that range.`);
+    await onSend(pdf ? [pdf] : shots.map((s) => s.image), pages, pdf && pages.map((_, i) => first + i));
     setShots([]);
     setPdf(undefined);
   });
@@ -61,7 +66,7 @@ export function Pages({ id, from, to, status, onStatus }: { id: string; from: nu
           {shots.map((s, i) => (
             <li key={s.url} className="field">
               <img src={s.url} alt={`Photo ${i + 1}`} style={{ height: "9rem", maxWidth: "100%", objectFit: "contain", objectPosition: "left", borderRadius: 12 }} />
-              <Field label="Printed page"><input className="pages" type="number" inputMode="numeric" min={from} max={to} value={s.page || ""}
+              <Field label="Printed page"><input className="pages" type="number" inputMode="numeric" min={anyPage ? 1 : from} max={to} value={s.page || ""}
                 onChange={(e) => setShots(shots.map((x) => (x === s ? { ...s, page: e.target.valueAsNumber } : x)))} /></Field>
               <button type="button" className="quiet" onClick={() => setShots(shots.filter((x) => x !== s))}>Remove</button>
             </li>
@@ -71,12 +76,13 @@ export function Pages({ id, from, to, status, onStatus }: { id: string; from: nu
       {pdf && (
         <div className="row">
           <Field label="First page inside the PDF"><input className="pages" type="number" inputMode="numeric" min={1} value={first || ""} onChange={(e) => setFirst(e.target.valueAsNumber)} /></Field>
+          {anyPage && <Field label="Page number printed on it"><input className="pages" type="number" inputMode="numeric" min={1} max={to} value={printed || ""} onChange={(e) => setPrinted(e.target.valueAsNumber)} /></Field>}
           <Field label="How many pages"><input className="pages" type="number" inputMode="numeric" min={1} max={Math.min(MAX, to - from + 1)} value={count || ""} onChange={(e) => setCount(e.target.valueAsNumber)} /></Field>
         </div>
       )}
       {(shots.length > 0 || pdf) && <button type="button" className="primary" style={{ justifySelf: "start" }} disabled={busy} onClick={send}>{busy ? "Sending…" : "Use these pages"}</button>}
       <Failure message={error} />
-      <p className="hint">Up to {MAX} pages. Sarvam reads them for Cogni under its own data terms. Cogni deletes its copy of the photos once they are read, and the page text when you finish.</p>
+      <p className="hint">Up to {MAX} pages. Sarvam reads them for Cogni under its own data terms. Cogni deletes its copy of the photos once they are read, and {keeps}.</p>
     </div>
   );
 }

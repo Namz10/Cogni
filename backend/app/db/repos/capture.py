@@ -152,6 +152,7 @@ async def forget_file(conn: Conn, path: str) -> None:
 async def purge_text(conn: Conn) -> None:
     await conn.execute("UPDATE page_assets SET ocr_text = NULL, status = 'purged' WHERE purge_after < now() AND ocr_text IS NOT NULL")
     await conn.execute("DELETE FROM parse_cache WHERE expires_at < now()")
+    await conn.execute("DELETE FROM doubt_pages WHERE purge_after < now()")
     await conn.execute("DELETE FROM audio_chunks WHERE created_at < now() - INTERVAL '24 hours'")
 
 
