@@ -16,7 +16,7 @@ from app.agents import examiner, recap, spark
 from app.clock import utcnow
 from app.db.pool import transaction
 from app.db.repos import capture as sessions
-from app.db.repos import memory, retell
+from app.db.repos import memory, retell, works
 from app.domain import evidence, seal
 from app.domain.leak import GENERIC_CUE
 from app.domain.sittings import sitting_at
@@ -245,6 +245,7 @@ async def report(user: dict[str, Any], session_id: str) -> dict[str, Any]:
         said = await retell.utterances(conn, user["id"], session_id)
         items = await retell.verdicts(conn, user["id"], session_id)
         link = await retell.spark(conn, user["id"], session_id) if s["state"] == "sealed" else None
+        part = await works.part(conn, s["library_slug"], sitting_at(s["page_to"])) if s["library_slug"] else None
     answers = {u["seq"]: u["text"] for u in said if u["role"] == "reader"}
     return {
         **{k: s[k] for k in ("id", "state", "book_title", "page_from", "page_to", "verified_pages", "takeaway", "action_line", "open_question", "hunt_question")},
@@ -256,7 +257,8 @@ async def report(user: dict[str, Any], session_id: str) -> dict[str, Any]:
         "questions": [{"question": u["text"], "answer": answers.get(u["seq"] + 1)} for u in said if u["role"] == "student"],
         "suggested_question": _worth_wondering(items),
         "spark": link,
-        "library": {"slug": s["library_slug"], "sitting": sitting_at(s["page_to"]), "sittings": sitting_at(s["total_pages"])} if s["library_slug"] else None,
+        "library": {"slug": s["library_slug"], "sitting": sitting_at(s["page_to"]), "sittings": sitting_at(s["total_pages"]),
+                    "place": {k: part[k] for k in ("chapter", "chapter_part", "chapter_parts")} if part else None} if s["library_slug"] else None,
     }
 
 

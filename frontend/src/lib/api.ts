@@ -30,11 +30,15 @@ export interface Book {
   id: string; title: string; author: string | null; total_pages: number | null; book_lang: Lang; lens: Lens; hunt_question: string | null;
   status: BookStatus; created_at: string; library_slug: string | null; last_page: number | null;
 }
+export interface ChapterPlace { chapter: string | null; chapter_part: number; chapter_parts: number }
+export interface FoundBook { ref: string; title: string; author: string; lang: Lang; source: "cogni" | "gutenberg" | "wikisource" }
 export interface LibraryBook {
-  slug: string; title: string; author: string; year: number; lang: Lang; lens: Lens; hook: string; sittings: number; words: number; done: number[];
+  slug: string; title: string; author: string; year: number | null; lang: Lang; lens: Lens; hook: string; sittings: number; words: number; done: number[];
+  added: boolean; next_place: ChapterPlace | null;
 }
 export interface Sitting {
   slug: string; title: string; author: string; lang: Lang; sitting: number; sittings: number; words: number; page_from: number; pages: string[][];
+  place: ChapterPlace | null;
 }
 export type NewBook = Pick<Book, "title" | "author" | "book_lang" | "lens" | "hunt_question">;
 export interface Today {
@@ -63,7 +67,7 @@ export interface Report {
   hunt_question: string | null; transcript: string | null; items: ReportItem[]; questions: Question[];
   suggested_question: string | null; takeaway: string | null; action_line: string | null; open_question: string | null;
   spark: { relation: "agrees" | "disagrees"; line: string; text: string; book_title: string } | null;
-  library: { slug: string; sitting: number; sittings: number } | null;
+  library: { slug: string; sitting: number; sittings: number; place: ChapterPlace | null } | null;
 }
 export interface Trace {
   steps: { agent: string; step: number; tool: string | null; summary: string | null }[];
@@ -147,7 +151,10 @@ export const api = {
 
   library: () => call<LibraryBook[]>("GET", "/library"),
   sitting: (slug: string, n: number) => call<Sitting>("GET", `/library/${slug}/${n}`),
-  finishSitting: (slug: string, n: number, key: string) => call<{ id: string }>("POST", `/library/${slug}/${n}/finish`, undefined, key),
+  findBook: (title: string, author: string | null) => call<{ matches: FoundBook[]; protected: boolean }>("POST", "/library/find", { title, author }),
+  openBook: (b: FoundBook) => call<Book>("POST", "/library/open", { ref: b.ref, title: b.title, author: b.author || null }),
+  prepareSitting: (slug: string, n: number) => call<void>("POST", `/library/${slug}/${n}/prepare`),
+  finishSitting: (slug: string, n: number, key: string, unchecked = false) => call<{ id: string }>("POST", `/library/${slug}/${n}/finish${unchecked ? "?unchecked=true" : ""}`, undefined, key),
 
   logPages: (book_id: string, page_from: number, page_to: number, key: string) => call<{ id: string }>("POST", "/sessions", { book_id, page_from, page_to }, key),
   status: (id: string) => call<Status>("GET", `/sessions/${id}/status`),

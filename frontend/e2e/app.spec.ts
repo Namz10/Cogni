@@ -49,7 +49,7 @@ test("a new reader sees what Cogni does, reads, checks their memory, keeps a lin
   await expect(page.getByText(/^0 of/)).toBeVisible();
 
   await page.goto("/shelf");
-  await expect(page.getByText("Up to page 2 of 12")).toBeVisible();
+  await expect(page.getByText("Next: part 2 of 6")).toBeVisible();
   await sound(page, "shelf");
   await page.goto("/settings");
   await page.getByText("Dark", { exact: true }).click();
@@ -186,4 +186,43 @@ test("a full shelf never freezes a screen that shows covers", async ({ page }) =
     const usable = await page.evaluate(() => new Promise<number>((done) => requestAnimationFrame(() => setTimeout(() => done(performance.now()), 0)))); // since this page began to load
     expect(usable, `${path} took ${Math.round(usable)} ms to be usable`).toBeLessThan(2000);
   }
+});
+
+test("any free book by its name opens here, and one that isn't free asks for your pages", async ({ page }) => {
+  test.setTimeout(90_000);
+  const clean = watch(page);
+  await signUp(page);
+  await page.getByRole("link", { name: "Find any other book" }).click();
+  await page.getByLabel("Title").fill("The Mysterious Affair at Styles");
+  await page.getByLabel("Author").fill("Agatha Christie");
+  await page.getByRole("button", { name: "Find it" }).click();
+  await expect(page.getByRole("heading", { name: "We couldn't find a free copy of The Mysterious Affair at Styles." })).toBeVisible();
+  await sound(page, "not-free");
+  await page.getByRole("button", { name: "Add my pages" }).click();
+  await expect(page.getByLabel("Title")).toHaveValue("The Mysterious Affair at Styles"); // nothing is typed twice
+  await expect(page.getByLabel("Author (optional)")).toHaveValue("Agatha Christie");
+  await page.getByRole("button", { name: "Cancel" }).click();
+
+  await page.getByLabel("Title").fill("pride and prejudce");
+  await page.getByLabel("Author").fill("jane austin");
+  await page.getByRole("button", { name: "Find it" }).click();
+  const match = page.getByRole("button", { name: /Pride and Prejudice/ });
+  await expect(match).toBeVisible();
+  await sound(page, "found-book");
+  await match.click();
+  await expect(page.getByRole("heading", { level: 1, name: "Pride and Prejudice" })).toBeVisible();
+  await expect(page.getByText("Chapter I, part 1 of 2")).toBeVisible();
+  await noAxo(page);
+  await sound(page, "reader-found");
+  await page.getByRole("button", { name: "Close the book" }).click();
+  await type(page, "The old captain counted every lamp on the harbour wall and noted the ships that were lost.");
+  await expect(page.getByRole("heading", { level: 1, name: RESULT })).toBeVisible();
+  await expect(page.getByText("Pride and Prejudice, Chapter I, part 1 of 2")).toBeVisible();
+  await keep(page, "He keeps count because nobody else will remember them.");
+  await page.goto("/");
+  await expect(page.getByText("Pride and Prejudice, Chapter I, part 2 of 2")).toBeVisible();
+  await page.goto("/shelf");
+  await expect(page.getByText("Next: Chapter I, part 2 of 2")).toBeVisible();
+  await sound(page, "shelf-found");
+  clean();
 });

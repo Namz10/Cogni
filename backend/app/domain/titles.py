@@ -7,18 +7,25 @@ import unicodedata
 
 from rapidfuzz import fuzz
 
+TITLE_MATCH, AUTHOR_MATCH = 80, 75  # out of 100
 PROTECTED_YEARS = 60  # India: a writer's life, then sixty years from the start of the next one
 _NOT_WRITERS = re.compile(r"\[(?:Illustrator|Editor|Compiler|Publisher|Photographer|Engraver|Printer|Dubious author|Composer)\]", re.IGNORECASE)
 _ANCIENT = re.compile(r"\bB\.?C\.?(?:E\.?)?|century", re.IGNORECASE)
 _DATES = re.compile(r",\s*(?:active |approximately |-?\d).*$")
 _ROLE = re.compile(r"\s*\[[^\]]*\]")
+_ACCENTS = re.compile("[\u0300-\u036f]")  # only these: in Hindi or Tamil the marks are vowels
+_POSSESSIVE, _PUNCTUATION, _TZU = re.compile(r"['’]s\b"), re.compile(rf"(?:[^\w\s\u0900-\u0dff]|[_\u0964\u0965])+"), re.compile(r"\s*\btzu\b")
 _SMALL = frozenset({"the", "a", "an"})
 
 
 def plain(text: str) -> str:
     """Lower case, no accents, no punctuation, no articles. "Tzu" and "zi" are two spellings of one Chinese word."""
-    text = "".join(c for c in unicodedata.normalize("NFKD", text.casefold()) if not unicodedata.combining(c))
-    text = re.sub(r"\s*\btzu\b", "zi", re.sub(r"[^\w\s]|_", " ", re.sub(r"['’]s\b", "", text)))
+    text = text.casefold()
+    if not text.isascii():  # most titles are, and there are 62,000 of them
+        text = _ACCENTS.sub("", unicodedata.normalize("NFKD", text))
+    text = _PUNCTUATION.sub(" ", _POSSESSIVE.sub("", text))
+    if "tzu" in text:
+        text = _TZU.sub("zi", text)
     return " ".join(w for w in text.split() if w not in _SMALL)
 
 

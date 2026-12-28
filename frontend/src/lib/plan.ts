@@ -1,7 +1,16 @@
-import type { Today } from "./api";
+import type { Book, ChapterPlace, Today } from "./api";
 
 export const PAGES_PER_SITTING = 2; // the same as backend/app/domain/sittings.py
 export const sittingAt = (page: number) => Math.ceil(page / PAGES_PER_SITTING);
+
+/** The next part of a book that is read here. */
+export const nextPart = (b: Book) => `/read/${b.library_slug}/${b.last_page && b.last_page < b.total_pages! ? sittingAt(b.last_page + 1) : 1}`;
+
+/** "Chapter 3, part 2 of 5". A long book by its chapters, a short one by its parts. */
+export function placeName(place: ChapterPlace | null | undefined, sitting: number, sittings: number): string {
+  if (!place?.chapter) return `Part ${sitting} of ${sittings}`;
+  return place.chapter_parts > 1 ? `${place.chapter}, part ${place.chapter_part} of ${place.chapter_parts}` : place.chapter;
+}
 
 /** Where the one button under Carry on leads. */
 export function plan(t: Today): { action: "resume" | "library" | "own" | "finished" | "choose"; to: string } {

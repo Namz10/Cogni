@@ -260,17 +260,27 @@ class Heard(BaseModel):
     lang: str | None
 
 
+class ChapterPlace(BaseModel):
+    """Where a part sits in a long book. "Chapter 3, part 2 of 5" is kinder than "part 37 of 424"."""
+
+    chapter: str | None
+    chapter_part: int
+    chapter_parts: int
+
+
 class LibraryBook(BaseModel):
     slug: str
     title: str
     author: str
-    year: int
+    year: int | None
     lang: Lang
     lens: Lens
     hook: str
     sittings: int
     words: int
     done: list[int]
+    added: bool  # this reader asked for it by name
+    next_place: ChapterPlace | None
 
 
 class Sitting(BaseModel):
@@ -283,6 +293,31 @@ class Sitting(BaseModel):
     words: int
     page_from: int
     pages: list[list[str]]
+    place: ChapterPlace | None
+
+
+class FindIn(Request):
+    title: Line
+    author: Line | None = None
+
+
+class FoundBook(BaseModel):
+    ref: str
+    title: str
+    author: str
+    lang: Lang
+    source: Literal["cogni", "gutenberg", "wikisource"]
+
+
+class FoundBooks(BaseModel):
+    matches: list[FoundBook]
+    protected: bool  # we know the book, but it isn't free in India yet
+
+
+class OpenIn(Request):
+    ref: Annotated[str, StringConstraints(pattern=r"^[\w-]{1,80}$")]
+    title: Line
+    author: Line | None = None
 
 
 class Place(BaseModel):
@@ -291,6 +326,7 @@ class Place(BaseModel):
     slug: str
     sitting: int
     sittings: int
+    place: ChapterPlace | None
 
 
 class Spark(BaseModel):

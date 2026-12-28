@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { api } from "../lib/api";
 import { useAction, useLoad } from "../lib/hooks";
+import { placeName } from "../lib/plan";
 import { go } from "../lib/router";
 import { Bones, Failure, Icon, Meter, ThemeSwitch, minutes, plural } from "../ui";
 
@@ -17,6 +18,7 @@ export function Reader({ slug, n }: { slug: string; n: number }) {
   const key = useRef(crypto.randomUUID()); // closing the book twice counts once
 
   useEffect(() => { document.title = s ? `${s.title} · Cogni` : "Reading · Cogni"; }, [s]);
+  useEffect(() => { if (s?.place) api.prepareSitting(slug, n).catch(() => undefined); }, [s, slug, n]); // the check for this part, and the next two, while they read
   useEffect(() => {
     if (!s) return;
     const measure = () => {
@@ -31,6 +33,7 @@ export function Reader({ slug, n }: { slug: string; n: number }) {
 
   const resize = () => { const next = (size + 1) % SIZES.length; setSize(next); localStorage.setItem(SIZE, String(next)); };
   const close = () => run(async () => go(`/session/${(await api.finishSitting(slug, n, key.current)).id}`, { replace: true }));
+  const skip = () => run(async () => { await api.finishSitting(slug, n, key.current, true); go("/", { replace: true }); });
   const left = s ? Math.ceil(minutes(s.words) * (1 - seen)) : 0;
   return (
     <div className="reader" style={{ "--size": `${SIZES[size]}rem` } as React.CSSProperties}>
@@ -45,7 +48,7 @@ export function Reader({ slug, n }: { slug: string; n: number }) {
           <Failure message={error} retry={reload} />
           {!s && !error && <Bones label="Opening the book." heights={["4rem", "12rem", "9rem", "14rem"]} />}
           {s && <>
-            <header lang={s.lang.slice(0, 2)}><h1>{s.title}</h1><p className="pencil" lang="en">Part {s.sitting} of {s.sittings}. {left > 1 ? `About ${plural(left, "minute")} left` : "Almost there"}</p></header>
+            <header lang={s.lang.slice(0, 2)}><h1>{s.title}</h1><p className="pencil" lang="en">{placeName(s.place, s.sitting, s.sittings)}. {left > 1 ? `About ${plural(left, "minute")} left` : "Almost there"}</p></header>
             <div lang={s.lang.slice(0, 2)}>
               {s.pages.map((page, i) => (
                 <section key={i}>{i > 0 && <p className="leaf-end" lang="en">page {s.page_from + i}</p>}{page.map((p, k) => <p key={k}>{p}</p>)}</section>
@@ -54,8 +57,9 @@ export function Reader({ slug, n }: { slug: string; n: number }) {
             <footer className="shut">
               <h2>What do you remember?</h2>
               <p>Close the book, then say it in your own words. Cogni compares it with these pages and shows what you left out.</p>
-              <button type="button" className="primary big" disabled={busy} onClick={close}>{busy ? "Closing…" : "Close the book"}</button>
+              <button type="button" className="primary big" disabled={busy} onClick={close}>{busy ? (s.place ? "Getting it ready…" : "Closing…") : "Close the book"}</button>
               <Failure message={failed} />
+              {failed && s.place && <button type="button" className="quiet" disabled={busy} onClick={skip}>Count these pages without a check</button>}
             </footer>
           </>}
         </article>

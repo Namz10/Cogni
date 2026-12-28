@@ -3,7 +3,7 @@ import { Axo } from "../axo";
 import { Cover } from "../cover";
 import { BASE, type LibraryBook, type Me, type Today, api } from "../lib/api";
 import { useLoad } from "../lib/hooks";
-import { plan, week } from "../lib/plan";
+import { placeName, plan, week } from "../lib/plan";
 import { Link } from "../lib/router";
 import { Bones, Failure, Icon, Listen, Meter, Page, day, minutes, plural } from "../ui";
 
@@ -20,7 +20,7 @@ export function Home({ me, onDue }: { me: Me; onDue: (n: number) => void }) {
       {plan(t).action !== "choose" && <CarryOn t={t} me={me} library={library} />}
       <section className="section"><h2>What do you want to do?</h2><Two /></section>
       {books && books.length > 0 && (
-        <section className="section"><div className="head"><h2>No book with you? Read one here.</h2><Link to="/shelf">All books</Link></div><Rail books={books} /></section>
+        <section className="section"><div className="head"><h2>No book with you? Read one here.</h2><Link to="/shelf?add">Find any other book</Link></div><Rail books={books} /></section>
       )}
     </Page>
   );
@@ -59,7 +59,7 @@ function CarryOn({ t, me, library }: { t: Today; me: Me; library?: LibraryBook[]
   const work = library?.find((b) => b.slug === book?.library_slug);
   const told = s && !["logged", "capturing", "retelling"].includes(s.state);
   const where = s ? (s.page_from === s.page_to ? `page ${s.page_from}` : `pages ${s.page_from} to ${s.page_to}`)
-    : work && action === "library" ? `part ${to.split("/").pop()} of ${work.sittings}` : action === "own" && book?.last_page ? `from page ${t.next_page}` : "";
+    : work && action === "library" ? lower(placeName(work.next_place, Number(to.split("/").pop()), work.sittings)) : action === "own" && book?.last_page ? `from page ${t.next_page}` : "";
   return (
     <section className="field-card carry-on" aria-labelledby="carry-on">
       {book && <Cover title={book.title} author={book.author} slug={book.library_slug} />}
@@ -78,6 +78,8 @@ function CarryOn({ t, me, library }: { t: Today; me: Me; library?: LibraryBook[]
   );
 }
 
+const lower = (s: string) => s.replace(/^Part /, "part ");
+
 export function Rail({ books }: { books: LibraryBook[] }) {
   return (
     <ul tabIndex={0} className="rail" aria-label="Books you can read here">{books.map((b) => {
@@ -88,7 +90,7 @@ export function Rail({ books }: { books: LibraryBook[] }) {
           <strong lang={b.lang.slice(0, 2)}>{b.title}</strong>
           <span className="small pencil" lang={b.lang.slice(0, 2)}>{b.hook}</span>
           {b.done.length > 0 ? <Meter of={b.done.length / b.sittings} /> : null}
-          <span className="small num">{b.done.length ? `${b.done.length} of ${b.sittings} parts read` : `${plural(b.sittings, "part")}, ${minutes(b.words / b.sittings)} minutes each`}</span>
+          <span className="small num">{b.done.length ? (b.next_place?.chapter ? `Next: ${placeName(b.next_place, next, b.sittings)}` : `${b.done.length} of ${b.sittings} parts read`) : `${plural(b.sittings, "part")}, ${minutes(b.words / b.sittings)} minutes each`}</span>
         </Link></li>
       );
     })}</ul>
