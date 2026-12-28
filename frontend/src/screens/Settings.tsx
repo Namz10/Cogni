@@ -45,7 +45,7 @@ export function Settings({ me, onMe, onSignOut }: { me: Me; onMe: (me: Me) => vo
       </form>
       <section className="card stack" style={{ maxWidth: "40rem" }}>
         <h2>{me.is_demo ? "This is a sample account" : `Signed in as ${me.handle}`}</h2>
-        {me.is_demo && <p>It's deleted a day after you started. Make an account to keep what you read.</p>}
+        {me.is_demo && <p>It's deleted a day after you started, and nothing here moves over. A free account keeps what you read from then on.</p>}
         <button type="button" disabled={leaving} onClick={() => leave(async () => { await turnOff(); await api.logout(); onSignOut(); })}>{me.is_demo ? "Leave the sample" : "Sign out"}</button>
         <Confirm label="Delete my account" sure="Delete everything now" busy={leaving} onConfirm={() => leave(async () => { await turnOff(); await api.deleteMe(); onSignOut(); })} />
         <Failure message={leaveError} />

@@ -33,10 +33,11 @@ async def add_pages(book_id: str, user: Reader, files: Annotated[list[UploadFile
 
 
 @router.post("/books/{book_id}/doubts/hear", response_model=Spoken)
-async def hear(book_id: str, user: Reader, file: Annotated[UploadFile, File()], sitting: Annotated[int | None, Form()] = None) -> dict[str, Any]:
+async def hear(book_id: str, user: Reader, file: Annotated[UploadFile, File()], sitting: Annotated[int | None, Form()] = None,
+               spot: Annotated[list[int] | None, Form(min_length=2, max_length=2)] = None) -> dict[str, Any]:
     if (file.size or 0) > uploads.MAX_TOTAL_BYTES:
         raise AppError(413, "upload_too_large", "That was too long to hear in one go.")
-    return await doubts.hear(user, book_id, await file.read(), sitting)
+    return await doubts.hear(user, book_id, await file.read(), sitting, spot)
 
 
 @router.post("/doubts/{doubt_id}/simpler", status_code=201, response_model=Doubt)

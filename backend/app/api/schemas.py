@@ -89,6 +89,7 @@ class BookIn(Request):
     book_lang: Lang = "en-IN"
     lens: Lens = "absorb"
     hunt_question: Line | None = None
+    status: Literal["reading", "paused"] = "reading"  # paused: added only to ask about it, so it doesn't push aside what they are reading
 
     @model_validator(mode="after")
     def _hunt_needs_a_question(self) -> BookIn:
@@ -182,6 +183,7 @@ class OpenSession(BaseModel):
     book_id: str
     page_from: int
     page_to: int
+    local_day: date
     state: SessionState
 
 

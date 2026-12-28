@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from collections.abc import Mapping
 from dataclasses import dataclass
-from datetime import date, datetime, timedelta
+from datetime import date, datetime, time, timedelta
 from zoneinfo import ZoneInfo
 
 DAYS_PER_REST_DAY = 5
@@ -26,13 +26,19 @@ def local_day(instant: datetime, tz: str, cutoff_hours: int = 4) -> date:
     return (instant.astimezone(ZoneInfo(tz)) - timedelta(hours=cutoff_hours)).date()
 
 
-def replay(pages_by_day: Mapping[date, int], floor_pages: int, today: date) -> Streak:
+def day_start(day: date, tz: str, cutoff_hours: int = 4) -> datetime:
+    return datetime.combine(day, time(cutoff_hours), ZoneInfo(tz))
+
+
+def replay(pages_by_day: Mapping[date, int], floor_pages: int, today: date, floors: Mapping[date, int] | None = None) -> Streak:
+    """`floors` holds the minimum each earlier day was read under, so aiming higher never takes away what was earned."""
+    floors = {**(floors or {}), today: floor_pages}
     pages_today = pages_by_day.get(today, 0)
     logged = [d for d in pages_by_day if d <= today]
     streak = banked = since_reward = 0
     day = min(logged, default=today)
     while day <= today:
-        if pages_by_day.get(day, 0) >= floor_pages:
+        if pages_by_day.get(day, 0) >= floors.get(day, floor_pages):
             streak += 1
             since_reward += 1
             if since_reward == DAYS_PER_REST_DAY:

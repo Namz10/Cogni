@@ -3,7 +3,7 @@ import { Axo } from "../axo";
 import { Cover } from "../cover";
 import { Tembo } from "../tembo";
 import { Lumen } from "../lumen";
-import { type Hook, type LibraryBook, type Me, type Today, api } from "../lib/api";
+import { type Hook, type LibraryBook, type Me, type OpenSession, type Today, api } from "../lib/api";
 import { useAction, useLoad } from "../lib/hooks";
 import { placeName, plan, week } from "../lib/plan";
 import { Link } from "../lib/router";
@@ -21,7 +21,7 @@ export function Home({ me, onDue }: { me: Me; onDue: (n: number) => void }) {
   if (!t) return <Page title="Home"><Failure message={error} retry={reload} />{!error && <Bones label="Finding your place." heights={["12rem", "17rem", "15rem"]} />}</Page>;
   const books = library?.filter((b) => b.slug !== t.active_book?.library_slug && b.done.length < b.sittings);
   return (
-    <Page title={greeting(me)} aside={<Margin t={t} />}>
+    <Page title={greeting(me)} aside={<Margin t={t} onSkip={reload} />}>
       <Failure message={error} retry={reload} />
       {asking && hook && t.active_book && <Question hook={hook} book={t.active_book} to={plan(t).to} onClose={close} />}
       {plan(t).action !== "choose" && <CarryOn t={t} me={me} library={library} hook={hook} onSkip={reload} />}
@@ -58,12 +58,13 @@ function greeting(me: Me): string {
 /** Back into the book: the question that waits where they stopped, and one button. */
 function CarryOn({ t, me, library, hook, onSkip }: { t: Today; me: Me; library?: LibraryBook[]; hook: Hook | null; onSkip: () => void }) {
   const { action, to } = plan(t);
-  const { busy, error, run } = useAction();
-  const book = t.active_book, s = t.open_session;
+  const { busy, error, run } = useSkip(t.open_session?.id, onSkip);
+  const book = t.active_book, s = action === "resume" ? t.open_session : null;
   const work = library?.find((b) => b.slug === book?.library_slug);
-  const told = s && !["logged", "capturing", "retelling"].includes(s.state);
+  const part = Number(to.split("/").pop());
+  const told = s && TOLD(s.state);
   const where = s ? (s.page_from === s.page_to ? `page ${s.page_from}` : `pages ${s.page_from} to ${s.page_to}`)
-    : work && action === "library" ? lower(placeName(work.next_place, Number(to.split("/").pop()), work.sittings)) : action === "own" && book?.last_page ? `from page ${t.next_page}` : "";
+    : work && action === "library" ? lower(placeName(placeOf(work, part), part, work.sittings)) : action === "own" && book?.last_page ? `from page ${t.next_page}` : "";
   return (
     <section className="solid sun carry-on" aria-labelledby="carry-on">
       {book && <Cover title={book.title} author={book.author} slug={book.library_slug} />}
@@ -73,11 +74,32 @@ function CarryOn({ t, me, library, hook, onSkip }: { t: Today; me: Me; library?:
         <div className="row">
           <Link to={to} className="button primary big">{s ? (told ? "See what stuck" : me.is_demo ? "Open the pages" : "Say it now") : action === "library" ? `Read for ${work ? minutes(work.words / work.sittings) : 2} minutes` : action === "finished" ? "Pick the next one" : "Read on"}</Link>
           {action === "own" && <Link to={`/pages/${book!.id}`} className="button quiet">I already read</Link>}
-          {s && !told && !me.is_demo && <button type="button" className="quiet" disabled={busy} onClick={() => run(async () => { await api.check(s.id, false); onSkip(); })}>Skip this check</button>}
+          {s && !told && !me.is_demo && <button type="button" className="quiet" disabled={busy} onClick={run}>Skip this check</button>}
         </div>
         <Failure message={error} />
       </div>
     </section>
+  );
+}
+
+const TOLD = (state: string) => !["logged", "capturing", "retelling"].includes(state);
+const firstUnread = (b: LibraryBook) => Array.from({ length: b.sittings }, (_, i) => i + 1).find((n) => !b.done.includes(n)) ?? 1;
+/** The chapter a part is in. The shelf only knows it for the first unread one. */
+const placeOf = (b: LibraryBook, n: number) => (n === firstUnread(b) ? b.next_place : null);
+
+function useSkip(id: string | undefined, onSkip: () => void) {
+  const { busy, error, run } = useAction();
+  return { busy, error, run: () => run(async () => { await api.check(id!, false); onSkip(); }) };
+}
+
+/** A check from another day, or one whose results were already on the screen. It waits here, so it never hides the book's question. */
+function LeftOpen({ s, onSkip }: { s: OpenSession; onSkip: () => void }) {
+  const { busy, error, run } = useSkip(s.id, onSkip);
+  const told = TOLD(s.state);
+  return (
+    <section className="solid of-tembo section"><div><h2>{told ? "Your results are here" : "You left a check open"}</h2><p>{told ? "See what stuck, and finish when you like." : "Tembo would still like to hear what you remember."}</p></div>
+      <div className="row"><Link to={`/session/${s.id}`} className="button">{told ? "See what stuck" : "Say it now"}</Link>{!told && <button type="button" className="quiet" style={{ margin: 0 }} disabled={busy} onClick={run}>Skip it</button>}</div>
+      <Failure message={error} /></section>
   );
 }
 
@@ -86,7 +108,7 @@ const lower = (s: string) => s.replace(/^Part /, "part ");
 export function Rail({ books }: { books: LibraryBook[] }) {
   return (
     <ul tabIndex={0} className="rail" aria-label="Books you can read here">{books.map((b) => {
-      const next = Array.from({ length: b.sittings }, (_, i) => i + 1).find((n) => !b.done.includes(n)) ?? 1;
+      const next = firstUnread(b);
       return (
         <li key={b.slug}><Link to={`/read/${b.slug}/${next}`} className="book">
           <Cover title={b.title} author={b.author} slug={b.slug} />
@@ -100,12 +122,13 @@ export function Rail({ books }: { books: LibraryBook[] }) {
   );
 }
 
-function Margin({ t }: { t: Today }) {
+function Margin({ t, onSkip }: { t: Today; onSkip: () => void }) {
   const read = t.heat.filter((d) => d.pages > 0).length;
   const days = week(t.heat);
   const left = t.floor_pages - t.streak.pages_today;
   return (
     <>
+      {t.open_session && plan(t).action !== "resume" && <LeftOpen s={t.open_session} onSkip={onSkip} />}
       {!t.open_session && t.unchecked && t.unchecked.state === "logged" && <section className="card section"><div><h2>Still fresh?</h2><p>Tell Tembo or Axo about what you read last.</p></div><div><Link to={`/after/${t.unchecked.id}`} className="button">Choose one</Link></div></section>}
       {t.due_ideas.length > 0 && (
         <section className="solid of-tembo section"><div><h2>Tembo has {plural(t.due_ideas.length, "question")}</h2><p>{t.due_ideas[0]!.cue}</p></div><div><Link to="/memory" className="button">Answer from memory</Link></div></section>

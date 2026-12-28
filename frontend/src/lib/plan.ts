@@ -13,10 +13,10 @@ export function placeName(place: ChapterPlace | null | undefined, sitting: numbe
   return place.chapter_parts > 1 ? `${name}, part ${place.chapter_part} of ${place.chapter_parts}` : name;
 }
 
-/** Where the one button under Carry on leads. */
+/** Where the one button under Carry on leads. A check comes before the book only while it still waits to be told, today. After that its results sit in the margin, and the book's own question leads. */
 export function plan(t: Today): { action: "resume" | "library" | "own" | "finished" | "choose"; to: string } {
   const s = t.open_session, book = t.active_book;
-  if (s) return { action: "resume", to: `/session/${s.id}` };
+  if (s && s.local_day === t.local_day && s.state !== "sealing") return { action: "resume", to: `/session/${s.id}` };
   if (!book) return { action: "choose", to: "/shelf" };
   if (book.library_slug) return t.next_page === null ? { action: "finished", to: "/shelf" } : { action: "library", to: `/read/${book.library_slug}/${sittingAt(t.next_page)}` };
   return { action: "own", to: `/with/${book.id}` };

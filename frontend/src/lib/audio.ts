@@ -13,6 +13,8 @@ export function loudness(block: Int16Array): number {
 
 /** Collects 16 kHz samples and hands back a clip each time one is ready. */
 export class Cutter {
+  /** `whole`: never cut at a pause, for a short answer that must stay in one piece. */
+  constructor(private whole = false) {}
   private blocks: Int16Array[] = [];
   private samples = 0;
   private energy = 0;
@@ -23,7 +25,7 @@ export class Cutter {
     this.blocks.push(block);
     this.samples += block.length;
     this.energy += level;
-    return this.samples >= HARD_CUT || (this.samples >= SOFT_CUT && quiet) ? this.flush() : null;
+    return this.samples >= HARD_CUT || (!this.whole && this.samples >= SOFT_CUT && quiet) ? this.flush() : null;
   }
 
   flush(): Int16Array[] | null {
@@ -55,7 +57,7 @@ export function micError(e: unknown): string {
 }
 
 /** Must be called from a tap: browsers only start audio then. */
-export async function record({ onClip, onLevel, onInterrupted }: Handlers): Promise<Recording> {
+export async function record({ onClip, onLevel, onInterrupted }: Handlers, whole = false): Promise<Recording> {
   const context = new AudioContext(); // before the first await, while the tap still counts
   let stream: MediaStream;
   try {
@@ -67,7 +69,7 @@ export async function record({ onClip, onLevel, onInterrupted }: Handlers): Prom
   const lock = await navigator.wakeLock?.request("screen").catch(() => null);
   let stopTaking: () => Promise<void>;
   try {
-    stopTaking = await withWorklet(context, stream, onClip, onLevel);
+    stopTaking = await withWorklet(context, stream, onClip, onLevel, whole);
   } catch {
     stopTaking = withMediaRecorder(stream, onClip); // no level meter, but the same words
   }
@@ -81,12 +83,12 @@ export async function record({ onClip, onLevel, onInterrupted }: Handlers): Prom
   };
 }
 
-async function withWorklet(context: AudioContext, stream: MediaStream, onClip: Handlers["onClip"], onLevel: Handlers["onLevel"]) {
+async function withWorklet(context: AudioContext, stream: MediaStream, onClip: Handlers["onClip"], onLevel: Handlers["onLevel"], whole: boolean) {
   await context.resume();
   await context.audioWorklet.addModule("/recorder-worklet.js");
   const source = context.createMediaStreamSource(stream);
   const node = new AudioWorkletNode(context, "recorder", { numberOfOutputs: 0 });
-  const cutter = new Cutter();
+  const cutter = new Cutter(whole);
   let flushed = () => {};
   node.port.onmessage = ({ data }: MessageEvent<Int16Array | "flushed">) => {
     if (data === "flushed") return flushed();

@@ -29,7 +29,6 @@ log = logging.getLogger("cogni.push")
 # The address comes from the browser, so it is untrusted: without this list, anyone could make our server call any address.
 HOSTS = ("fcm.googleapis.com", "updates.push.services.mozilla.com", "web.push.apple.com")
 HOST_ENDINGS = (".push.services.mozilla.com", ".notify.windows.com", ".push.apple.com")
-KEEP_SECONDS = 4 * 3600  # a phone that is off for longer than this doesn't need the message any more
 _ORDER = 0xFFFFFFFF00000000FFFFFFFFFFFFFFFFBCE6FAADA7179E84F3B9CAC2FC632551
 
 
@@ -99,11 +98,11 @@ def new_client() -> httpx.AsyncClient:
     return httpx.AsyncClient(timeout=10, follow_redirects=False)
 
 
-async def send(device: dict[str, Any], message: dict[str, str]) -> bool | None:
+async def send(device: dict[str, Any], message: dict[str, str], keep_seconds: int) -> bool | None:
     """True when the push service took it, None when this device is gone for good, False when it only failed this time."""
     endpoint = device["endpoint"]
     body = encrypt(json.dumps(message, ensure_ascii=False).encode(), device["p256dh"], device["auth"])
-    headers = {"Authorization": _signed(endpoint), "Content-Encoding": "aes128gcm", "Content-Type": "application/octet-stream", "TTL": str(KEEP_SECONDS), "Urgency": "normal", "Topic": "cogni"}
+    headers = {"Authorization": _signed(endpoint), "Content-Encoding": "aes128gcm", "Content-Type": "application/octet-stream", "TTL": str(keep_seconds), "Urgency": "normal", "Topic": "cogni"}
     try:
         async with new_client() as client:
             r = await client.post(endpoint, content=body, headers=headers)

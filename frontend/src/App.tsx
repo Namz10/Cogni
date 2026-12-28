@@ -4,6 +4,7 @@ import { ApiError, type Me, api, onSignedOut } from "./lib/api";
 import { settled, usePresence } from "./lib/arrival";
 import { forgetLoaded, messageOf } from "./lib/hooks";
 import { forget } from "./lib/offline";
+import { stopListening } from "./lib/push";
 import { Link, go, usePath } from "./lib/router";
 import { After } from "./screens/After";
 import { CheckPages, CheckWhich } from "./screens/Check";
@@ -22,6 +23,9 @@ import { Busy, Failure, Icon, Page } from "./ui";
 const TABS = [["/", "Home", "today"], ["/shelf", "Books", "shelf"], ["/memory", "Memory", "memory"]] as const;
 const MEMORY = /^\/(memory|review|vault)$/; // the last two are its old addresses
 
+/** Nothing of one reader may be left for the next one on this device. */
+const clean = () => { forgetLoaded(); void forget(); };
+
 export function App() {
   const [me, setMe] = useState<Me | null>(); // undefined while finding out
   const [error, setError] = useState<ApiError>();
@@ -32,9 +36,8 @@ export function App() {
       else setError(e instanceof ApiError ? e : new ApiError(0, "unknown", messageOf(e), true));
     });
   }, []);
-  useEffect(() => { onSignedOut(() => setMe(null)); load(); }, [load]);
+  useEffect(() => { onSignedOut(() => { clean(); void stopListening().catch(() => undefined); setMe(null); }); load(); }, [load]);
 
-  const clean = () => { forgetLoaded(); void forget(); };
   const signIn = (user: Me, to = "/") => { clean(); setMe(user); go(to); };
   const signOut = () => { clean(); setMe(null); go("/"); };
   if (me === null) return <Landing onSignIn={signIn} />;
@@ -59,9 +62,9 @@ function SignedIn({ me, onMe, onSignOut }: { me: Me; onMe: (me: Me) => void; onS
   // While reading, asking, checking or talking, everything else steps out of the way.
   if (sitting) return <Reader key={path} slug={sitting[1]!} n={Number(sitting[2])} demo={me.is_demo} />;
   if (after) return <Shell focus due={due}><After key={after} id={after} /></Shell>;
-  if (pages) return <Shell focus due={due}><CheckPages key={pages} id={pages} /></Shell>;
+  if (pages) return <Shell focus due={due}><CheckPages key={pages} id={pages} demo={me.is_demo} /></Shell>;
   if (own) return <Shell focus due={due}><Companion id={own} /></Shell>;
-  if (checking) return <Shell focus world="tembo" due={due}>{checking[1] ? <CheckPages check id={checking[1]} /> : <CheckWhich me={me} />}</Shell>;
+  if (checking) return <Shell focus world="tembo" due={due}>{checking[1] ? <CheckPages check id={checking[1]} demo={me.is_demo} /> : <CheckWhich me={me} />}</Shell>;
   if (asking) return <Shell focus world="lumen" due={due}>{asking[1] ? <Ask key={asking[1]} id={asking[1]} /> : <AskWhich me={me} />}</Shell>;
   if (talking) return <Shell focus world="axo" due={due}>{talking[1] ? <Talk key={talking[1]} id={talking[1]} /> : <Choose />}</Shell>;
   if (session) return <Shell focus world="tembo" due={due}><Session key={session} id={session} me={me} /></Shell>;

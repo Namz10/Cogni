@@ -31,6 +31,7 @@ class SessionView:
     page_to: int
     pages_counted: int
     action_line: str | None = None
+    floor_pages: int | None = None  # the minimum that held on that day
 
 
 @dataclass(frozen=True)
@@ -51,16 +52,34 @@ def pages_by_day(sessions: Sequence[SessionView]) -> dict[date, int]:
     return totals
 
 
+def place(latest: int, furthest: int, total: int | None) -> int:
+    """The page a reader stopped at: the furthest one, however often they go back. Once they have been to the end, the latest: they are reading it again."""
+    return latest if total and furthest >= total else furthest
+
+
+def floors(sessions: Sequence[SessionView]) -> dict[date, int]:
+    out: dict[date, int] = {}
+    for s in sessions:
+        if s.floor_pages:
+            out[s.local_day] = min(s.floor_pages, out.get(s.local_day, s.floor_pages))
+    return out
+
+
 def plan_today(*, today: date, now: datetime, floor_pages: int, goal_pages: int, review_cap: int,
                books: Sequence[BookView], sessions: Sequence[SessionView], ideas: Sequence[DueIdea]) -> Plan:
-    habit = streak.replay(pages_by_day(sessions), floor_pages, today)
+    habit = streak.replay(pages_by_day(sessions), floor_pages, today, floors(sessions))
     last_read = {s.book_id: s for s in sorted(sessions, key=lambda s: s.created_at)}
-    reading = [b for b in books if b.status == "reading"]
+    furthest: dict[str, int] = {}
+    for s in sessions:
+        furthest[s.book_id] = max(s.page_to, furthest.get(s.book_id, 0))
+    # A book that was just read to its end stays until another is begun, so there is something to celebrate.
+    reading = [b for b in books if b.status == "reading"] or [
+        b for b in books if b.status == "finished" and b.total_pages and b.id in last_read and last_read[b.id].page_to >= b.total_pages]
     active = max(reading, default=None,
                  key=lambda b: max(b.created_at, last_read[b.id].created_at) if b.id in last_read else b.created_at)
     next_page = None
     if active:
-        next_page = last_read[active.id].page_to + 1 if active.id in last_read else 1
+        next_page = place(last_read[active.id].page_to, furthest[active.id], active.total_pages) + 1 if active.id in last_read else 1
         if active.total_pages and next_page > active.total_pages:
             next_page = None
     actions = [s for s in sessions if s.action_line

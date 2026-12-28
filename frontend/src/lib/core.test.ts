@@ -25,6 +25,13 @@ test("a pause after 20 seconds is where the cut goes, and an earlier one is igno
   expect(cuts(levels)).toEqual([21.6, 2.4]);
 });
 
+test("a short spoken answer stays in one piece, pause or not", () => {
+  const cutter = new Cutter(true), levels = Array(270).fill(8000);
+  levels[215] = 50;
+  expect(levels.map((l) => cutter.push(block(l))).filter(Boolean)).toEqual([]);
+  expect(seconds(cutter.flush()!)).toBeCloseTo(27);
+});
+
 test("a WAV clip declares its own size and rate", async () => {
   const clip = wav([Int16Array.from([1, -2]), Int16Array.from([3])]);
   const view = new DataView(await clip.arrayBuffer());

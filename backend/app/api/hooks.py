@@ -11,7 +11,7 @@ from app.api.deps import Reader
 from app.api.schemas import DeviceIn, DeviceOut, Hook, HookSeenIn, PresenceIn, PushKey
 from app.config import get_settings
 from app.errors import AppError
-from app.services import hooks, nudges, push
+from app.services import capture, hooks, nudges, push
 
 router = APIRouter()
 
@@ -53,4 +53,6 @@ async def run(authorization: Annotated[str, Header()] = "") -> dict[str, int]:
     secret = get_settings().cron_secret
     if not secret or not hmac.compare_digest(authorization.encode(), f"Bearer {secret}".encode()):
         raise AppError(401, "not_signed_in", "Only the schedule can do this.")
-    return {"called": await nudges.run()}
+    called = await nudges.run()
+    await capture.clean_up()
+    return {"called": called}

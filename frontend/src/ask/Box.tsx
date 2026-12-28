@@ -41,7 +41,7 @@ export function AskBox({ book, place, start = "", onNext }: { book: () => Promis
       {busy ? <div className="working" role="status"><Lumen glow="looking" size={64} /><p>Looking at the pages you've read</p></div> : (
         <div className="row">
           <button className="primary big" disabled={text.trim().length < 2}>Ask Lumen</button>
-          <Dictate listen={async (clip) => api.hearDoubt(await book(), clip, place?.sitting)} onText={(t) => setText((now) => (now ? `${now.trimEnd()} ${t}` : t))} />
+          <Dictate listen={async (clip) => api.hearDoubt(await book(), clip, place)} onText={(t) => setText((now) => (now ? `${now.trimEnd()} ${t}` : t))} />
         </div>
       )}
       <Failure message={error} />

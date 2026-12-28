@@ -42,7 +42,8 @@ export function Report({ me, report, status, onReport, onStatus }: Props) {
       </> : <>
         {checked}
         {status.step === "no_verdicts" && <p>{status.progress_msg}</p>}
-        {!verified && (
+        {!verified && report.library && <p>The check for this part couldn't be made, so there is nothing to compare your words with. They are kept.</p>}
+        {!verified && !report.library && (
           <section className="card section"><h2>Nothing to check this against yet</h2>
             <p>Cogni has your words, but not the pages, so it can't say what you remembered or left out.{!me.is_demo && " Add them and it will."}</p>
             {!me.is_demo && <Pages from={report.page_from} to={report.page_to} retake={status.retake_request} send={async (...sent) => onStatus(await api.sendPages(report.id, ...sent))} />}</section>
@@ -66,14 +67,15 @@ const Asked = ({ report }: { report: ReportData }) => report.questions.length > 
 
 function Finished({ report }: { report: ReportData }) {
   const { library, spark } = report;
-  const gone = report.items.filter((i) => !["recalled", "recalled_after_cue", "partial"].includes(i.label)).length;
+  const unsure = report.items.filter((i) => i.label === "unsure").length;
+  const gone = report.items.filter((i) => !["recalled", "recalled_after_cue", "partial", "unsure"].includes(i.label)).length;
   const next = library && library.sitting < library.sittings ? library.sitting + 1 : undefined;
   return (
     <>
       <section className="solid of-tembo finished">
         <Tembo mind="proud" size={150} />
         {report.takeaway ? <p className="keepsake">{report.takeaway}</p>
-          : <p className="keepsake">{gone ? `${plural(gone, "idea")} slipped away. Tembo will ask you about ${gone === 1 ? "it" : "them"} again.` : report.items.length ? "It all stuck. Tembo keeps it for you." : "Your words are safe with Tembo."}</p>}
+          : <p className="keepsake">{gone ? `${plural(gone, "idea")} slipped away. Tembo will ask you about ${gone === 1 ? "it" : "them"} again.` : unsure ? `Tembo couldn't tell about ${plural(unsure, "idea")}, and will ask you again.` : report.items.length ? "It all stuck. Tembo keeps it for you." : "Your words are safe with Tembo."}</p>}
         <Link to="/memory" className="button">See it in Memory</Link>
       </section>
       {spark && (

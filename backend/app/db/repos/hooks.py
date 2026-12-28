@@ -26,19 +26,19 @@ async def lease(conn: Conn, user_id: str, book_id: str, after_page: int, context
     return row is not None
 
 
-async def save(conn: Conn, user_id: str, book_id: str, after_page: int, context: str | None, picks: list[dict[str, Any]]) -> None:
-    """Without a context the lease is only given back, and what was there stays."""
+async def save(conn: Conn, user_id: str, book_id: str, after_page: int, context: str | None, picks: list[dict[str, Any]], *, count_it: bool = True) -> None:
+    """Without a context the lease is only given back, and what was there stays. A try that failed for reasons of its own isn't counted."""
     await conn.execute(
-        f"""UPDATE hooks SET lease_until = NULL, context = COALESCE(%s, context),
+        f"""UPDATE hooks SET lease_until = NULL, made = made - %s, context = COALESCE(%s, context),
               picks = CASE WHEN %s::text IS NULL OR shown_at IS NOT NULL THEN picks ELSE %s END WHERE {_MINE}""",
-        (context, context, Jsonb(picks), user_id, book_id, after_page))
+        (0 if count_it else 1, context, context, Jsonb(picks), user_id, book_id, after_page))
 
 
 async def ask(conn: Conn, user_id: str, book_id: str, after_page: int, at: int, *, seen: bool) -> bool:
-    """This is the one being asked now. `seen` when the app itself showed it."""
+    """This is the one being asked now. `seen` when the app itself showed it. A guess belongs to the question it was made for."""
     cur = await conn.execute(
-        f"UPDATE hooks SET at = %s, shown_at = CASE WHEN %s THEN now() END WHERE {_MINE} AND %s < jsonb_array_length(picks)",
-        (at, seen, user_id, book_id, after_page, at))
+        f"UPDATE hooks SET at = %s, shown_at = CASE WHEN %s THEN now() END, guess = CASE WHEN at = %s THEN guess END WHERE {_MINE} AND %s < jsonb_array_length(picks)",
+        (at, seen, at, user_id, book_id, after_page, at))
     return cur.rowcount == 1
 
 
@@ -47,11 +47,12 @@ async def guess(conn: Conn, user_id: str, book_id: str, after_page: int, text: s
 
 
 async def last_reading(conn: Conn, user_id: str, book_id: str) -> dict[str, Any] | None:
-    """The reading they stopped at, with what they said about it if they checked it."""
+    """The latest reading, with what they said about it if they checked it, and how far into the book they have been."""
     return await (await conn.execute(
         """SELECT s.id, s.page_from, s.page_to, s.open_question, s.created_at,
+                  (SELECT max(x.page_to) FROM reading_sessions x WHERE x.user_id = s.user_id AND x.book_id = s.book_id) AS furthest, b.total_pages,
                   (SELECT u.text FROM utterances u WHERE u.session_id = s.id AND u.seq = 0 AND u.role = 'reader') AS retelling
-           FROM reading_sessions s WHERE s.user_id = %s AND s.book_id = %s ORDER BY s.created_at DESC, s.id LIMIT 1""", (user_id, book_id))).fetchone()
+           FROM reading_sessions s JOIN books b ON b.id = s.book_id WHERE s.user_id = %s AND s.book_id = %s ORDER BY s.created_at DESC, s.id LIMIT 1""", (user_id, book_id))).fetchone()
 
 
 async def checked_ideas(conn: Conn, user_id: str, book_id: str, limit: int) -> list[dict[str, Any]]:

@@ -3,6 +3,7 @@ import { Cover } from "../cover";
 import { type Book, type Me, api } from "../lib/api";
 import { useAction, useLoad } from "../lib/hooks";
 import { nextPart } from "../lib/plan";
+import { mayCall } from "../lib/push";
 import { Link, go } from "../lib/router";
 import { Steps } from "../session/Session";
 import { Bones, Failure, Field, Icon, Page } from "../ui";
@@ -20,7 +21,7 @@ export function CheckWhich({ me }: { me: Me }) {
     <Page title="Which book did you read?" before={<Steps at={0} />}>
       <Failure message={error} retry={reload} />
       {!books && !error && <Bones label="Fetching your books." heights={["5rem", "5rem"]} />}
-      {open && title && <Link to={`/session/${open.id}`} className="card pickbook"><Cover title={title} slug={books?.find((b) => b.id === open.book_id)?.library_slug} small /><span><strong>Go on with today's check</strong><br /><span className="pencil">{title}, pages {open.page_from} to {open.page_to}</span></span><Icon name="next" /></Link>}
+      {open && title && <Link to={`/session/${open.id}`} className="card pickbook"><Cover title={title} slug={books?.find((b) => b.id === open.book_id)?.library_slug} small /><span><strong>Go on with your check</strong><br /><span className="pencil">{title}, pages {open.page_from} to {open.page_to}</span></span><Icon name="next" /></Link>}
       {own && own.length > 0 && <ul className="picks">{own.map((b) => (
         <li key={b.id}><Link to={`/check/${b.id}`} className="pickbook"><Cover title={b.title} small /><span><strong>{b.title}</strong><br /><span className="pencil small num">{b.last_page ? `Up to page ${b.last_page}` : "Not started"}</span></span><Icon name="next" /></Link></li>
       ))}</ul>}
@@ -35,7 +36,7 @@ export function CheckWhich({ me }: { me: Me }) {
 }
 
 /** Which pages of their own book. For a check, photos of them come next. Otherwise the reader chooses what to do with them. */
-export function CheckPages({ id, check = false }: { id: string; check?: boolean }) {
+export function CheckPages({ id, demo, check = false }: { id: string; demo: boolean; check?: boolean }) {
   const top = check ? <Steps at={0} /> : <div><Link to="/" className="button quiet"><Icon name="back" />Home</Link></div>;
   const { data: books, error, reload } = useLoad(api.books);
   const book = books?.find((b) => b.id === id);
@@ -43,20 +44,22 @@ export function CheckPages({ id, check = false }: { id: string; check?: boolean 
   return (
     <Page title="Which pages did you read?" before={top}>
       <p className="pencil"><cite>{book.title}</cite></p>
-      <PageNumbers book={book} check={check} />
+      <PageNumbers book={book} check={check} demo={demo} />
       <div><Link to={`/with/${id}`} className="button quiet">Not read them yet? Set a timer</Link></div>
     </Page>
   );
 }
 
-function PageNumbers({ book, check }: { book: Book; check: boolean }) {
-  const [from, setFrom] = useState((book.last_page ?? 0) + 1);
+function PageNumbers({ book, check, demo }: { book: Book; check: boolean; demo: boolean }) {
+  const [typed, setFrom] = useState<number>();
+  const from = typed ?? (book.last_page ?? 0) + 1; // follows the shelf when a newer copy of it arrives
   const [to, setTo] = useState(NaN);
   const key = useRef("");
   const { busy, error, run } = useAction();
   return (
     <form className="field-card stack wide" onSubmit={(e) => {
       e.preventDefault();
+      if (!demo) void mayCall(); // while the tap still counts
       key.current ||= crypto.randomUUID(); // the same tap, sent twice, logs once
       void run(async () => {
         const { id } = await api.logPages(book.id, from, to, key.current);

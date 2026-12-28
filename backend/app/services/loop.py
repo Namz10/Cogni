@@ -87,8 +87,12 @@ async def add_audio(user: dict[str, Any], session_id: str, seq: int, data: bytes
 
 async def finish_retelling(user: dict[str, Any], session_id: str, text: str | None, chunks: int | None) -> dict[str, Any]:
     uid, now = user["id"], await _load(user, session_id)
-    if now["library_slug"] and now["state"] == "logged" and not now["verified_pages"]:
-        await begin(user, session_id, True)
+    if now["library_slug"] and now["state"] == "logged":
+        try:
+            await begin(user, session_id, True)
+        except AppError as e:
+            if e.status != 402:
+                raise  # and otherwise their words are kept, even if nothing can be checked today
     async with _locked(user, session_id) as (conn, s):
         if not s["retold"]:  # otherwise a double tap
             if s["state"] not in CAN_RETELL:
@@ -173,8 +177,9 @@ async def _judge(user: dict[str, Any], s: dict[str, Any]) -> None:
     async with transaction() as conn:
         ideas = await retell.page_ideas(conn, uid, sid)
         said = await retell.utterances(conn, uid, sid)
-    if not said:
-        await _move(user, s, state="retelling")
+    if not said:  # the recording was deleted before anyone came back to have it written down
+        async with transaction() as conn:
+            await retell.mark_retold(conn, uid, sid, False, "no_speech")
         return
     if not ideas:
         await _move(user, s, state="sealing")
@@ -195,6 +200,11 @@ async def _judge(user: dict[str, Any], s: dict[str, Any]) -> None:
         if not await sessions.update_session(conn, uid, sid, s["version"], state="sealing"):
             return
         await retell.set_local_texts(conn, uid, local)
+        theirs = await retell.corrected(conn, uid, sid)  # the reader has the last word, also when the same retelling is judged again
+        for f in findings:
+            if f.idea_id in theirs:
+                await retell.set_excerpt(conn, uid, theirs[f.idea_id], f.excerpt)
+        findings = [f for f in findings if f.idea_id not in theirs]
         for f in findings:
             label = f.judgement.label
             await retell.set_verdict(conn, uid, sid, f.idea_id, label, "initial", probabilities=f.probabilities, threshold=f.judgement.threshold,
@@ -202,7 +212,8 @@ async def _judge(user: dict[str, Any], s: dict[str, Any]) -> None:
             await memory.add_event(conn, f.idea_id, label, evidence.rating(label), f"judge:{sid}:{f.idea_id}:{s['version']}", at=now, session_id=sid,
                                    previous=await memory.last_event(conn, f.idea_id, sid), probabilities=f.probabilities, threshold=f.judgement.threshold,
                                    model=prism.MODEL)
-        await retell.set_queue(conn, uid, [f.idea_id for f in findings if evidence.should_queue(importance[f.idea_id], f.judgement.label)], True)
+        for wanted in (True, False):
+            await retell.set_queue(conn, uid, [f.idea_id for f in findings if evidence.should_queue(importance[f.idea_id], f.judgement.label) is wanted], wanted)
         await memory.rebuild(conn, uid, user["scheduler"], [f.idea_id for f in findings])
         counts = {label: n for label in evidence.TAU | {"unsure": 0} if (n := sum(f.judgement.label == label for f in findings))}
         await sessions.add_traces(conn, sid, [("examiner", 1, "judge", f"{len(findings)} ideas: " + ", ".join(f"{n} {label}" for label, n in counts.items()))])
@@ -283,10 +294,10 @@ async def trace(user: dict[str, Any], session_id: str) -> dict[str, Any]:
 async def begin(user: dict[str, Any], session_id: str, wanted: bool) -> dict[str, Any]:
     """The reader chose to check these pages, or chose something else. Only a wanted check gets its ideas ready and is waited for on Home."""
     s = await _load(user, session_id)
-    if wanted and s["library_slug"] and s["state"] == "logged" and not s["verified_pages"]:
+    if wanted and s["library_slug"] and s["state"] == "logged":  # nothing is attached yet
         await library.ready_to_check(user, s["library_slug"], sitting_at(s["page_to"]))
         async with _locked(user, session_id) as (conn, now):
-            if now["state"] == "logged" and not now["verified_pages"]:  # otherwise a double tap
+            if now["state"] == "logged":  # otherwise a double tap
                 await library.attach(conn, user, now)
     async with _locked(user, session_id) as (conn, now):
         if now["checking"] != wanted:

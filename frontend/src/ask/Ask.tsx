@@ -18,7 +18,8 @@ export function AskWhich({ me }: { me: Me }) {
   const [title, setTitle] = useState("");
   const [lang, setLang] = useState<Lang>(me.is_demo ? "en-IN" : me.speak_lang);
   const { busy, error: failed, run } = useAction();
-  const add = () => run(async () => go(`/ask/${(await api.addBook({ title, author: null, book_lang: lang, lens: "absorb", hunt_question: null })).id}`));
+  // Paused, so a book they only have a question about doesn't take the place of the one they are reading. Logging its pages wakes it.
+  const add = () => run(async () => go(`/ask/${(await api.addBook({ title, author: null, book_lang: lang, lens: "absorb", hunt_question: null, status: "paused" })).id}`));
   return (
     <Page title="Ask Lumen" before={<Back />}>
       <section className="field-card meet">

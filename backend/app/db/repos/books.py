@@ -11,9 +11,9 @@ COLUMNS = """id, title, author, total_pages, book_lang, lens, hunt_question, sta
 
 async def create(conn: Conn, user_id: str, book_id: str, book: dict[str, Any]) -> dict[str, Any]:
     cur = await conn.execute(
-        f"""INSERT INTO books (id, user_id, title, author, total_pages, book_lang, lens, hunt_question, library_slug)
-            VALUES (%(id)s, %(user_id)s, %(title)s, %(author)s, %(total_pages)s, %(book_lang)s, %(lens)s, %(hunt_question)s, %(library_slug)s)
-            RETURNING {COLUMNS}""", {"library_slug": None, **book, "id": book_id, "user_id": user_id})
+        f"""INSERT INTO books (id, user_id, title, author, total_pages, book_lang, lens, hunt_question, library_slug, status)
+            VALUES (%(id)s, %(user_id)s, %(title)s, %(author)s, %(total_pages)s, %(book_lang)s, %(lens)s, %(hunt_question)s, %(library_slug)s, %(status)s)
+            RETURNING {COLUMNS}""", {"library_slug": None, "status": "reading", **book, "id": book_id, "user_id": user_id})
     row = await cur.fetchone()
     assert row is not None
     return row

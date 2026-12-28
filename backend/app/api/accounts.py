@@ -6,7 +6,9 @@ from fastapi import APIRouter, Request, Response
 
 from app.api.deps import Conn, Reader, User, changes
 from app.api.schemas import DemoIn, LoginIn, Me, MePatch, RegisterIn
-from app.db.repos import memory, users
+from app.clock import utcnow
+from app.db.repos import memory, reading, users
+from app.domain.streak import local_day
 from app.errors import AppError
 from app.services import auth, capture, vault
 from app.services import demo as demo_book
@@ -63,6 +65,8 @@ async def patch_me(body: MePatch, user: User, conn: Conn) -> dict[str, Any]:
     if merged["goal_pages"] < merged["floor_pages"]:
         raise AppError(422, "goal_below_floor", "Your goal can't be lower than your minimum.")
     updated = await users.update(conn, user["id"], sent)
+    if updated["floor_pages"] != user["floor_pages"]:
+        await reading.set_floor(conn, user["id"], local_day(utcnow(), updated["tz"], updated["day_cutoff_hours"]), updated["floor_pages"])
     if updated["scheduler"] != user["scheduler"]:
         await memory.rebuild(conn, user["id"], updated["scheduler"])
     return updated

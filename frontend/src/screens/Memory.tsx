@@ -1,7 +1,7 @@
 import { useDeferredValue, useEffect, useRef, useState } from "react";
 import { Cover } from "../cover";
 import { Tembo } from "../tembo";
-import { BASE, type DueReview, type Label, type Me, type Reviewed, type SelfRating, type VaultIdea, api } from "../lib/api";
+import { ApiError, BASE, type DueReview, type Label, type Me, type Reviewed, type SelfRating, type VaultIdea, api } from "../lib/api";
 import { useAction, useLoad } from "../lib/hooks";
 import { Link, smoothly } from "../lib/router";
 import { Dictate } from "../session/Recorder";
@@ -9,8 +9,10 @@ import { Bones, Confirm, Failure, Field, Page, Quote, Verdict, day, plural } fro
 
 const RATINGS: [SelfRating, string][] = [["forgot", "It was gone"], ["partly", "Some of it"], ["kept", "I had it"]];
 const STUCK = new Set<Label>(["recalled", "recalled_after_cue", "partial"]);
-/** Something the reader said themselves was theirs from the start. */
-const isYours = (i: VaultIdea) => i.origin === "own_words" || (i.last_label !== null && STUCK.has(i.last_label));
+type Kind = "yours" | "gone" | "unsure";
+/** Something the reader said themselves was theirs from the start. What was never judged, or couldn't be, hasn't slipped away: nobody knows. */
+const kindOf = (i: VaultIdea): Kind => (i.origin === "own_words" ? "yours" : i.last_label === null || i.last_label === "unsure" ? "unsure" : STUCK.has(i.last_label) ? "yours" : "gone");
+const GROUPS: [Kind, string, string?][] = [["yours", "Yours now"], ["gone", "Slipped away", "You can try these before you look."], ["unsure", "Not sure yet", "Tembo couldn't tell whether you had these."]];
 
 const isDue = (i: VaultIdea) => i.in_queue && i.due_at !== null && new Date(i.due_at) <= new Date(); // its question may be on this very page
 
@@ -22,18 +24,18 @@ export function Memory({ me, onDue }: { me?: Me; onDue?: (n: number) => void }) 
   const shown = ideas?.filter((i) => !wanted || [i.text, i.text_local, i.quote, i.cue, i.book_title].some((t) => t?.toLocaleLowerCase().includes(wanted)));
   const books = [...new Set(shown?.map((i) => i.book_id))].map((id) => shown!.filter((i) => i.book_id === id));
   const change = (id: string, now: VaultIdea | null) => setData(ideas!.flatMap((i) => (i.id === id ? (now ? [now] : []) : [i])));
-  const yours = ideas?.filter(isYours).length ?? 0;
+  const count = (kind: Kind) => ideas!.filter((i) => kindOf(i) === kind).length;
   return (
     <Page title="Memory">
       {me && <Today me={me} onDue={onDue} hasIdeas={!!ideas?.length} onAnswered={reload} />}
       <Failure message={error} retry={reload} />
       {!ideas && !error && <Bones label="Asking Tembo what stuck." heights={["3rem", "10rem", "12rem"]} />}
       {ideas && ideas.length > 0 && <>
-        <div className="tally"><p><b>{yours}</b> yours now</p><p><b>{ideas.length - yours}</b> slipped away, and coming back</p></div>
+        <div className="tally"><p><b>{count("yours")}</b> yours now</p>{count("gone") > 0 && <p><b>{count("gone")}</b> slipped away{ideas.some((i) => kindOf(i) === "gone" && i.in_queue) && ", and coming back"}</p>}{count("unsure") > 0 && <p><b>{count("unsure")}</b> not sure yet</p>}</div>
         <Field label="Search your ideas"><input type="search" value={search} onChange={(e) => setSearch(e.target.value)} /></Field>
         {wanted && <p className="pencil small num" role="status">{shown!.length} of {plural(ideas.length, "idea")}</p>}
         {books.map((all) => <Book key={all[0]!.book_id} ideas={all} onChange={change} />)}
-        <div><a className="button" href={`${BASE}/export.md`} download>Take it all with you (Markdown)</a></div>
+        <div><a className="button" href={`${BASE}/export.md`} download>Take your Memory with you (Markdown)</a></div>
       </>}
     </Page>
   );
@@ -41,12 +43,14 @@ export function Memory({ me, onDue }: { me?: Me; onDue?: (n: number) => void }) 
 
 function Book({ ideas, onChange }: { ideas: VaultIdea[]; onChange: (id: string, now: VaultIdea | null) => void }) {
   const title = ideas[0]!.book_title;
-  const yours = ideas.filter(isYours), gone = ideas.filter((i) => !isYours(i));
   return (
     <section className="section remembered" aria-label={title}>
       <div className="from"><Cover title={title} small /><h2>{title}</h2></div>
-      {yours.length > 0 && <div className="section"><h3>Yours now <span className="pencil num">{yours.length}</span></h3><ul className="ideas">{yours.map((i) => <Idea key={i.id} idea={i} hidden={isDue(i)} onChange={(now) => onChange(i.id, now)} />)}</ul></div>}
-      {gone.length > 0 && <div className="section"><div><h3>Slipped away <span className="pencil num">{gone.length}</span></h3><p className="pencil small">You can try these before you look.</p></div><ul className="ideas">{gone.map((i) => <Idea key={i.id} idea={i} hidden onChange={(now) => onChange(i.id, now)} />)}</ul></div>}
+      {GROUPS.map(([kind, name, about]) => {
+        const here = ideas.filter((i) => kindOf(i) === kind);
+        return here.length > 0 && <div key={kind} className="section"><div><h3>{name} <span className="pencil num">{here.length}</span></h3>{about && <p className="pencil small">{about}</p>}</div>
+          <ul className="ideas">{here.map((i) => <Idea key={i.id} idea={i} hidden={kind !== "yours" || isDue(i)} onChange={(now) => onChange(i.id, now)} />)}</ul></div>;
+      })}
     </section>
   );
 }
@@ -55,13 +59,14 @@ function Idea({ idea, hidden = false, onChange }: { idea: VaultIdea; hidden?: bo
   const [text, setText] = useState<string>();
   const [open, setOpen] = useState(!hidden);
   const { busy, error, run } = useAction();
+  const look = `card ${{ yours: "yours", gone: "slipped", unsure: "" }[kindOf(idea)]}`;
   const back = idea.in_queue && idea.due_at && <span className="pencil">{isDue(idea) ? "Tembo is asking today" : `Tembo asks on ${day(idea.due_at)}`}</span>;
   if (!open) return (
-    <li className={`card ${isYours(idea) ? "yours" : "slipped"}`}><p className="cue">{idea.cue}</p>
+    <li className={look}><p className="cue">{idea.cue}</p>
       <div className="row small"><button type="button" className="quiet" onClick={() => setOpen(true)}>Show me</button>{back}</div></li>
   );
   return (
-    <li className={`card ${isYours(idea) ? "yours" : "slipped"}`}>
+    <li className={look}>
       {hidden && <p className="cue">{idea.cue}</p>}
       {text === undefined ? <p className="reading">{idea.text_local ?? idea.text}</p> : (
         <form className="stack wide" onSubmit={(e) => { e.preventDefault(); void run(async () => { onChange(await api.changeIdea(idea.id, { text })); setText(undefined); }); }}>
@@ -108,7 +113,7 @@ function Today({ me, onDue, hasIdeas, onAnswered }: { me: Me; onDue?: (n: number
       <Tembo mind={at ? "proud" : "hello"} size={130} />
       <div className="stack">
         <h2>{at ? `${plural(at, "question")} answered` : hasIdeas ? "No questions today" : "Tembo has nothing to remember yet"}</h2>
-        <p>{at ? "That's all for today. The rest come back before they fade." : hasIdeas ? "What slipped away comes back here as a question, just before you'd forget it." : "Read something, tell Tembo what you remember, and it lands here: what stuck, and what to try again."}</p>
+        <p>{at ? "That's all for now. The rest come back before they fade." : hasIdeas ? "What slipped away comes back here as a question, just before you'd forget it." : "Read something, tell Tembo what you remember, and it lands here: what stuck, and what to try again."}</p>
         {!hasIdeas && <Link to="/" className="button primary big">Read for two minutes</Link>}
       </div>
     </section>
@@ -120,7 +125,14 @@ function Card({ idea, lang, onNext, last }: { idea: DueReview; lang: string; onN
   const [result, setResult] = useState<Reviewed>();
   const key = useRef(crypto.randomUUID());
   const { busy, error, run } = useAction();
-  const send = (answer: { text?: string; self_rating?: SelfRating }) => run(async () => setResult(await api.review(idea.idea_id, answer, key.current)));
+  const send = (answer: { text?: string; self_rating?: SelfRating }) => run(async () => {
+    try {
+      setResult(await api.review(idea.idea_id, answer, key.current));
+    } catch (e) {
+      if (e instanceof ApiError && e.code === "not_due") return onNext(); // answered on another device meanwhile
+      throw e;
+    }
+  });
   return (
     <div className="solid of-tembo recall">
       <div className="asks"><Tembo mind={busy ? "thinking" : result?.label === "recalled" ? "proud" : result ? "hello" : "listening"} size={96} />

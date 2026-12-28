@@ -104,7 +104,7 @@ export function Session({ id, me }: { id: string; me: Me }) {
   return (
     <Page key={telling ? "tell" : reported ? report.state : "wait"} title={telling ? "Tell Tembo what you remember" : reported ? heading(report) : "Tembo is comparing"} before={<Steps at={telling ? 1 : reported && report.state === "sealed" ? 3 : 2} />}>
       {about}
-      <Failure message={error} />
+      <Failure message={error ?? (telling ? reportError : undefined)} />
       {telling && <Retell id={id} isDemo={me.is_demo && !report.library} status={status} onStatus={update} onAddPages={canAdd ? () => show(true) : undefined} />}
       {!telling && !reported && (
         <div className="field-card waiting" role="status"><Tembo mind="thinking" size={150} /><Busy /><p className="reading">{status.progress_msg}</p><p className="small">You can leave. It carries on when you come back.</p></div>

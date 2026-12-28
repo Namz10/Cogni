@@ -14,13 +14,23 @@ from psycopg.types.json import Jsonb
 from app.domain.scheduler import Event, Mode, replay
 
 Conn = AsyncConnection[dict[str, Any]]
+# An idea `i` counts as the reader's once its check (`s`) has shown its results. Before that, even its cue would give away what they are about to recall.
+SHOWN = "(s.state = 'sealed' OR EXISTS (SELECT 1 FROM verdicts v WHERE v.session_id = s.id))"
 
 
 async def due(conn: Conn, user_id: str, now: datetime) -> list[dict[str, Any]]:
     return await (await conn.execute(
-        """SELECT i.id AS idea_id, i.book_id, i.importance, i.cue, m.card_json, m.due_at
-           FROM ideas i JOIN idea_memory m ON m.idea_id = i.id
-           WHERE i.user_id = %s AND i.in_queue AND i.deleted_at IS NULL AND m.due_at <= %s""", (user_id, now))).fetchall()
+        f"""SELECT i.id AS idea_id, i.book_id, i.importance, i.cue, m.card_json, m.due_at
+            FROM ideas i JOIN idea_memory m ON m.idea_id = i.id JOIN reading_sessions s ON s.id = i.session_id
+            WHERE i.user_id = %s AND i.in_queue AND i.deleted_at IS NULL AND m.due_at <= %s AND {SHOWN}""", (user_id, now))).fetchall()
+
+
+async def answered_since(conn: Conn, user_id: str, start: datetime) -> int:
+    """How many of Tembo's questions this reader has answered since then."""
+    row = await (await conn.execute(
+        """SELECT count(*)::int AS n FROM review_events e JOIN ideas i ON i.id = e.idea_id
+           WHERE i.user_id = %s AND e.session_id IS NULL AND e.created_at >= %s""", (user_id, start))).fetchone()
+    return int(row["n"]) if row else 0
 
 
 async def add_event(conn: Conn, idea_id: str, verdict: str, rating: int | None, key: str, *, at: datetime, session_id: str | None = None,

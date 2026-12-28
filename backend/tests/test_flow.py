@@ -116,7 +116,7 @@ async def test_today_shows_old_action_lines_and_due_ideas(new_client, clock, que
     c = await new_client()
     book = await add_book(c)
     s = (await log(c, book, 1, 5)).json()
-    await query("UPDATE reading_sessions SET action_line = 'Call Asha' WHERE id = %s", (s["id"],))
+    await query("UPDATE reading_sessions SET action_line = 'Call Asha', state = 'sealed', sealed_at = now() WHERE id = %s", (s["id"],))
     uid = c.user["id"]
     await seed_idea(query, uid, book["id"], s["id"], f"q-{uid}")
     await seed_idea(query, uid, book["id"], s["id"], f"m-{uid}", importance=1, in_queue=False)

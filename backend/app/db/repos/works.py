@@ -78,10 +78,11 @@ async def added_today(conn: Conn, user_id: str) -> int:
 
 
 async def named_later(conn: Conn, slug: str, read: Sequence[int], names: Sequence[str]) -> bool:
-    """Whether any of these names is in a part the reader hasn't opened, and isn't just an ordinary word with a capital."""
+    """Whether any of these names is first met outside the parts they have read, and isn't just an ordinary word with a capital."""
     row = await (await conn.execute(
         r"""SELECT EXISTS (SELECT 1 FROM unnest(%s::text[]) AS name
               WHERE EXISTS (SELECT 1 FROM work_parts WHERE slug = %s AND n <> ALL(%s) AND pages::text ~ ('\m' || name || '\M'))
+                AND NOT EXISTS (SELECT 1 FROM work_parts WHERE slug = %s AND n = ANY(%s) AND pages::text ~ ('\m' || name || '\M'))
                 AND NOT EXISTS (SELECT 1 FROM work_parts WHERE slug = %s AND pages::text ~ ('\m' || lower(name) || '\M'))) AS found""",
-        (list(names), slug, list(read), slug))).fetchone()
+        (list(names), slug, list(read), slug, list(read), slug))).fetchone()
     return bool(row and row["found"])

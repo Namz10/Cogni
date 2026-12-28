@@ -40,8 +40,8 @@ export interface Sitting {
   slug: string; title: string; author: string; lang: Lang; sitting: number; sittings: number; words: number; page_from: number; pages: string[][];
   place: ChapterPlace | null;
 }
-export type NewBook = Pick<Book, "title" | "author" | "book_lang" | "lens" | "hunt_question">;
-export interface OpenSession { id: string; book_id: string; page_from: number; page_to: number; state: SessionState }
+export type NewBook = Pick<Book, "title" | "author" | "book_lang" | "lens" | "hunt_question"> & { status?: "reading" | "paused" };
+export interface OpenSession { id: string; book_id: string; page_from: number; page_to: number; local_day: string; state: SessionState }
 /** The question that waits where the reader stopped. `pop` until it has been put in front of them. */
 export interface Hook { book_id: string; after_page: number; n: number; question: string; pop: boolean; guess: string | null }
 export interface Today {
@@ -205,7 +205,11 @@ export const api = {
 
   doubts: (bookId: string) => call<DoubtRoom>("GET", `/books/${bookId}/doubts`),
   showPages: (bookId: string, ...pages: Parameters<typeof pagesForm>) => call<DoubtRoom>("POST", `/books/${bookId}/doubts/pages`, pagesForm(...pages)),
-  hearDoubt: (bookId: string, clip: Blob, sitting?: number) => call<{ text: string }>("POST", `/books/${bookId}/doubts/hear`, fileForm(clip, "clip", sitting ? { sitting: String(sitting) } : {})),
+  hearDoubt: (bookId: string, clip: Blob, place?: { sitting: number; spot: [number, number] }) => {
+    const form = fileForm(clip, "clip", place ? { sitting: String(place.sitting) } : {});
+    place?.spot.forEach((n) => form.append("spot", String(n)));
+    return call<{ text: string }>("POST", `/books/${bookId}/doubts/hear`, form);
+  },
   ask: (bookId: string, question: string, place?: { sitting: number; spot: [number, number] }) => call<Doubt>("POST", `/books/${bookId}/doubts`, { question, ...place }),
   simpler: (id: string) => call<Doubt>("POST", `/doubts/${id}/simpler`),
   forgetDoubt: (id: string) => call<void>("DELETE", `/doubts/${id}`),

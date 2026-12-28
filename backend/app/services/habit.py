@@ -12,7 +12,7 @@ from app.clock import utcnow
 from app.db.repos import books, memory, reading, users
 from app.domain import streak
 from app.domain.pages import count_pages
-from app.domain.planner import BookView, SessionView, pages_by_day, plan_today
+from app.domain.planner import BookView, SessionView, floors, pages_by_day, plan_today
 from app.domain.scheduler import DueIdea
 from app.errors import AppError, not_found
 from app.services.auth import new_id
@@ -26,7 +26,7 @@ def streak_out(s: streak.Streak, goal_pages: int) -> dict[str, Any]:
 
 
 def _views(rows: Sequence[dict[str, Any]]) -> list[SessionView]:
-    return [SessionView(r["id"], r["book_id"], r["local_day"], r["created_at"], r["page_to"], r["pages_counted"], r["action_line"]) for r in rows]
+    return [SessionView(r["id"], r["book_id"], r["local_day"], r["created_at"], r["page_to"], r["pages_counted"], r["action_line"], r["floor_pages"]) for r in rows]
 
 
 async def log_pages(conn: AsyncConnection[dict[str, Any]], user: dict[str, Any], request_id: str | None, book_id: str,
@@ -53,9 +53,11 @@ async def log_pages(conn: AsyncConnection[dict[str, Any]], user: dict[str, Any],
         session = await reading.create(conn, user["id"], {
             "id": new_id(), "book_id": book_id, "client_request_id": request_id, "page_from": page_from, "page_to": page_to,
             "pages_counted": count.pages_counted, "is_reread": count.is_reread, "lens": lens, "hunt_question": question,
-            "local_day": today, "state": "logged", "checking": False})
+            "local_day": today, "state": "logged", "checking": False, "floor_pages": user["floor_pages"]})
+        if book["status"] != "reading":  # read again, so it is being read again
+            await books.update(conn, user["id"], book_id, {"status": "reading"})
     history = _views(await reading.history(conn, user["id"]))
-    session["streak"] = streak_out(streak.replay(pages_by_day(history), user["floor_pages"], today), user["goal_pages"])
+    session["streak"] = streak_out(streak.replay(pages_by_day(history), user["floor_pages"], today, floors(history)), user["goal_pages"])
     return session, created
 
 
@@ -65,8 +67,9 @@ async def today(conn: AsyncConnection[dict[str, Any]], user: dict[str, Any]) -> 
     shelf = {b["id"]: b for b in await books.list_all(conn, user["id"])}
     history = {s.id: s for s in _views(await reading.history(conn, user["id"]))}
     due = {i["idea_id"]: i for i in await memory.due(conn, user["id"], now)}
+    asked = await memory.answered_since(conn, user["id"], streak.day_start(day, user["tz"], user["day_cutoff_hours"]))
     plan = plan_today(
-        today=day, now=now, floor_pages=user["floor_pages"], goal_pages=user["goal_pages"], review_cap=user["review_cap"],
+        today=day, now=now, floor_pages=user["floor_pages"], goal_pages=user["goal_pages"], review_cap=max(0, user["review_cap"] - asked),
         books=[BookView(b["id"], b["status"], b["created_at"], b["total_pages"]) for b in shelf.values()],
         sessions=list(history.values()),
         ideas=[DueIdea(i["idea_id"], i["book_id"], i["importance"], i["card_json"], i["due_at"]) for i in due.values()])

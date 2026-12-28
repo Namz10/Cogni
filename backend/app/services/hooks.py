@@ -24,6 +24,7 @@ from app.clock import utcnow
 from app.db.pool import transaction
 from app.db.repos import books
 from app.db.repos import hooks as repo
+from app.domain.planner import place
 from app.domain.sittings import pages_of, sitting_at
 from app.errors import AppError, not_found
 from app.sarvam.gateway import Caller
@@ -53,6 +54,10 @@ class Place:
     own: str | None = None  # what they said they still wonder, if no question can be written
 
 
+def _stopped(last: dict[str, Any]) -> int:
+    return place(last["page_to"], last["furthest"], last["total_pages"])
+
+
 async def _place(user: dict[str, Any], book_id: str) -> Place | None:
     uid = user["id"]
     async with transaction() as conn:
@@ -66,9 +71,10 @@ async def _place(user: dict[str, Any], book_id: str) -> Place | None:
         said += [f"They said about what they read: {last['retelling'][:SAID_CHARS]}"] if last["retelling"] else []
         said += [f"They asked: {q[:300]}" for q in await repo.asked_lumen(conn, uid, book_id, 3)]
         said += [f"They told a friend: {t[:300]}" for t in await repo.told_axo(conn, uid, book_id, 4)]
-        about = (book_id, last["page_to"], book["title"], book["author"])
+        stopped = _stopped(last)
+        about = (book_id, stopped, book["title"], book["author"])
         if slug := book["library_slug"]:
-            n = sitting_at(last["page_to"])
+            n = sitting_at(stopped)
             if n * 2 >= (book["total_pages"] or 0):
                 return None  # they finished it
             before = [await library.part(conn, slug, k) for k in range(max(1, n - PARTS_BACK + 1), n + 1)]
@@ -87,40 +93,40 @@ def _context(user: dict[str, Any], p: Place) -> str:
 
 async def prepare(user: dict[str, Any], book_id: str) -> None:
     """Have the questions ready for where this reader stopped. Costs nothing when they are, and never fails anyone who is waiting for something else."""
-    place = await _place(user, book_id)
-    if place is None:
+    stop = await _place(user, book_id)
+    if stop is None:
         return
-    uid, context = user["id"], _context(user, place)
+    uid, context, failed = user["id"], _context(user, stop), False
     async with transaction() as conn:
-        if not await repo.lease(conn, uid, book_id, place.after_page, context, LEASE_SECONDS, MOST_WRITTEN):
+        if not await repo.lease(conn, uid, book_id, stop.after_page, context, LEASE_SECONDS, MOST_WRITTEN):
             return
     try:
-        picks = await curiosity.write(Caller(uid, user["is_demo"]), place, user["speak_lang"], lambda names: _met_later(place, names), lambda new: _never_read(place, new)) if place.read else []
+        picks = await curiosity.write(Caller(uid, user["is_demo"]), stop, user["speak_lang"], lambda names: _met_later(stop, names), lambda new: _never_read(stop, new)) if stop.read else []
     except AppError as e:
         log.warning("no question written: %s", e.code)
-        picks = []
+        picks, failed = [], True
     if not picks:  # rather nothing than a question that gives something away. What they wrote themselves can't
-        picks = [{"question": place.own, "quote": None, "page_no": None}] if place.own else []
+        picks = [{"question": stop.own, "quote": None, "page_no": None}] if stop.own else []
         context = f"spare:{context}"[:32]  # so better ones are written next time
     async with transaction() as conn:
-        await repo.save(conn, uid, book_id, place.after_page, context, picks)
+        await repo.save(conn, uid, book_id, stop.after_page, context, picks, count_it=not failed)
 
 
-async def _met_later(place: Place, names: set[str]) -> bool:
+async def _met_later(stop: Place, names: set[str]) -> bool:
     """Whether one of these names is first met in pages this reader hasn't read."""
-    if not place.slug:
+    if not stop.slug:
         return False
-    new = await _never_read(place, names)
+    new = await _never_read(stop, names)
     async with transaction() as conn:
-        return bool(new) and await library.named_later(conn, place.slug, range(1, sitting_at(place.after_page) + 1), new)
+        return bool(new) and await library.named_later(conn, stop.slug, range(1, sitting_at(stop.after_page) + 1), new)
 
 
-async def _never_read(place: Place, found: set[str]) -> set[str]:
+async def _never_read(stop: Place, found: set[str]) -> set[str]:
     """Which of these words, or beginnings of words, are nowhere in anything this reader has read of the book."""
-    if not place.slug:
+    if not stop.slug:
         return set()
     async with transaction() as conn:
-        read = (await library.text_up_to(conn, place.slug, sitting_at(place.after_page))).lower()
+        read = (await library.text_up_to(conn, stop.slug, sitting_at(stop.after_page))).lower()
     return {w for w in found if not re.search(rf"\b{re.escape(w.lower())}", read)}
 
 
@@ -153,9 +159,9 @@ async def fetch(user: dict[str, Any], book_id: str) -> dict[str, Any] | None:
             last = await repo.last_reading(conn, user["id"], book_id)
             if last is None:
                 return None
-            row = await repo.get(conn, user["id"], book_id, last["page_to"])
+            row = await repo.get(conn, user["id"], book_id, _stopped(last))
             if row is None or row["picks"] or not row["writing"]:
-                return await waiting(conn, user["id"], book_id, last["page_to"])
+                return await waiting(conn, user["id"], book_id, _stopped(last))
         await asyncio.sleep(1)
     return None
 
@@ -173,13 +179,21 @@ async def for_call(user: dict[str, Any], book_id: str, first: bool) -> dict[str,
     await prepare(user, book_id)
     async with transaction() as conn:
         last = await repo.last_reading(conn, user["id"], book_id)
-        row = await repo.get(conn, user["id"], book_id, last["page_to"]) if last else None
+        row = await repo.get(conn, user["id"], book_id, _stopped(last)) if last else None
         if last is None or row is None:
             return None
         n = row["at"] if first and row["shown_at"] is None else row["at"] + 1
-        if n >= len(row["picks"]) or not await repo.ask(conn, user["id"], book_id, last["page_to"], n, seen=False):
+        if n >= len(row["picks"]) or not await repo.ask(conn, user["id"], book_id, _stopped(last), n, seen=False):
             return None
         return dict(row["picks"][n])
+
+
+async def still_unwritten(user: dict[str, Any], book_id: str) -> bool:
+    """Whether a question belongs here but couldn't be written so far, so it is worth trying again another day."""
+    async with transaction() as conn:
+        last = await repo.last_reading(conn, user["id"], book_id)
+        row = await repo.get(conn, user["id"], book_id, _stopped(last)) if last else None
+    return row is not None and not row["picks"]
 
 
 async def answered(conn: repo.Conn, user_id: str, book_id: str, page_from: int, page_to: int) -> dict[str, Any] | None:

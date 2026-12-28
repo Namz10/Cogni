@@ -10,7 +10,7 @@ import asyncio
 import json
 import logging
 import re
-from collections.abc import Sequence
+from collections.abc import Collection, Sequence
 from dataclasses import asdict
 from functools import lru_cache
 from pathlib import Path
@@ -84,12 +84,16 @@ async def text_up_to(conn: capture.Conn, slug: str, sitting: int) -> str:
     return "\n".join(p for n in sorted(found) for page in found[n] for p in page)
 
 
-async def named_later(conn: capture.Conn, slug: str, seen: Sequence[int], names: set[str]) -> bool:
-    """Whether any of these names is in a part the reader hasn't opened, and isn't just an ordinary word with a capital."""
+async def named_later(conn: capture.Conn, slug: str, finished: Sequence[int], names: set[str]) -> bool:
+    """Whether any of these names is first met after the finished parts, and isn't just an ordinary word with a capital."""
     if slug not in _works():
-        return await works.named_later(conn, slug, seen, sorted(names))
-    whole = "\n".join(p for part in parts_of(slug) for page in part["pages"] for p in page)
-    return any(re.search(rf"\b{re.escape(n)}\b", whole) and not re.search(rf"\b{re.escape(n.lower())}\b", whole) for n in names)
+        return await works.named_later(conn, slug, finished, sorted(names))
+    text = {n: "\n".join(p for page in part["pages"] for p in page) for n, part in enumerate(parts_of(slug), 1)}
+
+    def there(word: str, parts: Collection[int]) -> bool:
+        return any(re.search(rf"\b{re.escape(word)}\b", text[n]) for n in parts)
+    known = set(finished)
+    return any(there(name, text.keys() - known) and not there(name, known & text.keys()) and not there(name.lower(), text) for name in names)
 
 
 def _place(row: dict[str, Any]) -> dict[str, Any]:
@@ -273,8 +277,8 @@ async def ready_to_check(user: dict[str, Any], slug: str, sitting: int) -> None:
                 try:
                     await _prepare_one(user, slug, sitting)
                 except AppError as e:
-                    if e.status == 402:  # today's allowance is spent: the pages still count
-                        return
+                    if e.status == 402:
+                        raise AppError(402, e.code, "Your pages count, but today's AI allowance is used up. You can have this part checked tomorrow.") from None
                 if await is_ready():
                     return
                 await asyncio.sleep(1.5)  # another request is preparing it, or Sarvam is busy
@@ -286,12 +290,12 @@ async def finish(conn: capture.Conn, user: dict[str, Any], slug: str, sitting: i
     """The reader closed the book: count the pages. Nothing is waited for, because they may not want a check at all."""
     await part(conn, slug, sitting)  # there is such a part
     book = await _to_shelf(conn, user, slug)
-    if book["status"] != "reading":
-        await books.update(conn, user["id"], book["id"], {"status": "reading"})
     first, last = pages_of(sitting)
     session, created = await habit.log_pages(conn, user, request_id, book["id"], first, last, None, None)
     if session["book_id"] != book["id"]:
         raise AppError(409, "request_reused", "That request was already used for another book.")
+    if created and last >= (book["total_pages"] or last + 1):
+        await books.update(conn, user["id"], book["id"], {"status": "finished"})
     return session, created
 
 
@@ -301,5 +305,5 @@ async def attach(conn: capture.Conn, user: dict[str, Any], session: dict[str, An
     ideas = now.get("ideas") or []
     await capture.add_ideas(conn, user["id"], session["book_id"], session["id"], [{**i, "id": new_id()} for i in ideas])
     await capture.add_traces(conn, session["id"], [(a, n, t, s) for a, n, t, s in now.get("trace") or []])
-    await capture.update_session(conn, user["id"], session["id"], session["version"], state="retelling" if ideas else "logged", verified_pages=PAGES_PER_SITTING,
+    await capture.update_session(conn, user["id"], session["id"], session["version"], state="retelling" if ideas else "logged", verified_pages=PAGES_PER_SITTING if ideas else 0,
                                  keyterms=now.get("keyterms") or [], rejected_count=now.get("rejected_count") or 0, checking=True)

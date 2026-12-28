@@ -281,6 +281,24 @@ test("the app opens on a question about the next part, takes a guess, and shows 
   clean();
 });
 
+test("results left on the screen never hide the book's question, and a book added to ask about stays aside", async ({ page }) => {
+  await signUp(page);
+  await page.goto("/read/kabuliwala/1");
+  await readAndCheck(page, 1);
+  await type(page, "Mini talks all day long.");
+  await expect(page.locator(".results").first()).toBeVisible();
+  await page.goto("/"); // closed without pressing Done
+  await expect(page.locator("dialog.question")).toBeVisible({ timeout: 15_000 });
+  await page.getByRole("button", { name: "Not now" }).click();
+  await expect(page.getByRole("heading", { name: "Your results are here" })).toBeVisible();
+  await page.goto("/ask");
+  await page.getByLabel("Or another book you have with you").fill("A Textbook");
+  await page.getByRole("button", { name: "Next", exact: true }).click();
+  await expect(page).toHaveURL(/\/ask\/.+/);
+  await page.goto("/");
+  await expect(page.locator(".carry-on")).toContainText("The Cabuliwallah");
+});
+
 test("the end of a reading leads to Axo, who knows which book it is, and a check can be skipped", async ({ page }) => {
   const clean = watch(page);
   await signUp(page);
