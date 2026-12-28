@@ -1,0 +1,393 @@
+[
+ {
+  "book": "Pride and Prejudice",
+  "part": 1,
+  "how": "done",
+  "seconds": 9.3,
+  "rejected": {
+   "support": 2
+  },
+  "ideas": [
+   {
+    "text": "Families believe a wealthy single man must want a wife.",
+    "quote": "a single man in possession of a good fortune must be in want of a wife",
+    "cue": "What is the common belief regarding the domestic needs of a wealthy single man?",
+    "importance": 3,
+    "hindi": "परिवारों का मानना है कि एक अमीर कुंवारे आदमी को पत्नी की तलाश ज़रूर होगी।"
+   },
+   {
+    "text": "Mrs. Bennet tells Mr. Bennet that Netherfield Park is rented.",
+    "quote": "have you heard that Netherfield Park is let at last?",
+    "cue": "What news does Mrs. Bennet share with her husband?",
+    "importance": 2,
+    "hindi": "मिसेज बेनेट ने मिस्टर बेनेट को बताया कि नेदरफील्ड पार्क किराए पर दिया गया है।"
+   },
+   {
+    "text": "Mrs. Bennet wants Bingley to marry one of her daughters.",
+    "quote": "You must know that I am thinking of his marrying one of them",
+    "cue": "What else mattered in that part?",
+    "importance": 3,
+    "hindi": "मिसेज बेनेट चाहती हैं कि बिंगले उनकी बेटियों में से किसी एक से शादी कर ले।"
+   },
+   {
+    "text": "Mrs. Bennet tells Mr. Bennet to visit Bingley soon.",
+    "quote": "therefore you must visit him as soon as he comes",
+    "cue": "What does Mrs. Bennet insist Mr. Bennet do?",
+    "importance": 2,
+    "hindi": "मिसेज बेनेट मिस्टर बेनेट से कहती हैं कि वे जल्द ही बिंगले से मिलने जाएं।"
+   },
+   {
+    "text": "Mr. Bennet jokes that Bingley might prefer Mrs. Bennet over the girls.",
+    "quote": "Mr. Bingley might like you the best of the party",
+    "cue": "What joke does Mr. Bennet make about his wife?",
+    "importance": 2,
+    "hindi": "मिस्टर बेनेट मज़ाक करते हैं कि शायद बिंगले को लड़कियों से ज़्यादा मिसेज बेनेट पसंद आ जाएं।"
+   }
+  ]
+ },
+ {
+  "book": "Pride and Prejudice",
+  "part": 3,
+  "how": "done",
+  "seconds": 4.2,
+  "rejected": {
+   "support": 1
+  },
+  "ideas": [
+   {
+    "text": "Mr. Bennet visited Mr. Bingley without telling his wife.",
+    "quote": "He had always intended to visit him, though to the last always assuring his wife that he should not go",
+    "cue": "What did Mr. Bennet do regarding Mr. Bingley?",
+    "importance": 3,
+    "hindi": "मिस्टर बेनेट ने अपनी पत्नी को बताए बिना मिस्टर बिंगले से मुलाकात की।"
+   },
+   {
+    "text": "Mr. Bennet reveals his visit by mentioning Mr. Bingley to Elizabeth.",
+    "quote": "he suddenly addressed her with,- \"I hope Mr. Bingley will like it, Lizzy",
+    "cue": "How did Mr. Bennet let his family know about the visit?",
+    "importance": 2,
+    "hindi": "मिस्टर बेनेट ने एलिजाबेथ से मिस्टर बिंगले का जिक्र करके अपनी मुलाकात की बात जाहिर कर दी।"
+   },
+   {
+    "text": "Mrs. Bennet complains that they are not visiting the new neighbor.",
+    "quote": "We are not in a way to know what Mr. Bingley likes,\" said her mother, resentfully, \"since we are not to visit",
+    "cue": "Why was Mrs. Bennet resentful?",
+    "importance": 2,
+    "hindi": "मिसेज बेनेट ने शिकायत की कि वे अपने नए पड़ोसी से मिलने नहीं जा रहे हैं।"
+   },
+   {
+    "text": "Mrs. Bennet insults Mrs. Long for being selfish and hypocritical.",
+    "quote": "She is a selfish, hypocritical woman, and I have no opinion of her",
+    "cue": "What is Mrs. Bennet's opinion of Mrs. Long?",
+    "importance": 2,
+    "hindi": "मिसेज बेनेट ने मिसेज लॉन्ग को स्वार्थी और पाखंडी कहकर उनका अपमान किया।"
+   },
+   {
+    "text": "Mrs. Bennet scolds Kitty for coughing.",
+    "quote": "Don't keep coughing so, Kitty, for heaven's sake! Have a little compassion on my nerves",
+    "cue": "Who did Mrs. Bennet scold and why?",
+    "importance": 2,
+    "hindi": "मिसेज बेनेट ने किट्टी को खांसने के लिए डांटा।"
+   },
+   {
+    "text": "Mrs. Bennet argues that she cannot introduce Mr. Bingley because she does not know him.",
+    "quote": "Impossible, Mr. Bennet, impossible, when I am not acquainted with him myself",
+    "cue": "Why does Mrs. Bennet say she cannot introduce Mr. Bingley?",
+    "importance": 2,
+    "hindi": "मिसेज बेनेट ने दलील दी कि वह मिस्टर बिंगले का परिचय नहीं करा सकतीं क्योंकि वह उन्हें जानती नहीं हैं।"
+   }
+  ]
+ },
+ {
+  "book": "The strange case of Dr. Jekyll and Mr. Hyde",
+  "part": 2,
+  "how": "done",
+  "seconds": 5.0,
+  "rejected": {
+   "support": 2
+  },
+  "ideas": [
+   {
+    "text": "Mr. Enfield and Mr. Utterson walk through a busy part of London.",
+    "quote": "their way led them down a by-street in a busy quarter of London",
+    "cue": "Where were Mr. Enfield and Mr. Utterson walking?",
+    "importance": 2,
+    "hindi": "मिस्टर एनफील्ड और मिस्टर अटरसन लंदन के एक भीड़-भाड़ वाले इलाके से गुज़र रहे हैं।"
+   },
+   {
+    "text": "Mr. Enfield tells Mr. Utterson that the door reminds him of an odd story.",
+    "quote": "It is connected in my mind,\" added he, \"with a very odd story",
+    "cue": "What does the door remind Mr. Enfield of?",
+    "importance": 3,
+    "hindi": "मिस्टर एनफील्ड मिस्टर अटरसन को बताते हैं कि वह दरवाज़ा उन्हें एक अजीब कहानी की याद दिलाता है।"
+   },
+   {
+    "text": "Mr. Enfield recalls walking home early one winter morning.",
+    "quote": "I was coming home from some place at the end of the world, about three o'clock",
+    "cue": "When did Mr. Enfield walk home?",
+    "importance": 2,
+    "hindi": "मिस्टर एनफील्ड को याद आता है कि एक बार सर्दियों की सुबह वह जल्दी घर लौट रहे थे।"
+   },
+   {
+    "text": "The man calmly trampled over the child and left her screaming.",
+    "quote": "the man trampled calmly over the child's body and left her screaming on the ground",
+    "cue": "What did the man do to the girl?",
+    "importance": 3,
+    "hindi": "उस आदमी ने शांति से बच्चे को कुचल दिया और उसे चीखता हुआ छोड़ दिया।"
+   },
+   {
+    "text": "Mr. Enfield describes the man's behavior as hellish and inhuman.",
+    "quote": "It wasn't like a man; it was like some damned Juggernaut",
+    "cue": "How did Mr. Enfield describe the man's nature?",
+    "importance": 2,
+    "hindi": "मिस्टर एनफील्ड उस आदमी के बर्ताव को बेहद खौफनाक और अमानवीय बताते हैं।"
+   }
+  ]
+ },
+ {
+  "book": "Dracula",
+  "part": 5,
+  "how": "done",
+  "seconds": 4.1,
+  "rejected": {
+   "support": 1
+  },
+  "ideas": [
+   {
+    "text": "The narrator writes in his journal while waiting to fall asleep.",
+    "quote": "I am not sleepy, and, as I am not to be called till I awake, naturally I write",
+    "cue": "What does the narrator do while he is awake?",
+    "importance": 2,
+    "hindi": "कथावाचक नींद आने का इंतज़ार करते हुए अपनी डायरी लिख रहा है।"
+   },
+   {
+    "text": "The narrator notices the driver and landlady talking about him.",
+    "quote": "They were evidently talking of me, for every now and then they looked at me",
+    "cue": "Who is talking about the narrator?",
+    "importance": 2,
+    "hindi": "कथावाचक देखता है कि ड्राइवर और मकान मालकिन उसके बारे में बात कर रहे हैं।"
+   },
+   {
+    "text": "The narrator uses a dictionary to find that the crowd is calling him a vampire.",
+    "quote": "I quietly got my polyglot dictionary from my bag and looked them out",
+    "cue": "What words does the narrator find in the dictionary?",
+    "importance": 3,
+    "hindi": "कथावाचक डिक्शनरी की मदद से पता लगाता है कि भीड़ उसे वैम्पायर कह रही है।"
+   },
+   {
+    "text": "The narrator decides to ask the Count about these local superstitions.",
+    "quote": "I must ask the Count about these superstitions",
+    "cue": "Who does the narrator plan to question about the superstitions?",
+    "importance": 2,
+    "hindi": "कथावाचक तय करता है कि वह काउंट से इन स्थानीय अंधविश्वासों के बारे में पूछेगा।"
+   },
+   {
+    "text": "The crowd makes the sign of the cross as the narrator departs.",
+    "quote": "the crowd round the inn door, which had by this time swelled to a considerable size, all made the sign of the cross",
+    "cue": "How does the crowd react when the narrator leaves?",
+    "importance": 3,
+    "hindi": "जब कथावाचक वहाँ से निकलता है, तो भीड़ क्रॉस का निशान बनाती है।"
+   },
+   {
+    "text": "The narrator sets off on his journey to meet an unknown man.",
+    "quote": "just starting for an unknown place to meet an unknown man",
+    "cue": "Where is the narrator going and why?",
+    "importance": 3,
+    "hindi": "कथावाचक एक अनजान आदमी से मिलने के लिए अपनी यात्रा शुरू करता है।"
+   }
+  ]
+ },
+ {
+  "book": "Great Expectations",
+  "part": 2,
+  "how": "done",
+  "seconds": 9.8,
+  "rejected": {
+   "support": 4,
+   "span": 5
+  },
+  "ideas": [
+   {
+    "text": "The man turns Pip upside down and empties his pockets.",
+    "quote": "The man, after looking at me for a moment, turned me upside down, and emptied my pockets",
+    "cue": "What does the man do to Pip before taking anything from him?",
+    "importance": 3,
+    "hindi": "उस आदमी ने पिप को उल्टा लटकाकर उसकी जेबें खाली कर दीं।"
+   },
+   {
+    "text": "Pip's pockets contain only a piece of bread.",
+    "quote": "There was nothing in them but a piece of bread",
+    "cue": "What single item does Pip have in his pockets when they are emptied?",
+    "importance": 2,
+    "hindi": "पिप की जेबों में सिर्फ रोटी का एक टुकड़ा था।"
+   },
+   {
+    "text": "The man threatens to eat Pip's cheeks.",
+    "quote": "Darn me if I couldn't eat 'em,\" said the man, with a threatening shake of his head",
+    "cue": "What strange threat does the man make to Pip?",
+    "importance": 2,
+    "hindi": "उस आदमी ने पिप के गाल खाने की धमकी दी।"
+   },
+   {
+    "text": "Pip tells the man that his parents are dead.",
+    "quote": "Yes, sir,\" said I; \"him too; late of this parish",
+    "cue": "What does Pip reveal about his father and mother?",
+    "importance": 2,
+    "hindi": "पिप ने उस आदमी को बताया कि उसके माता-पिता मर चुके हैं।"
+   },
+   {
+    "text": "Pip explains that he lives with his sister and Joe Gargery.",
+    "quote": "My sister, sir,-Mrs. Joe Gargery,-wife of Joe Gargery, the blacksmith, sir",
+    "cue": "With whom does Pip live?",
+    "importance": 3,
+    "hindi": "पिप ने बताया कि वह अपनी बहन और जो गार्गरी के साथ रहता है।"
+   },
+   {
+    "text": "The man looks at his leg and then stares intensely at Pip.",
+    "quote": "After darkly looking at his leg and me several times, he came closer to my tombstone",
+    "cue": "What does the man do after learning Joe is a blacksmith?",
+    "importance": 3,
+    "hindi": "उस आदमी ने अपनी टांग की तरफ देखा और फिर पिप को घूरने लगा।"
+   }
+  ]
+ },
+ {
+  "book": "On Liberty",
+  "part": 3,
+  "how": "done",
+  "seconds": 4.0,
+  "rejected": {
+   "span": 2
+  },
+  "ideas": [
+   {
+    "text": "Self-government is actually the government of each person by everyone else.",
+    "quote": "the \"self-government\" spoken of is not the government of each by himself, but of each by all the rest",
+    "cue": "Who actually governs in a system of self-government?",
+    "importance": 3,
+    "hindi": "स्व-शासन असल में हर इंसान का दूसरों द्वारा किया गया शासन है।"
+   },
+   {
+    "text": "The will of the people is really the will of the majority.",
+    "quote": "The will of the people, moreover, practically means, the will of the most numerous or the most active part of the people; the majority",
+    "cue": "What does the will of the people practically mean?",
+    "importance": 3,
+    "hindi": "जनता की इच्छा असल में बहुमत की इच्छा होती है।"
+   },
+   {
+    "text": "The majority may wish to oppress a portion of their own number.",
+    "quote": "the people, consequently, may desire to oppress a part of their number",
+    "cue": "What might the majority desire to do to some people?",
+    "importance": 2,
+    "hindi": "बहुमत अपने ही लोगों के एक हिस्से को दबाना चाह सकता है।"
+   },
+   {
+    "text": "Precautions are needed against this abuse of power.",
+    "quote": "precautions are as much needed against this, as against any other abuse of power",
+    "cue": "What is required to prevent the majority from oppressing others?",
+    "importance": 2,
+    "hindi": "सत्ता के इस दुरुपयोग को रोकने के लिए सावधानी की ज़रूरत है।"
+   },
+   {
+    "text": "Society must guard against the tyranny of the majority.",
+    "quote": "the tyranny of the majority\" is now generally included among the evils against which society requires to be on its guard",
+    "cue": "What specific evil must society guard against?",
+    "importance": 3,
+    "hindi": "समाज को बहुमत की तानाशाही से बचना होगा।"
+   }
+  ]
+ },
+ {
+  "book": "The Great Gatsby",
+  "part": 2,
+  "how": "done",
+  "seconds": 4.6,
+  "rejected": {
+   "support": 2
+  },
+  "ideas": [
+   {
+    "text": "The narrator says Gatsby ended up fine, though other things ruined his dreams.",
+    "quote": "Gatsby turned out all right at the end; it is what preyed on Gatsby",
+    "cue": "What does the narrator think about Gatsby's end?",
+    "importance": 3,
+    "hindi": "कथावाचक कहता है कि गैट्सबी अंत में ठीक था, लेकिन कुछ और चीज़ों ने उसके सपनों को बर्बाद कर दिया।"
+   },
+   {
+    "text": "The narrator comes from a wealthy Middle Western family.",
+    "quote": "My family have been prominent, well-to-do people in this Middle Western city",
+    "cue": "What is the narrator's family background?",
+    "importance": 2,
+    "hindi": "कथावाचक मिडवेस्ट के एक अमीर परिवार से आता है।"
+   },
+   {
+    "text": "After fighting in the Great War, the narrator felt restless.",
+    "quote": "I participated in that delayed Teutonic migration known as the Great War. I enjoyed the counter-raid so thoroughly that I came back restless",
+    "cue": "How did the Great War affect the narrator?",
+    "importance": 2,
+    "hindi": "प्रथम विश्व युद्ध में लड़ने के बाद, कथावाचक काफी बेचैन महसूस करने लगा था।"
+   },
+   {
+    "text": "A stranger asked the narrator for directions to West Egg village.",
+    "quote": "some man, more recently arrived than I, stopped me on the road. \"How do you get to West Egg village?",
+    "cue": "Who stopped the narrator on the road?",
+    "importance": 2,
+    "hindi": "एक अजनबी ने कथावाचक से वेस्ट एग गाँव का रास्ता पूछा।"
+   },
+   {
+    "text": "Helping the man made the narrator feel like he belonged in the neighborhood.",
+    "quote": "I was a guide, a pathfinder, an original settler. He had casually conferred on me the freedom of the neighbourhood",
+    "cue": "How did the narrator feel after helping the stranger?",
+    "importance": 3,
+    "hindi": "उस आदमी की मदद करके कथावाचक को ऐसा लगा जैसे वह उस इलाके का हिस्सा बन गया हो।"
+   }
+  ]
+ },
+ {
+  "book": "The Adventures of Sherlock Holmes",
+  "part": 4,
+  "how": "done",
+  "seconds": 3.8,
+  "rejected": {
+   "span": 1,
+   "support": 1
+  },
+  "ideas": [
+   {
+    "text": "The narrator finds letters woven into the paper.",
+    "quote": "saw a large \"E\" with a small \"g,\" a \"P,\" and a large \"G\" with a small \"t",
+    "cue": "What did the narrator find in the paper?",
+    "importance": 2,
+    "hindi": "नरेटर को कागज़ के अंदर बुने हुए कुछ अक्षर मिले।"
+   },
+   {
+    "text": "Holmes identifies the paper as being from Bohemia.",
+    "quote": "It is in a German-speaking country-in Bohemia, not far from Carlsbad",
+    "cue": "Where does Holmes determine the paper was made?",
+    "importance": 3,
+    "hindi": "होम्स पहचान लेते हैं कि यह कागज़ बोहेमिया का है।"
+   },
+   {
+    "text": "Holmes concludes the writer of the note is German.",
+    "quote": "And the man who wrote the note is a German",
+    "cue": "What nationality does Holmes attribute to the writer?",
+    "importance": 3,
+    "hindi": "होम्स इस नतीजे पर पहुँचते हैं कि नोट लिखने वाला व्यक्ति जर्मन है।"
+   },
+   {
+    "text": "Holmes hears a carriage arrive outside.",
+    "quote": "there was the sharp sound of horses' hoofs and grating wheels against the curb",
+    "cue": "What sound does Holmes hear outside?",
+    "importance": 2,
+    "hindi": "होम्स को बाहर एक बग्घी के आने की आवाज़ सुनाई देती है।"
+   },
+   {
+    "text": "Holmes asks Watson to stay and watch the meeting.",
+    "quote": "Stay where you are. I am lost without my Boswell",
+    "cue": "What does Holmes tell Watson to do when the client arrives?",
+    "importance": 2,
+    "hindi": "होम्स वॉटसन से वहीं रुककर मीटिंग देखने के लिए कहते हैं।"
+   }
+  ]
+ }
+]

@@ -49,7 +49,7 @@ def check(files: list[bytes], allowed: Set[Kind]) -> list[Kind]:
         raise AppError(413, "upload_too_large", "That is over 4 MB. Send less at once.")
     kinds = [sniff(f) for f in files]
     if any(k is None or k not in allowed for k in kinds):
-        raise AppError(415, "unsupported_file", f"Use one of these: {', '.join(sorted(allowed))}.")
+        raise AppError(415, "unsupported_file", "That recording can't be read. Try again, or type instead." if allowed <= AUDIO else "That file can't be read. Use a JPEG or PNG photo, or a PDF.")
     return [k for k in kinds if k is not None]
 
 

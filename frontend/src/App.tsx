@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import { Ask, AskWhich } from "./ask/Ask";
 import { ApiError, type Me, api, onSignedOut } from "./lib/api";
 import { settled, usePresence } from "./lib/arrival";
+import { forgetDrafts } from "./lib/drafts";
 import { forgetLoaded, messageOf } from "./lib/hooks";
 import { forget } from "./lib/offline";
 import { stopListening } from "./lib/push";
@@ -24,7 +25,7 @@ const TABS = [["/", "Home", "today"], ["/shelf", "Books", "shelf"], ["/memory", 
 const MEMORY = /^\/(memory|review|vault)$/; // the last two are its old addresses
 
 /** Nothing of one reader may be left for the next one on this device. */
-const clean = () => { forgetLoaded(); void forget(); };
+const clean = () => { forgetLoaded(); forgetDrafts(); void forget(); };
 
 export function App() {
   const [me, setMe] = useState<Me | null>(); // undefined while finding out

@@ -16,7 +16,7 @@ from app.agents import examiner, spark
 from app.clock import utcnow
 from app.db.pool import transaction
 from app.db.repos import capture as sessions
-from app.db.repos import memory, retell, works
+from app.db.repos import memory, reading, retell, works
 from app.domain import evidence
 from app.domain.sittings import sitting_at
 from app.domain.text import spoken_language
@@ -187,7 +187,7 @@ async def _judge(user: dict[str, Any], s: dict[str, Any]) -> None:
     try:
         findings, local = await asyncio.gather(
             examiner.examine(_caller(user, sid), book_title=s["book_title"], lens=s["lens"], retelling=said[0]["text"], ideas=ideas),
-            _in_readers_language(user, sid, ideas))
+            _in_readers_language(user, sid, s["book_title"], ideas))
     except AppError as e:
         log.warning("judging failed: %s", e.code)
         if e.status == 402 or s["judge_attempts"] + 1 >= MAX_JUDGE_ATTEMPTS:
@@ -219,13 +219,12 @@ async def _judge(user: dict[str, Any], s: dict[str, Any]) -> None:
         await sessions.add_traces(conn, sid, [("examiner", 1, "judge", f"{len(findings)} ideas: " + ", ".join(f"{n} {label}" for label, n in counts.items()))])
 
 
-async def _in_readers_language(user: dict[str, Any], session_id: str, ideas: Sequence[dict[str, Any]]) -> dict[str, str]:
+async def _in_readers_language(user: dict[str, Any], session_id: str, book_title: str, ideas: Sequence[dict[str, Any]]) -> dict[str, str]:
     """A missing translation is not worth stopping for: the English is still there."""
     if user["speak_lang"] == "en-IN":
         return {}
     todo = [i for i in ideas if not i["text_local"]]
-    done = await asyncio.gather(*(translate.from_english(_caller(user, session_id), i["text"], user["speak_lang"]) for i in todo), return_exceptions=True)
-    return {i["id"]: t for i, t in zip(todo, done, strict=True) if isinstance(t, str) and t}
+    return {i["id"]: t for i, t in zip(todo, await translate.ideas(_caller(user, session_id), book_title, todo, user["speak_lang"]), strict=True) if t}
 
 
 async def listen(user: dict[str, Any], data: bytes, session_id: str | None) -> dict[str, Any]:
@@ -312,7 +311,22 @@ async def after(user: dict[str, Any], session_id: str) -> dict[str, Any]:
         if s is None:
             raise not_found("session")
         return {**{k: s[k] for k in ("id", "book_id", "book_title", "page_from", "page_to", "state")}, "library": await _library(conn, s),
-                "answered": await hooks.answered(conn, user["id"], s["book_id"], s["page_from"], s["page_to"]) if s["library_slug"] else None}
+                "answered": await hooks.answered(conn, user["id"], s["book_id"], s["page_from"], s["page_to"]) if s["library_slug"] else None,
+                "finished": await reading.whole_book(conn, user["id"], s["book_id"]) if s["library_slug"] and s["page_to"] >= s["total_pages"] else None}
+
+
+async def undo(user: dict[str, Any], session_id: str) -> None:
+    """The wrong pages were logged. Only before anything was made of them: after that, they are part of what the reader said."""
+    async with _locked(user, session_id) as (conn, s):
+        if s["state"] != "logged" or s["checking"] or s["library_slug"]:  # a part read here is read
+            raise AppError(409, "already_used", "These pages can't be taken back any more.")
+        await reading.remove(conn, user["id"], session_id)
+
+
+async def answer_action(user: dict[str, Any], session_id: str, done: bool) -> None:
+    async with transaction() as conn:
+        if not await reading.set_action_done(conn, user["id"], session_id, done):
+            raise not_found("session")
 
 
 async def _library(conn: Any, s: dict[str, Any]) -> dict[str, Any] | None:

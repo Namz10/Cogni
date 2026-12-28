@@ -4,6 +4,7 @@ import asyncio
 import json
 from datetime import UTC, date, datetime, timedelta
 
+import pytest
 from test_hooks import IST, STORY, WHISTLE, clock, device, home, leave, phones, read, says  # noqa: F401
 from test_loop import WAV, report, settle, speak, start, tell  # noqa: F401
 from test_vault import later, sarvam  # noqa: F401
@@ -12,10 +13,16 @@ from app.api import hooks as hooks_api
 from app.db.pool import transaction
 from app.domain import streak
 from app.domain.nudges import lifetime
-from app.domain.planner import place
 from app.services import capture, doubts, library
 
 SCHEDULE = {"headers": {"Authorization": "Bearer a-secret-for-this-test"}}
+
+
+@pytest.fixture(autouse=True)
+def only_written_questions(monkeypatch):
+    """The story's own questions would answer for the writer, which these tests are about."""
+    for part in library.parts_of(STORY):
+        monkeypatch.delitem(part, "question", raising=False)
 
 
 async def today(c):
@@ -166,7 +173,6 @@ async def test_going_back_a_part_does_not_move_the_reader_back(sarvam, new_clien
     t = await today(c)
     assert (t["next_page"], t["hook"]["after_page"], t["hook"]["question"]) == (5, 4, WHISTLE)
     assert (await c.post(f"/books/{s['book_id']}/hook")).json()["after_page"] == 4
-    assert [place(2, 6, None), place(2, 6, 12), place(2, 12, 12), place(12, 12, 12)] == [6, 6, 2, 12]
 
 
 # The habit

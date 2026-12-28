@@ -33,7 +33,7 @@ export function Memory({ me, onDue }: { me?: Me; onDue?: (n: number) => void }) 
       {ideas && ideas.length > 0 && <>
         <div className="tally"><p><b>{count("yours")}</b> yours now</p>{count("gone") > 0 && <p><b>{count("gone")}</b> slipped away{ideas.some((i) => kindOf(i) === "gone" && i.in_queue) && ", and coming back"}</p>}{count("unsure") > 0 && <p><b>{count("unsure")}</b> not sure yet</p>}</div>
         <Field label="Search your ideas"><input type="search" value={search} onChange={(e) => setSearch(e.target.value)} /></Field>
-        {wanted && <p className="pencil small num" role="status">{shown!.length} of {plural(ideas.length, "idea")}</p>}
+        {wanted && <p className="pencil small num" role="status">{shown!.length ? `${shown!.length} of ${plural(ideas.length, "idea")}` : "Nothing here has those words. Try one from the book, or its title."}</p>}
         {books.map((all) => <Book key={all[0]!.book_id} ideas={all} onChange={change} />)}
         <div><a className="button" href={`${BASE}/export.md`} download>Take your Memory with you (Markdown)</a></div>
       </>}
@@ -47,7 +47,7 @@ function Book({ ideas, onChange }: { ideas: VaultIdea[]; onChange: (id: string, 
     <section className="section remembered" aria-label={title}>
       <div className="from"><Cover title={title} small /><h2>{title}</h2></div>
       {GROUPS.map(([kind, name, about]) => {
-        const here = ideas.filter((i) => kindOf(i) === kind);
+        const here = ideas.filter((i) => kindOf(i) === kind).sort((a, b) => (a.page_no ?? 0) - (b.page_no ?? 0)); // in the order of the story
         return here.length > 0 && <div key={kind} className="section"><div><h3>{name} <span className="pencil num">{here.length}</span></h3>{about && <p className="pencil small">{about}</p>}</div>
           <ul className="ideas">{here.map((i) => <Idea key={i.id} idea={i} hidden={kind !== "yours" || isDue(i)} onChange={(now) => onChange(i.id, now)} />)}</ul></div>;
       })}
@@ -60,7 +60,7 @@ function Idea({ idea, hidden = false, onChange }: { idea: VaultIdea; hidden?: bo
   const [open, setOpen] = useState(!hidden);
   const { busy, error, run } = useAction();
   const look = `card ${{ yours: "yours", gone: "slipped", unsure: "" }[kindOf(idea)]}`;
-  const back = idea.in_queue && idea.due_at && <span className="pencil">{isDue(idea) ? "Tembo is asking today" : `Tembo asks on ${day(idea.due_at)}`}</span>;
+  const back = idea.in_queue && idea.due_at && <span className="pencil">{isDue(idea) ? "Tembo will ask soon" : `Tembo asks on ${day(idea.due_at)}`}</span>;
   if (!open) return (
     <li className={look}><p className="cue">{idea.cue}</p>
       <div className="row small"><button type="button" className="quiet" onClick={() => setOpen(true)}>Show me</button>{back}</div></li>
@@ -70,7 +70,7 @@ function Idea({ idea, hidden = false, onChange }: { idea: VaultIdea; hidden?: bo
       {hidden && <p className="cue">{idea.cue}</p>}
       {text === undefined ? <p className="reading">{idea.text_local ?? idea.text}</p> : (
         <form className="stack wide" onSubmit={(e) => { e.preventDefault(); void run(async () => { onChange(await api.changeIdea(idea.id, { text })); setText(undefined); }); }}>
-          <Field label="In your own words" hint={idea.quote ? "The quote still has to back it up." : undefined}><textarea required minLength={10} maxLength={300} rows={2} style={{ minHeight: "4rem" }} value={text} onChange={(e) => setText(e.target.value)} /></Field>
+          <Field label="In your own words" hint={idea.quote ? "The line from the book still has to back it up." : undefined}><textarea required minLength={10} maxLength={300} rows={2} style={{ minHeight: "4rem" }} value={text} onChange={(e) => setText(e.target.value)} /></Field>
           <div className="row"><button className="primary" disabled={busy}>{busy ? "Checking…" : "Save"}</button><button type="button" className="quiet" onClick={() => setText(undefined)}>Cancel</button></div>
         </form>
       )}

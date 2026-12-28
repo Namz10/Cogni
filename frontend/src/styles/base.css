@@ -183,7 +183,7 @@ blockquote cite { font: 0.9375rem/1 var(--ui); font-variant-numeric: tabular-num
 .axo path, .axo rect, .axo ellipse, .axo circle { stroke: var(--axo-line); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
 .axo .skin { fill: var(--skin); }
 .axo .gill rect { fill: #c6a9ec; }
-.axo .gill { transform-box: fill-box; transform-origin: 0 50%; transform: rotate(0) scaleX(calc(1 + var(--voice, 0) * 0.45)); animation: sway 4.2s ease-in-out infinite alternate; }
+.axo .gill { transform-box: fill-box; transform-origin: 0 50%; transform: rotate(0) scaleX(calc(1 + var(--voice, 0) * 0.45)); animation: sway 4.2s ease-in-out 4 alternate; }
 .axo .eye { fill: var(--axo-line); stroke: none; }
 .axo .cheek { fill: #ecc3cf; stroke: none; }
 .axo .pen { fill: none; }
@@ -194,9 +194,9 @@ blockquote cite { font: 0.9375rem/1 var(--ui); font-variant-numeric: tabular-num
 .axo .dots circle:nth-child(2) { animation-delay: 0.2s; } .axo .dots circle:nth-child(3) { animation-delay: 0.4s; }
 .axo .mouth { transform-box: fill-box; transform-origin: 50% 30%; animation: talk 260ms ease-in-out infinite alternate; }
 .axo .eyes { transform-box: fill-box; transform-origin: 50% 50%; }
-.axo .eye { transform-box: fill-box; transform-origin: 50% 50%; animation: blink 5.2s infinite; }
-.axo .body { transform-origin: 50% 100%; animation: breathe 4.2s ease-in-out infinite alternate; }
-.axo.happy .body { animation: hop 1.1s var(--out) 2, breathe 4.2s 2.2s ease-in-out infinite alternate; }
+.axo .eye { transform-box: fill-box; transform-origin: 50% 50%; animation: blink 5.2s 3; }
+.axo .body { transform-origin: 50% 100%; animation: breathe 4.2s ease-in-out 4 alternate; }
+.axo.happy .body { animation: hop 1.1s var(--out) 2, breathe 4.2s 2.2s ease-in-out 4 alternate; }
 .axo .arm { transform-box: fill-box; transform-origin: 10% 90%; animation: wave 1.1s ease-in-out 4 alternate; }
 /* Lumen: the same thick line, the wings of a real firefly, and a lamp in the highlighter's yellow. */
 .lumen { overflow: visible; flex: none; max-width: 100%; }
@@ -208,7 +208,7 @@ blockquote cite { font: 0.9375rem/1 var(--ui); font-variant-numeric: tabular-num
 .lumen .glass { fill: #e4edff; } .lumen .lamp { fill: #ffd34d; } .lumen .waist { fill: #6a3bc0; } .lumen .shield { fill: #e4572e; } .lumen .head { fill: #2f1a4d; }
 .lumen .halo { fill: #ffd34d; opacity: 0.18; transform-origin: 100px 142px; } .lumen .near { opacity: 0.3; }
 .lumen .wing { transform-origin: 104px 78px; }
-.lumen.lit .halo { animation: glow 2.6s ease-in-out infinite alternate; }
+.lumen.lit .halo { animation: glow 2.6s ease-in-out 6 alternate; }
 .lumen.looking .halo { animation: glow 700ms ease-in-out infinite alternate; }
 .lumen.looking .wing { animation: beat 140ms ease-in-out infinite alternate; }
 .lumen.dim .halo { opacity: 0; } .lumen.dim .lamp { fill: #cbb98a; }
@@ -219,10 +219,10 @@ blockquote cite { font: 0.9375rem/1 var(--ui); font-variant-numeric: tabular-num
 .tembo .hide { fill: #5d6cb8; } .tembo .skin, .tembo .dots circle { fill: #8797dd; } .tembo .flap { fill: #6d7dca; } .tembo .tusk { fill: #fff8ea; }
 .tembo .inner { fill: #ee9d8b; stroke: none; } .tembo .eye { fill: #2f1a4d; stroke: none; }
 .tembo .face { transform-origin: 120px 130px; }
-.tembo .ear { transform-origin: 98px 56px; animation: sway 4.4s ease-in-out infinite alternate; }
+.tembo .ear { transform-origin: 98px 56px; animation: sway 4.4s ease-in-out 4 alternate; }
 .tembo.listening .ear { animation: flap 1.1s ease-in-out infinite alternate; }
 .tembo.proud .face { animation: nod 900ms var(--out) 2; }
-.tembo .eye { transform-box: fill-box; transform-origin: 50% 50%; animation: blink 5.7s infinite; }
+.tembo .eye { transform-box: fill-box; transform-origin: 50% 50%; animation: blink 5.7s 3; }
 .tembo .dots circle { animation: dot 1.4s infinite both; }
 .tembo .dots circle:nth-child(2) { animation-delay: 0.2s; } .tembo .dots circle:nth-child(3) { animation-delay: 0.4s; }
 @keyframes beat { to { transform: scaleX(0.8) rotate(6deg); } }
@@ -254,7 +254,7 @@ blockquote cite { font: 0.9375rem/1 var(--ui); font-variant-numeric: tabular-num
 .cover.indigo { --cloth: #333e80; --thread: #b8c2f5; }
 .cover.marigold { --cloth: #e2a03f; --thread: #7a4712; --title: #35204a; }
 .cover.small { border-radius: 2px 5px 5px 2px; width: 3.25rem; flex: none; }
-.cover.small .cover-title { font-size: 15cqi; -webkit-line-clamp: 3; }
+.cover.small .cover-title { display: none; } /* its name is always beside it */
 
 /* Waiting: say what is happening, and show the shape of what is coming */
 .working { display: flex; align-items: center; gap: 1rem; }

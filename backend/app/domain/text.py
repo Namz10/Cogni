@@ -49,6 +49,10 @@ _SCRIPT_LANGUAGE = {"LATIN": "en-IN", "DEVANAGARI": "hi-IN", "BENGALI": "bn-IN",
                     "MALAYALAM": "ml-IN", "ORIYA": "od-IN", "TAMIL": "ta-IN", "TELUGU": "te-IN"}
 
 
+LANGUAGES = {"en-IN": "English", "hi-IN": "Hindi", "bn-IN": "Bengali", "gu-IN": "Gujarati", "kn-IN": "Kannada", "ml-IN": "Malayalam", "mr-IN": "Marathi", "od-IN": "Odia",
+             "pa-IN": "Punjabi", "ta-IN": "Tamil", "te-IN": "Telugu"}
+
+
 def spoken_language(s: str, preferred: str) -> str:
     """The language to read text aloud in. Hindi and Marathi share a script, so the reader's choice settles that."""
     found = _SCRIPT_LANGUAGE.get(script(s), preferred)

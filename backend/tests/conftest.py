@@ -6,8 +6,10 @@ use DATABASE_URL_DIRECT instead: slower, but the same database as production. Do
 
 import asyncio
 import os
+import subprocess
 import secrets
 import sys
+import time
 import uuid
 from pathlib import Path
 from urllib.parse import quote
@@ -33,7 +35,14 @@ def server_url():
     import pgserver
 
     # All workers share one server. It stops when the last of them leaves.
-    server = pgserver.get_server(Path(__file__).parents[2] / "scratch" / "pgtest", cleanup_mode="stop")
+    for attempt in range(6):
+        try:
+            server = pgserver.get_server(Path(__file__).parents[2] / "scratch" / "pgtest", cleanup_mode="stop")
+            break
+        except (AssertionError, subprocess.TimeoutExpired):  # on a slow machine it is still starting when the package gives up
+            if attempt == 5:
+                raise
+            time.sleep(10)
     yield server.get_uri()
     server.cleanup()
 

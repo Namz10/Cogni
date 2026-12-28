@@ -17,6 +17,7 @@ from app.domain.bookcut import Part
 from app.domain.titles import AUTHOR_MATCH, TITLE_MATCH, author_score, free_in_india, plain, title_score
 
 CATALOGUE = Path(__file__).resolve().parents[1] / "catalogue" / "english.tsv.gz"
+SURE_IT_IS_THEM = 90  # stricter than for an author typed beside a title: here the name is all there is
 INDIAN = CATALOGUE.with_name("indian")
 SUBTITLE = re.compile(r"[;:]|\s+—\s+|,? or,? ")
 
@@ -39,6 +40,11 @@ def _books() -> list[tuple[int, str, str, int | None, str, str, str, list[str]]]
         out.append((int(number), title, people, int(died) if died else None, "story" if lens else "absorb", full, full if head == title else plain(head),
                     [plain(p) for p in people.split("; ")]))
     return out
+
+
+@lru_cache(maxsize=1)
+def _writers() -> list[str]:
+    return sorted({b[7][0] for b in _books() if b[7]})
 
 
 @lru_cache(maxsize=1)
@@ -77,6 +83,26 @@ def search(title: str, author: str | None, this_year: int, limit: int = 3) -> li
         if key not in hits or found[:3] > hits[key][:3]:  # one line per book, however many editions there are
             hits[key] = found
     return [h[3] for h in sorted(hits.values(), key=lambda h: h[:3], reverse=True)[:limit]]
+
+
+def by_author(name: str, this_year: int, limit: int = 9) -> list[Found]:
+    """Someone typed a writer's name where a title goes. Their free books, the ones that joined the catalogue first in front: those are the ones people know."""
+    wanted = plain(name)
+    if len(wanted.split()) < 2:
+        return []
+    hits: dict[str, Found] = {}
+    near = {name for name, _, _ in process.extract(wanted, _writers(), scorer=fuzz.token_set_ratio, score_cutoff=80, limit=None)}  # a quick sieve
+    them = {name for name in near if author_score(wanted, name) >= SURE_IT_IS_THEM}
+    for number, title, people, died, lens, _, head, writers in sorted((b for b in _books() if b[7] and b[7][0] in them), key=lambda b: b[0]) if them else ():
+        about_them = any(w in head.split() for w in wanted.split() if len(w) > 3) or re.search(r"\b(?:works|index|letters|complete|quotes|quotations)\b", head)
+        if free_in_india(died, this_year) and not about_them:
+            hits.setdefault(head, Found(number, title, people, True, lens))
+    return list(hits.values())[:limit]
+
+
+def classics_by(name: str) -> list[dict[str, Any]]:
+    wanted = plain(name)
+    return [c for c in classics() if any(plain(a) == wanted for a in (c["author"], *c["author_also"]))][:6]
 
 
 def by_number(number: int, this_year: int) -> Found | None:

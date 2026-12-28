@@ -3,12 +3,12 @@ import type { ReactNode } from "react";
 // Covers for the books that come with Cogni, drawn in the logo's style: flat colour, one thick outline.
 const ART: Record<string, { cloth: string; art: ReactNode }> = {
   "speckled-band": { cloth: "indigo", art: <>
-    <circle cx="148" cy="42" r="20" fill="#f7d65a" />
-    <path d="M52 34h64v92H52zM84 34v92M52 80h64" fill="#8f9be0" />
-    <path d="M150 74c-22 6-22 22 0 28s22 24 0 30-24 22-2 28 26-2 30-14" fill="none" stroke="#44265a" strokeWidth="18" />
-    <path d="M150 74c-22 6-22 22 0 28s22 24 0 30-24 22-2 28 26-2 30-14" fill="none" stroke="#c6a9ec" strokeWidth="10" />
-    <path d="M150 74c-22 6-22 22 0 28s22 24 0 30-24 22-2 28 26-2 30-14" fill="none" stroke="#44265a" strokeWidth="5" strokeDasharray="1 12" />
-    <path d="M26 166h40v10H26zM38 140h16v26H38z" fill="#f5e2dc" /><path d="M46 140c-9-9-4-17 0-24 4 7 9 15 0 24z" fill="#f7a54a" /></> },
+    <circle cx="156" cy="40" r="18" fill="#f7d65a" />
+    <path d="M30 178V74l70-44 70 44v104z" fill="#6d5fc0" /><path d="M20 80l80-52 80 52" fill="none" />
+    <path d="M76 88h48v52H76z" fill="#f7d65a" /><path d="M100 88v52M76 114h48" fill="none" />
+    <path d="M88 140c0-24 4-32 12-32s12 8 12 32z" fill="#44265a" />
+    <path d="M42 104h18v28H42zM140 104h18v28h-18z" fill="#44265a" />
+    <path d="M46 178c2-14 10-14 12 0M66 178c2-16 12-16 14 0M120 178c2-16 12-16 14 0M142 178c2-14 10-14 12 0" fill="#5a8f86" /></> },
   kabuliwala: { cloth: "marigold", art: <>
     <path d="M44 178c0-34 20-50 46-50s46 16 46 50z" fill="#5a8f86" />
     <ellipse cx="90" cy="88" rx="27" ry="31" fill="#e8b896" /><path d="M63 92c2 40 52 40 54 0-8 10-14 8-27 8s-19 2-27-8z" fill="#44265a" />

@@ -111,13 +111,13 @@ def test_recall_probability_falls_over_time():
 def test_plan_picks_the_book_in_hand_and_old_actions():
     today = T0.date()
 
-    def session(i, book, ago, page_to, action=None):
+    def session(i, book, ago, action=None):
         when = T0 - timedelta(days=ago)
-        return SessionView(i, book, when.date(), when, page_to, 5, action)
+        return SessionView(i, book, when.date(), when, 5, action)
 
-    books = [BookView("a", "reading", T0 - timedelta(days=30), 300), BookView("b", "reading", T0 - timedelta(days=9), None),
+    books = [BookView("a", "reading", T0 - timedelta(days=30), 300, 52), BookView("b", "reading", T0 - timedelta(days=9), None, 20),
              BookView("c", "finished", T0, None)]
-    sessions = [session("s1", "b", 8, 20, "Call Asha"), session("s2", "a", 2, 52, "Too soon"), session("s3", "b", 20, 5, "Expired")]
+    sessions = [session("s1", "b", 8, "Call Asha"), session("s2", "a", 2, "Too soon"), session("s3", "b", 20, "Expired")]
     p = plan_today(today=today, now=T0, floor_pages=2, goal_pages=10, review_cap=8, books=books, sessions=sessions, ideas=[])
     assert (p.active_book_id, p.next_page, p.due_action_session_ids) == ("a", 53, ["s1"])
     assert plan_today(today=today, now=T0, floor_pages=2, goal_pages=10, review_cap=8, books=[], sessions=[], ideas=[]).active_book_id is None

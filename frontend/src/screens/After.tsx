@@ -1,11 +1,12 @@
 import { type ReactNode, useCallback } from "react";
 import { Axo } from "../axo";
+import { Lumen } from "../lumen";
 import { Tembo } from "../tembo";
 import { type AfterReading, ApiError, api } from "../lib/api";
 import { useAction, useLoad } from "../lib/hooks";
 import { placeName } from "../lib/plan";
 import { Link, go } from "../lib/router";
-import { Bones, Failure, Icon, Page, Quote } from "../ui";
+import { Bones, Confirm, Failure, Icon, Page, Quote, day, plural } from "../ui";
 
 /** The end of a reading, and two things to do with it. They stay apart: Tembo checks, Axo only talks. */
 export function After({ id }: { id: string }) {
@@ -15,24 +16,41 @@ export function After({ id }: { id: string }) {
   return (
     <Page title={over ? "You finished the book" : l ? `${placeName(l.place, l.sitting, l.sittings).replace(/ of \d+$/, "")}, done` : "Pages done"}>
       <p className="pencil"><cite>{a.book_title}</cite>{!l && `, ${a.page_from === a.page_to ? `page ${a.page_from}` : `pages ${a.page_from} to ${a.page_to}`}`}</p>
+      {a.finished && <Finished f={a.finished} />}
       {a.answered && <Answered a={a.answered} />}
+      {l && !over && <div><Link to={`/read/${l.slug}/${l.sitting + 1}`} className="button primary big">Read part {l.sitting + 1}<Icon name="next" /></Link></div>}
       <Doors a={a} heading="What would you like to do with it?" />
       <div className="row">
-        {l && !over && <Link to={`/read/${l.slug}/${l.sitting + 1}`} className="button big">Read part {l.sitting + 1}</Link>}
         {over && <Link to="/shelf" className="button big">Pick the next book</Link>}
-        <Link to="/" className="button big quiet" style={{ margin: 0 }}>That's enough for today</Link>
+        <Link to="/" className="button big">That's enough for today</Link>
+        {!l && a.state === "logged" && <WrongPages id={a.id} />}
       </div>
     </Page>
   );
 }
 
+/** The last page of the last part. What they did, in numbers that are theirs. */
+const Finished = ({ f }: { f: NonNullable<AfterReading["finished"]> }) => (
+  <section className="solid sun finale">
+    <div className="cheer" aria-hidden="true"><Lumen glow="lit" size={110} /><Tembo mind="proud" size={150} /><Axo mood="hello" size={118} /></div>
+    <h2 className="wonder">From the first page to the last.</h2>
+    <p>{f.days === 1 ? "Start to end in one day." : `You began on ${day(f.since)}. It took ${f.days} days of reading.`}{f.ideas > 0 && ` ${plural(f.ideas, "idea")} from it ${f.ideas === 1 ? "is" : "are"} yours now, in your own words.`}</p>
+  </section>
+);
+
 const Answered = ({ a }: { a: NonNullable<AfterReading["answered"]> }) => (
   <section className="field-card section">
     <div><p className="small">You wanted to know</p><h2 className="wonder">{a.question}</h2></div>
     {a.guess && <p><span className="small">Your guess: </span>{a.guess}</p>}
-    <Quote text={a.quote} page={a.page_no} />
+    {a.quote ? <Quote text={a.quote} page={a.page_no} /> : <p>{a.still_open ? "Not answered yet. Keep it in mind as you read on." : "What do you think, now that you've read on?"}</p>}
   </section>
 );
+
+/** A slip of the finger shouldn't stay in someone's record for good. */
+function WrongPages({ id }: { id: string }) {
+  const { busy, error, run } = useAction();
+  return <><Confirm label="Wrong pages?" sure="Take these pages back" busy={busy} onConfirm={() => run(async () => { await api.undoPages(id); go("/", { replace: true }); })} /><Failure message={error} /></>;
+}
 
 /** The questions for this part are usually ready. If they are still being made, wait for them a little longer. */
 export async function check(id: string, tries = 4): Promise<Awaited<ReturnType<typeof api.check>>> {

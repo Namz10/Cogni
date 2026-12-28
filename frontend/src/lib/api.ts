@@ -41,7 +41,8 @@ export interface Sitting {
   place: ChapterPlace | null;
 }
 export type NewBook = Pick<Book, "title" | "author" | "book_lang" | "lens" | "hunt_question"> & { status?: "reading" | "paused" };
-export interface OpenSession { id: string; book_id: string; page_from: number; page_to: number; local_day: string; state: SessionState }
+export interface OpenSession { id: string; book_id: string; page_from: number; page_to: number; local_day: string; state: SessionState;
+  book_title: string; step: "tell" | "told" | "results" | "kept"; declined: boolean }
 /** The question that waits where the reader stopped. `pop` until it has been put in front of them. */
 export interface Hook { book_id: string; after_page: number; n: number; question: string; pop: boolean; guess: string | null }
 export interface Today {
@@ -74,7 +75,8 @@ export interface Report {
 export interface LibraryPlace { slug: string; sitting: number; sittings: number; place: ChapterPlace | null }
 export interface AfterReading {
   id: string; book_id: string; book_title: string; page_from: number; page_to: number; state: SessionState; library: LibraryPlace | null;
-  answered: { question: string; guess: string | null; quote: string; page_no: number } | null;
+  answered: { question: string; guess: string | null; quote: string | null; page_no: number | null; still_open: boolean } | null;
+  finished: { days: number; since: string; ideas: number } | null;
 }
 export interface Trace {
   steps: { agent: string; step: number; tool: string | null; summary: string | null }[];
@@ -159,6 +161,7 @@ export const api = {
   demo: (speak_lang: Lang, tz: string) => call<Me>("POST", "/auth/demo", { speak_lang, tz }),
   login: (handle: string, password: string) => call<Me>("POST", "/auth/login", { handle, password }),
   register: (handle: string, password: string, speak_lang: Lang, tz: string) => call<Me>("POST", "/auth/register", { handle, password, speak_lang, tz }),
+  keepSample: (handle: string, password: string) => call<Me>("POST", "/auth/keep", { handle, password }),
   logout: () => call<void>("POST", "/auth/logout"),
   updateMe: (changes: Partial<Omit<Me, "id" | "handle" | "is_demo">>) => call<Me>("PATCH", "/me", changes),
   deleteMe: () => call<void>("DELETE", "/me"),
@@ -167,6 +170,8 @@ export const api = {
   books: () => call<Book[]>("GET", "/books"),
   addBook: (book: NewBook) => call<Book>("POST", "/books", book),
   updateBook: (id: string, changes: Partial<Book>) => call<Book>("PATCH", `/books/${id}`, changes),
+
+  removeBook: (id: string) => call<void>("DELETE", `/books/${id}`),
 
   library: () => call<LibraryBook[]>("GET", "/library"),
   sitting: (slug: string, n: number) => call<Sitting>("GET", `/library/${slug}/${n}`),
@@ -178,6 +183,8 @@ export const api = {
 
   logPages: (book_id: string, page_from: number, page_to: number, key: string) => call<{ id: string }>("POST", "/sessions", { book_id, page_from, page_to }, key),
   after: (id: string) => call<AfterReading>("GET", `/sessions/${id}/after`),
+  undoPages: (id: string) => call<void>("DELETE", `/sessions/${id}`),
+  answerAction: (id: string, done: boolean) => call<void>("POST", `/sessions/${id}/action`, { done }),
   check: (id: string, wanted = true) => call<Status>("POST", `/sessions/${id}/check`, { wanted }),
   status: (id: string) => call<Status>("GET", `/sessions/${id}/status`),
   sendPages: (id: string, ...pages: Parameters<typeof pagesForm>) => call<Status>("POST", `/sessions/${id}/pages`, pagesForm(...pages)),
@@ -200,6 +207,7 @@ export const api = {
   talks: () => call<TalkLine[]>("GET", "/talks"),
   talk: (id: string) => call<Talk>("GET", `/talks/${id}`),
   startTalk: (about: { book_id: string } | { title: string }) => call<Talk>("POST", "/talks", about),
+  forgetTalk: (id: string) => call<void>("DELETE", `/talks/${id}`),
   hear: (id: string, clip: Blob) => call<{ text: string }>("POST", `/talks/${id}/hear`, fileForm(clip, "clip")),
   say: (id: string, n: number, text: string) => call<TalkTurn>("POST", `/talks/${id}/turns`, { n, text }),
 
@@ -210,7 +218,7 @@ export const api = {
     place?.spot.forEach((n) => form.append("spot", String(n)));
     return call<{ text: string }>("POST", `/books/${bookId}/doubts/hear`, form);
   },
-  ask: (bookId: string, question: string, place?: { sitting: number; spot: [number, number] }) => call<Doubt>("POST", `/books/${bookId}/doubts`, { question, ...place }),
+  ask: (bookId: string, question: string, place?: { sitting: number; spot: [number, number]; read_to?: [number, number] }) => call<Doubt>("POST", `/books/${bookId}/doubts`, { question, ...place }),
   simpler: (id: string) => call<Doubt>("POST", `/doubts/${id}/simpler`),
   forgetDoubt: (id: string) => call<void>("DELETE", `/doubts/${id}`),
 

@@ -56,6 +56,13 @@ async def one(user: dict[str, Any], talk_id: str) -> dict[str, Any]:
         return {**talk, "turns": await repo.turns(conn, user["id"], talk_id)}
 
 
+async def forget(user: dict[str, Any], talk_id: str) -> None:
+    """Gone for good, with every word in it."""
+    async with transaction() as conn:
+        if not await repo.forget(conn, user["id"], talk_id):
+            raise not_found("talk")
+
+
 async def hear(user: dict[str, Any], talk_id: str, data: bytes) -> dict[str, Any]:
     """Words for one stretch of speech. Silence is a normal thing to hear in a conversation, so it isn't an error."""
     kind = uploads.check([data], uploads.AUDIO)[0]

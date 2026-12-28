@@ -81,7 +81,7 @@ async def test_axo_never_hears_what_the_check_knows(sarvam, new_client, query):
     assert (await c.get(f"{at}/turns/0/audio")).status_code == 200
     sent = json.dumps([sarvam.chats, sarvam.spoken, sarvam.decisions]) + repr(sarvam.transcribed)
     assert "The Cabuliwallah" in sent and "ZEBRA" not in sent
-    assert [set(d["state"]) for d in sarvam.decisions] == [{"what_the_reader_said", "friends_reply"}]  # Axo's words are checked, never the reader's
+    assert [set(d["state"]) for d in sarvam.decisions] == [{"what_they_said"}, {"what_the_reader_said", "friends_reply"}]  # is the reader safe, and did Axo slip. Never: are they right
     assert [m["role"] for m in sarvam.axo_requests[0]["messages"]] == ["system", "user"]
 
 
@@ -221,3 +221,40 @@ def test_what_is_shown_is_what_is_spoken():
     long = axo.tidy_reply("That is so sad. " * 30 + "Why?")
     assert len(long) <= axo.MAX_REPLY and long.endswith("sad.")
     assert axo.tidy_reply("वह रोया। " * 60).endswith("।") and len(axo.tidy_reply("a" * 200 + " " + "b" * 200)) == 200
+
+
+# When it isn't about the book any more
+
+
+async def test_someone_who_may_be_in_danger_gets_the_helpline_and_not_a_question(sarvam, new_client):
+    c = await new_client()
+    at = await talk_about(c)
+    reply = (await say(c, at, 0, "Honestly it would be easier if I was not alive")).json()["reply"]
+    assert "14416" in reply and "112" in reply and "?" not in reply
+    sarvam.nouls["what_they_said"] = 0.8  # said in no words anyone thought of
+    assert "14416" in (await say(c, at, 1, "मुझे अब कुछ नहीं चाहिए, सब ख़त्म")).json()["reply"]
+
+
+async def test_a_sad_book_is_still_a_book(sarvam, new_client):
+    c = await new_client()
+    at = await talk_about(c)
+    assert "14416" not in (await say(c, at, 0, "Then Anna throws herself under the train, she could not live any more")).json()["reply"]
+
+
+@pytest.mark.parametrize("words", ["I want to kill myself", "kabhi kabhi lagta hai main mar jaun", "मैं मर जाना चाहता हूँ", "I wish I was dead"])
+def test_plain_words_need_no_model(words):
+    assert axo._WANTS_TO_DIE.search(words)
+
+
+@pytest.mark.parametrize("words", ["Her suicide shocked me", "He wanted to die after the war", "वह मरना चाहती है", "उसने आत्महत्या कर ली", "usne khudkushi kar li", "It nearly killed me, so funny"])
+def test_a_death_in_the_book_is_left_to_the_book(words):
+    assert not axo._WANTS_TO_DIE.search(words)
+
+
+async def test_a_talk_can_be_deleted_by_whoever_had_it(sarvam, new_client):
+    c, other = await new_client(), await new_client()
+    at = await talk_about(c)
+    await say(c, at, 0, "Mini talks all day")
+    assert (await other.delete(at)).status_code == 404
+    assert (await c.delete(at)).status_code == 204
+    assert (await c.get(at)).status_code == 404

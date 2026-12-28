@@ -9,7 +9,7 @@ from typing import Any
 
 from app.clock import utcnow
 from app.db.pool import transaction
-from app.db.repos import memory
+from app.db.repos import books, memory
 from app.db.repos import vault as repo
 from app.domain import evidence, review
 from app.domain.scheduler import DueIdea, due_queue
@@ -107,7 +107,7 @@ async def change(user: dict[str, Any], idea_id: str, sent: dict[str, Any]) -> di
         changes["text_local"] = None
         # An idea from the page keeps its promise: whatever it says, the quote must support it.
         if idea["origin"] == "page" and await prism.quote_support_noul(Caller(uid, user["is_demo"]), idea["quote"], sent["text"]) < evidence.QUOTE_SUPPORT:
-            raise AppError(422, "quote_does_not_support", "The quote doesn't back that up. Reword it, or keep it as it was.")
+            raise AppError(422, "quote_does_not_support", "The line from the book has to back this up, and here it doesn't quite. Say what the line says, in your words.")
     async with transaction() as conn:
         await repo.change(conn, uid, idea_id, changes)
         await memory.rebuild(conn, uid, user["scheduler"], [idea_id])
@@ -136,9 +136,10 @@ async def export(user: dict[str, Any]) -> str:
         lines += [f"# {_line(titles[book_id])}", *([f"by {_line(rows[0]['author'])}"] if rows and rows[0]["author"] else []), ""]
         for s in rows:
             lines += [f"## Pages {s['page_from']} to {s['page_to']}, {s['local_day']}", "", *([_line(s["takeaway"]), ""] if s["takeaway"] else [])]
-            lines += [f"- [ ] {_line(s['action_line'])}", ""] if s["action_line"] else []
+            lines += [f"You said: {_line(s['retelling'])}", ""] if s["retelling"] else []
+            lines += [f"- [{'x' if s['action_done'] else ' '}] {_line(s['action_line'])}", ""] if s["action_line"] else []
             lines += [f"Still wondering: {_line(s['open_question'])}", ""] if s["open_question"] else []
-        kept = [i for i in ideas if i["book_id"] == book_id]
+        kept = sorted((i for i in ideas if i["book_id"] == book_id), key=lambda i: i["page_no"] or 0)  # in the order of the book
         lines += ["## Ideas", ""] if kept else []
         for i in kept:
             lines += [f"- {_line(i['text'])}", f"  > {_line(i['quote'])} (p. {i['page_no']})" if i["quote"] else "  (in your own words)"]
@@ -151,13 +152,25 @@ def _line(s: str) -> str:
 
 
 async def delete_account(user: dict[str, Any]) -> None:
+    await _discard_photos(user, None)
     async with transaction() as conn:
-        paths = await repo.stored_files(conn, user["id"])
+        await repo.delete_user(conn, user["id"])
+
+
+async def remove_book(user: dict[str, Any], book_id: str) -> None:
+    """The book, and everything the reader did with it. Talks about it stay: they belong to Axo."""
+    await _discard_photos(user, book_id)
+    async with transaction() as conn:
+        if not await books.remove(conn, user["id"], book_id):
+            raise not_found("book")
+
+
+async def _discard_photos(user: dict[str, Any], book_id: str | None) -> None:
+    async with transaction() as conn:
+        paths = await repo.stored_files(conn, user["id"], book_id)
     for path in paths:
         try:
             await uploads.discard(path)
         except Exception as e:  # noqa: BLE001 - without the row, nothing would ever delete this file
             log.warning("blob delete failed: %s", type(e).__name__)
             raise AppError(503, "storage_unavailable", "Couldn't delete your page photos yet. Try again in a minute.", True) from None
-    async with transaction() as conn:
-        await repo.delete_user(conn, user["id"])

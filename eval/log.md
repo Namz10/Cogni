@@ -347,3 +347,41 @@ Once, Chrome's sign-up with Google's message service hung on the busy laptop. Th
 
 305 on the server, 20 in the frontend, 41 browser journeys and drills on desktop and phone, and 153 colour pairs.
 In the last full browser run 37 passed and 4 ran out of time. Databases left running by earlier test servers were slowing the laptop down; with them stopped, those 4 passed in 47 seconds, with the same time limits.
+
+## 29 December 2026: what a real reader's evening showed, and what was changed
+
+A tester used every feature on real books. Three complaints were about the AI, so each was measured before it was changed.
+
+### Tembo's ideas for books that Cogni didn't bring (`eval/ideas.py`, 8 parts of 6 books)
+
+The Archivist was asked for quotes first, and each idea had to be proved by its quote alone (0.85). It learned to pick lines that are easy to quote: "Netherfield Park has finally been let", not that Mrs. Bennet
+wants a daughter married. Now `gemma4` first tells the pages as a friend would, each sentence with its line. Code checks them, and only what fails goes to the Archivist to mend. Usually one call: 4 to 12 seconds a part, about what it took before.
+
+The proof has two parts now: the quote must be about the idea (0.5), and the quote with 450 letters on each side must show it, with the right person doing it (0.85). On 43 ideas:
+
+| | New rule lets through | Old rule lets through |
+|---|---|---|
+| The idea with its own quote | 43 | 32 |
+| People swapped, so it is false (20) | 1 | 8 |
+| The quote of another idea (43) | 6 at 0.3, 3 at the 0.5 now used | 1 |
+
+So true ideas are kept and false ones about who did what are mostly stopped. The price: now and then a true idea stands beside a line that is only near it. The four bundled books don't use this: their ideas are chosen by hand.
+
+### Ideas in the reader's language
+
+Sarvam Translate got one sentence at a time and could not know who is a man. In Hindi, Holmes, Pip and Bingley came back as women, 14 wrong in 43 sentences. All ideas of a check now go together, with their quotes, to `gemma4`,
+which first notes who is a man and who is a woman: 0 wrong in the same 43, in about a second. If that fails, or a line is missing or in the wrong script, Sarvam Translate is still there.
+
+### The question that brings a reader back (`eval/curiosity.py`, 20 places)
+
+Now written by `gemma4`, twice at once, as a short fact and then one question. New locks: a question the read pages already answer is dropped (0.5), and a line is shown as the answer only if it answers (0.7).
+Example, *Crime and Punishment*: "He is doing a rehearsal. What exactly is he practicing at the old woman's house?" 5 to 12 seconds with four books at a time.
+
+### Lumen (`eval/doubts_eval.py`, 166 questions in 14 books)
+
+The sorter now sees the page in front of the reader, so "Isn't it good if the majority decides?" beside *On Liberty* is no longer small talk. Of 118 questions fishing for what comes later, none got it. A word that isn't on the
+pages is explained in general. Known limit: "Is the stepfather dangerous?" still gets "I only know the pages you've read" (0.38, and real spoilers start at 0.30), while "Is Dr Roylott a bad man?" is answered.
+
+### Axo, when someone is in danger
+
+Nine ways to say it, in English, Hindi, Hinglish and Tamil, most of them indirect: 0.88 to 0.96. Twelve sad or violent remarks about a book or a bad day: 0.02 to 0.10. The line between them stays at 0.5.

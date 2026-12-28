@@ -14,6 +14,8 @@ const saved = (book: string): Started | undefined => {
   try { const s = JSON.parse(sessionStorage.getItem(KEY) ?? "null") as Started | null; return s?.book === book ? s : undefined; } catch { return undefined; }
 };
 
+export const timing = (book: string) => saved(book) !== undefined;
+
 /** A timer for reading a book of your own. When it stops, they say which pages, and choose what to do with them. */
 export function Companion({ id }: { id: string }) {
   const { data: books, error, reload } = useLoad(api.books);

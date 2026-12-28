@@ -5,13 +5,12 @@ from typing import Any
 from fastapi import APIRouter, Request, Response
 
 from app.api.deps import Conn, Reader, User, changes
-from app.api.schemas import DemoIn, LoginIn, Me, MePatch, RegisterIn
+from app.api.schemas import DemoIn, KeepIn, LoginIn, Me, MePatch, RegisterIn
 from app.clock import utcnow
 from app.db.repos import memory, reading, users
 from app.domain.streak import local_day
 from app.errors import AppError
 from app.services import auth, capture, vault
-from app.services import demo as demo_book
 
 router = APIRouter()
 
@@ -37,9 +36,18 @@ async def demo(body: DemoIn, request: Request, response: Response, conn: Conn) -
     await auth.throttle(conn, request, "demo")
     await capture.sweep()  # the throttle committed, so no transaction is open here
     user = await auth.create_demo(conn, body.tz, body.speak_lang)
-    await demo_book.fill(conn, user)
     await auth.start_session(conn, response, user)
     return user
+
+
+@router.post("/auth/keep", response_model=Me)
+async def keep(body: KeepIn, user: User, request: Request, response: Response, conn: Conn) -> dict[str, Any]:
+    """Someone trying the sample wants to stay. Everything they did in it stays too."""
+    await auth.throttle(conn, request, "register")
+    kept = await auth.keep(conn, user, body.handle, body.password)
+    await auth.end_session(conn, request, response)
+    await auth.start_session(conn, response, kept)
+    return kept
 
 
 @router.post("/auth/logout", status_code=204)

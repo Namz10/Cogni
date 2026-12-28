@@ -12,20 +12,31 @@ import logging
 import re
 from dataclasses import dataclass
 
+from app.domain.text import LANGUAGES
 from app.errors import AppError
 from app.sarvam import prism
 from app.sarvam.gateway import Caller, gateway
 
 log = logging.getLogger("cogni.axo")
 
-LANGUAGES = {"en-IN": "English", "hi-IN": "Hindi", "bn-IN": "Bengali", "gu-IN": "Gujarati", "kn-IN": "Kannada", "ml-IN": "Malayalam",
-             "mr-IN": "Marathi", "od-IN": "Odia", "pa-IN": "Punjabi", "ta-IN": "Tamil", "te-IN": "Telugu"}
 # Axo's grammar follows its voice: these languages show gender in the verb.
 _GENDER = {**dict.fromkeys(("hi-IN", "mr-IN", "gu-IN"), "woman"), "pa-IN": "man"}
 UNSAID = 0.5  # at or above this, Prism thinks Axo named something it wasn't told. On 126 replies: 17 of 17 slips, 2 false alarms (eval/log.md)
 MAX_REPLY = 300  # characters: what the voice reads in one go
 _MACHINERY = re.compile(r"\bjson\b|system prompt|my instructions|these rules|language model|\bas an ai\b", re.IGNORECASE)
 _MARKS = re.compile(r"[*_#`]+|[\U0001F000-\U0001FAFF\u2600-\u27BF\uFE0F]+")
+IN_DANGER = 0.5  # at or above this, someone may be in danger, and the book doesn't matter for now (eval/log.md)
+# Tele-MANAS: India's mental health line, free, day and night, in about twenty languages. 112 is the number for any emergency.
+HELPLINE, EMERGENCY = "14416", "112"
+# Only what people say about themselves. Books are full of death, and "her suicide" is a thing to talk about.
+_WANTS_TO_DIE = re.compile(
+    r"\bkill(?:ing)? myself\b|\bend(?:ing)? my (?:own )?life\b|\bhurt(?:ing)? myself\b|\bi (?:just |really |only )?want to die\b|\bi was(?:n't| not) alive\b|\bi (?:wish|wished) i (?:was|were) dead\b"
+    r"|\bmain? mar ?ja(?:u|un|oon|aun)\b|\bmar ?(?:na|jaana|jana) chaht[ai] h(?:u|oo)n?\b|\bmujhe (?:\w+ ){0,2}(?:jeena|jina) nahi"
+    r"|मर(?:ना| जाना) चाहत[ाी] (?:हूँ|हूं)|मुझे (?:\S+ ){0,2}जीना नहीं|मैं (?:\S+ ){0,2}(?:खुदकुशी|आत्महत्या) कर(?:ना|ने| लू)", re.IGNORECASE)
+_CARE = {
+    "en-IN": f"I'm really glad you told me. Please don't stay alone with this. Call {HELPLINE} now, it's free, day and night, and someone will listen. If you're in danger, call {EMERGENCY}. The book can wait.",
+    "hi-IN": f"आपने मुझे बताया, यह बहुत अच्छा किया। इसे अकेले मत सहिए। अभी {HELPLINE} पर फ़ोन कीजिए, यह मुफ़्त है, दिन-रात, और कोई आपकी बात सुनेगा। ख़तरा लगे तो {EMERGENCY} पर। किताब बाद में।",
+}
 _SENTENCE = re.compile(r".+?(?:[.!?।॥…]+[\"')\]]*(?=\s|$)|$)", re.DOTALL)
 
 
@@ -50,10 +61,15 @@ This time, ask about THEM and not about anyone in the book: how this part made t
 
 Each time they speak:
 - First react to what they just said, in a few words, like a real friend.
-- Then ask ONE short question that grows out of what they just said. If they ask you something, answer that first.
+- Then, most times, ask ONE short question that grows out of what they just said. If they ask you something, answer that first.
+- You don't have to ask every time. When they have said something that matters, sometimes just say what it does to you, or what you'd have felt or done, and leave it there. If they ask what YOU think, say it:
+  a real opinion, from what they've told you, and no question back.
+- Remember what they said earlier, and come back to it when it fits.
 - Change the kind of question as you go: why something happened, an example, how another person in it would see it, how it touches their own life, or a friendly "but what if...".
   Put each question in fresh words. Never open two questions the same way.
 - If they give a short answer, or say they don't know, come at it from an easier or fresher side. If they want to stop, say a warm goodbye and ask nothing.
+
+- If they sound as if they themselves are hurting, leave the book. Be kind, and say that someone they trust should hear this too.
 
 Always:
 - At most 30 words, in one or two sentences. This is speech: no lists, headings, emoji or quotation marks.
@@ -65,7 +81,9 @@ Always:
 
 async def reply(caller: Caller, talk: Talk, lang: str) -> str:
     """What Axo says next. The last turn is the reader's, and still unanswered."""
+    now = talk.turns[-1][0]
     said = "\n".join([f"The book is called {talk.title}.", *(s for s, _ in talk.turns)])
+    danger = asyncio.create_task(_in_danger(caller, now))
     best: tuple[float, str] | None = None
     for last in (False, False, True):
         try:
@@ -74,14 +92,36 @@ async def reply(caller: Caller, talk: Talk, lang: str) -> str:
             if best:
                 break
             if last or e.code != "ai_bad_reply":
+                if await danger:  # whatever else is down, this answer isn't
+                    return _care(lang)
                 raise
             continue
+        if await danger:
+            return _care(lang)
         unsaid = await _unsaid(caller, said, text)
         best = min(best or (unsaid, text), (unsaid, text))
         if unsaid < UNSAID:
             break
     assert best is not None
     return best[1]
+
+
+def _care(lang: str) -> str:
+    """Written by a person, never by a model. English for a language it hasn't been written in: the numbers are the same."""
+    return _CARE.get(lang, _CARE["en-IN"])
+
+
+async def _in_danger(caller: Caller, said: str) -> bool:
+    if _WANTS_TO_DIE.search(said):
+        likely, why = 1.0, "words"
+    else:
+        try:
+            likely, why = await asyncio.wait_for(prism.in_danger_noul(caller, said), 3), "prism"
+        except (AppError, TimeoutError):
+            return False
+    if likely >= IN_DANGER:
+        log.info("answered with the helpline (%s)", why)  # never what was said
+    return likely >= IN_DANGER
 
 
 async def _unsaid(caller: Caller, said: str, text: str) -> float:

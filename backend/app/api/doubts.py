@@ -20,7 +20,7 @@ async def room(book_id: str, user: Reader) -> dict[str, Any]:
 
 @router.post("/books/{book_id}/doubts", status_code=201, response_model=Doubt)
 async def ask(book_id: str, body: DoubtIn, user: Reader) -> dict[str, Any]:
-    return await doubts.ask(user, book_id, body.question, body.sitting, body.spot)
+    return await doubts.ask(user, book_id, body.question, body.sitting, body.spot, body.read_to)
 
 
 @router.post("/books/{book_id}/doubts/pages", status_code=202, response_model=DoubtRoom)

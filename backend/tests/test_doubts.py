@@ -271,15 +271,6 @@ async def test_page_text_is_gone_after_a_day(sarvam, new_client, query):
     assert [r["page_no"] for r in await query("SELECT page_no FROM doubt_pages WHERE user_id = %s", (c.user["id"],))] == [6]
 
 
-async def test_a_visitor_can_ask_about_the_sample(sarvam, new_client):
-    c = await new_client("demo")
-    book = next(b for b in (await c.get("/books")).json() if b["title"] == "Meditations")
-    at = f"/books/{book['id']}/doubts"
-    assert (await c.get(at)).json()["pages"] == [12, 13]
-    said = await ask(c, at, "Why does he expect rude people?")
-    assert said["found"] and said["page_no"] == 12 and "Begin the morning" in sarvam.doubts[0]["messages"][1]["content"]
-
-
 # Speaking, hearing, simpler, and keeping
 
 

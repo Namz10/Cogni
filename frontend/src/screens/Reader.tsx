@@ -2,29 +2,33 @@ import { AskBox, type Place } from "../ask/Box";
 import { Lumen } from "../lumen";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { api } from "../lib/api";
+import { keepPlace, placeIn } from "../lib/drafts";
 import { useAction, useLoad } from "../lib/hooks";
 import { placeName } from "../lib/plan";
 import { mayCall } from "../lib/push";
-import { go, smoothly } from "../lib/router";
+import { Link, go, smoothly } from "../lib/router";
 import { Bones, Failure, Icon, Meter, ThemeSwitch, minutes, plural } from "../ui";
 
 const SIZES = [1.0625, 1.1875, 1.3125, 1.5];
 const SIZE = "cogni-text-size";
 
-interface Stuck { at: [number, number]; words: string } // a paragraph, and the words selected in it
+type At = [number, number];
+interface Stuck { at: At; words: string; to?: At } // a paragraph, the words selected in it, and without a tap, the last one on the screen
+const atOf = (p: HTMLElement) => p.dataset.at!.split(",").map(Number) as At;
 
 function selected(): Stuck | undefined {
   const s = getSelection(), words = s?.toString().trim().replace(/\s+/g, " ") ?? "";
   const from = s?.focusNode instanceof Element ? s.focusNode : s?.focusNode?.parentElement;
   const p = from?.closest<HTMLElement>("[data-at]");
-  return words && p ? { at: p.dataset.at!.split(",").map(Number) as [number, number], words: words.length <= 300 ? words : "" } : undefined;
+  return words && p ? { at: atOf(p), words: words.length <= 300 ? words : "" } : undefined;
 }
 
-/** The paragraph in the middle of the screen: where someone reading most likely is. */
+/** The paragraph in the middle of the screen, where someone reading most likely is, and the last one they can see. */
 function middle(): Stuck {
   const all = [...document.querySelectorAll<HTMLElement>("[data-at]")];
   const here = all.find((p) => p.getBoundingClientRect().bottom > innerHeight * 0.45) ?? all.at(-1)!;
-  return { at: here.dataset.at!.split(",").map(Number) as [number, number], words: "" };
+  const last = all.filter((p) => p.getBoundingClientRect().top < innerHeight * 0.9).at(-1) ?? here;
+  return { at: atOf(here), words: "", to: atOf(last) };
 }
 
 /** One sitting of a library book: the page and nothing else. */
@@ -48,27 +52,43 @@ export function Reader({ slug, n, demo }: { slug: string; n: number; demo: boole
   const tap = (e: React.MouseEvent) => {
     const p = (e.target as Element).closest<HTMLElement>("[data-at]");
     if (!p || asking || (e.target as Element).closest("button")) return;
-    const at = p.dataset.at!.split(",").map(Number) as [number, number];
+    const at = atOf(p);
     setStuck(!selected() && stuck && String(stuck.at) === String(at) ? undefined : { at, words: "" });
   };
   const key = useRef(crypto.randomUUID()); // closing the book twice counts once
 
   useEffect(() => { document.title = s ? `${s.title} · Cogni` : "Reading · Cogni"; }, [s]);
   useEffect(() => { if (s?.place) api.prepareSitting(slug, n).catch(() => undefined); }, [s, slug, n]); // the check for this part, and the next two, while they read
+  const part = `${slug}/${n}`;
+  useEffect(() => {
+    if (!s) return;
+    const at = placeIn(part);
+    if (at && at !== "0,0") document.querySelector(`[data-at="${at}"]`)?.scrollIntoView({ block: "start" }); // a phone that dropped the page brings them back to it
+  }, [s, part]);
   useEffect(() => {
     if (!s) return;
     const measure = () => {
       const box = article.current?.getBoundingClientRect();
-      if (box) setSeen(Math.min(1, Math.max(0, (innerHeight - box.top) / box.height)));
+      if (!box) return;
+      const hidden = Math.max(1, box.height + box.top + scrollY - innerHeight); // how far there is to scroll
+      setSeen(Math.min(1, Math.max(0, scrollY / hidden)));
+      const top = [...document.querySelectorAll<HTMLElement>("[data-at]")].find((p) => p.getBoundingClientRect().bottom > 90);
+      if (top && scrollY > 0) keepPlace(part, top.dataset.at);
     };
     measure();
     addEventListener("scroll", measure, { passive: true });
     addEventListener("resize", measure);
     return () => { removeEventListener("scroll", measure); removeEventListener("resize", measure); };
-  }, [s, size]);
+  }, [s, size, part]);
 
-  const resize = () => { const next = (size + 1) % SIZES.length; setSize(next); localStorage.setItem(SIZE, String(next)); };
-  const close = () => { if (!demo) void mayCall(); return run(async () => go(`/after/${(await api.finishSitting(slug, n, key.current)).id}`, { replace: true })); };
+  const resize = () => {
+    const here = `[data-at="${middle().at.join(",")}"]`, top = document.querySelector(here)?.getBoundingClientRect().top ?? 0;
+    const next = (size + 1) % SIZES.length;
+    setSize(next);
+    localStorage.setItem(SIZE, String(next));
+    requestAnimationFrame(() => scrollBy({ top: (document.querySelector(here)?.getBoundingClientRect().top ?? top) - top, behavior: "instant" })); // the line they were on stays put
+  };
+  const close = () => { if (!demo) void mayCall(); return run(async () => { const { id } = await api.finishSitting(slug, n, key.current); keepPlace(part); go(`/after/${id}`, { replace: true }); }); };
   const left = s ? Math.ceil(minutes(s.words) * (1 - seen)) : 0;
   return (
     <div className="reader" style={{ "--size": `${SIZES[size]}rem` } as React.CSSProperties}>
@@ -84,8 +104,8 @@ export function Reader({ slug, n, demo }: { slug: string; n: number; demo: boole
           <Failure message={error} retry={reload} />
           {!s && !error && <Bones label="Opening the book." heights={["4rem", "12rem", "9rem", "14rem"]} />}
           {s && <>
-            <header lang={s.lang.slice(0, 2)}><h1>{s.title}</h1><p className="pencil" lang="en">{placeName(s.place, s.sitting, s.sittings)}. {left > 1 ? `About ${plural(left, "minute")} left` : "Almost there"}</p>
-              <p className="pencil small" lang="en">A line you can't follow? Tap it, and ask Lumen.</p></header>
+            <header lang={s.lang.slice(0, 2)}><h1>{s.title}</h1><p className="pencil" lang="en">{placeName(s.place, s.sitting, s.sittings)}. {seen > 0.8 ? "Almost there" : left > 1 ? `About ${plural(left, "minute")} left` : "About a minute left"}</p>
+              <p className="pencil small" lang="en">A line you can't follow? Tap it, and ask Lumen.</p>{s.sittings > 1 && <OtherPart slug={slug} n={n} of={s.sittings} />}</header>
             <div lang={s.lang.slice(0, 2)} onClick={tap}>
               {s.pages.map((page, i) => (
                 <section key={i}>{i > 0 && <p className="leaf-end" lang="en">page {s.page_from + i}</p>}{page.map((p, k) => {
@@ -104,8 +124,22 @@ export function Reader({ slug, n, demo }: { slug: string; n: number; demo: boole
           </>}
         </article>
       </main>
-      {asking && stuck && s && <AskSheet place={{ sitting: n, spot: stuck.at }} words={stuck.words} book={bookId} onClose={done} />}
+      {asking && stuck && s && <AskSheet place={{ sitting: n, spot: stuck.at, read_to: stuck.to }} words={stuck.words} book={bookId} onClose={done} />}
     </div>
+  );
+}
+
+/** Back to a part they want again, or on to the one they have reached in a copy of their own. */
+function OtherPart({ slug, n, of }: { slug: string; n: number; of: number }) {
+  const [to, setTo] = useState(NaN);
+  return (
+    <details className="other-part small" lang="en"><summary>Go to another part</summary>
+      <form className="row" onSubmit={(e) => { e.preventDefault(); go(`/read/${slug}/${to}`); }}>
+        {n > 1 && <Link to={`/read/${slug}/${n - 1}`} className="button"><Icon name="back" />Part {n - 1}</Link>}
+        <label className="row">Part <input className="pages" type="number" inputMode="numeric" required min={1} max={of} value={to || ""} onChange={(e) => setTo(e.target.valueAsNumber)} /> of {of}</label>
+        <button disabled={!to || to === n}>Open</button>
+      </form>
+    </details>
   );
 }
 
@@ -124,7 +158,7 @@ function AskSheet({ place, words, book, onClose }: { place: Place; words: string
     <section ref={sheet} className="ask-sheet field-card in-lumen" role="dialog" aria-label="Ask Lumen">
       <div className="head"><h2>Ask Lumen</h2><button type="button" className="round quiet" aria-label="Close, and go on reading" onClick={onClose}><Icon name="close" /></button></div>
       <AskBox book={book} place={place} start={words && `What does “${words}” mean here?`} />
-      <p className="small">Lumen sees up to the line you chose, and nothing after it.</p>
+      <p className="small">Lumen sees up to {place.read_to ? "the end of what's on your screen" : "the line you chose"}, and nothing after it.</p>
     </section>
   );
 }

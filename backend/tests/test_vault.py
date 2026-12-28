@@ -9,7 +9,7 @@ from test_loop import settle, start, tell  # noqa: F401
 
 from app.clock import utcnow
 from app.domain.review import question
-from app.services import demo, vault
+from app.services import library, vault
 
 SAID = "Difficult people cannot harm who I really am"
 
@@ -122,15 +122,16 @@ async def test_delete_me_wipes_all(start, sarvam, query):  # noqa: F811
 
 
 async def test_demo_lifecycle(new_client, sarvam, later):
-    """Everything a judge can do, in order, with nothing prepared beyond the two pages."""
+    """Everything a visitor can do, in order, with nothing prepared beyond the book's first part."""
     c = await new_client("demo")
-    session = (await c.get("/today")).json()["open_session"]
+    session = (await c.post("/library/speckled-band/1/finish")).json()
     c.at = f"/sessions/{session['id']}"
-    ideas = demo.seed()["ideas"]
+    await c.post(f"{c.at}/check", json={"wanted": True})
+    ideas = library._work("speckled-band")["parts"][0]["ideas"]
     before = (await c.get(f"{c.at}/report")).json()
     assert before["items"] == [] and before["verified_pages"] == 2  # nothing is judged in advance
     sarvam.labels = {ideas[0]["text"]: "partial", ideas[1]["text"]: "contradicted"}
-    await c.post(f"{c.at}/retell", json={"text": demo.seed()["sample_text"]})
+    await c.post(f"{c.at}/retell", json={"text": "Holmes ने Watson को जल्दी जगाया, a young lady had come"})
     assert (await settle(c))["state"] == "sealing"
     sealed_report = (await c.post(f"{c.at}/seal", json={"open_question": "Why be kind to them?"})).json()
     assert len(sealed_report["items"]) == len(ideas)
@@ -138,5 +139,5 @@ async def test_demo_lifecycle(new_client, sarvam, later):
     later(3)
     due = (await c.get("/reviews/due")).json()
     assert due and (await c.post(f"/reviews/{due[0]['idea_id']}", json={"text": "People don't know better"})).status_code == 200
-    assert "# Meditations" in (await c.get("/export.md")).text
+    assert "# The Speckled Band" in (await c.get("/export.md")).text
     assert (await c.get(f"{c.at}/trace")).json()["calls"]

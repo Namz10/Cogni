@@ -16,6 +16,13 @@ async def get(conn: Conn, user_id: str, book_id: str, after_page: int) -> dict[s
     return await (await conn.execute(f"SELECT picks, context, made, at, shown_at, guess, COALESCE(lease_until > now(), FALSE) AS writing FROM hooks WHERE {_MINE}", (user_id, book_id, after_page))).fetchone()
 
 
+async def asked_before(conn: Conn, user_id: str, book_id: str, page: int) -> list[dict[str, Any]]:
+    """The questions this reader was really shown before this page, the latest first."""
+    return await (await conn.execute(
+        "SELECT after_page, picks, at, guess FROM hooks WHERE user_id = %s AND book_id = %s AND after_page < %s AND shown_at IS NOT NULL ORDER BY after_page DESC",
+        (user_id, book_id, page))).fetchall()
+
+
 async def lease(conn: Conn, user_id: str, book_id: str, after_page: int, context: str, seconds: int, most: int) -> bool:
     """Take the writing of this question, unless it is being written, was written from the same things, or has been seen already."""
     row = await (await conn.execute(
@@ -47,10 +54,10 @@ async def guess(conn: Conn, user_id: str, book_id: str, after_page: int, text: s
 
 
 async def last_reading(conn: Conn, user_id: str, book_id: str) -> dict[str, Any] | None:
-    """The latest reading, with what they said about it if they checked it, and how far into the book they have been."""
+    """The latest reading, with what they said about it if they checked it, and the page they have got to (books.last_page)."""
     return await (await conn.execute(
-        """SELECT s.id, s.page_from, s.page_to, s.open_question, s.created_at,
-                  (SELECT max(x.page_to) FROM reading_sessions x WHERE x.user_id = s.user_id AND x.book_id = s.book_id) AS furthest, b.total_pages,
+        """SELECT s.id, s.open_question, s.created_at,
+                  (SELECT max(x.page_to) FROM reading_sessions x WHERE x.book_id = b.id AND (b.begun_at IS NULL OR x.created_at >= b.begun_at)) AS last_page,
                   (SELECT u.text FROM utterances u WHERE u.session_id = s.id AND u.seq = 0 AND u.role = 'reader') AS retelling
            FROM reading_sessions s JOIN books b ON b.id = s.book_id WHERE s.user_id = %s AND s.book_id = %s ORDER BY s.created_at DESC, s.id LIMIT 1""", (user_id, book_id))).fetchone()
 

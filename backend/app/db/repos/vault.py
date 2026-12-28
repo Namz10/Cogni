@@ -45,12 +45,15 @@ async def event_by_key(conn: Conn, user_id: str, key: str) -> dict[str, Any] | N
 
 async def sealed_sessions(conn: Conn, user_id: str) -> list[dict[str, Any]]:
     return await (await conn.execute(
-        """SELECT s.id, s.book_id, b.title AS book_title, b.author, s.page_from, s.page_to, s.local_day, s.takeaway, s.action_line, s.open_question
+        """SELECT s.id, s.book_id, b.title AS book_title, b.author, s.page_from, s.page_to, s.local_day, s.takeaway, s.action_line, s.action_done, s.open_question,
+                  (SELECT u.text FROM utterances u WHERE u.session_id = s.id AND u.seq = 0 AND u.role = 'reader') AS retelling
            FROM reading_sessions s JOIN books b ON b.id = s.book_id WHERE s.user_id = %s AND s.state = 'sealed' ORDER BY b.title, b.id, s.sealed_at""", (user_id,))).fetchall()
 
 
-async def stored_files(conn: Conn, user_id: str) -> list[str]:
-    return [r["path"] for r in await (await conn.execute("SELECT DISTINCT path FROM page_assets WHERE user_id = %s AND path IS NOT NULL", (user_id,))).fetchall()]
+async def stored_files(conn: Conn, user_id: str, book_id: str | None = None) -> list[str]:
+    return [r["path"] for r in await (await conn.execute(
+        """SELECT DISTINCT p.path FROM page_assets p JOIN reading_sessions s ON s.id = p.session_id
+           WHERE p.user_id = %s AND p.path IS NOT NULL AND (%s::text IS NULL OR s.book_id = %s)""", (user_id, book_id, book_id))).fetchall()]
 
 
 async def delete_user(conn: Conn, user_id: str) -> None:

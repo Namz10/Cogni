@@ -29,7 +29,7 @@ async def presence(user: dict[str, Any], away: bool) -> None:
             await repo.cancel(conn, user["id"])
             return
         book_id = await _plan(conn, user)
-    if book_id:
+    if book_id:  # a book they let go or put aside isn't worth a question until they take it up again
         await hooks.prepare(user, book_id)
 
 
@@ -47,7 +47,8 @@ async def _plan(conn: repo.Conn, user: dict[str, Any]) -> str | None:
     sent = before["sent"] if before and before["session_id"] == last["id"] else 0
     due = next_call(sent, utcnow(), [r["created_at"] for r in read], user["tz"])
     await repo.plan(conn, user["id"], last["id"], sent, due)
-    return str(last["book_id"])
+    book = await books.get(conn, user["id"], last["book_id"])
+    return str(book["id"]) if book and book["status"] == "reading" else None
 
 
 async def add_device(user: dict[str, Any], endpoint: str, p256dh: str, auth: str) -> None:
@@ -97,7 +98,7 @@ async def _call(call: dict[str, Any]) -> bool:
             async with transaction() as conn:
                 await repo.plan(conn, user["id"], call["session_id"], call["sent"] - 1, next_call(call["sent"], now, [r["created_at"] for r in read], user["tz"]))
         return False
-    message = {"title": TITLES[min(call["sent"], len(TITLES)) - 1].format(book=book["title"]), "body": pick["question"], "url": "/"}
+    message = {"title": TITLES[min(call["sent"], len(TITLES)) - 1].format(book=book["title"]), "body": pick["question"], "url": "/?asked"}
     async with transaction() as conn:
         devices = await repo.devices(conn, user["id"])
     results = await asyncio.gather(*(push.send(d, message, lifetime(now, user["tz"])) for d in devices))

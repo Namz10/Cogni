@@ -3,7 +3,7 @@ import { type Label, api } from "../lib/api";
 import { useLoad } from "../lib/hooks";
 import { Failure, Icon, VERDICTS, Working, plural } from "../ui";
 
-const WHO: Record<string, string> = { archivist: "Archivist, reads the page", listener: "Listener, writes down your words", examiner: "Examiner, compares them" };
+const WHO: Record<string, string> = { editor: "Chosen ahead of time", archivist: "Archivist, reads the page", listener: "Listener, writes down your words", examiner: "Examiner, compares them" };
 const percent = (p: number) => `${Math.round(p * 100)}%`;
 
 export default function Trace({ id, onClose }: { id: string; onClose: () => void }) {

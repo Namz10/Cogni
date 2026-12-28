@@ -62,7 +62,7 @@ async def test_success_is_logged_with_the_real_cost(query):
     assert (await g.chat(Caller(), purpose="ping", messages=HELLO)).content == "hi"
     row = (await query("SELECT * FROM api_calls"))[0]
     assert (net.hits, row["purpose"], row["product"], row["status"], row["units"]) == (1, "ping", "sarvam-105b", 200, 1100)
-    assert row["est_inr"] == pytest.approx(0.0125) and row["latency_ms"] is not None
+    assert row["est_inr"] == pytest.approx(1000 * gw.INR_CHAT_IN + 100 * gw.INR_CHAT_OUT) and row["latency_ms"] is not None
 
 
 @pytest.mark.parametrize(("is_demo", "cap"), [(True, 10), (False, 15)])
@@ -92,7 +92,7 @@ async def test_yesterdays_spend_is_forgotten(query):
 
 
 async def test_parallel_calls_cannot_overspend_together(env, query):
-    env(GLOBAL_DAILY_CAP_INR=0.12)  # room to reserve two calls of about 0.05 each
+    env(GLOBAL_DAILY_CAP_INR=2.4 * 2000 * gw.INR_CHAT_OUT)  # room to reserve two calls, not three
     net, g = make()
     net.gate = asyncio.Event()
     tasks = {asyncio.create_task(g.chat(Caller(), purpose="test", messages=HELLO)) for _ in range(5)}

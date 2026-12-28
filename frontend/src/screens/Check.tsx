@@ -71,6 +71,7 @@ function PageNumbers({ book, check, demo }: { book: Book; check: boolean; demo: 
         <Field label="From page"><input className="pages" type="number" inputMode="numeric" required min={1} max={20000} value={from || ""} onChange={(e) => { key.current = ""; setFrom(e.target.valueAsNumber); }} /></Field>
         <Field label="To page"><input className="pages" type="number" inputMode="numeric" autoFocus required min={from || 1} max={(from || 1) + 999} value={to || ""} onChange={(e) => { key.current = ""; setTo(e.target.valueAsNumber); }} /></Field>
       </div>
+      {to - from >= 100 && <p role="status"><strong>That's {to - from + 1} pages.</strong> Is it right?</p>}
       <p className="small">They count towards your day as soon as you go on.</p>
       <Failure message={error} />
       <button className="primary big" style={{ justifySelf: "start" }} disabled={busy}>{busy ? "Saving…" : "Next"}</button>

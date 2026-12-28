@@ -4,12 +4,12 @@ import { Cover } from "../cover";
 import { api } from "../lib/api";
 import { useAction, useLoad } from "../lib/hooks";
 import { Link, go } from "../lib/router";
-import { Bones, Failure, Field, Icon, Page, day, plural } from "../ui";
+import { Bones, Confirm, Failure, Field, Icon, Page, day, plural } from "../ui";
 
 /** What to talk about: a book from the shelf, any other title, or a talk that was left open. */
 export function Choose() {
   const { data: books, error, reload } = useLoad(api.books);
-  const { data: talks } = useLoad(api.talks);
+  const { data: talks, reload: again } = useLoad(api.talks);
   const [title, setTitle] = useState("");
   const { busy, error: failed, run } = useAction();
   const start = (about: { book_id: string } | { title: string }) => run(async () => go(`/talk/${(await api.startTalk(about)).id}`));
@@ -35,9 +35,15 @@ export function Choose() {
       {talks && talks.length > 0 && (
         <section className="section"><h2>Carry on a talk</h2>
           <ul className="lines card">{talks.map((t) => (
-            <li key={t.id}><Link to={`/talk/${t.id}`}><strong>{t.title}</strong></Link><span className="last-said">{t.last_said}</span><span className="pencil small">{day(t.updated_at)}, {plural(t.turns, "turn")}</span></li>
+            <li key={t.id} className="old-talk"><div><Link to={`/talk/${t.id}`}><strong>{t.title}</strong></Link><p className="pencil small">{day(t.updated_at)}, {plural(t.turns, "turn")}</p></div><Forget id={t.id} onDone={again} /></li>
           ))}</ul></section>
       )}
     </Page>
   );
+}
+
+/** A talk can be private. What was said isn't shown in the list, and it can go. */
+function Forget({ id, onDone }: { id: string; onDone: () => void }) {
+  const { busy, error, run } = useAction();
+  return <><Confirm label="Delete" sure="Delete this talk" busy={busy} onConfirm={() => run(async () => { await api.forgetTalk(id); onDone(); })} /><Failure message={error} /></>;
 }

@@ -3,9 +3,9 @@ import { Lumen } from "../lumen";
 import { BASE, type Doubt, api } from "../lib/api";
 import { useAction } from "../lib/hooks";
 import { Dictate } from "../session/Recorder";
-import { Failure, Icon, Listen, Quote, Working } from "../ui";
+import { Failure, Icon, Listen, Quote, Room, Working } from "../ui";
 
-export interface Place { sitting: number; spot: [number, number] }
+export interface Place { sitting: number; spot: [number, number]; read_to?: [number, number] }
 const STARTS = [["What does it mean?", "What does this mean: "], ["Did I get it right?", "Did I read this right? I think "], ["Who was that?", "Who is "], ["Say it simply", "Say this simply: "]] as const;
 
 /** One doubt and its answer. Not a chat: the next question starts fresh. */
@@ -36,7 +36,7 @@ export function AskBox({ book, place, start = "", onNext }: { book: () => Promis
     <form className="stack wide" onSubmit={(e) => { e.preventDefault(); void ask(); }}>
       <label className="field"><span>What are you stuck on?</span>
         <textarea ref={box} lang="" required minLength={2} maxLength={800} rows={2} value={text} disabled={busy} placeholder="In any language, or two at once" onChange={(e) => setText(e.target.value)}
-          onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey && text.trim().length > 1) { e.preventDefault(); void ask(); } }} /></label>
+          onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey && text.trim().length > 1) { e.preventDefault(); void ask(); } }} /><Room text={text} max={800} /></label>
       {!text && <ul className="row starts" aria-label="Ways to start">{STARTS.map(([name, words]) => <li key={name}><button type="button" onClick={() => begin(words)}>{name}</button></li>)}</ul>}
       {busy ? <div className="working" role="status"><Lumen glow="looking" size={64} /><p>Looking at the pages you've read</p></div> : (
         <div className="row">

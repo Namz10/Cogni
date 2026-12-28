@@ -10,7 +10,7 @@ import asyncio
 import json
 import logging
 import re
-from collections.abc import Collection, Sequence
+from collections.abc import Collection, Mapping, Sequence
 from dataclasses import asdict
 from functools import lru_cache
 from pathlib import Path
@@ -22,6 +22,7 @@ from app.db.pool import transaction
 from app.db.repos import books, capture, works
 from app.domain.bookcut import Part
 from app.domain.sittings import PAGES_PER_SITTING, pages_of, sitting_at
+from app.domain.text import tidy
 from app.domain.titles import AUTHOR_MATCH, TITLE_MATCH, author_score, plain, title_score
 from app.errors import AppError, not_found
 from app.sarvam.gateway import Caller
@@ -144,8 +145,16 @@ def _in_catalogue(title: str, author: str | None) -> tuple[list[dict[str, Any]],
     return [*map(_as_match, originals), *({"ref": f"pg-{f.number}", "title": f.title, "author": f.author, "lang": "en-IN", "source": "gutenberg"} for f in found if f.free)], any(not f.free for f in found)
 
 
+def _by_writer(name: str) -> list[dict[str, Any]]:
+    own = [{"ref": slug, "title": w["title"], "author": w["author"], "lang": w["lang"], "source": "cogni"} for slug, w in _works().items() if plain(w["author"]) == plain(name)]
+    return [*own, *map(_as_match, finder.classics_by(name)),
+            *({"ref": f"pg-{f.number}", "title": f.title, "author": f.author, "lang": "en-IN", "source": "gutenberg"} for f in finder.by_author(name, utcnow().year))][:9]
+
+
 async def find(user: dict[str, Any], title: str, author: str | None) -> dict[str, Any]:
     """What the reader typed first. Only if that finds nothing is the AI asked what they might have meant."""
+    if not author and (theirs := await asyncio.to_thread(_by_writer, title)):
+        return {"matches": theirs, "protected": False}
     matches, protected = await asyncio.to_thread(_in_catalogue, title, author)
     matches = [*_own_four(title, author), *matches]
     if not matches and not protected:
@@ -248,18 +257,18 @@ async def _prepare_one(user: dict[str, Any], slug: str, n: int) -> None:
         if not ideas or (error and len(ideas) < ENOUGH):  # only a part that was read properly and gave nothing counts as a failed attempt
             await works.let_go(conn, slug, n, count_it=error is None or not (error.retryable or error.status == 402))
         else:
-            await works.ready(conn, slug, n, {"ideas": _best(ideas), "keyterms": keyterms, "rejected_count": rejected, "trace": trace})
+            await works.ready(conn, slug, n, {"ideas": _best(ideas, pages), "keyterms": keyterms, "rejected_count": rejected, "trace": trace})
     if error and len(ideas) < ENOUGH:
         raise error
 
 
-def _best(ideas: Sequence[archivist.Idea]) -> list[dict[str, Any]]:
-    """At most six, and at most four of them core, as for the four books that come with Cogni."""
+def _best(ideas: Sequence[archivist.Idea], pages: Mapping[int, str]) -> list[dict[str, Any]]:
+    """At most six, and at most four of them core, as for the four books that come with Cogni. In the order of the book, so they tell the story again."""
     core, out = 0, []
-    for i in sorted(ideas, key=lambda i: -i.importance)[:6]:
+    for i in sorted(sorted(ideas, key=lambda i: -i.importance)[:6], key=lambda i: (i.page_no, tidy(pages[i.page_no]).find(i.quote))):
         core += i.in_queue
         out.append({**asdict(i), "in_queue": i.in_queue and core <= 4})
-    return sorted(out, key=lambda i: (i["page_no"], -i["importance"]))
+    return out
 
 
 async def ready_to_check(user: dict[str, Any], slug: str, sitting: int) -> None:

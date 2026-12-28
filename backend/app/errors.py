@@ -20,6 +20,7 @@ class AppError(Exception):
 
 
 def not_found(what: str) -> AppError:
+    what = {"sitting": "part of the book", "session": "reading"}.get(what, what)  # our words for them mean nothing to a reader
     # Also used for other people's records, so ids cannot be probed.
     return AppError(404, "not_found", f"That {what} doesn't exist.")
 

@@ -60,6 +60,7 @@ function useRoom(id: string) {
 export function Ask({ id }: { id: string }) {
   const { room, error, setRoom, reload } = useRoom(id);
   const [adding, setAdding] = useState(false);
+  const [start] = useState(() => new URLSearchParams(location.search).get("q")?.slice(0, 800) ?? ""); // the question they left open after a check
   const book = useCallback(() => Promise.resolve(id), [id]);
   if (!room) return <Page title="Ask Lumen" before={<Back to="/ask" name="Books" />}><Failure message={error} retry={reload} />{!error && <Bones label="Opening your book." heights={["16rem"]} />}</Page>;
   const { book: b, pages, parts_read, reading, unreadable } = room;
@@ -84,7 +85,7 @@ export function Ask({ id }: { id: string }) {
         <section className="field-card section"><h2>Read a little first</h2><p>Open the book, and when a line stops you, tap it and ask. Lumen sees only up to that line.</p>
           <div><Link to={nextPart(b)} className="button primary big">Open the book</Link></div></section>
       )}
-      {some && !form && !reading && <section className="field-card"><AskBox book={book} onNext={reload} /></section>}
+      {some && !form && !reading && <section className="field-card"><AskBox book={book} start={start} onNext={reload} /></section>}
       {some && !form && !reading && <div className="row">{here ? <Link to={nextPart(b)} className="button">Go on reading</Link> : <button type="button" onClick={() => show(true)}><Icon name="camera" />Add more pages</button>}</div>}
       <Before doubts={room.doubts} onChange={reload} />
     </Page>

@@ -3,160 +3,144 @@
   "book": "The Speckled Band",
   "read": 1,
   "lang": "en-IN",
-  "seconds": 2.2,
-  "question": "Why is the young lady in black and heavily veiled so excited that she knocks people up before seven-thirty?",
-  "answered_by": null
+  "seconds": 3.7,
+  "question": "What could bring a young lady in a black veil to a stranger's door before breakfast?",
+  "answered_by": "It is fear, Mr. Holmes. It is terror"
  },
  {
   "book": "The Speckled Band",
   "read": 2,
   "lang": "en-IN",
-  "seconds": 1.9,
-  "question": "What is making the lady shiver with fear instead of cold, and what danger is she running from?",
+  "seconds": 0.5,
+  "question": "The lady in the veil says she will go mad if this goes on. What is frightening her so much?",
   "answered_by": null
  },
  {
   "book": "The Speckled Band",
   "read": 3,
   "lang": "hi-IN",
-  "seconds": 3.3,
-  "question": "हेलेन स्टोनर की घबराहट इतनी अस्पष्ट क्यों थी और वह किस छोटे खतरे को लेकर डर रही थी?",
-  "answered_by": null
- },
- {
-  "book": "The Speckled Band",
-  "read": 4,
-  "lang": "en-IN",
-  "seconds": 3.8,
-  "question": "What small point does Helen Stoner notice that makes her suspect the old man without knowing the full danger?",
-  "answered_by": null
+  "seconds": 0.6,
+  "question": "हेलेन ऐसे आदमी के साथ रहती है जिसने अपने नौकर को पीट-पीटकर मार डाला था। उस घर में ज़िंदगी कैसी होगी?",
+  "answered_by": "until at last he became the terror of the village, and the folks would fly at his approach"
  },
  {
   "book": "The Speckled Band",
   "read": 5,
   "lang": "en-IN",
-  "seconds": 3.5,
-  "question": "Why did the young woman's hair turn white before she died?",
+  "seconds": 0.3,
+  "question": "Where did that low, clear whistle come from at three in the morning?",
   "answered_by": null
  },
  {
   "book": "The Cabuliwallah",
   "read": 1,
   "lang": "en-IN",
-  "seconds": 3.1,
-  "question": "What about the pedlar looking up made Mini run away in terror?",
-  "answered_by": "The Cabuliwallah had overcome the child's first terror by a judicious bribery of nuts and almonds, and the two were now great friends"
+  "seconds": 0.3,
+  "question": "Mini ran away from the Cabuliwallah, and he still asks where she is. What does he want with her?",
+  "answered_by": null
  },
  {
   "book": "The Cabuliwallah",
   "read": 3,
   "lang": "bn-IN",
-  "seconds": 2.4,
-  "question": "মিনি মায়ের এত ভয় থাকা সত্ত্বেও কেন গল্পকার ওই লোকটাকে ঘরে আসা থেকে আটকালেন না?",
-  "answered_by": "Hurrying out, I stopped them, and enquired what it all meant"
+  "seconds": 6.2,
+  "question": "কাবুলিওয়ালা ওই আট আনা পয়সা মিনিকে দিয়েছিল। কেন একজন অপরিচিত মানুষ ছোট মেয়েকে টাকা দেবে?",
+  "answered_by": null
  },
  {
   "book": "बड़े घर की बेटी",
   "read": 2,
   "lang": "hi-IN",
-  "seconds": 3.2,
-  "question": "आनन्दी ने सारा घी मांस में क्यों डाला और लालबिहारी को इतनी जल्दी गुस्सा क्यों आया?",
-  "answered_by": null
- },
- {
-  "book": "बड़े घर की बेटी",
-  "read": 3,
-  "lang": "en-IN",
-  "seconds": 4.4,
-  "question": "How did Anandi adapt so fast when her new house had no elephants or carpets?",
+  "seconds": 0.3,
+  "question": "लालबिहारी ने अपनी भाभी पर खड़ाऊँ फेंक मारी। श्रीकंठ को पता चलेगा तो वह क्या करेंगे?",
   "answered_by": null
  },
  {
   "book": "Meditations, Book II",
   "read": 2,
   "lang": "en-IN",
-  "seconds": 3.0,
-  "question": "How can the ruling part stop being pulled like a puppet to unsocial movements?",
-  "answered_by": null
+  "seconds": 0.2,
+  "question": "Marcus says to do everything as if it were the last thing you do. How could anyone live like that every day?",
+  "answered_by": "Since it is possible that thou mayest depart from life this very moment, regulate every act and thought accordingly"
  },
  {
   "book": "Pride and Prejudice",
   "read": 4,
   "lang": "en-IN",
-  "seconds": 3.1,
-  "question": "Why did Mr Bennet tell his wife he would not visit Mr Bingley before he went?",
+  "seconds": 5.5,
+  "question": "Mr. Bennet lied to his wife about visiting Mr. Bingley. Why did he hide it?",
   "answered_by": null
  },
  {
   "book": "Pride and Prejudice",
   "read": 9,
   "lang": "ta-IN",
-  "seconds": 30.0,
-  "question": null,
+  "seconds": 6.7,
+  "question": "ஜேனால் யாருடைய குறையையும் பார்க்க முடியவில்லை. அவர் ஏன் மற்றவர்கள் செய்யும் தவறுகளைக் கண்டு கொள்ளாமல் எப்போதும் நல்லதாகவே நினைக்கிறார்?",
   "answered_by": null
  },
  {
   "book": "Crime and Punishment",
   "read": 3,
   "lang": "en-IN",
-  "seconds": 2.5,
-  "question": "What specific new step is the young man too cowardly to take right now?",
+  "seconds": 5.4,
+  "question": "He is doing a rehearsal. What exactly is he practicing at the old woman's house?",
   "answered_by": null
  },
  {
   "book": "Frankenstein",
   "read": 5,
   "lang": "en-IN",
-  "seconds": 3.3,
-  "question": "What would happen to the storyteller if his voyage fails and no one is there to hold him up?",
+  "seconds": 8.8,
+  "question": "The trip is delayed by winter. What is the goal of the voyage Robert Walton planned?",
   "answered_by": null
  },
  {
   "book": "The strange case of Dr. Jekyll and Mr. Hyde",
   "read": 3,
   "lang": "en-IN",
-  "seconds": 2.7,
-  "question": "What made the man finally agree to pay the hundred pounds instead of keeping quiet?",
+  "seconds": 10.3,
+  "question": "The man stepped on a child without stopping. Why did he feel no guilt?",
   "answered_by": null
  },
  {
   "book": "Dracula",
   "read": 5,
   "lang": "hi-IN",
-  "seconds": 3.6,
-  "question": "चौथे मई को सेंट जॉर्ज दिवस की पूर्व संध्या जानकर वह बूढ़ी औरत इतनी क्यों घबरा गई?",
+  "seconds": 12.6,
+  "question": "लोग शैतान और वैम्पायर जैसे शब्दों का इस्तेमाल कर रहे थे। ये शब्द जोनाथन हारकर के लिए क्यों बोले जा रहे थे?",
   "answered_by": null
  },
  {
   "book": "Dracula",
   "read": 8,
   "lang": "en-IN",
-  "seconds": 1.8,
-  "question": "What were the passengers so excited about that they kept urging the driver to lash the horses harder?",
+  "seconds": 6.7,
+  "question": "The driver warned about fierce dogs. What exactly is the storyteller supposed to face before sleep?",
   "answered_by": null
  },
  {
   "book": "Jane Eyre",
   "read": 4,
   "lang": "en-IN",
-  "seconds": 3.2,
-  "question": "Why did the mother believe John's skin looked so yellow?",
+  "seconds": 12.5,
+  "question": "The storyteller fought back in a frenzy. What did the child do to make John scream?",
   "answered_by": null
  },
  {
   "book": "The Great Gatsby",
   "read": 6,
   "lang": "en-IN",
-  "seconds": 2.9,
-  "question": "Why would Tom be a fool to live anywhere else when he already drifted from Chicago to France for no reason?",
+  "seconds": 9.2,
+  "question": "Nick calls them old friends but barely knows them. Why does Nick use that word?",
   "answered_by": null
  },
  {
   "book": "Great Expectations",
   "read": 3,
   "lang": "en-IN",
-  "seconds": 4.4,
-  "question": "What will happen to Pip if he does not bring the file and the broken bits of food by tomorrow morning?",
+  "seconds": 8.9,
+  "question": "The man is an angel compared to his partner. What does that other man do?",
   "answered_by": null
  }
 ]
