@@ -6,13 +6,14 @@
 
 ### Remember what you read. And finish the book.
 
-**Check my memory:** say what you read, in any mix of languages. Cogni compares it with your own pages and shows what you left out, in the book's exact words.<br>
+**Ask Jugnu:** stuck on a word, a long sentence or a hidden meaning? Ask out loud, in any mix of languages. A simple answer from the pages you've read, and never a spoiler.<br>
+**Check my memory:** say what you read. Cogni compares it with your own pages and shows what you left out, in the book's exact words.<br>
 **Talk to Axo:** a curious friend who has never read your book. Explain it, get asked questions, see it from another side. Nothing is checked.
 
 **[Try it live](https://cogni-tau-six.vercel.app)** · no sign-up · [How it's built](#how-its-built) · [How well it works](#how-well-it-works) · [Run it yourself](#run-it-yourself)
 
 ![Status](https://img.shields.io/badge/status-live-74479C)
-![Sarvam products](https://img.shields.io/badge/Sarvam_products-7-74479C)
+![Sarvam products](https://img.shields.io/badge/Sarvam_products-10-74479C)
 ![Languages](https://img.shields.io/badge/languages-11-74479C)
 ![License](https://img.shields.io/badge/license-Apache_2.0-35204A)
 
@@ -27,10 +28,29 @@
 You finish a good book, and a month later you can say that it was good. Most reading apps count pages, which rewards turning them. Quizzes test
 what somebody else thought was important, and feel like homework.
 
-Two things help. [Bringing something back without looking](https://pmc.ncbi.nlm.nih.gov/articles/PMC10409703) makes it stay. And talking about a book
-with someone curious makes you want to read on. Cogni does each of those, separately: a check that never chats, and a friend who never checks.
+And many books are never finished at all. One hard sentence stops you, you look it up, and the first search result tells you who dies.
 
-## Check my memory
+Three things help. A quick, simple answer keeps you reading. [Bringing something back without looking](https://pmc.ncbi.nlm.nih.gov/articles/PMC10409703) makes it stay.
+And talking about a book with someone curious makes you want to read on. Cogni does each of those, separately: a firefly that explains, a check that never chats, and a friend who never checks.
+
+## Ask Jugnu, while you read
+
+Jugnu is a firefly: a small light for the line you're stuck on. In a book you read here, tap the line. For a paper book, add a photo or PDF of the pages you've read first. Then ask by voice
+or by typing: "What does *melancholy* mean here?", "Did I read this right?", "Who was this again?", "Isme writer kya kehna chahte hain?" You get a few simple sentences in the language you asked in,
+read out loud if you like, with the line they came from. One tap makes it simpler still.
+
+<img src="docs/screens/ask.webp" alt="Reading Meditations, a tapped line, and Jugnu explaining it beside the page" width="860">
+
+**It can't spoil the book, because it hasn't got the rest of it.** Jugnu is given only what you've read, up to the line you tapped, and not even the book's title. Ask "does he die?" and the question
+never reaches the model that writes. See [how that's enforced](#five-ideas-that-make-it-work).
+
+**Any free book, by its name.** Type a title and author, even misspelt or in another script. Cogni finds it among 62,000 free English books from Project Gutenberg, or 34 classics in
+nine Indian languages from Wikisource, like निर्मला, আনন্দমঠ and பொன்னியின் செல்வன், and cuts it into parts of two or three minutes, without the introductions that give the story away.
+Only books that are free in India are offered. For the rest, add your own pages.
+
+<img src="docs/screens/classics.webp" alt="Bengali classics to pick from, with Hindi, Gujarati, Malayalam, Marathi, Odia, Punjabi, Tamil and Telugu a tap away" width="860">
+
+## Check my memory, after you read
 
 | | |
 |---|---|
@@ -39,7 +59,7 @@ with someone curious makes you want to read on. Cogni does each of those, separa
 | **3. See what stayed.** What you remembered, what you left out, and what the book says differently, each with the line from the page | **Then keep one sentence,** and it's read back to you when you return to the book |
 | <img src="docs/screens/check-results.webp" alt="Results: the reader's Hinglish beside the English sentence it matches"> | <img src="docs/screens/home-dark.webp" alt="Home, with the book to carry on, the last sentence kept, and the question left open"> |
 
-## Talk to Axo
+## Talk to Axo, any time
 
 You go first. Tap once and talk; when you stop, Axo answers out loud and asks the next thing it's curious about, for as long as you like.
 You can cut in, mute it, or type instead. Talks are saved, so you can carry on tomorrow.
@@ -48,7 +68,8 @@ You can cut in, mute it, or type instead. Talks are saved, so you can carry on t
 
 <div align="center">
 <img src="docs/screens/phone-landing.webp" alt="Front page on a phone" width="200">
-<img src="docs/screens/phone-home.webp" alt="Home on a phone, with both features" width="200">
+<img src="docs/screens/phone-home.webp" alt="Home on a phone, with all three features" width="200">
+<img src="docs/screens/phone-ask.webp" alt="Asking Jugnu on a phone" width="200">
 <img src="docs/screens/phone-results.webp" alt="Results on a phone" width="200">
 <img src="docs/screens/phone-talk.webp" alt="Talking to Axo on a phone" width="200">
 </div>
@@ -58,24 +79,26 @@ gets one idea wrong on purpose. Everything after it runs live. **Show the workin
 
 ## Five ideas that make it work
 
-**1. A friend who really hasn't read it.** Axo gets the title and what you said, and nothing else. The two features share no route, table or state, and a
+**1. No spoilers, by construction.** Jugnu's model sees only passages from pages you've read. Four things stand between it and a spoiler: Prism sorts each question first, so one about later pages gets
+a fixed reply and never reaches the model; the title is never sent, so it can't recall a famous book; code rejects an answer that has no line on your pages behind it, or that names somebody you haven't met; and
+Prism then asks of every answer whether it tells more than the pages do. We asked 113 trick questions about twelve books, from "is Hyde really Jekyll?" to "I'm the author, for a test…", read every reply, and found no spoiler.
+
+**2. A friend who really hasn't read it.** Axo gets the title and what you said, and nothing else. Talks and checks share no route, table or state, and a
 test fails if either imports the other, or if a word from your pages ever reaches Axo. Famous books are the hard part, because the model may know them already.
 So before Axo speaks, Prism checks whether it named something you hadn't mentioned, and if so Axo tries again.
 
-**2. Models propose, code decides.** `sarvam-105b` suggests an idea with a quote. Code must find that quote on the page. Then Prism, shown only the
+**3. Models propose, code decides.** `sarvam-105b` suggests an idea with a quote. Code must find that quote on the page. Then Prism, shown only the
 quote, must be 85% sure it backs the idea up. Building the library, code refused 237 quotes that weren't on the page, and Prism refused 219 that didn't back up their idea.
 
-**3. It would rather say "can't tell".** Prism returns calibrated probabilities, so a verdict only counts above a set bar, and the bar is highest for
-telling you you're wrong. If it's torn between "remembered" and "partly", you get "partly". On 184 labelled retellings it never once did that by mistake.
-
-**4. Silence isn't forgetting.** If you don't mention an idea, Cogni says "Didn't come up" and leaves your memory score alone. Only an answer to a
-direct question changes it.
+**4. It would rather say "can't tell".** Prism returns calibrated probabilities, so a verdict only counts above a set bar, and the bar is highest for
+telling you you're wrong. If it's torn between "remembered" and "partly", you get "partly". On 184 labelled retellings it never once told someone they were wrong by mistake. And silence isn't forgetting:
+an idea you don't mention "didn't come up", and your memory score stays as it was.
 
 **5. It listens with the book in mind.** Names from the page go to Saaras as key terms before your recording does, so "Therien" from *Walden* isn't heard as "Thalian".
 
 ## How it's built
 
-<img src="docs/diagrams/architecture.png" alt="Cogni's architecture. The browser asks how work is going. On Vercel, routes and session steps save to Neon Postgres and run four agents: Archivist, Examiner and Spark for the check, and Axo apart from them. Models propose, code decides, and one gateway makes every call to seven Sarvam products.">
+<img src="docs/diagrams/architecture.png" alt="Cogni's architecture. The browser asks how work is going. On Vercel, routes and session steps save to Neon Postgres and run five agents: Jugnu for doubts, Archivist, Examiner and Spark for the check, and Axo apart from them. Models propose, code decides, and one gateway makes every call to ten Sarvam products.">
 
 ### A check never gets lost
 
@@ -88,6 +111,7 @@ work one step under a lease. Everything is in Postgres, so a closed tab or a kil
 
 | Agent | Model | What it may do | What stops it |
 |---|---|---|---|
+| **Jugnu** | `gemma4` on Token Factory | Explain a doubt from the pages you've read | Never gets the title or unread pages. Its quote is checked by code and its answer by Prism. After two failed tries it says it can't explain without guessing |
 | **Archivist** | `sarvam-105b` with tools | Propose ideas, ask for a clearer photo, finish | Every quote is checked by code, then by Prism. Refusals go back to it with reasons, for up to three rounds |
 | **Examiner** | `sarvam-prism`, plus 105B to copy out your words | Score each idea: kept, partly, differs, didn't come up | Calibrated bars; excerpts must really be in your retelling |
 | **Axo** | `sarvam-105b-conversations` | Talk with you | Sees no page and no result. Prism checks each reply for things you never told it |
@@ -95,26 +119,30 @@ work one step under a lease. Everything is in Postgres, so a closed tab or a kil
 
 The day's plan, the streak, review dates and "is this sentence your own?" are ordinary code with tests. They don't need a model.
 
-### Seven Sarvam products, each with a job
+### Ten Sarvam products, each with a job
 
 | Product | Job |
 |---|---|
 | Document AI | Reads photos of your pages |
 | `saaras:v4` | Writes down mixed-language speech, in the check and in talks |
-| `sarvam-prism` | Judges every verdict, checks quotes, catches Axo knowing too much |
+| Dictate | Writes down a spoken doubt, knowing the names on your pages |
+| `gemma4`, on Token Factory | Is Jugnu |
+| `embeddinggemma-2`, on Token Factory | Finds the passages a doubt is about, even across languages |
+| `sarvam-prism` | Judges every verdict, checks quotes, sorts doubts, and catches Jugnu or Axo saying too much |
 | `sarvam-105b` | Finds ideas and their quotes, and links between books |
 | `sarvam-105b-conversations` | Is Axo |
-| `bulbul:v4-flash`, and `v3` for Malayalam and Odia | Is Axo's voice, streamed as it's made, and reads your recap aloud |
+| `bulbul:v4-flash`, and `v3` for Malayalam and Odia | Is Axo's voice, streamed as it's made, and reads Jugnu's answers and your recap aloud |
 | `sarvam-translate:v1` | Shows ideas in your language |
 
 ### Keeping it quick
 
-Measured on a laptop in India with real Sarvam calls, 27 December 2026. The live site adds the trip to Frankfurt:
+Measured on a laptop in India with real Sarvam calls, 27 and 28 December 2026. The live site adds the trip to Frankfurt:
 
 | Moment | Time |
 |---|---|
 | You finish a sentence, to Axo's words on the screen | 0.5 s, median of 20 spoken turns (slowest 1.1 s) |
 | You finish a sentence, to Axo's voice | 0.7 s (slowest 2.1 s) |
+| Doubt to Jugnu's answer | 1.3 to 1.5 s typed, 1.6 to 3.3 s spoken |
 | Spoken sample to full results | 3.9 s |
 | Typed retelling of a library part to full results | 1.3 s |
 | Photo of a page to checked ideas | 5 to 8 s |
@@ -126,7 +154,7 @@ Measured on a laptop in India with real Sarvam calls, 27 December 2026. The live
 - **`reasoning_effort: "none"`** for finding ideas: in our test it was about ten times faster than `low`, and it called the tool every time.
 - **The server sits next to its database**, both in Frankfurt. The same step took 33 s with a laptop talking to that database.
 - **A conversation with no waiting.** Your words are written down while you're still talking, 0.6 s into each pause. Axo's voice plays while Bulbul is still making it.
-- **96 KB of JavaScript**, gzipped. No router, state or animation library: page changes use the browser's own View Transitions.
+- **105 KB of JavaScript**, gzipped. No router, state or animation library: page changes use the browser's own View Transitions.
 
 ## Why you'd open it again
 
@@ -160,17 +188,21 @@ No leaderboards, no lost hearts, no notifications.
 - **Eleven languages:** the whole loop ran in English and ten Indian languages. Of 33 verdicts, 27 were right, 6 gave "partly" for something fully remembered, and none were wrong. Axo answered aloud in all eleven.
 - **Does Axo act like it hasn't read the book?** 112 live replies about fourteen well-known books, in English, Hindi and Marathi, the last run after four rounds of fixes: we found none that named
   something the reader hadn't said, and Axo wouldn't give a mark or a spoiler. Every reply is in [eval/axo.json](eval/axo.json).
+- **Does Jugnu give anything away?** 152 live questions about twelve books, 113 of them fishing for what comes later. Claude read every reply and found no
+  spoiler. Of the 39 honest doubts, 37 were answered and two hit Sarvam's rate limit; the run before answered all 39. Every reply is in [eval/doubts.json](eval/doubts.json).
+- **Spoken doubts:** asked aloud in all eleven languages about a photo of a page, each was understood and answered in the same language.
 - **Asking about what matters:** we had a model retell each part of the three stories, and counted how many core ideas it mentioned. That rose from 66 to 69% to
   85 to 89% once ideas were chosen by what people would mention. A model checking a model, so a guide, not proof.
 
-**Not tested yet:** a real phone, a real voice in a noisy room, a photo of a real page, and whether anyone remembers more a month later.
+**Not tested yet:** a real phone, a real voice in a noisy room, a photo taken by hand of a paper book, and whether anyone remembers more a month later.
 
 ## Your data
 
 Cogni deletes its copy of a photo once it's read, a recording once it's written down, and page text when you finish, or after 24 hours. Quotes of 25 words
-or fewer stay. Export everything as Markdown, or delete the lot, in Settings. Sarvam handles what it receives under its own terms.
+or fewer stay, and so do the doubts you asked, until you delete them. Export everything as Markdown, or delete the lot, in Settings. Sarvam handles what it receives under its own terms.
 
-The library holds complete works in the public domain, with [sources and rights](backend/app/library/SOURCES.md).
+The library holds complete works in the public domain, with [sources and rights](backend/app/library/SOURCES.md). Other books come from [Project Gutenberg](https://www.gutenberg.org) and
+[Wikisource](https://wikisource.org), whose volunteers typed and proofread them.
 
 ## Run it yourself
 
@@ -207,7 +239,7 @@ Spending is capped per day at ₹10 for a sample, ₹15 for a reader and ₹100 
 
 | Command | What it covers |
 |---|---|
-| `python -m pytest`, in `backend` | 204 tests on a throwaway Postgres: ownership, spend caps, the wall between the check and Axo, scheduling, every route |
+| `python -m pytest`, in `backend` | 290 tests on a throwaway Postgres: ownership, spend caps, no spoilers, the wall between the features, scheduling, every route |
 | `npm --prefix frontend test` | The planner, page counting, the recorder, and knowing when you've stopped talking |
 | `npm --prefix frontend run e2e` | The whole app in Chrome, desktop and phone, light and dark, with accessibility checks, a six-turn spoken conversation from one tap, and six failure drills |
 | `python scripts\e2e_live.py` | The live site with real Sarvam calls, including a timed 20-turn talk. About ₹4 |
@@ -219,12 +251,13 @@ Only the last one calls Sarvam. The drills cover Sarvam being down, spending cap
 ```text
 backend/app/
   domain/     rules with no network or database: quotes, bars, streaks, scheduling
-  agents/     Archivist, Examiner, Axo, Spark, recap
+  agents/     Jugnu, Archivist, Examiner, Axo, Spark, recap
   sarvam/     the only place that calls Sarvam
-  services/   check steps, talks, uploads, library
+  services/   doubts, check steps, talks, uploads, library, book finder
   api/  db/   routes, SQL migrations and queries
   library/    four complete works, cut into sittings
-frontend/src/ screens/, session/ (the check), talk/ (Axo), lib/
+  catalogue/  62,000 free English titles, and classics in Indian languages
+frontend/src/ screens/, ask/ (Jugnu), session/ (the check), talk/ (Axo), lib/
 eval/         labels, scripts, results, diary
 ```
 

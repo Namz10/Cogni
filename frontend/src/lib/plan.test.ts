@@ -34,5 +34,6 @@ test("a long book is measured in chapters, a short one in parts", () => {
   expect(placeName(null, 2, 6)).toBe("Part 2 of 6");
   expect(placeName({ chapter: "Chapter III", chapter_part: 2, chapter_parts: 5 }, 37, 424)).toBe("Chapter III, part 2 of 5");
   expect(placeName({ chapter: "Gotama", chapter_part: 1, chapter_parts: 1 }, 3, 82)).toBe("Gotama");
+  expect(placeName({ chapter: "१", chapter_part: 1, chapter_parts: 3 }, 1, 125)).toBe("Chapter १, part 1 of 3");
   expect(placeName({ chapter: null, chapter_part: 3, chapter_parts: 9 }, 3, 9)).toBe("Part 3 of 9");
 });

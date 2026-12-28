@@ -21,6 +21,7 @@
 .look .reading { font-size: 1.0625rem; line-height: 1.7; }
 .picks { display: grid; gap: 0.625rem; }
 .pickbook { display: flex; width: 100%; align-items: center; gap: 1rem; padding: 0.75rem 1rem; border: 2px solid var(--rule); border-radius: 18px; background: var(--leaf); text-align: left; text-decoration: none; justify-content: start; font: 1rem/1.4 var(--ui); }
+.classics { margin-top: 0.5rem; padding-top: 1.25rem; border-top: 1px solid var(--rule); }
 .pickbook:hover { border-color: var(--edge); }
 .pickbook strong { font: 600 1.125rem/1.25 var(--show); }
 .pickbook > :nth-child(2) { flex: 1; min-width: 0; overflow-wrap: anywhere; }

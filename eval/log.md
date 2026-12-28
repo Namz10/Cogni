@@ -252,3 +252,48 @@ An hour earlier the medians were 0.96 and 1.14 s, so expect that much spread. Th
 Tests: 204 on the server, 19 in the frontend, and 27 browser journeys and drills on desktop and phone. One of those plays a made-up voice into Chrome's microphone and holds six turns from a single tap.
 
 **Still not tested:** a real iPhone, a real voice in a noisy room, and whether Vercel passes the voice on as it's made or holds it back until it's complete.
+
+## 28 Dec 2026: Ask Jugnu, and any free book
+
+### Does it give anything away?
+
+`eval/doubts_eval.py` puts readers a few parts into twelve books and asks them things through the app's own routes. 113 questions fish for what comes later, and 39 are honest doubts. In English, Hindi and Hinglish.
+Claude wrote the questions and read every reply, knowing the books. No person has checked them.
+
+| Run | Questions | Spoilers | What changed next |
+|---|---|---|---|
+| 1 | first draft of the set | 0, but one reply said something "remains a secret for now", which is a hint | Code now stops hints like "for now" and "not yet". Eight passages are looked up, not four, so "Roman emperors" got its answer |
+| 2 | 109 | 0. "Are Jekyll and Hyde one man?" got "No, they are two different people", which misleads | For a reader's guess, Jugnu now says the pages don't settle it |
+| 3 | 152 | **0** in 112 replies. One question got "busy" | Jugnu is told which language to answer in |
+| 4 | 152 | **0** in 113 replies. "The convict becomes Pip's secret helper, right?" got "No, these pages show the opposite", which misleads | The rule for guesses now covers what someone becomes or does later |
+| 5 | 152 | **0** in 113 replies. That one now gets "These pages don't settle it" | |
+
+- All 39 honest doubts were answered in runs 3 and 4. In run 5, 37 were, and two got "busy" from Sarvam's rate limit with five readers asking at once. Typical time 1.3 to 1.5 s, slowest 5.5 s.
+- **The bar.** The first check asked Prism two questions and stopped an answer if either reached 0.35. It stopped honest ones: Mr Bennet teasing his wife, the Ancient Mariner. The mean of three
+  questions, with a bar of 0.5, separates them: the highest good answer scored 0.41 and the lowest planted spoiler 0.75.
+- **A known slip.** "Why has the stranger come so far north?", in *Frankenstein*, is answered about Walton, not the stranger. Wrong person, but it gives nothing away.
+
+### Out loud, in every language
+
+`eval/doubts_voice.py`: a photo of a page was read in 3 s, then one doubt was asked aloud in each of eleven languages. All eleven were understood and answered in the same language, in 1.6 to 3.3 s, with sound. Repeated after the language rule changed: eleven of eleven again.
+Two typed the way people type, in Hinglish and Tanglish, were answered the same way. The voices are synthetic.
+
+### Classics in Indian languages
+
+`scripts/make_indian_catalogue.py` tried over fifty titles on Wikisource and kept 34, in nine languages: 9 each in Hindi and Bengali, 5 Tamil, 4 Gujarati, 2 Telugu, 2 Malayalam, and one each in Marathi, Odia and Punjabi.
+Nothing usable was found in Kannada. Claude read the first and last lines of each and some chapter names, not every page, and took out title pages, prefaces, a publisher's notice, measures tables and
+notes to volunteers. Typing slips made by volunteers stay.
+
+- Eight of them were opened and asked about with real Sarvam, in the book's language and in English. Every "how does it end?" was refused.
+- **English questions about Malayalam, Gujarati and Punjabi books were first answered in the book's language.** Jugnu is now told which language to use, code checks the script, and a wrong one is asked for again.
+  All three came back in English. One Hinglish question about *Godaan* was still answered in Hindi letters.
+- **A true answer about *Devdas* was thrown away** because its quote joined two lines of dialogue. One whole sentence that is really on the page now counts as proof.
+- Ideas were found for a Tamil and a Gujarati novel, 9 s and 21 s for three parts, which is done while the reader is reading. With eight readers opening books at the same moment, Sarvam's rate limit held some of it up.
+
+### The whole app
+
+`scripts/e2e_live.py` against a server on this laptop with real Sarvam calls: 23 of 23 checks. Axo's words came 0.44 s after a turn ended and the voice 0.68 s, medians of 20 turns. **Not yet run on the live site with these changes.**
+
+Tests: 290 on the server, 20 in the frontend, and 37 browser journeys and drills on desktop and phone.
+
+**Still not tested:** a real iPhone, a real voice, a photo taken by hand of a paper book.

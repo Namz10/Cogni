@@ -190,6 +190,31 @@ async def test_prism_has_the_last_word_and_no_answer_goes_out_without_it(sarvam,
     assert not [d for d in (await c.get(at)).json()["doubts"]]
 
 
+@pytest.mark.parametrize(("question", "speaks", "rule"), [
+    ("Why is she afraid?", "ta-IN", "English for English"), ("Wo itni dari hui kyun hai?", "hi-IN", "Hinglish for Hinglish"), ("वह डरी हुई क्यों है?", "en-IN", "Answer in Hindi,"),
+    ("ती का घाबरली आहे?", "mr-IN", "Answer in Marathi,"), ("What does “trembling” mean here?", "ta-IN", "Answer in Tamil,"), ("What does “trembling” mean here?", "en-IN", "Answer in English,"),
+    ("Tell me in Bengali why she is afraid", "en-IN", "If they ask for a language"), ("Why is the English officer angry?", "en-IN", "the language of their question")])
+def test_jugnu_is_told_which_language_to_answer_in(question, speaks, rule):
+    assert rule in jugnu._messages(jugnu.Doubt(question, ((1, "A page."),), language=speaks), "deeper", 0)[0]["content"]
+
+
+async def test_an_answer_in_another_script_is_asked_for_again(sarvam, new_client):
+    c = await new_client()
+    at, quote = await open_story(c, 1), " ".join(text_of(1)[0].split()[:8])
+    replies = [{"found": True, "quote": quote, "answer": "वह बहुत डरी हुई है।"}, {"found": True, "quote": quote, "answer": "She is very frightened."}]
+    sarvam.doubt = lambda body: replies[len(sarvam.doubts) - 1]
+    assert (await ask(c, at, "Why is she shaking?"))["answer"] == "She is very frightened."
+    replies[1] = {"found": True, "quote": "words that are on no page of this book at all", "answer": "She is cold."}
+    sarvam.doubts.clear()
+    assert (await ask(c, at, "Why is she shaking?"))["answer"] == "वह बहुत डरी हुई है।"  # better than no answer
+
+
+def test_two_lines_run_together_are_proof_by_the_one_that_is_there():
+    doubt = jugnu.Doubt("Why?", ((3, "He pushed me and ran away? Bhulo went on crying. The master said, really?"),))
+    assert jugnu._on_the_pages("He pushed me and ran away? Really?", doubt) == (3, "He pushed me and ran away")
+    assert jugnu._on_the_pages("He killed the old captain. Really? Yes.", doubt) is None
+
+
 def test_fixed_replies_speak_every_language_and_hint_at_nothing():
     for replies in jugnu._FIXED.values():
         assert len(replies) == 11

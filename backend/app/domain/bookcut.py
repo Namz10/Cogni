@@ -216,13 +216,13 @@ def _two_pages(paragraphs: list[str]) -> tuple[tuple[str, ...], tuple[str, ...]]
     return tuple(paragraphs[:cut]), tuple(paragraphs[cut:])
 
 
-def cut(sections: list[tuple[str, list[str]]]) -> list[Part]:
+def cut(sections: list[tuple[str, list[str]]], part_words: int = PART_WORDS) -> list[Part]:
     """A part never crosses into the next chapter."""
     out = []
     for heading, whole in sections:
         paragraphs = [q for p in whole for q in split_long(p)]
         if size(paragraphs) < 2:
             continue
-        groups = _even(paragraphs, max(1, round(size(paragraphs) / PART_WORDS)))
+        groups = _even(paragraphs, max(1, round(size(paragraphs) / part_words)))
         out += [Part(label(heading), n, len(groups), _two_pages(g)) for n, g in enumerate(groups, 1)]
     return out

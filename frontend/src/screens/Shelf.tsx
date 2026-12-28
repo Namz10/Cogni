@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Cover } from "../cover";
-import { type Book, type BookStatus, type FoundBook, type Lens, type Me, type NewBook, api } from "../lib/api";
+import { type Book, type BookStatus, type FoundBook, LANGUAGES, type Lang, type Lens, type Me, type NewBook, api } from "../lib/api";
 import { useAction, useLoad } from "../lib/hooks";
 import { PAGES_PER_SITTING, nextPart, placeName, sittingAt } from "../lib/plan";
 import { Link, go, smoothly } from "../lib/router";
@@ -35,12 +35,10 @@ export function FindBook({ me, onCancel }: { me: Me; onCancel: () => void }) {
         {!found && <div className="row"><button className="primary big" disabled={busy || !title.trim()}>{busy ? "Looking…" : "Find it"}</button><button type="button" className="quiet" onClick={onCancel}>Cancel</button></div>}
       </form>
       <div className="section" role="status">
-        {opening && <Working>Fetching the whole of {opening.title}. This takes up to 20 seconds, once.</Working>}
+        {opening && <Working>Fetching the whole of {opening.title}. {opening.source === "wikisource" ? "One moment." : "This takes up to 20 seconds, once."}</Working>}
         {found && !opening && found.matches.length > 0 && <>
           <h2>{found.matches.length === 1 ? "Is this the one?" : "Which one is yours?"}</h2>
-          <ul className="picks">{found.matches.map((b) => (
-            <li key={b.ref}><button type="button" className="pickbook" disabled={busy} onClick={() => open(b)}><Cover title={b.title} slug={b.ref} small /><span><strong lang={b.lang.slice(0, 2)}>{b.title}</strong><br /><span className="pencil small">{b.author}. Free to read here</span></span><Icon name="next" /></button></li>
-          ))}</ul>
+          <Picks books={found.matches} busy={busy} open={open} />
           <div><button type="button" className="quiet" onClick={() => smoothly(() => setOwn(true))}>I have my own copy, or it's not here</button></div>
         </>}
         {found && !found.matches.length && <>
@@ -50,7 +48,34 @@ export function FindBook({ me, onCancel }: { me: Me; onCancel: () => void }) {
         </>}
       </div>
       <Failure message={error} />
+      {!found && !opening && <Classics me={me} busy={busy} open={open} />}
     </section>
+  );
+}
+
+const Picks = ({ books, busy, open }: { books: FoundBook[]; busy: boolean; open: (b: FoundBook) => void }) => (
+  <ul className="picks">{books.map((b) => (
+    <li key={b.ref}><button type="button" className="pickbook" disabled={busy} onClick={() => open(b)}><Cover title={b.title} slug={b.ref} small />
+      <span><strong lang={tongue(b.lang)}>{b.title}</strong><br /><span className="pencil small"><span lang={tongue(b.lang)}>{b.author}</span>. {b.lang === "en-IN" ? "Free to read here" : `In ${named(b.lang)}, free to read here`}</span></span><Icon name="next" /></button></li>
+  ))}</ul>
+);
+
+const tongue = (lang: Lang) => lang === "od-IN" ? "or" : lang.slice(0, 2);
+const named = (lang: Lang) => LANGUAGES[lang].match(/\((.+)\)/)?.[1] ?? LANGUAGES[lang]; // the English name, from "हिन्दी (Hindi)"
+
+/** Whole novels in Indian languages, for a reader who doesn't have a title in mind. Their own language comes first. */
+function Classics({ me, busy, open }: { me: Me; busy: boolean; open: (b: FoundBook) => void }) {
+  const { data } = useLoad(api.classics);
+  const [picked, setPicked] = useState<Lang>();
+  if (!data?.length) return null; // an extra: if it doesn't load, finding by name still works
+  const langs = (Object.keys(LANGUAGES) as Lang[]).filter((l) => data.some((b) => b.lang === l));
+  const lang = picked ?? (langs.includes(me.speak_lang) ? me.speak_lang : langs[0]!);
+  return (
+    <div className="section classics">
+      <h2>Or pick a classic in your language</h2>
+      <div className="choices" role="group" aria-label="Language">{langs.map((l) => <label key={l}><input type="radio" name="classics" checked={l === lang} onChange={() => setPicked(l)} /><span lang={tongue(l)}>{LANGUAGES[l].split(" (")[0]}</span></label>)}</div>
+      <Picks books={data.filter((b) => b.lang === lang)} busy={busy} open={open} />
+    </div>
   );
 }
 

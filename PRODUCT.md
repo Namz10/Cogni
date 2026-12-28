@@ -17,8 +17,9 @@ in an Indian language, or in both at once. Many own paper books they stopped hal
 
 Two purposes: remember what you read, and get back to the book and finish it.
 
-Two features, which share nothing:
+Three features, which share nothing:
 
+- **Ask Jugnu.** For a word, a long sentence or a hidden meaning, while reading. One question, one simple answer, in text and voice, from the pages read so far. Never a spoiler.
 - **Check my memory.** The reader says what they read, in any language. Cogni compares it with their own pages and shows what they remembered and what they left out, with the
   book's words. It asks nothing.
 - **Talk to Axo.** A friend who has never read the book. The reader goes first, and Axo reacts, asks, and offers another way to see it. It checks nothing.
@@ -49,12 +50,13 @@ Warm, curious, honest. Axo is a friend who wants to know what happens next, neve
 
 ## Design principles
 
-1. **Say what it's for.** A new reader can name both features after one look at Home. Every other screen has one obvious action, and a returning reader's book comes first.
+1. **Say what it's for.** A new reader can name all three features after one look at Home. Every other screen has one obvious action, and a returning reader's book comes first.
 2. **Show the page, not the score.** A verdict without its quote is an opinion.
 3. **Doubt out loud.** "Can't tell" is a proper answer. Never round it up.
 4. **Reading always counts.** Logging pages and the day's streak work with every AI service down.
-5. **Checking and chatting never mix.** No verdicts from Axo, no Axo in a check.
-6. **Never say what only the page can prove.** No feature may tell the reader something about the book without a quote.
+5. **Explaining, checking and chatting never mix.** No verdicts from Axo, no Axo in a check, no small talk from Jugnu.
+6. **Never spoil a book.** If the pages read so far don't say it, neither does Cogni.
+7. **Never say what only the page can prove.** No feature may tell the reader something about the book without a quote.
 
 ## Accessibility
 

@@ -19,6 +19,7 @@ from app.agents import archivist, librarian
 from app.clock import utcnow
 from app.db.pool import transaction
 from app.db.repos import books, capture, works
+from app.domain.bookcut import Part
 from app.domain.sittings import PAGES_PER_SITTING, pages_of
 from app.domain.titles import AUTHOR_MATCH, TITLE_MATCH, author_score, plain, title_score
 from app.errors import AppError, not_found
@@ -110,9 +111,18 @@ def _own_four(title: str, author: str | None) -> list[dict[str, Any]]:
             if title_score(wanted, plain(w["title"])) >= TITLE_MATCH and (not by or author_score(by, plain(w["author"])) >= AUTHOR_MATCH)]
 
 
+def _as_match(c: dict[str, Any]) -> dict[str, Any]:
+    return {"ref": c["slug"], "title": c["title"], "author": c["author"], "lang": c["lang"], "source": "wikisource"}
+
+
+def classics() -> list[dict[str, Any]]:
+    return [_as_match(c) for c in finder.classics()]
+
+
 def _in_catalogue(title: str, author: str | None) -> tuple[list[dict[str, Any]], bool]:
-    found = finder.search(title, author, utcnow().year)
-    return [{"ref": f"pg-{f.number}", "title": f.title, "author": f.author, "lang": "en-IN", "source": "gutenberg"} for f in found if f.free], any(not f.free for f in found)
+    """Free copies, and whether we know of one that isn't free. A classic in its own language comes before translations of it."""
+    found, originals = finder.search(title, author, utcnow().year), finder.search_classics(title, author)
+    return [*map(_as_match, originals), *({"ref": f"pg-{f.number}", "title": f.title, "author": f.author, "lang": "en-IN", "source": "gutenberg"} for f in found if f.free)], any(not f.free for f in found)
 
 
 async def find(user: dict[str, Any], title: str, author: str | None) -> dict[str, Any]:
@@ -124,7 +134,8 @@ async def find(user: dict[str, Any], title: str, author: str | None) -> dict[str
         if meant and (plain(meant.english_title), plain(meant.english_author)) != (plain(title), plain(author or "")):
             by = meant.english_author or author
             matches, protected = await asyncio.to_thread(_in_catalogue, meant.english_title, by)
-            matches = [*_own_four(meant.original_title, meant.original_author), *_own_four(meant.english_title, by), *matches]
+            original, _ = await asyncio.to_thread(_in_catalogue, meant.original_title, meant.original_author)
+            matches = [*_own_four(meant.original_title, meant.original_author), *_own_four(meant.english_title, by), *original, *matches]
     return {"matches": list({m["ref"]: m for m in matches}.values())[:3], "protected": protected and not matches}
 
 
@@ -138,14 +149,21 @@ async def open_book(user: dict[str, Any], ref: str) -> dict[str, Any]:
             raise AppError(429, "too_many_books", "That's enough new books for one day. This one will still be here tomorrow." if not user["is_demo"]
                            else "The sample can open one new book. Make a free account to add more.")
     if not known:
-        found = finder.by_number(int(ref[3:]), utcnow().year) if ref.startswith("pg-") and ref[3:].isdigit() else None
-        if found is None or not found.free:
-            raise not_found("book")
-        url, parts = await fetcher.gutenberg(found.number)
+        work, parts = await _fetch(ref)
         async with transaction() as conn:
-            await works.add(conn, {"slug": ref, "title": _short(found.title), "author": found.author, "lang": "en-IN", "lens": found.lens, "source_url": url}, parts)
+            await works.add(conn, work, parts)
     async with transaction() as conn:
         return await _to_shelf(conn, user, ref)
+
+
+async def _fetch(ref: str) -> tuple[dict[str, Any], list[Part]]:
+    if (classic := await asyncio.to_thread(finder.open_classic, ref)) is not None:
+        return classic
+    found = finder.by_number(int(ref[3:]), utcnow().year) if ref.startswith("pg-") and ref[3:].isdigit() else None
+    if found is None or not found.free:
+        raise not_found("book")
+    url, parts = await fetcher.gutenberg(found.number)
+    return {"slug": ref, "title": _short(found.title), "author": found.author, "lang": "en-IN", "lens": found.lens, "source_url": url}, parts
 
 
 def _short(title: str) -> str:

@@ -219,10 +219,30 @@ test("any free book by its name opens here, and one that isn't free asks for you
   await expect(page.getByRole("heading", { level: 1, name: RESULT })).toBeVisible();
   await expect(page.getByText("Pride and Prejudice, Chapter I, part 1 of 2")).toBeVisible();
   await keep(page, "He keeps count because nobody else will remember them.");
+
   await page.goto("/");
   await expect(page.getByText("Pride and Prejudice, Chapter I, part 2 of 2")).toBeVisible();
   await page.goto("/shelf");
   await expect(page.getByText("Next: Chapter I, part 2 of 2")).toBeVisible();
   await sound(page, "shelf-found");
+  clean();
+});
+
+test("a classic in the reader's own language is picked from the list, or found in English letters", async ({ page }) => {
+  test.setTimeout(60_000);
+  const clean = watch(page);
+  await signUp(page);
+  await page.goto("/shelf?add");
+  await page.locator(".classics label", { hasText: "தமிழ்" }).click();
+  await expect(page.locator(".classics").getByRole("button", { name: /பொன்னியின் செல்வன்/ })).toBeVisible();
+  await sound(page, "classics");
+  await page.getByLabel("Title").fill("Nirmala");
+  await page.getByLabel("Author").fill("Munshi Premchand");
+  await page.getByRole("button", { name: "Find it" }).click();
+  await page.getByRole("button", { name: /निर्मला/ }).click();
+  await expect(page.getByRole("heading", { level: 1, name: "निर्मला" })).toBeVisible();
+  await expect(page.getByText(/बाबू उदयभानुलाल के परिवार में/)).toBeVisible();
+  await expect(page.getByText("Chapter १, part 1 of 3")).toBeVisible();
+  await sound(page, "reader-nirmala");
   clean();
 });

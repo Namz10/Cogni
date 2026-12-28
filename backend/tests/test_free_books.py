@@ -1,13 +1,15 @@
 """Any free book by name: finding it, cutting it into parts, and preparing them ahead of the reader. Only Sarvam and the mirror are fake."""
 
 import asyncio
+import re
 
 import httpx
 import pytest
 from fake_sarvam import FakeSarvam, idea, tool_calls
 
 from app.domain.bookcut import chapters, cut, label
-from app.services import fetcher, library
+from app.domain.text import spoken_language
+from app.services import fetcher, finder, library
 
 SENTENCE = "The old captain counted the lamps along the harbour wall and wrote down every ship that failed to come home."
 FULL = " ".join([SENTENCE] * 8)
@@ -206,3 +208,44 @@ async def test_new_books_are_limited_each_day(sarvam, mirror, new_client, query)
     assert (await sample.post("/library/open", json={"ref": "pg-84"})).status_code == 201
     assert (await sample.post("/library/open", json={"ref": "pg-1342"})).status_code == 429
     assert (await sample.post("/library/open", json={"ref": "kabuliwala"})).status_code == 201  # Cogni's own are always open
+
+
+# Classics in Indian languages, whose whole text ships with Cogni
+
+
+def test_every_classic_opens_whole_and_is_free_in_india():
+    classics = finder.classics()
+    assert len({c["slug"] for c in classics}) == len(classics) >= 20 and len({c["lang"] for c in classics}) >= 8
+    for c in classics:
+        work, parts = finder.open_classic(c["slug"])
+        text = " ".join(p for part in parts for page in part.pages for p in page)
+        assert parts and all(page for part in parts for page in part.pages), c["slug"]
+        assert spoken_language(text, c["lang"]) == c["lang"], c["slug"]
+        assert max(part.words for part in parts) < 900, c["slug"]
+        assert not re.search(r"https?:|</|Public domain|\[\[|\{\{", text), c["slug"]
+        assert work["source_url"].split("/")[2].endswith(".wikisource.org") and work["lang"] == c["lang"]
+
+
+@pytest.mark.parametrize(("title", "author", "slug"), [
+    ("Nirmala", None, "ws-hi-nirmala"), ("निर्मला", "प्रेमचंद", "ws-hi-nirmala"), ("godan", "premchand", "ws-hi-godaan"), ("Anandamath", "Bankim Chandra", "ws-bn-anandamath"),
+    ("ponniyin selvan", "Kalki", "ws-ta-ponniyin-selvan"), ("kanyashulkam", None, "ws-te-kanyasulkam"), ("ഇന്ദുലേഖ", None, "ws-ml-indulekha")])
+def test_a_classic_is_found_in_its_own_script_or_in_english_letters(title, author, slug):
+    assert finder.search_classics(title, author)[0]["slug"] == slug
+
+
+def test_a_classic_is_never_offered_for_someone_elses_book():
+    assert finder.search_classics("Nirmala", "Paulo Coelho") == [] and finder.search_classics("The Alchemist", None) == []
+    assert finder.open_classic("../english") is None and finder.open_classic("ws-hi-nothing") is None
+
+
+async def test_open_and_read_a_classic_without_asking_any_other_site(sarvam, mirror, new_client):
+    client = await new_client()
+    listed = (await client.get("/classics")).json()
+    assert {"ref": "ws-hi-nirmala", "title": "निर्मला", "author": "प्रेमचंद", "lang": "hi-IN", "source": "wikisource"} in listed
+    found = (await client.post("/library/find", json={"title": "Nirmala", "author": "Premchand"})).json()
+    assert found["matches"][0]["ref"] == "ws-hi-nirmala"
+    book = (await client.post("/library/open", json={"ref": "ws-hi-nirmala"})).json()
+    assert book["title"] == "निर्मला" and book["book_lang"] == "hi-IN"
+    page = (await client.get("/library/ws-hi-nirmala/1")).json()
+    assert page["pages"][0][0].startswith("यों तो बाबू उदयभानुलाल") and mirror["asked"] == []
+    assert (await client.get("/library/ws-hi-nirmala/9999")).status_code == 404

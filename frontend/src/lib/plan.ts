@@ -9,7 +9,8 @@ export const nextPart = (b: Book) => `/read/${b.library_slug}/${b.last_page && b
 /** "Chapter 3, part 2 of 5". A long book by its chapters, a short one by its parts. */
 export function placeName(place: ChapterPlace | null | undefined, sitting: number, sittings: number): string {
   if (!place?.chapter) return `Part ${sitting} of ${sittings}`;
-  return place.chapter_parts > 1 ? `${place.chapter}, part ${place.chapter_part} of ${place.chapter_parts}` : place.chapter;
+  const name = /^[\p{Nd}.]+$|^[IVXLC]+$/u.test(place.chapter) ? `Chapter ${place.chapter}` : place.chapter; // some books only number them, in any script
+  return place.chapter_parts > 1 ? `${name}, part ${place.chapter_part} of ${place.chapter_parts}` : name;
 }
 
 /** Where the one button under Carry on leads. */

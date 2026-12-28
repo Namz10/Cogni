@@ -5,7 +5,7 @@ from typing import Annotated, Any
 from fastapi import APIRouter, Header, Response
 
 from app.api.deps import Conn, Reader, User, changes
-from app.api.schemas import Book, BookIn, BookPatch, FindIn, FoundBooks, LibraryBook, OpenIn, SessionIn, SessionOut, Sitting, Today
+from app.api.schemas import Book, BookIn, BookPatch, FindIn, FoundBook, FoundBooks, LibraryBook, OpenIn, SessionIn, SessionOut, Sitting, Today
 from app.db.pool import transaction
 from app.db.repos import books
 from app.errors import AppError, not_found
@@ -57,6 +57,12 @@ async def today(user: User, conn: Conn) -> dict[str, Any]:
 @router.get("/library", response_model=list[LibraryBook])
 async def library_shelf(user: User, conn: Conn) -> list[dict[str, Any]]:
     return await library.shelf(conn, user)
+
+
+@router.get("/classics", response_model=list[FoundBook])
+async def classics(user: User) -> list[dict[str, Any]]:
+    """Whole books in Indian languages that open here."""
+    return library.classics()
 
 
 @router.get("/library/{slug}/{sitting}", response_model=Sitting)

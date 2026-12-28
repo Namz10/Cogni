@@ -15,8 +15,9 @@ b { display: block; font-size: 21px; line-height: 1.2; }
 .row { display: grid; gap: 14px; margin-top: 16px; }
 .five { grid-template-columns: repeat(5, 1fr); } .four { grid-template-columns: repeat(4, 1fr); } .two { grid-template-columns: 1fr 1fr; } .seven { grid-template-columns: repeat(7, 1fr); }
 .row > div, .db { border-radius: 18px; padding: 14px 16px; background: #eae1d1; }
+.three { grid-template-columns: repeat(3, 1fr); } .fiveup { grid-template-columns: repeat(5, 1fr); } .small > div { font-size: 17px; }
 .five > div { text-align: center; font: 600 20px "Baloo 2 Variable"; }
-.field .two > div, .db { background: #fffaf2; border: 3px solid #44265a; }
+.field .three > div, .db { background: #fffaf2; border: 3px solid #44265a; }
 .split { display: grid; grid-template-columns: 1fr 70px 270px; align-items: stretch; margin-top: 16px; }
 .split .row { margin: 0; }
 .both { position: relative; } .both::before { content: ""; position: absolute; top: 50%; left: 14px; right: 14px; height: 4px; margin-top: -2px; background: #44265a; }

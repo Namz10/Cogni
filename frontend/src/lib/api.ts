@@ -163,6 +163,7 @@ export const api = {
 
   library: () => call<LibraryBook[]>("GET", "/library"),
   sitting: (slug: string, n: number) => call<Sitting>("GET", `/library/${slug}/${n}`),
+  classics: () => call<FoundBook[]>("GET", "/classics"),
   findBook: (title: string, author: string | null) => call<{ matches: FoundBook[]; protected: boolean }>("POST", "/library/find", { title, author }),
   openBook: (ref: string) => call<Book>("POST", "/library/open", { ref }),
   prepareSitting: (slug: string, n: number) => call<void>("POST", `/library/${slug}/${n}/prepare`),
