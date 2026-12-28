@@ -1,4 +1,5 @@
 import { useRef, useState } from "react";
+import { Gaju } from "../gaju";
 import { type Status, api } from "../lib/api";
 import { useAction } from "../lib/hooks";
 import { ClipSender } from "../lib/uploads";
@@ -48,7 +49,8 @@ export function Retell({ id, isDemo, status, onStatus, onAddPages }: Props) {
               <button type="button" className="quiet" onClick={() => setTyping(false)}>Speak instead</button></div>
           </form>
         ) : <>
-          <p className="reading">{on ? "Pauses are fine. Say it in any order." : "Close the book and say what you remember. Any language, or two at once."}</p>
+          <Gaju mind={busy ? "thinking" : on ? "listening" : "hello"} size={130} />
+          <p className="reading">{on ? "Pauses are fine. Say it in any order." : "Say it from memory, in any order. Any language, or two at once."}</p>
           <p className="time" role="timer">{clock(on || busy ? mic.seconds : 0)}</p>
           {busy ? <Busy /> : <Wave levels={on ? mic.levels : []} />}
           <button type="button" className="mic" aria-pressed={on} aria-label={on ? "Stop, I'm done" : "Start speaking"} disabled={busy || mic.state === "starting" || mic.state === "stopping"} onClick={on ? mic.stop : speak}>

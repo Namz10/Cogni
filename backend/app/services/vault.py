@@ -123,7 +123,7 @@ async def export(user: dict[str, Any]) -> str:
         rows = list(group)
         lines += [f"# {_line(rows[0]['book_title'])}", *([f"by {_line(rows[0]['author'])}"] if rows[0]["author"] else []), ""]
         for s in rows:
-            lines += [f"## Pages {s['page_from']} to {s['page_to']}, {s['local_day']}", "", _line(s["takeaway"]), ""]
+            lines += [f"## Pages {s['page_from']} to {s['page_to']}, {s['local_day']}", "", *([_line(s["takeaway"]), ""] if s["takeaway"] else [])]
             lines += [f"- [ ] {_line(s['action_line'])}", ""] if s["action_line"] else []
             lines += [f"Still wondering: {_line(s['open_question'])}", ""] if s["open_question"] else []
         kept = [i for i in ideas if i["book_id"] == rows[0]["book_id"] and i["origin"] == "page"]

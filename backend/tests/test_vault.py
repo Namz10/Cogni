@@ -5,13 +5,13 @@ from datetime import timedelta
 
 import pytest
 from fake_sarvam import FakeSarvam
-from test_loop import settle, start  # noqa: F401
+from test_loop import settle, start, tell  # noqa: F401
 
 from app.clock import utcnow
 from app.domain.review import question
 from app.services import demo, vault
 
-TAKEAWAY = "Difficult people cannot harm who I really am"
+SAID = "Difficult people cannot harm who I really am"
 
 
 @pytest.fixture
@@ -31,7 +31,9 @@ def later(monkeypatch):
 
 async def sealed(start, **kw):  # noqa: F811
     c = await start(**kw)
-    await c.post(f"{c.at}/seal", json={"takeaway": TAKEAWAY, "action_line": "Call Asha", "open_question": "Why be kind?"})
+    if kw.get("ideas") == ():
+        await tell(c, SAID)
+    await c.post(f"{c.at}/seal", json={"action_line": "Call Asha", "open_question": "Why be kind?"})
     return c
 
 
@@ -65,7 +67,7 @@ async def test_review_easy_and_own_words(start, sarvam, later, query):  # noqa: 
     own = (await d.get("/reviews/due")).json()[0]
     assert own["origin"] == "own_words"
     shown = (await d.post(f"/reviews/{own['idea_id']}", json={"text": "People can't hurt me"})).json()
-    assert (shown["needs_self_rating"], shown["label"], shown["text"], shown["quote"]) == (True, None, TAKEAWAY, None)
+    assert (shown["needs_self_rating"], shown["label"], shown["text"], shown["quote"]) == (True, None, SAID, None)
     assert sarvam.decisions == []  # never graded against a book it wasn't checked with
     assert (await d.post(f"/reviews/{own['idea_id']}", json={"self_rating": "kept"})).json()["next_due_at"]
 
@@ -82,7 +84,7 @@ async def test_review_works_with_sarvam_down(start, sarvam, later, env):  # noqa
 async def test_vault_edit_promote_delete(start, sarvam, query):  # noqa: F811
     c = await sealed(start, ideas=[("Idea one", 3), ("Idea two", 1)])
     one, two = c.ideas
-    assert {i["id"]: i["in_queue"] for i in (await c.get("/vault")).json()} == {one: True, two: False}
+    assert {i["id"]: i["in_queue"] for i in (await c.get("/vault")).json()} == {one: True, two: False}  # finished without a retelling, so nothing is known to have slipped
     assert (await c.patch(f"/ideas/{two}", json={"in_queue": True})).json()["due_at"]
     sarvam.nouls["quote"] = 0.2
     assert (await c.patch(f"/ideas/{one}", json={"text": "Something the page never said"})).json()["error"]["code"] == "quote_does_not_support"
@@ -95,13 +97,15 @@ async def test_vault_edit_promote_delete(start, sarvam, query):  # noqa: F811
     assert [i["id"] for i in (await c.get("/vault")).json()] == [two]
 
 
-async def test_export_markdown_frontmatter(start, sarvam):  # noqa: F811
+async def test_export_markdown_frontmatter(start, sarvam, query):  # noqa: F811
     c = await sealed(start)
+    assert "None" not in (await c.get("/export.md")).text
+    await query("UPDATE reading_sessions SET takeaway = %s WHERE id = %s", (SAID, c.session["id"]))  # from before checks lost their closing sentence
     r = await c.get("/export.md")
     _, front, body = r.text.split("---\n", 2)
     fields = dict(line.split(": ", 1) for line in front.strip().splitlines())
     assert json.loads(fields["books"]) == ["Meditations"] and fields["ideas"] == "1" and "attachment" in r.headers["content-disposition"]
-    assert "# Meditations" in body and TAKEAWAY in body and "- [ ] Call Asha" in body and "Still wondering: Why be kind?" in body and "(p. 43)" in body
+    assert "# Meditations" in body and SAID in body and "- [ ] Call Asha" in body and "Still wondering: Why be kind?" in body and "(p. 43)" in body
 
 
 async def test_delete_me_wipes_all(start, sarvam, query):  # noqa: F811
@@ -128,9 +132,9 @@ async def test_demo_lifecycle(new_client, sarvam, later):
     sarvam.labels = {ideas[0]["text"]: "partial", ideas[1]["text"]: "contradicted"}
     await c.post(f"{c.at}/retell", json={"text": demo.seed()["sample_text"]})
     assert (await settle(c))["state"] == "sealing"
-    sealed_report = (await c.post(f"{c.at}/seal", json={"takeaway": TAKEAWAY, "open_question": "Why be kind to them?"})).json()
+    sealed_report = (await c.post(f"{c.at}/seal", json={"open_question": "Why be kind to them?"})).json()
     assert len(sealed_report["items"]) == len(ideas)
-    assert (await c.get("/today")).json()["previously"] | {"session_id": ""} == {"session_id": "", "text": TAKEAWAY, "open_question": "Why be kind to them?"}
+    assert (await c.get("/today")).json()["open_session"] is None
     later(3)
     due = (await c.get("/reviews/due")).json()
     assert due and (await c.post(f"/reviews/{due[0]['idea_id']}", json={"text": "People don't know better"})).status_code == 200

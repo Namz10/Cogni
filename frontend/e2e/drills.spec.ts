@@ -1,5 +1,5 @@
 import { type APIRequestContext, expect, test } from "@playwright/test";
-import { keep, later, readSitting, signUp, sound, type, watch } from "./helpers";
+import { finish, later, readAndCheck, signUp, sound, type, watch } from "./helpers";
 
 // Things that go wrong, and what the reader sees. One at a time: they share a server whose Sarvam we break.
 test.describe.configure({ mode: "serial" });
@@ -12,7 +12,7 @@ test("Sarvam is down: the pages still count, the words are safe, and it recovers
   await signUp(page);
   await set(request, "sarvam", { chat_status: 503 });
   await page.goto("/read/kabuliwala/1");
-  await readSitting(page, 1); // needs no AI
+  await readAndCheck(page, 1); // needs no AI
   await type(page, TOLD);
   await expect(page.getByText(/can't be checked|couldn't|isn't answering|busy|Nothing is lost|saved/i).first()).toBeVisible({ timeout: 30_000 });
   if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/drill-down.png`, fullPage: true });
@@ -24,7 +24,7 @@ test("the daily allowance is spent: reading goes on and nothing is lost", async 
   await signUp(page);
   await set(request, "cap", { inr: 0.0001 });
   await page.goto("/read/kabuliwala/1");
-  await readSitting(page, 1);
+  await readAndCheck(page, 1);
   await type(page, TOLD);
   await expect(page.locator("main")).toContainText("checks are paused", { timeout: 30_000 });
   if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/drill-cap.png`, fullPage: true });
@@ -33,7 +33,7 @@ test("the daily allowance is spent: reading goes on and nothing is lost", async 
 test("speech recognition fails: the recording is kept and typing still works", async ({ page, request }) => {
   await signUp(page);
   await page.goto("/read/kabuliwala/1");
-  await readSitting(page, 1);
+  await readAndCheck(page, 1);
   await set(request, "sarvam", { speech_status: 500 });
   await page.getByRole("button", { name: "Start speaking" }).click();
   await expect(page.getByRole("timer")).toHaveText("0:02");
@@ -61,14 +61,14 @@ test("a photo with no readable page is asked for again", async ({ page, request 
 test("the connection drops: the reader is told, and what they kept still opens", async ({ page, context }) => {
   await signUp(page);
   await page.goto("/read/kabuliwala/1");
-  await readSitting(page, 1);
+  await readAndCheck(page, 1);
   await context.setOffline(true);
   await type(page, TOLD);
   await expect(page.getByRole("alert")).toContainText("offline");
   await context.setOffline(false);
   await page.getByRole("button", { name: "Check it" }).click(); // the words are still in the box
-  await keep(page, "Fear of a stranger can turn into friendship over one shared joke.");
-  await page.goto("/vault");
+  await finish(page);
+  await page.goto("/memory");
   await expect(page.locator(".ideas > li").first()).toBeVisible();
   await page.evaluate(() => navigator.serviceWorker.ready);
   await page.reload();
@@ -82,12 +82,13 @@ test("five days later: ideas come back as questions, and missed days are not a s
   const clean = watch(page);
   await signUp(page);
   await page.goto("/read/kabuliwala/1");
-  await readSitting(page, 1);
+  await readAndCheck(page, 1);
   await type(page, TOLD);
-  await keep(page, "Fear of a stranger can turn into friendship over one shared joke.");
+  await finish(page);
   await later(page, 5);
   await page.goto("/");
-  await expect(page.getByRole("heading", { name: /ideas? to review/ })).toBeVisible();
+  await page.getByRole("dialog").getByRole("button", { name: "Not now" }).click(); // the question about the next part comes first
+  await expect(page.getByRole("heading", { name: /Gaju has \d+ questions?/ })).toBeVisible();
   await sound(page, "home-due");
   await page.getByRole("link", { name: "Answer from memory" }).click();
   await expect(page.getByLabel("What do you remember?")).toBeVisible();
@@ -96,12 +97,12 @@ test("five days later: ideas come back as questions, and missed days are not a s
   await page.getByRole("button", { name: "Check it" }).click();
   await expect(page.locator(".reveal blockquote")).toBeVisible();
   await sound(page, "review-answer");
-  for (let i = 0; i < 12 && !(await page.getByRole("heading", { name: /still with you/ }).isVisible()); i++) {
+  for (let i = 0; i < 12 && !(await page.getByRole("heading", { name: /questions? answered/ }).isVisible()); i++) {
     const step = page.getByRole("button", { name: /^(Finish|Next one|Show me instead|I had it)$/ }).first();
     await step.click();
     await page.waitForTimeout(500);
   }
-  await expect(page.getByRole("heading", { name: /still with you/ })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /questions? answered/ })).toBeVisible();
   await sound(page, "review-done");
   clean();
 });

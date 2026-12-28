@@ -54,7 +54,7 @@ DONE = {"done", "idle", "no_source", "no_verdicts"}
 
 
 def sample() -> str:
-    """Speech, verdicts, a sealed takeaway. Nobody asks anything."""
+    """Speech, verdicts, and done. Nobody asks anything."""
     sid = call("GET", "/today")["open_session"]["id"]
     call("POST", f"/sessions/{sid}/audio?seq=0", files={"file": ("clip", (ROOT / "frontend/public/sample-retelling.mp3").read_bytes())})
     call("POST", f"/sessions/{sid}/retell", json={"chunks": 1})
@@ -65,14 +65,14 @@ def sample() -> str:
     check("Prism gave verdicts", labels, f"{took:.1f} s after the recording: {labels}")
     check("Every idea shows the book's own words", labels and all(i["quote"] for i in report["items"]))
     check("The check asked nothing", report["state"] == "sealing" and not report["questions"], report["state"])
-    finish(sid, "I will expect difficult people each morning and still work with them kindly.")
+    finish(sid)
     return sid
 
 
-def finish(sid: str, takeaway: str) -> dict:
+def finish(sid: str, open_question: str | None = None) -> dict:
     until(sid, DONE)
-    sealed = call("POST", f"/sessions/{sid}/seal", json={"takeaway": takeaway})
-    check("Sealed", sealed["state"] == "sealed", sealed["takeaway"])
+    sealed = call("POST", f"/sessions/{sid}/seal", json={"open_question": open_question})
+    check("Sealed", sealed["state"] == "sealed")
     return sealed
 
 
@@ -93,6 +93,7 @@ def library() -> str:
     text = call("GET", "/library/kabuliwala/1")
     check("A sitting opens", len(text["pages"]) == 2, f"{text['words']} words")
     sid = call("POST", "/library/kabuliwala/1/finish")["id"]
+    call("POST", f"/sessions/{sid}/check", json={"wanted": True})
     call("POST", f"/sessions/{sid}/retell", json={"text": "Mini चुप रह ही नहीं सकती, और उसके papa को उसका चुप रहना अजीब लगता है। वो काबुलीवाले से डरती है क्योंकि उसे लगता है bag में बच्चे हैं।"})
     _, took = until(sid, {"done", "no_verdicts"})
     labels = [i["label"] for i in call("GET", f"/sessions/{sid}/report")["items"]]
@@ -170,13 +171,15 @@ def classic() -> None:
 
 with ThreadPoolExecutor(3) as pool:  # one reader, three things at once: quicker, and a fair test of the server
     one, two, three = (f.result() for f in [pool.submit(f) for f in (sample, own_book, library)])
-sealed = finish(three, "A father can love the very noise that everyone else in the house complains about.")
+sealed = finish(three, "What does he really carry in that bag?")
 print("     link to another book:", sealed["spark"])
 turns = clips()
 jugnu(turns[1])
 today = call("GET", "/today")
-check("Home has the recap, in the reader's words", today["previously"] and today["previously"]["text"], today["previously"])
-classic()  # after the recap: a book just opened becomes the one Home carries on with
+start = time.time()
+asked = today["hook"] or call("POST", f"/books/{today['active_book']['id']}/hook")
+check("A question about the next part is waiting", asked and asked["question"].endswith("?"), f"{time.time() - start:.1f} s: {asked and asked['question']}")
+classic()  # after the question: a book just opened becomes the one Home carries on with
 with ThreadPoolExecutor(2) as pool:
     waits = [w for f in [pool.submit(talk, turns), pool.submit(talk, turns[5:] + turns[:5])] for w in f.result()]
 for name, at, limit in (("words", 0, 1.5), ("voice", 1, 2.0)):

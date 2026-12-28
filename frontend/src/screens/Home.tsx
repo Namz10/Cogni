@@ -1,24 +1,30 @@
 import { type ReactNode, useEffect } from "react";
 import { Axo } from "../axo";
 import { Cover } from "../cover";
+import { Gaju } from "../gaju";
 import { Jugnu } from "../jugnu";
-import { BASE, type LibraryBook, type Me, type Today, api } from "../lib/api";
-import { useLoad } from "../lib/hooks";
+import { type Hook, type LibraryBook, type Me, type Today, api } from "../lib/api";
+import { useAction, useLoad } from "../lib/hooks";
 import { placeName, plan, week } from "../lib/plan";
 import { Link } from "../lib/router";
-import { Bones, Failure, Icon, Listen, Meter, Page, day, minutes, plural } from "../ui";
+import { Bones, Failure, Icon, Meter, Page, day, minutes, plural } from "../ui";
+import { Question, useHook, useReturn } from "./Hook";
 
 export function Home({ me, onDue }: { me: Me; onDue: (n: number) => void }) {
   const { data: t, error, reload } = useLoad(api.today);
   const { data: library } = useLoad(api.library);
   const due = t?.due_ideas.length;
   useEffect(() => { if (due !== undefined) onDue(due); }, [due, onDue]);
+  const next = t && plan(t);
+  const { hook, asking, close } = useHook(t, next?.action === "library" || next?.action === "own");
+  useReturn(reload);
   if (!t) return <Page title="Home"><Failure message={error} retry={reload} />{!error && <Bones label="Finding your place." heights={["12rem", "17rem", "15rem"]} />}</Page>;
   const books = library?.filter((b) => b.slug !== t.active_book?.library_slug && b.done.length < b.sittings);
   return (
     <Page title={greeting(me)} aside={<Margin t={t} />}>
       <Failure message={error} retry={reload} />
-      {plan(t).action !== "choose" && <CarryOn t={t} me={me} library={library} />}
+      {asking && hook && t.active_book && <Question hook={hook} book={t.active_book} to={plan(t).to} onClose={close} />}
+      {plan(t).action !== "choose" && <CarryOn t={t} me={me} library={library} hook={hook} onSkip={reload} />}
       <section className="section"><h2>What do you want to do?</h2><Three /></section>
       {books && books.length > 0 && (
         <section className="section"><div className="head"><h2>No book with you? Read one here.</h2><Link to="/shelf?add">Find any other book</Link></div><Rail books={books} /></section>
@@ -30,20 +36,16 @@ export function Home({ me, onDue }: { me: Me; onDue: (n: number) => void }) {
 /** The three things Cogni does. They share nothing, so no card mentions another. */
 const Three = () => (
   <div className="three">
-    <Feature to="/ask" name="Ask Jugnu" when="While you read" look={<><Jugnu glow="lit" size={92} /><p className="reading">What does <mark>melancholy</mark> mean here?</p></>}>
-      Stuck on a word, a long sentence or a hidden meaning? Jugnu makes it simple, from the pages you've read. No spoilers.</Feature>
-    <Feature to="/check" name="Check my memory" when="After you read" look={<div><p className="pencil small">You left out</p><p className="reading"><mark>we are made for co-operation, like feet, like hands</mark></p></div>}>
-      Say what you read. Cogni compares it with your pages and shows what you missed.</Feature>
-    <Feature to="/talk" name="Talk to Axo" when="Any time" look={<><Axo mood="curious" size={92} /><p className="axos">Wait, why did he do that?</p></>}>
-      Axo is a curious friend who has never read your book. Explain it, get asked questions, see it from another side. Nothing is checked.</Feature>
+    <Feature world="jugnu" to="/ask" name="Ask Jugnu" when="Clear a doubt" art={<Jugnu glow="lit" size={124} />}>Stuck on a word or a hidden meaning? Jugnu makes it simple, from the pages you've read. No spoilers.</Feature>
+    <Feature world="gaju" to="/check" name="Tell Gaju" when="Check my memory" art={<Gaju mind="hello" size={124} />}>Say what you remember. Gaju shows what stuck, and what slipped away, in the book's own words.</Feature>
+    <Feature world="axo" to="/talk" name="Talk to Axo" when="Just a chat" art={<Axo mood="curious" size={124} />}>A curious friend who has never read your book. Tell the story, get asked things. Nothing is checked.</Feature>
   </div>
 );
 
-const Feature = ({ to, name, when, look, children }: { to: string; name: string; when: string; look: ReactNode; children: ReactNode }) => (
-  <section className="card feature">
-    <div className="look" aria-hidden="true">{look}</div>
-    <div className="what"><p className="when">{when}</p><h3><Link to={to}>{name}</Link></h3><p>{children}</p></div>
-    <span className="go" aria-hidden="true"><Icon name="next" /></span>
+const Feature = ({ world, to, name, when, art, children }: { world: string; to: string; name: string; when: string; art: ReactNode; children: ReactNode }) => (
+  <section className={`solid of-${world} door`}>
+    {art}
+    <div className="what"><p className="when">{when}</p><h3><Link to={to} className="whole">{name}</Link></h3><p>{children}</p></div>
   </section>
 );
 
@@ -53,27 +55,28 @@ function greeting(me: Me): string {
   return me.is_demo ? hello : `${hello}, ${me.handle}`;
 }
 
-/** Back into the book: what they kept last time, the question they left open, and one button. */
-function CarryOn({ t, me, library }: { t: Today; me: Me; library?: LibraryBook[] }) {
+/** Back into the book: the question that waits where they stopped, and one button. */
+function CarryOn({ t, me, library, hook, onSkip }: { t: Today; me: Me; library?: LibraryBook[]; hook: Hook | null; onSkip: () => void }) {
   const { action, to } = plan(t);
-  const book = t.active_book, s = t.open_session, p = t.previously;
+  const { busy, error, run } = useAction();
+  const book = t.active_book, s = t.open_session;
   const work = library?.find((b) => b.slug === book?.library_slug);
   const told = s && !["logged", "capturing", "retelling"].includes(s.state);
   const where = s ? (s.page_from === s.page_to ? `page ${s.page_from}` : `pages ${s.page_from} to ${s.page_to}`)
     : work && action === "library" ? lower(placeName(work.next_place, Number(to.split("/").pop()), work.sittings)) : action === "own" && book?.last_page ? `from page ${t.next_page}` : "";
   return (
-    <section className="field-card carry-on" aria-labelledby="carry-on">
+    <section className="solid sun carry-on" aria-labelledby="carry-on">
       {book && <Cover title={book.title} author={book.author} slug={book.library_slug} />}
       <div className="stack">
-        <div><h2 id="carry-on">{s ? (told ? "Your results are ready" : me.is_demo ? "Two pages are open for you" : "You haven't said what you remember yet") : action === "finished" ? "You finished it!" : "Carry on"}</h2>
+        <div>{!s && hook && <p className="when">Where you stopped</p>}
+          <h2 id="carry-on">{s ? (told ? "Your results are ready" : me.is_demo ? "Two pages are open for you" : "Gaju is waiting to hear it") : action === "finished" ? "You finished it!" : hook?.question ?? "Carry on"}</h2>
           <p><cite>{book?.title}</cite>{where && `, ${where}`}</p></div>
-        {!s && p && <div><p className="small">Last time, in your words</p><p className="reading">{p.text}</p></div>}
-        {!s && p?.open_question && <div><p className="small">You left this open</p><p className="open-question">{p.open_question}</p></div>}
         <div className="row">
-          <Link to={to} className="button primary big">{s ? (told ? "See what stayed" : me.is_demo ? "Open the pages" : "Say it now") : action === "library" ? `Read for ${work ? minutes(work.words / work.sittings) : 2} minutes` : action === "finished" ? "Pick the next one" : "Read on"}</Link>
-          {action === "own" && <Link to={`/check/${book!.id}`} className="button quiet">I already read</Link>}
-          {!s && p && <Listen src={`${BASE}/sessions/${p.session_id}/recap/audio`} label="Hear last time" />}
+          <Link to={to} className="button primary big">{s ? (told ? "See what stuck" : me.is_demo ? "Open the pages" : "Say it now") : action === "library" ? `Read for ${work ? minutes(work.words / work.sittings) : 2} minutes` : action === "finished" ? "Pick the next one" : "Read on"}</Link>
+          {action === "own" && <Link to={`/pages/${book!.id}`} className="button quiet">I already read</Link>}
+          {s && !told && !me.is_demo && <button type="button" className="quiet" disabled={busy} onClick={() => run(async () => { await api.check(s.id, false); onSkip(); })}>Skip this check</button>}
         </div>
+        <Failure message={error} />
       </div>
     </section>
   );
@@ -104,8 +107,9 @@ function Margin({ t }: { t: Today }) {
   const left = t.floor_pages - t.streak.pages_today;
   return (
     <>
+      {!t.open_session && t.unchecked && t.unchecked.state === "logged" && <section className="card section"><div><h2>Still fresh?</h2><p>Tell Gaju or Axo about what you read last.</p></div><div><Link to={`/after/${t.unchecked.id}`} className="button">Choose one</Link></div></section>}
       {t.due_ideas.length > 0 && (
-        <section className="card section"><div><h2>{plural(t.due_ideas.length, "idea")} to review</h2><p>{t.due_ideas[0]!.cue}</p></div><div><Link to="/review" className="button">Answer from memory</Link></div></section>
+        <section className="solid of-gaju section"><div><h2>Gaju has {plural(t.due_ideas.length, "question")}</h2><p>{t.due_ideas[0]!.cue}</p></div><div><Link to="/memory" className="button">Answer from memory</Link></div></section>
       )}
       {t.due_actions.length > 0 && (
         <section className="card section"><h2>You said you would</h2><ul className="lines">{t.due_actions.map((a) => <li key={a.session_id}><span>{a.action_line}</span><span className="pencil small">{day(a.local_day)}. Did you?</span></li>)}</ul></section>

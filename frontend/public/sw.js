@@ -1,5 +1,5 @@
-// Offline: the app shell, and the Vault as it was last seen. Everything else needs the server.
-const SHELL = "cogni-shell-2";
+// Offline: the app shell, and the reader's memory as it was last seen. Everything else needs the server.
+const SHELL = "cogni-shell-3";
 const VAULT = "cogni-vault";
 
 self.addEventListener("install", (e) => e.waitUntil(caches.open(SHELL).then((c) => c.add("/")).then(() => self.skipWaiting())));
@@ -33,4 +33,23 @@ self.addEventListener("fetch", (e) => {
   if (e.request.mode === "navigate" && !url.pathname.startsWith("/api/")) e.respondWith(freshFirst(e.request, SHELL, "/"));
   else if (url.pathname.startsWith("/assets/")) e.respondWith(keptFirst(e.request)); // the name changes whenever the content does
   else if (url.pathname === "/api/v1/vault") e.respondWith(freshFirst(e.request, VAULT, "/api/v1/vault"));
+});
+
+// A question from the book. Not while the app is on the screen: it asks there itself.
+self.addEventListener("push", (e) => e.waitUntil((async () => {
+  const m = e.data?.json() ?? {};
+  const open = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
+  if (open.some((c) => c.visibilityState === "visible")) return;
+  await self.registration.showNotification(m.title ?? "Cogni", { body: m.body, icon: "/icon-192.png", tag: "cogni-question", renotify: true, data: m.url ?? "/" });
+})()));
+
+self.addEventListener("notificationclick", (e) => {
+  e.notification.close();
+  const url = new URL(e.notification.data, location.origin).href;
+  e.waitUntil((async () => {
+    const [open] = await self.clients.matchAll({ type: "window" });
+    if (!open) return self.clients.openWindow(url);
+    await open.focus();
+    return open.navigate(url);
+  })());
 });

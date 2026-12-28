@@ -13,9 +13,9 @@ COLUMNS = f"id, book_id, {_STATE}, page_from, page_to, pages_counted, verified_p
 async def create(conn: Conn, user_id: str, session: dict[str, Any]) -> dict[str, Any]:
     cur = await conn.execute(
         f"""INSERT INTO reading_sessions (id, user_id, book_id, client_request_id, page_from, page_to, pages_counted, is_reread,
-                                          lens, hunt_question, local_day, state)
+                                          lens, hunt_question, local_day, state, checking)
             VALUES (%(id)s, %(user_id)s, %(book_id)s, %(client_request_id)s, %(page_from)s, %(page_to)s, %(pages_counted)s,
-                    %(is_reread)s, %(lens)s, %(hunt_question)s, %(local_day)s, %(state)s)
+                    %(is_reread)s, %(lens)s, %(hunt_question)s, %(local_day)s, %(state)s, %(checking)s)
             RETURNING {COLUMNS}""", {**session, "user_id": user_id})
     row = await cur.fetchone()
     assert row is not None
@@ -43,7 +43,15 @@ async def history(conn: Conn, user_id: str) -> list[dict[str, Any]]:
 
 
 async def latest_open(conn: Conn, user_id: str, local_day: date) -> dict[str, Any] | None:
-    """Today's unfinished session, so a closed tab can pick it up again."""
+    """Today's unfinished check, so a closed tab can pick it up again. A reading nobody wanted checked isn't waiting for anything."""
     return await (await conn.execute(
         f"""SELECT id, book_id, page_from, page_to, {_STATE} FROM reading_sessions
-           WHERE user_id = %s AND local_day = %s AND state <> 'sealed' ORDER BY created_at DESC LIMIT 1""", (user_id, local_day))).fetchone()
+           WHERE user_id = %s AND local_day = %s AND state <> 'sealed' AND checking ORDER BY created_at DESC LIMIT 1""", (user_id, local_day))).fetchone()
+
+
+async def last_unchecked(conn: Conn, user_id: str) -> dict[str, Any] | None:
+    """The latest reading, if it was this week and nobody has asked about it yet. For someone who read on first and wants the check after all."""
+    row = await (await conn.execute(
+        f"""SELECT id, book_id, page_from, page_to, {_STATE}, checking, created_at > now() - INTERVAL '7 days' AS fresh FROM reading_sessions
+            WHERE user_id = %s ORDER BY created_at DESC, id LIMIT 1""", (user_id,))).fetchone()
+    return row if row and row["fresh"] and not row["checking"] and row["state"] != "sealed" else None

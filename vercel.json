@@ -18,6 +18,9 @@
     { "source": "/api/(.*)", "destination": { "service": "backend" } },
     { "source": "/(.*)", "destination": { "service": "frontend" } }
   ],
+  "schedules": {
+    "nudges": { "schedule": "*/15 8-22 * * *", "timezone": "Asia/Kolkata", "path": "/api/v1/nudges/run", "requestMethod": "GET" }
+  },
   "headers": [
     {
       "source": "/(.*)",

@@ -1,8 +1,10 @@
 import { Suspense, lazy, useState } from "react";
+import { Gaju } from "../gaju";
 import { type Label, type Me, type Report as ReportData, type ReportItem, type Status, api } from "../lib/api";
 import { useAction } from "../lib/hooks";
 import { Link } from "../lib/router";
-import { Badge, Failure, Quote, VERDICTS, Verdict } from "../ui";
+import { Doors } from "../screens/After";
+import { Failure, Quote, VERDICTS, Verdict, plural } from "../ui";
 import { Pages } from "./Pages";
 import { Seal } from "./Seal";
 
@@ -14,7 +16,7 @@ interface Props { me: Me; report: ReportData; status: Status; onReport: (r: Repo
 
 const GROUPS: { name: string; labels: Label[]; about?: string }[] = [
   { name: "You remembered", labels: ["recalled", "recalled_after_cue", "partial"] },
-  { name: "You left out", labels: ["absent", "could_not_answer"], about: "These are on your pages, and you didn't mention them. The main ones come back as questions in Review." },
+  { name: "You left out", labels: ["absent", "could_not_answer"], about: "These are on your pages, and you didn't mention them. They come back as questions in Memory." },
   { name: "The book says it differently", labels: ["contradicted", "still_contradicted"] },
   { name: "Couldn't tell", labels: ["unsure"], about: "You came near these, but not clearly enough for Cogni to judge." },
 ];
@@ -28,7 +30,9 @@ export function Report({ me, report, status, onReport, onStatus }: Props) {
       <ol className="pairs">{g.items.map((i) => <Pair key={i.idea_id} item={i} lang={me.speak_lang} open={state !== "sealed"} onReport={onReport} />)}</ol>
     </section>
   ));
-  const checked = items.length > 0 && <p className="pencil">Checked against {verified === logged ? (logged === 1 ? "the page" : "every page") : `${verified} of the ${logged} pages`} you read.</p>;
+  const stuck = items.filter((i) => ["recalled", "recalled_after_cue", "partial"].includes(i.label)).length;
+  const checked = items.length > 0 && <div className="solid of-gaju meet"><Gaju mind={stuck * 2 >= items.length ? "proud" : "hello"} size={110} />
+    <div className="stack"><h2>{stuck === items.length ? "It all stuck!" : stuck ? "Look what stuck" : "Now we know what to ask you"}</h2><p>Gaju checked your words against {verified === logged ? (logged === 1 ? "the page" : "every page") : `${verified} of the ${logged} pages`} you read.</p></div></div>;
   const heard = report.transcript && <Transcript report={report} onStatus={onStatus} />;
   return (
     <>
@@ -62,13 +66,15 @@ const Asked = ({ report }: { report: ReportData }) => report.questions.length > 
 
 function Finished({ report }: { report: ReportData }) {
   const { library, spark } = report;
+  const gone = report.items.filter((i) => !["recalled", "recalled_after_cue", "partial"].includes(i.label)).length;
   const next = library && library.sitting < library.sittings ? library.sitting + 1 : undefined;
   return (
     <>
-      <section className="field-card finished">
-        <Badge icon="check" />
-        <p className="keepsake">{report.takeaway}</p>
-        <p className="small">You'll hear this again when you carry on with the book.</p>
+      <section className="solid of-gaju finished">
+        <Gaju mind="proud" size={150} />
+        {report.takeaway ? <p className="keepsake">{report.takeaway}</p>
+          : <p className="keepsake">{gone ? `${plural(gone, "idea")} slipped away. Gaju will ask you about ${gone === 1 ? "it" : "them"} again.` : report.items.length ? "It all stuck. Gaju keeps it for you." : "Your words are safe with Gaju."}</p>}
+        <Link to="/memory" className="button">See it in Memory</Link>
       </section>
       {spark && (
         <section className="card section"><h2>{spark.relation === "agrees" ? "You've met this idea before" : "Two of your books disagree"}</h2>
@@ -83,6 +89,7 @@ function Finished({ report }: { report: ReportData }) {
           <Link to="/" className={library ? "button quiet" : "button primary big"}>{next ? "That's enough for today" : "Back to Home"}</Link>
         </div>
       </section>
+      <Doors a={report} heading="Or tell a friend about it" checked />
     </>
   );
 }

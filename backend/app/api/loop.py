@@ -2,10 +2,10 @@ from __future__ import annotations
 
 from typing import Annotated, Any
 
-from fastapi import APIRouter, File, Form, Query, Response, UploadFile
+from fastapi import APIRouter, File, Form, Query, UploadFile
 
 from app.api.deps import Reader
-from app.api.schemas import Heard, OverrideIn, Report, RetellIn, SealIn, SessionStatus, TraceOut, TranscriptIn
+from app.api.schemas import AfterReading, CheckIn, Heard, OverrideIn, Report, RetellIn, SealIn, SessionStatus, TraceOut, TranscriptIn
 from app.errors import AppError
 from app.services import capture, loop, uploads
 
@@ -19,9 +19,15 @@ async def _read(file: UploadFile) -> bytes:
     return await file.read()
 
 
-def _mp3(data: bytes) -> Response:
-    # The words behind one address never change, so the browser may keep it and we pay for it once.
-    return Response(data, media_type="audio/mpeg", headers={"Cache-Control": "private, max-age=86400"})
+@router.get("/sessions/{session_id}/after", response_model=AfterReading)
+async def after(session_id: str, user: Reader) -> dict[str, Any]:
+    return await loop.after(user, session_id)
+
+
+@router.post("/sessions/{session_id}/check", response_model=SessionStatus)
+async def begin_check(session_id: str, body: CheckIn, user: Reader) -> dict[str, Any]:
+    """Whether the reader wants these pages checked."""
+    return await loop.begin(user, session_id, body.wanted)
 
 
 @router.post("/sessions/{session_id}/audio", status_code=204)
@@ -47,11 +53,6 @@ async def report(session_id: str, user: Reader) -> dict[str, Any]:
     return await loop.report(user, session_id)
 
 
-@router.get("/sessions/{session_id}/recap/audio")
-async def recap_audio(session_id: str, user: Reader) -> Response:
-    return _mp3(await loop.recap_audio(user, session_id))
-
-
 @router.post("/verdicts/{verdict_id}/override", response_model=Report)
 async def override(verdict_id: str, body: OverrideIn, user: Reader) -> dict[str, Any]:
     return await loop.override(user, verdict_id, body.label, body.note)
@@ -59,7 +60,7 @@ async def override(verdict_id: str, body: OverrideIn, user: Reader) -> dict[str,
 
 @router.post("/sessions/{session_id}/seal", response_model=Report)
 async def seal(session_id: str, body: SealIn, user: Reader) -> dict[str, Any]:
-    return await loop.close(user, session_id, body.takeaway, body.action_line, body.open_question)
+    return await loop.close(user, session_id, body.action_line, body.open_question)
 
 
 @router.get("/sessions/{session_id}/trace", response_model=TraceOut)
@@ -70,5 +71,5 @@ async def trace(session_id: str, user: Reader) -> dict[str, Any]:
 
 @router.post("/speech", response_model=Heard)
 async def speech(user: Reader, file: Audio, session_id: Annotated[str | None, Form()] = None) -> dict[str, Any]:
-    """Words for one short clip: a takeaway or a review. Nothing is stored."""
+    """Words for one short clip: an answer to a question. Nothing is stored."""
     return await loop.listen(user, await _read(file), session_id)

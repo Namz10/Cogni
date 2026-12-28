@@ -16,7 +16,7 @@ APP = Path(__file__).parents[1] / "app"
 TALKING = ("app.api.talks", "app.services.talks", "app.db.repos.talks", "app.agents.axo")
 CHECKING = ("app.api.capture", "app.api.loop", "app.api.vault", "app.services.capture", "app.services.loop", "app.services.vault", "app.services.library",
             "app.db.repos.capture", "app.db.repos.retell", "app.db.repos.reading", "app.db.repos.memory", "app.db.repos.vault",
-            "app.agents.archivist", "app.agents.examiner", "app.agents.recap", "app.agents.spark", "app.domain.evidence")
+            "app.agents.archivist", "app.agents.examiner", "app.agents.spark", "app.agents.curiosity", "app.services.hooks", "app.services.nudges", "app.db.repos.hooks", "app.domain.evidence")
 WAV = b"RIFF\x00\x00\x00\x00WAVEfmt " + b"\x00" * 400
 
 
@@ -67,6 +67,8 @@ async def test_axo_never_hears_what_the_check_knows(sarvam, new_client, query):
     """Secret words are planted in every place the check keeps something about this very book."""
     c = await new_client()
     session = (await c.post("/library/kabuliwala/1/finish")).json()
+    await c.post(f"/sessions/{session['id']}/check", json={"wanted": True})
+    assert await query("SELECT 1 FROM ideas WHERE session_id = %s", (session["id"],))
     await query("UPDATE ideas SET text = 'ZEBRA1', quote = 'ZEBRA2', cue = 'ZEBRA3' WHERE session_id = %s", (session["id"],))
     await query("UPDATE reading_sessions SET takeaway = 'ZEBRA4', open_question = 'ZEBRA5', recap = 'ZEBRA6', keyterms = '[\"ZEBRA7\"]' WHERE id = %s", (session["id"],))
     await query("INSERT INTO utterances (id, session_id, role, seq, text, input) VALUES (%s, %s, 'reader', 0, 'ZEBRA8', 'typed')", (secrets.token_hex(8), session["id"]))

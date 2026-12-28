@@ -7,14 +7,15 @@ from typing import Any
 from psycopg import AsyncConnection, sql
 
 Conn = AsyncConnection[dict[str, Any]]
-# An idea appears once its session is sealed, so the Vault can't give away what the reader is about to recall.
+# An idea appears once its check has shown its results, so this can't give away what the reader is about to recall.
 _IDEA = """i.id, i.book_id, b.title AS book_title, i.text, i.text_local, i.quote, i.page_no, i.origin, i.importance, i.in_queue, i.cue, i.created_at,
   s.local_day, m.due_at,
   (SELECT count(*) FROM review_events e WHERE e.idea_id = i.id AND e.session_id IS NULL)::int AS reviews,
   (SELECT e.verdict FROM review_events e WHERE e.idea_id = i.id ORDER BY e.created_at DESC, e.id DESC LIMIT 1) AS last_label,
   (SELECT max(e.created_at) FROM review_events e WHERE e.idea_id = i.id) AS last_seen_at
   FROM ideas i JOIN books b ON b.id = i.book_id JOIN reading_sessions s ON s.id = i.session_id LEFT JOIN idea_memory m ON m.idea_id = i.id
-  WHERE i.user_id = %s AND i.deleted_at IS NULL AND s.state = 'sealed'"""
+  WHERE i.user_id = %s AND i.deleted_at IS NULL
+    AND (s.state = 'sealed' OR EXISTS (SELECT 1 FROM verdicts v WHERE v.session_id = s.id))"""
 
 
 async def ideas(conn: Conn, user_id: str) -> list[dict[str, Any]]:

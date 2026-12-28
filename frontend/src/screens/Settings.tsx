@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { type Me, api } from "../lib/api";
 import { useAction } from "../lib/hooks";
+import { turnOff } from "../lib/push";
 import { Confirm, Failure, Field, Page, ThemePicker } from "../ui";
 import { LanguagePicker, timeZone } from "./Landing";
 
@@ -29,7 +30,7 @@ export function Settings({ me, onMe, onSignOut }: { me: Me; onMe: (me: Me) => vo
         <div className="row" style={{ alignItems: "start" }}>
           <Field label="Pages that keep a day">{number("floor_pages", 1, 500)}</Field>
           <Field label="Pages you aim for">{number("goal_pages", 1, 500)}</Field>
-          <Field label="Reviews a day">{number("review_cap", 4, 20)}</Field>
+          <Field label="Questions a day">{number("review_cap", 4, 20)}</Field>
         </div>
         <Field label="Time zone"><select value={draft.tz} onChange={(e) => set({ tz: e.target.value })}>{zones.map((z) => <option key={z}>{z}</option>)}</select></Field>
         <Field label="A new day starts at" hint="Read past midnight and it still counts for today."><select value={draft.day_cutoff_hours} onChange={(e) => set({ day_cutoff_hours: Number(e.target.value) })}>{[0, 1, 2, 3, 4, 5, 6].map((h) => <option key={h} value={h}>{h ? `${h} am` : "Midnight"}</option>)}</select></Field>
@@ -45,8 +46,8 @@ export function Settings({ me, onMe, onSignOut }: { me: Me; onMe: (me: Me) => vo
       <section className="card stack" style={{ maxWidth: "40rem" }}>
         <h2>{me.is_demo ? "This is a sample account" : `Signed in as ${me.handle}`}</h2>
         {me.is_demo && <p>It's deleted a day after you started. Make an account to keep what you read.</p>}
-        <button type="button" disabled={leaving} onClick={() => leave(async () => { await api.logout(); onSignOut(); })}>{me.is_demo ? "Leave the sample" : "Sign out"}</button>
-        <Confirm label="Delete my account" sure="Delete everything now" busy={leaving} onConfirm={() => leave(async () => { await api.deleteMe(); onSignOut(); })} />
+        <button type="button" disabled={leaving} onClick={() => leave(async () => { await turnOff(); await api.logout(); onSignOut(); })}>{me.is_demo ? "Leave the sample" : "Sign out"}</button>
+        <Confirm label="Delete my account" sure="Delete everything now" busy={leaving} onConfirm={() => leave(async () => { await turnOff(); await api.deleteMe(); onSignOut(); })} />
         <Failure message={leaveError} />
       </section>
     </Page>

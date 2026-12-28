@@ -53,14 +53,6 @@ async def answers_question_noul(caller: Caller, idea: str, question: str) -> flo
     return await _yes(caller, "hunt_relevance", {"idea": idea}, f"Does this idea help answer the question: {question}")
 
 
-async def translated_quote_noul(caller: Caller, takeaway: str, quotes: Sequence[str]) -> float:
-    """The highest probability that the takeaway only translates one of the quotes."""
-    answers = await _ask(caller, "seal_translation", {"takeaway": takeaway}, {
-        f"q{n}": {"type": "noul", "instructions": f"Is this takeaway merely a direct translation of this sentence, rather than the reader's own summary: {q}"}
-        for n, q in enumerate(quotes)})
-    return max(float(a["noul"]) for a in answers.values())
-
-
 async def reason_or_example_noul(caller: Caller, retelling: str, idea: str) -> float:
     return await _yes(caller, "reason_or_example", {"retelling": retelling}, f"Did the reader support this idea with a reason or an example: {idea}")
 
@@ -100,3 +92,17 @@ async def beyond_the_pages(caller: Caller, pages: str, question: str, answer: st
         "later": "Does the answer reveal or hint at an event that comes later in the book than these pages?",
         "solve": "Does the answer reveal something that these pages leave unsaid or unexplained, such as a hidden plan, a true identity, or how something turns out?"}.items()})
     return sum(float(a["noul"]) for a in answers.values()) / len(answers)
+
+
+async def weigh_questions(caller: Caller, read: str, ahead: str, questions: Sequence[str]) -> list[dict[str, float]]:
+    """For each question meant to bring a reader back, four things between 0 and 1. Without the pages ahead only the first two can be asked."""
+    ask = {
+        "ahead": "Compare this question with what_they_read. Does it mention or take for granted an event, a fact or a person that what_they_read does not contain, so that it "
+                 "would tell the reader something new: ",
+        "matters": "Is this about something a reader would really wonder about, such as a mystery, a danger, a person's motive or feelings, or an idea that is hard to accept, and not a small "
+                   "detail or trivia: ",
+    } | ({"comes_up": "Do the next_pages go on with what this question asks about, even if they don't settle it: ",
+          "answered": "Do the next_pages give a clear answer to this question: "} if ahead else {})
+    answers = await _ask(caller, "curiosity_check", {"what_they_read": read, **({"next_pages": ahead} if ahead else {})},
+                         {f"{k}_{n}": {"type": "noul", "instructions": f"{text}{q}"} for n, q in enumerate(questions) for k, text in ask.items()})
+    return [{k: float(answers[f"{k}_{n}"]["noul"]) if k in ask else 1.0 for k in ("ahead", "matters", "comes_up", "answered")} for n in range(len(questions))]

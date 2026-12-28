@@ -1,4 +1,4 @@
-"""Bulbul: reads the reader's own recap aloud, and is Axo's voice."""
+"""Bulbul: the voice of Axo."""
 
 from __future__ import annotations
 

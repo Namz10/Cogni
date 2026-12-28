@@ -9,6 +9,7 @@ from __future__ import annotations
 import asyncio
 import json
 import logging
+import re
 from collections.abc import Sequence
 from dataclasses import asdict
 from functools import lru_cache
@@ -20,7 +21,7 @@ from app.clock import utcnow
 from app.db.pool import transaction
 from app.db.repos import books, capture, works
 from app.domain.bookcut import Part
-from app.domain.sittings import PAGES_PER_SITTING, pages_of
+from app.domain.sittings import PAGES_PER_SITTING, pages_of, sitting_at
 from app.domain.titles import AUTHOR_MATCH, TITLE_MATCH, author_score, plain, title_score
 from app.errors import AppError, not_found
 from app.sarvam.gateway import Caller
@@ -34,7 +35,7 @@ ORDER = ("speckled-band", "kabuliwala", "bade-ghar-ki-beti", "meditations-2")
 AHEAD = 3  # sittings prepared at a time, counting the one just opened. Each takes about 7 s, and two or three minutes to read
 ENOUGH = 3  # ideas that make a sitting worth retelling
 LEASE_SECONDS, MAX_ATTEMPTS = 100, 3
-WAIT_SECONDS = 25  # at "close the book", when a reader was quicker than we were
+WAIT_SECONDS = 25  # when a reader asks for the check and was quicker than we were
 NEW_BOOKS_A_DAY, SAMPLE_BOOKS = 3, 1
 
 
@@ -75,6 +76,20 @@ async def part(conn: capture.Conn, slug: str, sitting: int) -> dict[str, Any]:
 def parts_of(slug: str) -> list[dict[str, Any]]:
     """Every part of one of the four."""
     return list(_work(slug)["parts"])
+
+
+async def text_up_to(conn: capture.Conn, slug: str, sitting: int) -> str:
+    """Everything up to the end of this part, to look names up in."""
+    found = {n: p["pages"] for n, p in enumerate(parts_of(slug)[:sitting], 1)} if slug in _works() else await works.pages_up_to(conn, slug, range(1, sitting + 1))
+    return "\n".join(p for n in sorted(found) for page in found[n] for p in page)
+
+
+async def named_later(conn: capture.Conn, slug: str, seen: Sequence[int], names: set[str]) -> bool:
+    """Whether any of these names is in a part the reader hasn't opened, and isn't just an ordinary word with a capital."""
+    if slug not in _works():
+        return await works.named_later(conn, slug, seen, sorted(names))
+    whole = "\n".join(p for part in parts_of(slug) for page in part["pages"] for p in page)
+    return any(re.search(rf"\b{re.escape(n)}\b", whole) and not re.search(rf"\b{re.escape(n.lower())}\b", whole) for n in names)
 
 
 def _place(row: dict[str, Any]) -> dict[str, Any]:
@@ -215,6 +230,10 @@ async def _prepare_one(user: dict[str, Any], slug: str, n: int) -> None:
             await archivist.extract(ctx, work["title"])
         except AppError as e:
             error = e
+        except asyncio.CancelledError:  # whoever asked stopped waiting. The next one must be able to start at once
+            async with transaction() as conn:
+                await works.let_go(conn, slug, n, count_it=False)
+            raise
         ideas += ctx.accepted
         keyterms = archivist.merge_terms(keyterms, ctx.keyterms)
         rejected += ctx.rejected_count
@@ -239,8 +258,8 @@ def _best(ideas: Sequence[archivist.Idea]) -> list[dict[str, Any]]:
     return sorted(out, key=lambda i: (i["page_no"], -i["importance"]))
 
 
-async def ready_to_close(user: dict[str, Any], slug: str, sitting: int) -> None:
-    """Before the book is closed: make sure there is something to check against. Usually there is, and this costs one query."""
+async def ready_to_check(user: dict[str, Any], slug: str, sitting: int) -> None:
+    """Before a check: make sure there is something to check against. Usually there is, and this costs one query."""
     async def is_ready() -> bool:
         async with transaction() as conn:
             now = await part(conn, slug, sitting)
@@ -264,8 +283,8 @@ async def ready_to_close(user: dict[str, Any], slug: str, sitting: int) -> None:
 
 
 async def finish(conn: capture.Conn, user: dict[str, Any], slug: str, sitting: int, request_id: str | None) -> tuple[dict[str, Any], bool]:
-    """The reader closed the book: count the pages and get this sitting's ideas ready for the retelling."""
-    now = await part(conn, slug, sitting)
+    """The reader closed the book: count the pages. Nothing is waited for, because they may not want a check at all."""
+    await part(conn, slug, sitting)  # there is such a part
     book = await _to_shelf(conn, user, slug)
     if book["status"] != "reading":
         await books.update(conn, user["id"], book["id"], {"status": "reading"})
@@ -273,11 +292,14 @@ async def finish(conn: capture.Conn, user: dict[str, Any], slug: str, sitting: i
     session, created = await habit.log_pages(conn, user, request_id, book["id"], first, last, None, None)
     if session["book_id"] != book["id"]:
         raise AppError(409, "request_reused", "That request was already used for another book.")
-    if created:
-        ideas = now.get("ideas") or []
-        await capture.add_ideas(conn, user["id"], book["id"], session["id"], [{**i, "id": new_id()} for i in ideas])
-        await capture.add_traces(conn, session["id"], [(a, n, t, s) for a, n, t, s in now.get("trace") or []])
-        await capture.update_session(conn, user["id"], session["id"], 0, state="retelling" if ideas else "logged", verified_pages=PAGES_PER_SITTING,
-                                     keyterms=now.get("keyterms") or [], rejected_count=now.get("rejected_count") or 0)
-        session["state"] = "retelling" if ideas else "logged"
     return session, created
+
+
+async def attach(conn: capture.Conn, user: dict[str, Any], session: dict[str, Any]) -> None:
+    """The ideas of the part that was read, ready for the retelling. The session row must be locked."""
+    now = await part(conn, session["library_slug"], sitting_at(session["page_to"]))
+    ideas = now.get("ideas") or []
+    await capture.add_ideas(conn, user["id"], session["book_id"], session["id"], [{**i, "id": new_id()} for i in ideas])
+    await capture.add_traces(conn, session["id"], [(a, n, t, s) for a, n, t, s in now.get("trace") or []])
+    await capture.update_session(conn, user["id"], session["id"], session["version"], state="retelling" if ideas else "logged", verified_pages=PAGES_PER_SITTING,
+                                 keyterms=now.get("keyterms") or [], rejected_count=now.get("rejected_count") or 0, checking=True)

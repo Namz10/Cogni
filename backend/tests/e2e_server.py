@@ -45,6 +45,8 @@ PAGE = "We are made for co-operation, like feet, like hands, like eyelids. To ac
 REPLIES = ("Oh, I like her already. Why is she so scared of him?", "Hm, that's sweet. What do you think he sees in her?", "I can picture that. Has a stranger ever surprised you like that?")
 SAID = "Mini बहुत बातें करती है, and she is scared of the Cabuliwallah because of the bag he carries. फिर वो दोस्त बन गए।"
 
+WONDER = ("What was so frightening about that big bag?", "Who was still awake when all the lamps went out?", "Why would anyone keep that promise for so long?")
+
 
 class Sarvam(FakeSarvam):
     """Answers like a good day at Sarvam, at a pace that lets the waiting screens show."""
@@ -66,6 +68,13 @@ class Sarvam(FakeSarvam):
 
     def _say(self, body, calls, content=""):
         tools = {t["function"]["name"] for t in body.get("tools") or []}
+        asked = body["messages"][0]["content"]
+        if asked.startswith("A reader put a book down"):  # the question that calls them back, then the line that answers it
+            content = json.dumps({"questions": [{"question": q} for q in WONDER]})
+        elif asked.startswith("For each question, copy"):
+            sent = body["messages"][1]["content"]
+            line = " ".join(sent.split("<next_pages>")[1].split()[:14])
+            content = json.dumps({"questions": [{"quote": line}] * len(re.findall(r"^\d+\. ", sent, re.MULTILINE))}, ensure_ascii=False)
         if "propose_ideas" in tools and not any(m["role"] == "tool" for m in body["messages"]):
             quotes = ["To act against one another, then, is contrary to nature"]
             if "captain" in str(body["messages"]):
@@ -133,7 +142,7 @@ async def control(what: str, request: Request) -> dict:
         async with transaction() as db:
             await db.execute("SET LOCAL session_replication_role = replica")  # the review log refuses edits, as it should; here time itself moves
             for table, column in await columns(db):
-                await db.execute(f'UPDATE {table} SET {column} = {column} - make_interval(days => %s)', (body["days"],))
+                await db.execute(f'UPDATE {table} SET {column} = {column} - make_interval(secs => %s)', (body["days"] * 86400,))
     return {"ok": True}
 
 
@@ -141,7 +150,7 @@ async def columns(db) -> list[tuple[str, str]]:
     """Every date of what the reader did. Sign-ins stay valid."""
     cur = await db.execute("""SELECT c.table_name, c.column_name FROM information_schema.columns c JOIN information_schema.tables t USING (table_schema, table_name)
         WHERE c.table_schema = 'public' AND t.table_type = 'BASE TABLE' AND c.data_type IN ('date', 'timestamp with time zone')
-          AND c.table_name IN ('reading_sessions', 'idea_memory', 'review_events', 'ideas', 'day_plans', 'talks', 'talk_turns', 'doubts', 'doubt_pages')""")
+          AND c.table_name IN ('reading_sessions', 'idea_memory', 'review_events', 'ideas', 'day_plans', 'talks', 'talk_turns', 'doubts', 'doubt_pages', 'hooks', 'nudges')""")
     return [(r["table_name"], r["column_name"]) for r in await cur.fetchall()]
 
 
@@ -158,6 +167,7 @@ async def web(path: str) -> Response:
 
 if __name__ == "__main__":
     logging.basicConfig(format="%(name)s: %(message)s")
-    logging.getLogger("cogni.jugnu").setLevel("DEBUG" if REAL else "WARNING")
+    for part in ("jugnu", "curiosity"):
+        logging.getLogger(f"cogni.{part}").setLevel("DEBUG" if REAL else "WARNING")
     migrate(server.get_uri())
     asyncio.run(uvicorn.Server(uvicorn.Config(app, host="127.0.0.1", port=PORT, log_level=os.environ.get("E2E_LOG", "warning"))).serve(), loop_factory=asyncio.SelectorEventLoop)

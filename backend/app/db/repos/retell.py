@@ -100,17 +100,6 @@ async def set_local_texts(conn: Conn, user_id: str, texts: dict[str, str]) -> No
         await cur.executemany("UPDATE ideas SET text_local = %s WHERE user_id = %s AND id = %s", [(t, user_id, i) for i, t in texts.items()])
 
 
-async def takeaways(conn: Conn, user_id: str, book_id: str, limit: int = 3) -> list[str]:
-    """The latest ones for this book, oldest first."""
-    rows = await (await conn.execute(
-        "SELECT takeaway FROM reading_sessions WHERE user_id = %s AND book_id = %s AND state = 'sealed' ORDER BY sealed_at DESC LIMIT %s", (user_id, book_id, limit))).fetchall()
-    return [r["takeaway"] for r in reversed(rows)]
-
-
-async def set_recap(conn: Conn, user_id: str, session_id: str, recap: str) -> None:
-    await conn.execute("UPDATE reading_sessions SET recap = %s WHERE user_id = %s AND id = %s", (recap, user_id, session_id))
-
-
 async def set_spark(conn: Conn, user_id: str, session_id: str, spark: dict[str, Any]) -> None:
     await conn.execute("UPDATE reading_sessions SET spark = %s WHERE user_id = %s AND id = %s", (Jsonb(spark), user_id, session_id))
 
@@ -130,12 +119,6 @@ async def kept_elsewhere(conn: Conn, user_id: str, book_id: str, limit: int) -> 
            JOIN verdicts v ON v.idea_id = i.id AND v.is_current AND v.label IN ('recalled', 'recalled_after_cue', 'partial')
            WHERE i.user_id = %s AND i.book_id <> %s AND i.deleted_at IS NULL AND i.origin = 'page' AND s.state = 'sealed'
            ORDER BY s.sealed_at DESC, i.importance DESC, i.id LIMIT %s""", (user_id, book_id, limit))).fetchall()
-
-
-async def previously(conn: Conn, user_id: str, book_id: str) -> dict[str, Any] | None:
-    return await (await conn.execute(
-        """SELECT id AS session_id, COALESCE(recap, takeaway) AS text, open_question FROM reading_sessions
-           WHERE user_id = %s AND book_id = %s AND state = 'sealed' ORDER BY sealed_at DESC LIMIT 1""", (user_id, book_id))).fetchone()
 
 
 async def trace(conn: Conn, user_id: str, session_id: str) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:

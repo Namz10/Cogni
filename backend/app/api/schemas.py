@@ -185,10 +185,15 @@ class OpenSession(BaseModel):
     state: SessionState
 
 
-class Previously(BaseModel):
-    session_id: str
-    text: str
-    open_question: str | None
+class Hook(BaseModel):
+    """The question that waits at the place where the reader stopped."""
+
+    book_id: str
+    after_page: int
+    n: int
+    question: str
+    pop: bool  # it hasn't been put in front of them yet
+    guess: str | None
 
 
 class Today(BaseModel):
@@ -201,8 +206,9 @@ class Today(BaseModel):
     due_ideas: list[DueIdeaOut]
     due_actions: list[DueAction]
     heat: list[HeatDay]
-    previously: Previously | None
+    hook: Hook | None
     open_session: OpenSession | None
+    unchecked: OpenSession | None  # the latest reading, when it could still be checked
 
 
 class RetakeRequest(BaseModel):
@@ -249,8 +255,11 @@ class OverrideIn(Request):
     note: Line | None = None
 
 
+class CheckIn(Request):
+    wanted: bool
+
+
 class SealIn(Request):
-    takeaway: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=600)]
     action_line: Line | None = None
     open_question: Line | None = None
 
@@ -327,6 +336,48 @@ class Place(BaseModel):
     place: ChapterPlace | None
 
 
+class Answered(BaseModel):
+    question: str
+    guess: str | None
+    quote: str
+    page_no: int
+
+
+class AfterReading(BaseModel):
+    id: str
+    book_id: str
+    book_title: str
+    page_from: int
+    page_to: int
+    state: SessionState
+    library: Place | None
+    answered: Answered | None
+
+
+class HookSeenIn(Request):
+    after_page: Page
+    n: Annotated[int, Field(ge=0, le=10)]
+    guess: Line | None = None
+
+
+class PresenceIn(Request):
+    away: bool
+
+
+class DeviceIn(Request):
+    endpoint: Annotated[str, StringConstraints(min_length=10, max_length=1000)]
+    p256dh: Annotated[str, StringConstraints(min_length=80, max_length=100)]
+    auth: Annotated[str, StringConstraints(min_length=16, max_length=40)]
+
+
+class DeviceOut(Request):
+    endpoint: Annotated[str, StringConstraints(min_length=10, max_length=1000)]
+
+
+class PushKey(BaseModel):
+    key: str
+
+
 class Spark(BaseModel):
     """A link to an idea kept from another book."""
 
@@ -358,6 +409,7 @@ class Question(BaseModel):
 class Report(BaseModel):
     id: str
     state: SessionState
+    book_id: str
     book_title: str
     page_from: int
     page_to: int
@@ -367,8 +419,7 @@ class Report(BaseModel):
     transcript: str | None
     items: list[ReportItem]
     questions: list[Question]
-    suggested_question: str | None
-    takeaway: str | None
+    takeaway: str | None  # the sentence a check ended with until 29 December 2026
     action_line: str | None
     open_question: str | None
     spark: Spark | None
@@ -445,6 +496,7 @@ class VaultIdea(BaseModel):
     page_no: int | None
     origin: Literal["page", "own_words"]
     importance: int
+    cue: str
     in_queue: bool
     due_at: datetime | None
     last_label: Label | None

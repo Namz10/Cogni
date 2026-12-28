@@ -24,7 +24,7 @@ _RATINGS: dict[str, int] = {
     "recalled": GOOD, "partial": HARD, "recalled_after_cue": HARD,
     "contradicted": AGAIN, "still_contradicted": AGAIN, "could_not_answer": AGAIN,
 }
-_SHAKY = frozenset({"partial", "contradicted", "still_contradicted", "could_not_answer"})
+_HAD = frozenset({None, "recalled", "recalled_after_cue"})
 
 
 @dataclass(frozen=True)
@@ -51,5 +51,5 @@ def rating(label: str, *, gap_days: float = 0, reasoned: bool = False) -> int | 
 
 
 def should_queue(importance: int, label: str | None = None) -> bool:
-    """Only core ideas and ones shown to be shaky are scheduled; the rest wait in the Vault."""
-    return importance == 3 or label in _SHAKY
+    """Everything that slipped comes back as a question, and so do the main ideas. A small one they already had is left alone."""
+    return importance == 3 or label not in _HAD

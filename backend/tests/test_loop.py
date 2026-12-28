@@ -1,4 +1,4 @@
-"""Check my memory: retell, judge, show, seal. Real routes, SDK and database; only Sarvam's servers are fake."""
+"""Check my memory: retell, judge, show, finish. Real routes, SDK and database; only Sarvam's servers are fake."""
 
 import json
 import secrets
@@ -135,10 +135,10 @@ async def test_no_source_never_grades(start, sarvam, query):
     c = await start(ideas=())
     s = await tell(c)
     assert s["state"] == "sealing" and sarvam.decisions == [] and sarvam.chats == []
-    r = await c.post(f"{c.at}/seal", json={"takeaway": "Difficult people can't really harm me at all"})
+    r = await c.post(f"{c.at}/seal", json={})
     assert r.json()["items"] == []
-    row = (await query("SELECT origin, quote, in_queue, cue FROM ideas WHERE session_id = %s", (c.session["id"],)))[0]
-    assert row == {"origin": "own_words", "quote": None, "in_queue": True, "cue": "What did you take away from pages 41 to 52 of Meditations?"}
+    row = (await query("SELECT text, origin, quote, in_queue, cue FROM ideas WHERE session_id = %s", (c.session["id"],)))[0]
+    assert row == {"text": RETELLING, "origin": "own_words", "quote": None, "in_queue": True, "cue": "What did you say about pages 41 to 52 of Meditations?"}
 
 
 async def test_prism_receives_quote_and_lens(start, sarvam):
@@ -149,16 +149,17 @@ async def test_prism_receives_quote_and_lens(start, sarvam):
     assert f"the {CANARY} quote about Idea one" in judged["questions"]["idea_0"]["instructions"]
 
 
-async def test_silence_gets_no_rating_and_minor_ideas_stay_out_of_the_queue(start, sarvam, query):
-    c = await start([("Core kept", 3), ("Minor missing", 1), ("Minor shaky", 2)])
+async def test_whatever_slipped_comes_back_and_silence_gets_no_rating(start, sarvam, query):
+    c = await start([("Core kept", 3), ("Minor missing", 1), ("Minor shaky", 2), ("Minor kept", 1)])
     sarvam.labels = {"Minor missing": "absent", "Minor shaky": "partial"}
     await tell(c)
     rows = {r["text"]: r for r in await query(
         "SELECT i.text, i.in_queue, e.verdict, e.rating, m.due_at IS NOT NULL AS scheduled FROM ideas i JOIN review_events e ON e.idea_id = i.id LEFT JOIN idea_memory m ON m.idea_id = i.id WHERE i.session_id = %s",
         (c.session["id"],))}
-    assert (rows["Minor missing"]["verdict"], rows["Minor missing"]["rating"], rows["Minor missing"]["in_queue"]) == ("absent", None, False)
+    assert (rows["Minor missing"]["verdict"], rows["Minor missing"]["rating"], rows["Minor missing"]["in_queue"], rows["Minor missing"]["scheduled"]) == ("absent", None, True, True)
     assert (rows["Core kept"]["rating"], rows["Core kept"]["scheduled"]) == (3, True)
     assert (rows["Minor shaky"]["rating"], rows["Minor shaky"]["in_queue"]) == (2, True)
+    assert not rows["Minor kept"]["in_queue"]
 
 
 @pytest.mark.parametrize(("copied", "shown"), [("marcus expects  rude people", "Marcus expects rude people"), ("the book says be kind", None)])
@@ -178,7 +179,7 @@ async def test_grading_failure_keeps_the_words_and_invents_nothing(start, sarvam
     assert (s["state"], s["step"]) == ("sealing", "no_verdicts") and "paused" in s["progress_msg"]
     r = await report(c)
     assert (r["items"], r["transcript"]) == ([], RETELLING)
-    assert (await c.post(f"{c.at}/seal", json={"takeaway": "Other people cannot really harm who I am"})).status_code == 200
+    assert (await c.post(f"{c.at}/seal", json={})).status_code == 200
 
 
 async def test_fixing_the_transcript_judges_again(start, sarvam, query):
@@ -232,20 +233,9 @@ async def test_a_check_shows_everything_at_once_and_asks_nothing(start, sarvam):
         assert (await c.post(f"{c.at}/{path}", json={})).status_code in (404, 405)
 
 
-async def test_the_open_question_comes_from_the_most_important_thing_left_out(start, sarvam, query):
-    c = await start([("Core kept", 3), ("Core wrong", 3), ("Minor missed", 1)])
-    sarvam.labels = {"Core wrong": "contradicted", "Minor missed": "absent"}
-    await tell(c)
-    assert (await report(c))["suggested_question"] == "What about part 2?"  # left out comes before got differently
-    await query("UPDATE ideas SET cue = 'What else mattered in that part?' WHERE id = %s", (c.ideas[2],))
-    assert (await report(c))["suggested_question"] == "What about part 1?"  # a vague question is no reason to come back
-    d = await start()
-    await tell(d)
-    assert (await report(d))["suggested_question"] is None
-
-
 async def test_a_session_left_in_the_old_question_step_goes_on_to_its_results(start, sarvam, query):
     c = await start()
+    await c.post(f"{c.at}/check", json={"wanted": True})
     await tell(c)
     await query("UPDATE reading_sessions SET state = 'probing' WHERE id = %s", (c.session["id"],))
     await query("INSERT INTO utterances (id, session_id, role, seq, text, input) VALUES (%s, %s, 'student', 1, 'Why is that?', 'generated')", (secrets.token_hex(8), c.session["id"]))
@@ -253,20 +243,10 @@ async def test_a_session_left_in_the_old_question_step_goes_on_to_its_results(st
     r = await report(c)
     assert r["items"] and r["questions"] == [{"question": "Why is that?", "answer": None}]
     assert (await c.get("/today")).json()["open_session"]["state"] == "sealing"
-    assert (await c.post(f"{c.at}/seal", json={"takeaway": "Other people cannot really harm who I am"})).json()["state"] == "sealed"
+    assert (await c.post(f"{c.at}/seal", json={})).json()["state"] == "sealed"
 
 
-async def test_tts_routing(start, sarvam):
-    for lang, model, kept in (("hi-IN", "bulbul:v4-flash", "गुस्से में दूसरों को नहीं खुद को देखना है"), ("ml-IN", "bulbul:v3", "മറ്റുള്ളവർ എന്നെ ശരിക്കും വേദനിപ്പിക്കില്ല എന്ന് ഞാൻ ഓർക്കും"),
-                              ("od-IN", "bulbul:v3", "ଅନ୍ୟମାନେ ମୋତେ ପ୍ରକୃତରେ କ୍ଷତି କରିପାରିବେ ନାହିଁ ବୋଲି ମନେ ରଖିବି")):
-        c = await start(ideas=(), speak_lang=lang)
-        assert (await c.post(f"{c.at}/seal", json={"takeaway": kept})).status_code == 200
-        r = await c.get(f"{c.at}/recap/audio")
-        assert (r.content, r.headers["content-type"], r.headers["cache-control"]) == (b"ID3sound", "audio/mpeg", "private, max-age=86400")
-        assert (sarvam.spoken[-1]["model"], sarvam.spoken[-1]["language_code"]) == (model, lang)
-
-
-# Seal
+# Finishing
 
 async def test_seal_is_atomic(start, sarvam, query, monkeypatch):
     c = await start()
@@ -278,59 +258,28 @@ async def test_seal_is_atomic(start, sarvam, query, monkeypatch):
     async def crash(*_):
         raise RuntimeError("power cut")
     monkeypatch.setattr(loop.memory, "rebuild", crash)
-    body = {"takeaway": "People act badly when they cannot tell good from evil"}
+    body = {"action_line": "Look again before I get angry"}
     with pytest.raises(RuntimeError):
         await c.post(f"{c.at}/seal", json=body)
-    row = (await query("SELECT s.state, s.takeaway, p.ocr_text FROM reading_sessions s JOIN page_assets p ON p.session_id = s.id WHERE s.id = %s", (c.session["id"],)))[0]
-    assert row == {"state": "sealing", "takeaway": None, "ocr_text": "page text"}
+    row = (await query("SELECT s.state, s.action_line, p.ocr_text FROM reading_sessions s JOIN page_assets p ON p.session_id = s.id WHERE s.id = %s", (c.session["id"],)))[0]
+    assert row == {"state": "sealing", "action_line": None, "ocr_text": "page text"}
     monkeypatch.setattr(loop.memory, "rebuild", real)
     assert (await c.post(f"{c.at}/seal", json=body)).json()["state"] == "sealed"
     assert (await c.post(f"{c.at}/seal", json=body)).status_code == 200  # a retry after a lost reply
     assert (await query("SELECT ocr_text FROM page_assets WHERE session_id = %s", (c.session["id"],)))[0]["ocr_text"] is None
 
 
-async def test_cross_script_seal_check(start, sarvam):
-    c = await start()
-    await tell(c)
-    sarvam.nouls["takeaway"] = 0.95
-    copied = await c.post(f"{c.at}/seal", json={"takeaway": "एक दूसरे के ख़िलाफ़ काम करना प्रकृति के विरुद्ध है"})
-    assert (copied.status_code, copied.json()["error"]["code"]) == (422, "takeaway_copied")
-    sarvam.nouls["takeaway"] = 0.1
-    assert (await c.post(f"{c.at}/seal", json={"takeaway": "कल सुबह मैं गुस्सा करने से पहले यह याद करूँगी"})).status_code == 200
-
-
 async def test_seal_works_with_everything_down(start, sarvam, env):
     c = await start()
     env(SARVAM_API_KEY="", GLOBAL_DAILY_CAP_INR=0)
-    r = await c.post(f"{c.at}/seal", json={"takeaway": "गुस्से में दूसरों को नहीं खुद को देखना है"})
+    r = await c.post(f"{c.at}/seal", json={})
     assert (r.status_code, r.json()["state"]) == (200, "sealed")
-
-
-async def test_previously_and_the_cliffhanger(start, sarvam, query):
-    c = await start()
-    sarvam.labels = {"Idea one": "partial"}
-    await tell(c)
-    sarvam.chats.clear()
-    first = "People act badly when they cannot tell good from evil"
-    assert (await c.post(f"{c.at}/seal", json={"takeaway": first, "open_question": "Why can't they?"})).json()["open_question"] == "Why can't they?"
-    p = (await c.get("/today")).json()["previously"]
-    assert (p["text"], p["open_question"]) == (first, "Why can't they?") and sarvam.chats == []  # one note needs no model
-    assert (await c.get(f"{c.at}/recap/audio")).content == b"ID3sound"
-
-    async def another(takeaway):
-        s = (await c.post("/sessions", json={"book_id": c.book["id"], "page_from": 60, "page_to": 61})).json()
-        await c.post(f"/sessions/{s['id']}/seal", json={"takeaway": takeaway})
-        return (await c.get("/today")).json()["previously"]["text"]
-    sarvam.recap = "People act badly when they cannot tell good from evil, and I am part of the whole universe."
-    assert await another("I am a small part of the whole universe") == sarvam.recap
-    sarvam.recap = "Marcus Aurelius was a Roman emperor who later died near the Danube frontier."
-    assert await another("The ruling part of me should stay in charge") == "The ruling part of me should stay in charge"  # not the reader's words
 
 
 async def test_late_page_reading_cannot_reopen_a_sealed_session(start, sarvam, query):
     c = await start(state="capturing")
     version = (await query("SELECT version FROM reading_sessions WHERE id = %s", (c.session["id"],)))[0]["version"]
-    await c.post(f"{c.at}/seal", json={"takeaway": "Other people cannot really harm who I am"})
+    await c.post(f"{c.at}/seal", json={})
     from app.db.pool import transaction
     async with transaction() as conn:
         assert not await sessions.update_session(conn, c.user["id"], c.session["id"], version, state="judging")
@@ -350,8 +299,28 @@ async def test_nobody_else_can_touch_a_session(start, sarvam):
     c, other = await start(), await start()
     await tell(c)
     for method, path, body in (("get", "status", None), ("get", "report", None), ("get", "trace", None), ("post", "retell", {"text": "x"}), ("patch", "transcript", {"text": "x"}),
-                               ("post", "seal", {"takeaway": "six words are needed to seal"}),
-                               ("get", "recap/audio", None)):
+                               ("post", "seal", {}), ("get", "after", None), ("post", "check", {"wanted": True})):
         r = await other.request(method, f"{c.at}/{path}", json=body)
         assert r.status_code == 404, path
     assert (await other.post(f"{c.at}/audio?seq=0", files={"file": ("a.wav", WAV, "audio/wav")})).status_code == 404
+
+
+async def test_only_a_wanted_check_waits_on_home(start, sarvam):
+    c = await start(ideas=())
+
+    async def waiting():
+        return (await c.get("/today")).json()["open_session"]
+    assert await waiting() is None  # reading asks for nothing
+    after = (await c.get(f"{c.at}/after")).json()
+    assert (after["book_title"], after["page_from"], after["page_to"], after["library"], after["answered"]) == ("Meditations", 41, 52, None, None)
+    assert (await c.post(f"{c.at}/check", json={"wanted": True})).json()["state"] == "logged"
+    assert (await waiting())["id"] == c.session["id"]
+    await c.post(f"{c.at}/check", json={"wanted": False})
+    assert await waiting() is None
+
+
+async def test_results_are_kept_even_if_the_reader_just_leaves(start, sarvam):
+    c = await start()
+    assert (await c.get("/vault")).json() == []  # before the retelling this would give the ideas away
+    await tell(c)
+    assert [i["text"] for i in (await c.get("/vault")).json()] == ["Idea one"]

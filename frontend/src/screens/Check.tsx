@@ -26,28 +26,30 @@ export function CheckWhich({ me }: { me: Me }) {
       ))}</ul>}
       {books && (form ? <AddBook me={me} onAdded={(b) => go(`/check/${b.id}`)} onCancel={own?.length ? () => setAdding(false) : undefined} />
         : <div><button type="button" onClick={() => setAdding(true)}><Icon name="plus" />Another book</button></div>)}
-      {here && here.length > 0 && <section className="section"><h2>Reading it inside Cogni?</h2><p className="pencil">Cogni already has these pages. Read the next part, and the check starts when you close the book.</p>
+      {!open && today?.unchecked && <Link to={`/after/${today.unchecked.id}`} className="card pickbook"><Icon name="book" /><span><strong>What you read last</strong><br /><span className="pencil">{books?.find((b) => b.id === today.unchecked!.book_id)?.title}, pages {today.unchecked.page_from} to {today.unchecked.page_to}</span></span><Icon name="next" /></Link>}
+      {here && here.length > 0 && <section className="section"><h2>Reading it inside Cogni?</h2><p className="pencil">Cogni already has these pages. Read the next part, close the book, and choose Gaju.</p>
         <ul className="picks">{here.map((b) => <li key={b.id}><Link to={nextPart(b)} className="pickbook"><Cover title={b.title} slug={b.library_slug} small /><strong>{b.title}</strong><Icon name="next" /></Link></li>)}</ul></section>}
       {books?.length === 0 && <p className="pencil">No book with you? <Link to="/">Read one here</Link>, in parts of two or three minutes.</p>}
     </Page>
   );
 }
 
-/** Still the first step: which pages. Photos of them come next. */
-export function CheckPages({ id }: { id: string }) {
+/** Which pages of their own book. For a check, photos of them come next. Otherwise the reader chooses what to do with them. */
+export function CheckPages({ id, check = false }: { id: string; check?: boolean }) {
+  const top = check ? <Steps at={0} /> : <div><Link to="/" className="button quiet"><Icon name="back" />Home</Link></div>;
   const { data: books, error, reload } = useLoad(api.books);
   const book = books?.find((b) => b.id === id);
-  if (!book) return <Page title="Which pages did you read?" before={<Steps at={0} />}><Failure message={error ?? (books ? "That book isn't on your shelf." : undefined)} retry={error ? reload : undefined} />{!books && !error && <Bones label="Opening your book." heights={["14rem"]} />}</Page>;
+  if (!book) return <Page title="Which pages did you read?" before={top}><Failure message={error ?? (books ? "That book isn't on your shelf." : undefined)} retry={error ? reload : undefined} />{!books && !error && <Bones label="Opening your book." heights={["14rem"]} />}</Page>;
   return (
-    <Page title="Which pages did you read?" before={<Steps at={0} />}>
+    <Page title="Which pages did you read?" before={top}>
       <p className="pencil"><cite>{book.title}</cite></p>
-      <PageNumbers book={book} />
+      <PageNumbers book={book} check={check} />
       <div><Link to={`/with/${id}`} className="button quiet">Not read them yet? Set a timer</Link></div>
     </Page>
   );
 }
 
-function PageNumbers({ book }: { book: Book }) {
+function PageNumbers({ book, check }: { book: Book; check: boolean }) {
   const [from, setFrom] = useState((book.last_page ?? 0) + 1);
   const [to, setTo] = useState(NaN);
   const key = useRef("");
@@ -56,7 +58,11 @@ function PageNumbers({ book }: { book: Book }) {
     <form className="field-card stack wide" onSubmit={(e) => {
       e.preventDefault();
       key.current ||= crypto.randomUUID(); // the same tap, sent twice, logs once
-      void run(async () => go(`/session/${(await api.logPages(book.id, from, to, key.current)).id}`, { replace: true }));
+      void run(async () => {
+        const { id } = await api.logPages(book.id, from, to, key.current);
+        if (check) await api.check(id);
+        go(`/${check ? "session" : "after"}/${id}`, { replace: true });
+      });
     }}>
       <div className="row" style={{ alignItems: "end" }}>
         <Field label="From page"><input className="pages" type="number" inputMode="numeric" required min={1} max={20000} value={from || ""} onChange={(e) => { key.current = ""; setFrom(e.target.valueAsNumber); }} /></Field>

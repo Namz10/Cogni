@@ -1,11 +1,12 @@
 import { type FormEvent, useEffect, useState } from "react";
 import { Axo } from "../axo";
 import { Cover } from "../cover";
+import { Gaju } from "../gaju";
 import { Jugnu } from "../jugnu";
 import { LANGUAGES, type Lang, type Me, api } from "../lib/api";
 import { useAction } from "../lib/hooks";
 import { smoothly } from "../lib/router";
-import { Badge, Failure, Field, Icon, ThemeSwitch } from "../ui";
+import { Failure, Field, Icon, ThemeSwitch } from "../ui";
 
 export const timeZone = () => Intl.DateTimeFormat().resolvedOptions().timeZone;
 
@@ -23,6 +24,13 @@ export const LanguagePicker = ({ value, onChange }: { value: Lang; onChange: (l:
     {Object.entries(LANGUAGES).map(([code, name]) => <option key={code} value={code}>{name}</option>)}
   </select>
 );
+
+const SHELF: [string, string, string?][] = [
+  ["The Speckled Band", "Arthur Conan Doyle", "speckled-band"], ["बड़े घर की बेटी", "प्रेमचंद", "bade-ghar-ki-beti"], ["Pride and Prejudice", "Jane Austen"], ["The Cabuliwallah", "Rabindranath Tagore", "kabuliwala"],
+  ["பொன்னியின் செல்வன்", "கல்கி"], ["Meditations, Book II", "Marcus Aurelius", "meditations-2"], ["Dracula", "Bram Stoker"],
+];
+
+const Trio = () => <div className="trio" aria-hidden="true"><Jugnu glow="lit" size={200} /><Gaju mind="proud" size={260} /><Axo mood="hello" size={210} /></div>;
 
 type Form = "login" | "register";
 
@@ -42,29 +50,47 @@ export function Landing({ onSignIn }: { onSignIn: (me: Me, to?: string) => void 
 
   return (
     <main className="landing">
-      <header className="landing-top">
+      <header className="landing-top grape">
         <span className="brand"><img src="/logo-small.webp" alt="" width="40" height="40" />Cogni</span>
         <span className="row"><ThemeSwitch /><button type="button" onClick={() => show("login")}>Sign in</button></span>
       </header>
 
-      <section className="hero">
+      <section className="hero grape">
         <div className="stack">
           <h1>Remember what you read. And finish the book.</h1>
-          <p className="lede">Tell Cogni what you just read, in any language. It checks you against your own pages and shows what you left out, in the book's exact words.</p>
+          <p className="lede">Read in parts of a few minutes. Three friends clear your doubts, check what stuck, and leave you with a question you'll want answered.</p>
           <div className="row"><button type="button" className="primary big" disabled={busy} onClick={() => show("register")}>Make a free account</button><button type="button" className="big" disabled={busy} onClick={sample}>{busy ? "Opening the pages…" : "Try it with two pages"}</button></div>
-          <p className="hint">Trying it needs no sign-up. The sample is deleted after a day.</p>
+          <p className="small">Trying it needs no sign-up. The sample is deleted after a day.</p>
           <Failure message={error} />
         </div>
-        <ol className="does" aria-label="What Cogni does">
-          <li className="card"><Jugnu glow="lit" size={72} /><div><h2>Ask Jugnu</h2><p>Stuck on a word or a hidden meaning? Jugnu makes it simple, from the pages you've read. No spoilers.</p></div></li>
-          <li className="card"><Badge icon="mic" /><div><h2>Check my memory</h2><p>Say what you read. Cogni compares it with your pages and shows what you missed.</p></div></li>
-          <li className="card"><Axo mood="curious" size={72} /><div><h2>Talk to Axo</h2><p>A curious friend who has never read your book. Explain it, get asked questions, see it from another side. Nothing is checked.</p></div></li>
-        </ol>
+        <Trio />
+      </section>
+      <section className="shelf-edge" aria-label="Books inside Cogni">
+        <ul tabIndex={0} className="rail" aria-label="Some of the books inside Cogni">{SHELF.map(([title, author, slug]) => <li key={title} className="book"><Cover title={title} author={author} slug={slug} /></li>)}</ul>
+        <p className="pencil">Free classics in English and nine Indian languages. Or bring the paper book you already have.</p>
       </section>
 
-      <section className="band" aria-labelledby="ask" style={{ paddingBottom: 0 }}>
-        <div className="stack"><h2 id="ask">Ask Jugnu</h2>
-          <p className="lede">Tap the line that stopped you, or add a photo of the page. Ask in your own mix of languages. These are Jugnu's real answers, four parts into <cite>Pride and Prejudice</cite>.</p></div>
+      <section className="band" aria-labelledby="what">
+        <h2 id="what">Three friends, one book</h2>
+        <ul className="three">
+          <li className="solid of-jugnu door"><Jugnu glow="lit" size={124} /><div className="what"><p className="when">Clear a doubt</p><h3>Ask Jugnu</h3><p>Stuck on a word or a hidden meaning? Jugnu makes it simple, from the pages you've read. No spoilers.</p></div></li>
+          <li className="solid of-gaju door"><Gaju mind="hello" size={124} /><div className="what"><p className="when">Check my memory</p><h3>Tell Gaju</h3><p>Say what you remember. Gaju shows what stuck, and what slipped away, in the book's own words.</p></div></li>
+          <li className="solid of-axo door"><Axo mood="curious" size={124} /><div className="what"><p className="when">Just a chat</p><h3>Talk to Axo</h3><p>A curious friend who has never read your book. Tell the story, get asked things. Nothing is checked.</p></div></li>
+        </ul>
+      </section>
+
+      <section className="band solid sun" aria-labelledby="back">
+        <div className="explain">
+          <div className="stack"><h2 id="back">Every part leaves you with a question</h2>
+            <p className="lede">You stop at the end of a part. When you open Cogni again, one question about what comes next is waiting. The answer is a few minutes of reading away.</p>
+            <p>Make a guess first, if you like. If the next part settles it, you see the line that does.</p></div>
+          <div className="call"><p>Before you read on in <cite>The Speckled Band</cite></p><p><strong>Where did that low clear whistle come from at three in the morning?</strong></p></div>
+        </div>
+      </section>
+
+      <section className="band solid of-jugnu" aria-labelledby="ask">
+        <div className="speaker"><Jugnu glow="lit" size={150} /><div className="stack"><h2 id="ask">Ask Jugnu</h2>
+          <p className="lede">Tap the line that stopped you, or add a photo of the page. Ask in your own mix of languages. These are Jugnu's real answers, four parts into <cite>Pride and Prejudice</cite>.</p></div></div>
         <ul className="proof two-up">
           <li className="card"><p className="pencil" lang="hi-Latn">Mrs Bennet ke nerves wali baat, Mr Bennet mazaak kar rahe hain kya?</p><p className="told" lang="hi-Latn">Haan, Mr. Bennet mazaak kar rahe hain. Mrs. Bennet jab bhi pareshan hoti hain, wo apne 'nerves' ki baat karti hain. Mr. Bennet ise seriously nahi lete.</p>
             <p className="reading"><mark>I have a high respect for your nerves. They are my old friends.</mark></p></li>
@@ -73,54 +99,36 @@ export function Landing({ onSignIn }: { onSignIn: (me: Me, to?: string) => void 
         </ul>
       </section>
 
-      <section className="band" aria-labelledby="check">
-        <div className="stack"><h2 id="check">Check my memory</h2>
-          <p className="lede">Add photos or a PDF of the pages, then talk. This is a real result: two pages of <cite>Meditations</cite>, retold in Hindi and English.</p></div>
+      <section className="band solid of-gaju" aria-labelledby="check">
+        <div className="speaker"><Gaju mind="proud" size={150} /><div className="stack"><h2 id="check">Tell Gaju</h2>
+          <p className="lede">An elephant never forgets. Say what you read, and see it next to the page. This is a real result: two pages of <cite>Meditations</cite>, retold in Hindi and English.</p></div></div>
         <ul className="proof">
           <li className="card"><h3>You remembered</h3><p className="reading" lang="hi">“आज मुझे busy body, ungrateful और arrogant लोग मिलेंगे”</p><p className="reading"><mark>I shall meet with the busybody, the ungrateful, arrogant, deceitful, envious, unsocial.</mark></p></li>
-          <li className="card"><h3>You left out</h3><p className="pencil">This wasn't mentioned, so here is the line itself. It comes back later as a question.</p><p className="reading"><mark>we are made for co-operation, like feet, like hands, like eyelids</mark></p></li>
+          <li className="card"><h3>You left out</h3><p className="pencil">This wasn't mentioned, so here is the line itself. Gaju asks about it later.</p><p className="reading"><mark>we are made for co-operation, like feet, like hands, like eyelids</mark></p></li>
           <li className="card"><h3>The book says it differently</h3><p className="reading" lang="hi">“God से जो कुछ भी आता है उसमें कोई providence नहीं होती”</p><p className="reading"><mark>All that is from the gods is full of providence.</mark></p></li>
         </ul>
       </section>
 
-      <section className="band night" aria-labelledby="axo">
+      <section className="band solid of-axo" aria-labelledby="axo">
         <div className="explain">
-          <div className="stack"><h2 id="axo">Talk to Axo</h2>
-            <p className="lede">No marks and no right answers. Tap once and talk. When you stop, Axo answers out loud, and asks the next thing it's curious about. You can talk for as long as you like.</p>
-            <Axo mood="talking" size={220} /></div>
+          <div className="stack"><Axo mood="talking" size={200} /><h2 id="axo">Talk to Axo</h2>
+            <p className="lede">No marks and no right answers. Tap once and talk. When you stop, Axo answers out loud, and asks the next thing it's curious about.</p></div>
           <div className="stack wide"><div className="said">
             <p className="mine">They fall in love that same night, which I find a bit silly.</p>
             <p className="axos">I can see why that feels rushed. Why do you think they fell so fast instead of taking it slow?</p>
             <p className="mine">Does it end well?</p>
             <p className="axos">I honestly don't know, I haven't read it. How do you imagine it ends given how rushed everything is?</p></div>
-            <p className="pencil small">Axo's real replies about <cite>Romeo and Juliet</cite>.</p></div>
+            <p className="small">Axo's real replies about <cite>Romeo and Juliet</cite>.</p></div>
         </div>
-        <div className="stack"><p className="pencil">Speak the way you think. Mixing languages in one sentence is fine.</p>
-          <p className="tongues">{Object.entries(LANGUAGES).map(([code, name]) => <span key={code} lang={code === "od-IN" ? "or" : code.slice(0, 2)}>{name.split(" (")[0]}</span>)}</p></div>
       </section>
 
-      <section className="band" aria-labelledby="back">
-        <h2 id="back">Why you'll come back to the book</h2>
-        <ul className="returns">
-          <li><Badge icon="sound" /><p><strong>You never lose your place.</strong> Open Cogni and hear what you said last time, with the question you left open.</p></li>
-          <li><Badge icon="review" /><p><strong>What you left out returns.</strong> As a question, a day or more later. You answer first, then see the page.</p></li>
-          <li><Badge icon="check" /><p><strong>Two pages keep the day.</strong> Five days of reading earn a day off.</p></li>
-        </ul>
+      <section className="band" aria-labelledby="tongues"><h2 id="tongues">Speak the way you think</h2>
+        <p className="lede">Mixing languages in one sentence is fine.</p>
+        <p className="tongues">{Object.entries(LANGUAGES).map(([code, name]) => <span key={code} lang={code === "od-IN" ? "or" : code.slice(0, 2)}>{name.split(" (")[0]}</span>)}</p>
       </section>
 
-      <section className="band" aria-labelledby="books" style={{ paddingTop: 0 }}>
-        <div className="stack"><h2 id="books">No book with you?</h2>
-          <p className="lede">Name any free classic and read it here, in parts of a few minutes. These four are ready now.</p></div>
-        <ul tabIndex={0} className="rail" aria-label="Books inside Cogni">
-          <li className="book"><Cover title="The Speckled Band" author="Arthur Conan Doyle" slug="speckled-band" /></li>
-          <li className="book"><Cover title="The Cabuliwallah" author="Rabindranath Tagore" slug="kabuliwala" /></li>
-          <li className="book"><Cover title="बड़े घर की बेटी" author="प्रेमचंद" slug="bade-ghar-ki-beti" /></li>
-          <li className="book"><Cover title="Meditations, Book II" author="Marcus Aurelius" slug="meditations-2" /></li>
-        </ul>
-      </section>
-
-      <section className="landing-end">
-        <img src="/logo.webp" alt="A reader with headphones at a laptop, with Axo the axolotl on the desk" width="720" height="720" loading="lazy" />
+      <section className="landing-end grape">
+        <Trio />
         <h2>Read it. Say it. Keep it.</h2>
         <button type="button" className="primary big" disabled={busy} onClick={() => show("register")}>Make a free account</button>
       </section>
