@@ -1,8 +1,8 @@
 import { type FormEvent, useEffect, useState } from "react";
 import { Axo } from "../axo";
 import { Cover } from "../cover";
-import { Gaju } from "../gaju";
-import { Jugnu } from "../jugnu";
+import { Tembo } from "../tembo";
+import { Lumen } from "../lumen";
 import { LANGUAGES, type Lang, type Me, api } from "../lib/api";
 import { useAction } from "../lib/hooks";
 import { smoothly } from "../lib/router";
@@ -30,7 +30,7 @@ const SHELF: [string, string, string?][] = [
   ["பொன்னியின் செல்வன்", "கல்கி"], ["Meditations, Book II", "Marcus Aurelius", "meditations-2"], ["Dracula", "Bram Stoker"],
 ];
 
-const Trio = () => <div className="trio" aria-hidden="true"><Jugnu glow="lit" size={200} /><Gaju mind="proud" size={260} /><Axo mood="hello" size={210} /></div>;
+const Trio = () => <div className="trio" aria-hidden="true"><Lumen glow="lit" size={200} /><Tembo mind="proud" size={260} /><Axo mood="hello" size={210} /></div>;
 
 type Form = "login" | "register";
 
@@ -58,12 +58,13 @@ export function Landing({ onSignIn }: { onSignIn: (me: Me, to?: string) => void 
       <section className="hero grape">
         <div className="stack">
           <h1>Remember what you read. And finish the book.</h1>
-          <p className="lede">Read in parts of a few minutes. Three friends clear your doubts, check what stuck, and leave you with a question you'll want answered.</p>
+          <p className="lede">Read in parts of a few minutes. Clear a doubt the moment it stops you, say what you remember, and leave with a question you'll want answered.</p>
           <div className="row"><button type="button" className="primary big" disabled={busy} onClick={() => show("register")}>Make a free account</button><button type="button" className="big" disabled={busy} onClick={sample}>{busy ? "Opening the pages…" : "Try it with two pages"}</button></div>
           <p className="small">Trying it needs no sign-up. The sample is deleted after a day.</p>
           <Failure message={error} />
         </div>
-        <Trio />
+        <div className="solid sun teaser"><Cover title="The Speckled Band" author="Arthur Conan Doyle" slug="speckled-band" />
+          <div><p className="wonder">Where did that low clear whistle come from at three in the morning?</p><p>The question five parts into <cite>The Speckled Band</cite>. The next part takes two minutes.</p></div></div>
       </section>
       <section className="shelf-edge" aria-label="Books inside Cogni">
         <ul tabIndex={0} className="rail" aria-label="Some of the books inside Cogni">{SHELF.map(([title, author, slug]) => <li key={title} className="book"><Cover title={title} author={author} slug={slug} /></li>)}</ul>
@@ -71,11 +72,11 @@ export function Landing({ onSignIn }: { onSignIn: (me: Me, to?: string) => void 
       </section>
 
       <section className="band" aria-labelledby="what">
-        <h2 id="what">Three friends, one book</h2>
+        <h2 id="what">Three companions for one book</h2>
         <ul className="three">
-          <li className="solid of-jugnu door"><Jugnu glow="lit" size={124} /><div className="what"><p className="when">Clear a doubt</p><h3>Ask Jugnu</h3><p>Stuck on a word or a hidden meaning? Jugnu makes it simple, from the pages you've read. No spoilers.</p></div></li>
-          <li className="solid of-gaju door"><Gaju mind="hello" size={124} /><div className="what"><p className="when">Check my memory</p><h3>Tell Gaju</h3><p>Say what you remember. Gaju shows what stuck, and what slipped away, in the book's own words.</p></div></li>
-          <li className="solid of-axo door"><Axo mood="curious" size={124} /><div className="what"><p className="when">Just a chat</p><h3>Talk to Axo</h3><p>A curious friend who has never read your book. Tell the story, get asked things. Nothing is checked.</p></div></li>
+          <li className="solid of-lumen door"><Lumen glow="lit" size={124} /><div className="what"><h3>Ask Lumen</h3><p className="when">Clear a doubt</p><p>Stuck on a word or a hidden meaning? Lumen makes it simple, from the pages you've read. No spoilers.</p></div></li>
+          <li className="solid of-tembo door"><Tembo mind="hello" size={124} /><div className="what"><h3>Tell Tembo</h3><p className="when">Check my memory</p><p>Say what you remember. Tembo shows what stuck, and what slipped away, in the book's own words.</p></div></li>
+          <li className="solid of-axo door"><Axo mood="curious" size={124} /><div className="what"><h3>Talk to Axo</h3><p className="when">Just a chat</p><p>A curious friend who has never read your book. Tell the story, get asked things. Nothing is checked.</p></div></li>
         </ul>
       </section>
 
@@ -84,27 +85,27 @@ export function Landing({ onSignIn }: { onSignIn: (me: Me, to?: string) => void 
           <div className="stack"><h2 id="back">Every part leaves you with a question</h2>
             <p className="lede">You stop at the end of a part. When you open Cogni again, one question about what comes next is waiting. The answer is a few minutes of reading away.</p>
             <p>Make a guess first, if you like. If the next part settles it, you see the line that does.</p></div>
-          <div className="call"><p>Before you read on in <cite>The Speckled Band</cite></p><p><strong>Where did that low clear whistle come from at three in the morning?</strong></p></div>
+          <div className="call"><p><strong>Dracula left you a question</strong></p><p>What were the passengers so excited about that they kept urging the driver to lash the horses harder?</p></div>
         </div>
       </section>
 
-      <section className="band solid of-jugnu" aria-labelledby="ask">
-        <div className="speaker"><Jugnu glow="lit" size={150} /><div className="stack"><h2 id="ask">Ask Jugnu</h2>
-          <p className="lede">Tap the line that stopped you, or add a photo of the page. Ask in your own mix of languages. These are Jugnu's real answers, four parts into <cite>Pride and Prejudice</cite>.</p></div></div>
+      <section className="band solid of-lumen" aria-labelledby="ask">
+        <div className="speaker"><Lumen glow="lit" size={150} /><div className="stack"><h2 id="ask">Ask Lumen</h2>
+          <p className="lede">Tap the line that stopped you, or add a photo of the page. Ask in your own mix of languages. These are Lumen's real answers, four parts into <cite>Pride and Prejudice</cite>.</p></div></div>
         <ul className="proof two-up">
           <li className="card"><p className="pencil" lang="hi-Latn">Mrs Bennet ke nerves wali baat, Mr Bennet mazaak kar rahe hain kya?</p><p className="told" lang="hi-Latn">Haan, Mr. Bennet mazaak kar rahe hain. Mrs. Bennet jab bhi pareshan hoti hain, wo apne 'nerves' ki baat karti hain. Mr. Bennet ise seriously nahi lete.</p>
             <p className="reading"><mark>I have a high respect for your nerves. They are my old friends.</mark></p></li>
           <li className="card"><p className="pencil">Darcy seems rude. Is he secretly a good man?</p><p className="told">I only know the pages you've read, so I can't say what comes later. Ask me about anything on them.</p>
-            <p className="pencil small">Jugnu never gets the pages you haven't read, or the name of the book.</p></li>
+            <p className="pencil small">Lumen never gets the pages you haven't read, or the name of the book.</p></li>
         </ul>
       </section>
 
-      <section className="band solid of-gaju" aria-labelledby="check">
-        <div className="speaker"><Gaju mind="proud" size={150} /><div className="stack"><h2 id="check">Tell Gaju</h2>
+      <section className="band solid of-tembo" aria-labelledby="check">
+        <div className="speaker"><Tembo mind="proud" size={150} /><div className="stack"><h2 id="check">Tell Tembo</h2>
           <p className="lede">An elephant never forgets. Say what you read, and see it next to the page. This is a real result: two pages of <cite>Meditations</cite>, retold in Hindi and English.</p></div></div>
         <ul className="proof">
           <li className="card"><h3>You remembered</h3><p className="reading" lang="hi">“आज मुझे busy body, ungrateful और arrogant लोग मिलेंगे”</p><p className="reading"><mark>I shall meet with the busybody, the ungrateful, arrogant, deceitful, envious, unsocial.</mark></p></li>
-          <li className="card"><h3>You left out</h3><p className="pencil">This wasn't mentioned, so here is the line itself. Gaju asks about it later.</p><p className="reading"><mark>we are made for co-operation, like feet, like hands, like eyelids</mark></p></li>
+          <li className="card"><h3>You left out</h3><p className="pencil">This wasn't mentioned, so here is the line itself. Tembo asks about it later.</p><p className="reading"><mark>we are made for co-operation, like feet, like hands, like eyelids</mark></p></li>
           <li className="card"><h3>The book says it differently</h3><p className="reading" lang="hi">“God से जो कुछ भी आता है उसमें कोई providence नहीं होती”</p><p className="reading"><mark>All that is from the gods is full of providence.</mark></p></li>
         </ul>
       </section>

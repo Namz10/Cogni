@@ -1,6 +1,6 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-import "@fontsource-variable/baloo-2/wght.css";
+import "@fontsource-variable/anek-latin/wght.css";
 import "@fontsource-variable/literata/wght.css";
 import "@fontsource/mukta/latin-400.css";
 import "@fontsource/mukta/latin-600.css";

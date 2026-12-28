@@ -29,17 +29,17 @@ export async function signUp(page: Page) {
 export async function readSitting(page: Page, n: number) {
   await expect(page.getByText(`Part ${n} of`)).toBeVisible();
   await page.getByRole("button", { name: "Close the book" }).click();
-  await expect(page.getByRole("heading", { name: `Part ${n}, done!` })).toBeVisible();
+  await expect(page.getByRole("heading", { name: `Part ${n}, done` })).toBeVisible();
 }
 
 /** Reads a part, and chooses the check at the end of it. */
 export async function readAndCheck(page: Page, n: number) {
   await readSitting(page, n);
-  await tellGaju(page);
+  await tellTembo(page);
 }
 
-export async function tellGaju(page: Page) {
-  await page.getByRole("button", { name: "Tell Gaju" }).click();
+export async function tellTembo(page: Page) {
+  await page.getByRole("button", { name: "Tell Tembo" }).click();
   await expect(page.getByRole("button", { name: "Start speaking" })).toBeVisible();
 }
 
@@ -53,7 +53,7 @@ export async function type(page: Page, text: string) {
 export async function finish(page: Page, question?: string) {
   if (question) await page.getByLabel("What are you still wondering? (optional)").fill(question);
   await page.getByRole("button", { name: "Done", exact: true }).click();
-  await expect(page.getByRole("heading", { name: "Gaju will remember" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Tembo will remember" })).toBeVisible();
 }
 
 /** Nothing sticks out sideways, and axe finds no accessibility problem, in light and in dark. */

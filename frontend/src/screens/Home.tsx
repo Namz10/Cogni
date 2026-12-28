@@ -1,8 +1,8 @@
 import { type ReactNode, useEffect } from "react";
 import { Axo } from "../axo";
 import { Cover } from "../cover";
-import { Gaju } from "../gaju";
-import { Jugnu } from "../jugnu";
+import { Tembo } from "../tembo";
+import { Lumen } from "../lumen";
 import { type Hook, type LibraryBook, type Me, type Today, api } from "../lib/api";
 import { useAction, useLoad } from "../lib/hooks";
 import { placeName, plan, week } from "../lib/plan";
@@ -36,8 +36,8 @@ export function Home({ me, onDue }: { me: Me; onDue: (n: number) => void }) {
 /** The three things Cogni does. They share nothing, so no card mentions another. */
 const Three = () => (
   <div className="three">
-    <Feature world="jugnu" to="/ask" name="Ask Jugnu" when="Clear a doubt" art={<Jugnu glow="lit" size={124} />}>Stuck on a word or a hidden meaning? Jugnu makes it simple, from the pages you've read. No spoilers.</Feature>
-    <Feature world="gaju" to="/check" name="Tell Gaju" when="Check my memory" art={<Gaju mind="hello" size={124} />}>Say what you remember. Gaju shows what stuck, and what slipped away, in the book's own words.</Feature>
+    <Feature world="lumen" to="/ask" name="Ask Lumen" when="Clear a doubt" art={<Lumen glow="lit" size={124} />}>Stuck on a word or a hidden meaning? Lumen makes it simple, from the pages you've read. No spoilers.</Feature>
+    <Feature world="tembo" to="/check" name="Tell Tembo" when="Check my memory" art={<Tembo mind="hello" size={124} />}>Say what you remember. Tembo shows what stuck, and what slipped away, in the book's own words.</Feature>
     <Feature world="axo" to="/talk" name="Talk to Axo" when="Just a chat" art={<Axo mood="curious" size={124} />}>A curious friend who has never read your book. Tell the story, get asked things. Nothing is checked.</Feature>
   </div>
 );
@@ -45,7 +45,7 @@ const Three = () => (
 const Feature = ({ world, to, name, when, art, children }: { world: string; to: string; name: string; when: string; art: ReactNode; children: ReactNode }) => (
   <section className={`solid of-${world} door`}>
     {art}
-    <div className="what"><p className="when">{when}</p><h3><Link to={to} className="whole">{name}</Link></h3><p>{children}</p></div>
+    <div className="what"><h3><Link to={to} className="whole">{name}</Link></h3><p className="when">{when}</p><p>{children}</p></div>
   </section>
 );
 
@@ -68,8 +68,7 @@ function CarryOn({ t, me, library, hook, onSkip }: { t: Today; me: Me; library?:
     <section className="solid sun carry-on" aria-labelledby="carry-on">
       {book && <Cover title={book.title} author={book.author} slug={book.library_slug} />}
       <div className="stack">
-        <div>{!s && hook && <p className="when">Where you stopped</p>}
-          <h2 id="carry-on">{s ? (told ? "Your results are ready" : me.is_demo ? "Two pages are open for you" : "Gaju is waiting to hear it") : action === "finished" ? "You finished it!" : hook?.question ?? "Carry on"}</h2>
+        <div><h2 id="carry-on" className={!s && hook && action !== "finished" ? "wonder" : undefined}>{s ? (told ? "Your results are ready" : me.is_demo ? "Two pages are open for you" : "Tembo is waiting to hear it") : action === "finished" ? "You finished it." : hook?.question ?? "Carry on"}</h2>
           <p><cite>{book?.title}</cite>{where && `, ${where}`}</p></div>
         <div className="row">
           <Link to={to} className="button primary big">{s ? (told ? "See what stuck" : me.is_demo ? "Open the pages" : "Say it now") : action === "library" ? `Read for ${work ? minutes(work.words / work.sittings) : 2} minutes` : action === "finished" ? "Pick the next one" : "Read on"}</Link>
@@ -107,9 +106,9 @@ function Margin({ t }: { t: Today }) {
   const left = t.floor_pages - t.streak.pages_today;
   return (
     <>
-      {!t.open_session && t.unchecked && t.unchecked.state === "logged" && <section className="card section"><div><h2>Still fresh?</h2><p>Tell Gaju or Axo about what you read last.</p></div><div><Link to={`/after/${t.unchecked.id}`} className="button">Choose one</Link></div></section>}
+      {!t.open_session && t.unchecked && t.unchecked.state === "logged" && <section className="card section"><div><h2>Still fresh?</h2><p>Tell Tembo or Axo about what you read last.</p></div><div><Link to={`/after/${t.unchecked.id}`} className="button">Choose one</Link></div></section>}
       {t.due_ideas.length > 0 && (
-        <section className="solid of-gaju section"><div><h2>Gaju has {plural(t.due_ideas.length, "question")}</h2><p>{t.due_ideas[0]!.cue}</p></div><div><Link to="/memory" className="button">Answer from memory</Link></div></section>
+        <section className="solid of-tembo section"><div><h2>Tembo has {plural(t.due_ideas.length, "question")}</h2><p>{t.due_ideas[0]!.cue}</p></div><div><Link to="/memory" className="button">Answer from memory</Link></div></section>
       )}
       {t.due_actions.length > 0 && (
         <section className="card section"><h2>You said you would</h2><ul className="lines">{t.due_actions.map((a) => <li key={a.session_id}><span>{a.action_line}</span><span className="pencil small">{day(a.local_day)}. Did you?</span></li>)}</ul></section>

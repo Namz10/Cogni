@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { finish, noAxo, readAndCheck, readSitting, signUp, sound, tellGaju, type, watch } from "./helpers";
+import { finish, noAxo, readAndCheck, readSitting, signUp, sound, tellTembo, type, watch } from "./helpers";
 
 const RESULT = /^You remembered|^None of these/;
 
@@ -7,7 +7,7 @@ test("a new reader sees what Cogni does, reads, checks their memory, and is call
   test.setTimeout(120_000); // twelve screens, each checked in both themes
   const clean = watch(page);
   const me = await signUp(page);
-  for (const name of ["Ask Jugnu", "Tell Gaju", "Talk to Axo"]) {
+  for (const name of ["Ask Lumen", "Tell Tembo", "Talk to Axo"]) {
     const box = (await page.getByRole("link", { name }).boundingBox())!;
     expect(box.y + box.height, `${name} is on the first screen`).toBeLessThan(isMobile ? 2 * 844 : 860); // a phone may need one short scroll
   }
@@ -18,7 +18,7 @@ test("a new reader sees what Cogni does, reads, checks their memory, and is call
   await readSitting(page, 1);
   await expect(page.getByRole("button", { name: "Talk to Axo" })).toBeVisible(); // two doors, side by side
   await sound(page, "after");
-  await tellGaju(page);
+  await tellTembo(page);
   await noAxo(page);
   await sound(page, "say-it");
   await type(page, "Mini talks all day long and is scared of the Cabuliwallah because of his bag. Then they become friends.");
@@ -81,7 +81,7 @@ test("the sample opens on the pages, and the recorded retelling gets a real repo
   await expect(page.getByRole("heading", { name: "Meditations, Book II" })).toBeVisible();
   await page.getByRole("button", { name: "Close the book" }).click();
   await expect(page.getByRole("button", { name: "Talk to Axo" })).toBeVisible();
-  await tellGaju(page);
+  await tellTembo(page);
   await page.getByRole("button", { name: "Use the sample retelling" }).click();
   await expect(page.getByRole("heading", { level: 1, name: RESULT })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Before you go" })).toBeVisible(); // nothing stands between the results and the end
@@ -112,7 +112,7 @@ test("your own book: pages first, then your words, then what you left out", asyn
   test.setTimeout(90_000);
   const clean = watch(page);
   await signUp(page);
-  await page.getByRole("link", { name: "Tell Gaju" }).click();
+  await page.getByRole("link", { name: "Tell Tembo" }).click();
   await page.getByLabel("Title").fill("Letters from a Stoic");
   await sound(page, "add-book");
   await page.getByRole("button", { name: "Add this book" }).click();
@@ -127,7 +127,7 @@ test("your own book: pages first, then your words, then what you left out", asyn
   await sound(page, "page-numbers");
   await page.getByRole("button", { name: "Next" }).click();
   await sound(page, "after-own");
-  await page.getByRole("button", { name: "Tell Gaju" }).click();
+  await page.getByRole("button", { name: "Tell Tembo" }).click();
   await expect(page.getByRole("heading", { name: "Show Cogni the pages" })).toBeVisible();
   await noAxo(page);
   await sound(page, "add-pages");
@@ -174,7 +174,7 @@ test("the keyboard alone is enough", async ({ page, isMobile }) => {
   await expect(close).toBeVisible();
   for (let i = 0; i < 8 && !(await close.evaluate((b) => b === document.activeElement)); i++) await page.keyboard.press("Tab");
   await page.keyboard.press("Enter");
-  await expect(page.getByRole("heading", { level: 1, name: "Part 1, done!" })).toBeFocused();
+  await expect(page.getByRole("heading", { level: 1, name: "Part 1, done" })).toBeFocused();
 });
 
 test("a full shelf never freezes a screen that shows covers", async ({ page }) => {
@@ -221,7 +221,7 @@ test("any free book by its name opens here, and one that isn't free asks for you
   await noAxo(page);
   await sound(page, "reader-found");
   await page.getByRole("button", { name: "Close the book" }).click();
-  await tellGaju(page);
+  await tellTembo(page);
   await type(page, "The old captain counted every lamp on the harbour wall and noted the ships that were lost.");
   await expect(page.getByRole("heading", { level: 1, name: RESULT })).toBeVisible();
   await expect(page.getByText("Pride and Prejudice, Chapter I, part 1 of 2")).toBeVisible();
@@ -287,9 +287,9 @@ test("the end of a reading leads to Axo, who knows which book it is, and a check
   await page.goto("/read/kabuliwala/1");
   await readAndCheck(page, 1);
   await page.goto("/");
-  await expect(page.getByRole("heading", { name: "Gaju is waiting to hear it" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Tembo is waiting to hear it" })).toBeVisible();
   await page.getByRole("button", { name: "Skip this check" }).click();
-  await expect(page.getByRole("heading", { name: "Gaju is waiting to hear it" })).toHaveCount(0);
+  await expect(page.getByRole("heading", { name: "Tembo is waiting to hear it" })).toHaveCount(0);
   await page.goto("/read/kabuliwala/2");
   await readSitting(page, 2);
   await page.getByRole("button", { name: "Talk to Axo" }).click();

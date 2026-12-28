@@ -1,6 +1,6 @@
-"""Jugnu: a small light for the part of a page you can't see.
+"""Lumen: a small light for the part of a page you can't see.
 
-Jugnu explains a word, a line or a hidden meaning from the pages a reader has already read. The models behind it know famous books by
+Lumen explains a word, a line or a hidden meaning from the pages a reader has already read. The models behind it know famous books by
 heart, so handing over fewer pages is not enough to keep a story's secrets. Five locks do that:
  1. services/doubts.py passes in only pages that were read, up to the paragraph that was tapped.
  2. The model is never told the title or the author.
@@ -24,7 +24,7 @@ from app.domain.verifier import verify_quote
 from app.sarvam import prism
 from app.sarvam.gateway import Caller, gateway
 
-log = logging.getLogger("cogni.jugnu")
+log = logging.getLogger("cogni.lumen")
 
 MODEL = "gemma4"
 AHEAD = 0.3  # a question this likely to be about later pages gets the fixed reply
@@ -115,7 +115,7 @@ Later = Callable[[set[str]], Awaitable[bool]]
 
 @dataclass(frozen=True)
 class Doubt:
-    """Everything Jugnu ever gets to know."""
+    """Everything Lumen ever gets to know."""
     question: str
     pages: Sequence[Passage]  # read already, in order
     about: str | None = None  # the paragraph that was tapped

@@ -14,7 +14,7 @@ router = APIRouter()
 
 @router.get("/books/{book_id}/doubts", response_model=DoubtRoom)
 async def room(book_id: str, user: Reader) -> dict[str, Any]:
-    """The pages Jugnu can see, and past answers. While `reading` is above 0, ask again every couple of seconds."""
+    """The pages Lumen can see, and past answers. While `reading` is above 0, ask again every couple of seconds."""
     return await doubts.room(user, book_id)
 
 

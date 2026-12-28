@@ -50,7 +50,7 @@ export function Question({ hook, book, to, onClose }: { hook: Hook; book: NonNul
       <form className="stack" onSubmit={(e) => { e.preventDefault(); open(); }}>
         <Cover title={book.title} author={book.author} slug={book.library_slug} />
         <p className="when">Before you read on in <cite>{book.title}</cite></p>
-        <h2 id="question">{hook.question}</h2>
+        <h2 id="question" className="wonder">{hook.question}</h2>
         {guessing && <label className="field"><span>Your guess</span><input autoFocus maxLength={300} value={guess} onChange={(e) => setGuess(e.target.value)} /></label>}
         <div className="row"><button className="primary big" autoFocus>{guessing && guess.trim() ? "See if I'm right" : "Find out"}<Icon name="next" /></button>
           {!guessing && <button type="button" onClick={() => setGuessing(true)}>I have a guess</button>}

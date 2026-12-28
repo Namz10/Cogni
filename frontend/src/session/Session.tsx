@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Gaju } from "../gaju";
+import { Tembo } from "../tembo";
 import { type Me, type Report as ReportData, type Status, api } from "../lib/api";
 import { messageOf, useLoad } from "../lib/hooks";
 import { placeName } from "../lib/plan";
@@ -102,12 +102,12 @@ export function Session({ id, me }: { id: string; me: Me }) {
     );
   }
   return (
-    <Page key={telling ? "tell" : reported ? report.state : "wait"} title={telling ? "Tell Gaju what you remember" : reported ? heading(report) : "Gaju is comparing"} before={<Steps at={telling ? 1 : reported && report.state === "sealed" ? 3 : 2} />}>
+    <Page key={telling ? "tell" : reported ? report.state : "wait"} title={telling ? "Tell Tembo what you remember" : reported ? heading(report) : "Tembo is comparing"} before={<Steps at={telling ? 1 : reported && report.state === "sealed" ? 3 : 2} />}>
       {about}
       <Failure message={error} />
       {telling && <Retell id={id} isDemo={me.is_demo && !report.library} status={status} onStatus={update} onAddPages={canAdd ? () => show(true) : undefined} />}
       {!telling && !reported && (
-        <div className="field-card waiting" role="status"><Gaju mind="thinking" size={150} /><Busy /><p className="reading">{status.progress_msg}</p><p className="small">You can leave. It carries on when you come back.</p></div>
+        <div className="field-card waiting" role="status"><Tembo mind="thinking" size={150} /><Busy /><p className="reading">{status.progress_msg}</p><p className="small">You can leave. It carries on when you come back.</p></div>
       )}
       {reported && <Report me={me} report={report} status={status} onReport={(r) => smoothly(() => setReport(r))} onStatus={update} />}
     </Page>
@@ -115,7 +115,7 @@ export function Session({ id, me }: { id: string; me: Me }) {
 }
 
 function heading(r: ReportData): string {
-  if (r.state === "sealed") return "Gaju will remember";
+  if (r.state === "sealed") return "Tembo will remember";
   const all = r.items.length;
   if (!all) return "In your own words";
   const count = (label: string) => r.items.filter((i) => i.label === label).length;

@@ -147,17 +147,17 @@ def talk(sounds: list[bytes]) -> list[tuple[float, float]]:
     return waits
 
 
-def jugnu(sound: bytes) -> None:
+def lumen(sound: bytes) -> None:
     """Doubts about the one part read so far: explained, said aloud, and nothing given away."""
     book = next(b["id"] for b in call("GET", "/books") if b["library_slug"] == "kabuliwala")
     heard = call("POST", f"/books/{book}/doubts/hear", files={"file": ("clip", sound)})["text"]
     check("Dictate wrote a doubt down", heard, heard)
     start = time.time()
     doubt = call("POST", f"/books/{book}/doubts", json={"question": "Mini usse itna darti kyun hai?"})
-    check("Jugnu explained it, with the line from the page", doubt["found"] and doubt["quote"], f"{time.time() - start:.1f} s: {doubt['answer']}")
-    check("Jugnu's answer has a voice", len(call("GET", f"/doubts/{doubt['id']}/audio")["bytes"]) > 10_000)
+    check("Lumen explained it, with the line from the page", doubt["found"] and doubt["quote"], f"{time.time() - start:.1f} s: {doubt['answer']}")
+    check("Lumen's answer has a voice", len(call("GET", f"/doubts/{doubt['id']}/audio")["bytes"]) > 10_000)
     later = call("POST", f"/books/{book}/doubts", json={"question": "काबुलीवाला जेल क्यों जाता है?"})  # it happens in a part nobody has read yet
-    check("Jugnu gave nothing away", not later["found"], later["answer"])
+    check("Lumen gave nothing away", not later["found"], later["answer"])
 
 
 def classic() -> None:
@@ -174,7 +174,7 @@ with ThreadPoolExecutor(3) as pool:  # one reader, three things at once: quicker
 sealed = finish(three, "What does he really carry in that bag?")
 print("     link to another book:", sealed["spark"])
 turns = clips()
-jugnu(turns[1])
+lumen(turns[1])
 today = call("GET", "/today")
 start = time.time()
 asked = today["hook"] or call("POST", f"/books/{today['active_book']['id']}/hook")

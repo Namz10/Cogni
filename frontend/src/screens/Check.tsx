@@ -27,7 +27,7 @@ export function CheckWhich({ me }: { me: Me }) {
       {books && (form ? <AddBook me={me} onAdded={(b) => go(`/check/${b.id}`)} onCancel={own?.length ? () => setAdding(false) : undefined} />
         : <div><button type="button" onClick={() => setAdding(true)}><Icon name="plus" />Another book</button></div>)}
       {!open && today?.unchecked && <Link to={`/after/${today.unchecked.id}`} className="card pickbook"><Icon name="book" /><span><strong>What you read last</strong><br /><span className="pencil">{books?.find((b) => b.id === today.unchecked!.book_id)?.title}, pages {today.unchecked.page_from} to {today.unchecked.page_to}</span></span><Icon name="next" /></Link>}
-      {here && here.length > 0 && <section className="section"><h2>Reading it inside Cogni?</h2><p className="pencil">Cogni already has these pages. Read the next part, close the book, and choose Gaju.</p>
+      {here && here.length > 0 && <section className="section"><h2>Reading it inside Cogni?</h2><p className="pencil">Cogni already has these pages. Read the next part, close the book, and choose Tembo.</p>
         <ul className="picks">{here.map((b) => <li key={b.id}><Link to={nextPart(b)} className="pickbook"><Cover title={b.title} slug={b.library_slug} small /><strong>{b.title}</strong><Icon name="next" /></Link></li>)}</ul></section>}
       {books?.length === 0 && <p className="pencil">No book with you? <Link to="/">Read one here</Link>, in parts of two or three minutes.</p>}
     </Page>

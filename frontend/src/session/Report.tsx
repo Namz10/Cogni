@@ -1,5 +1,5 @@
 import { Suspense, lazy, useState } from "react";
-import { Gaju } from "../gaju";
+import { Tembo } from "../tembo";
 import { type Label, type Me, type Report as ReportData, type ReportItem, type Status, api } from "../lib/api";
 import { useAction } from "../lib/hooks";
 import { Link } from "../lib/router";
@@ -31,8 +31,8 @@ export function Report({ me, report, status, onReport, onStatus }: Props) {
     </section>
   ));
   const stuck = items.filter((i) => ["recalled", "recalled_after_cue", "partial"].includes(i.label)).length;
-  const checked = items.length > 0 && <div className="solid of-gaju meet"><Gaju mind={stuck * 2 >= items.length ? "proud" : "hello"} size={110} />
-    <div className="stack"><h2>{stuck === items.length ? "It all stuck!" : stuck ? "Look what stuck" : "Now we know what to ask you"}</h2><p>Gaju checked your words against {verified === logged ? (logged === 1 ? "the page" : "every page") : `${verified} of the ${logged} pages`} you read.</p></div></div>;
+  const checked = items.length > 0 && <div className="solid of-tembo meet"><Tembo mind={stuck * 2 >= items.length ? "proud" : "hello"} size={110} />
+    <div className="stack"><h2>{stuck === items.length ? "It all stuck" : stuck ? "Look what stuck" : "Now we know what to ask you"}</h2><p>Tembo checked your words against {verified === logged ? (logged === 1 ? "the page" : "every page") : `${verified} of the ${logged} pages`} you read.</p></div></div>;
   const heard = report.transcript && <Transcript report={report} onStatus={onStatus} />;
   return (
     <>
@@ -70,10 +70,10 @@ function Finished({ report }: { report: ReportData }) {
   const next = library && library.sitting < library.sittings ? library.sitting + 1 : undefined;
   return (
     <>
-      <section className="solid of-gaju finished">
-        <Gaju mind="proud" size={150} />
+      <section className="solid of-tembo finished">
+        <Tembo mind="proud" size={150} />
         {report.takeaway ? <p className="keepsake">{report.takeaway}</p>
-          : <p className="keepsake">{gone ? `${plural(gone, "idea")} slipped away. Gaju will ask you about ${gone === 1 ? "it" : "them"} again.` : report.items.length ? "It all stuck. Gaju keeps it for you." : "Your words are safe with Gaju."}</p>}
+          : <p className="keepsake">{gone ? `${plural(gone, "idea")} slipped away. Tembo will ask you about ${gone === 1 ? "it" : "them"} again.` : report.items.length ? "It all stuck. Tembo keeps it for you." : "Your words are safe with Tembo."}</p>}
         <Link to="/memory" className="button">See it in Memory</Link>
       </section>
       {spark && (
@@ -81,7 +81,7 @@ function Finished({ report }: { report: ReportData }) {
           <p>{spark.line}</p><blockquote>{spark.text} <cite>{spark.book_title}</cite></blockquote></section>
       )}
       <section className="card next-up">
-        {report.open_question && <div><p className="pencil small">Still open</p><h2>{report.open_question}</h2></div>}
+        {report.open_question && <div><p className="pencil small">Still open</p><h2 className="wonder">{report.open_question}</h2></div>}
         {report.action_line && <p><span className="pencil">You said you'd</span> {report.action_line}</p>}
         <div className="row" style={{ flexWrap: "wrap" }}>
           {next && <Link to={`/read/${library!.slug}/${next}`} className="button primary big">Read part {next}</Link>}

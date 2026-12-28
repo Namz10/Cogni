@@ -167,7 +167,7 @@ async def web(path: str) -> Response:
 
 if __name__ == "__main__":
     logging.basicConfig(format="%(name)s: %(message)s")
-    for part in ("jugnu", "curiosity"):
+    for part in ("lumen", "curiosity"):
         logging.getLogger(f"cogni.{part}").setLevel("DEBUG" if REAL else "WARNING")
     migrate(server.get_uri())
     asyncio.run(uvicorn.Server(uvicorn.Config(app, host="127.0.0.1", port=PORT, log_level=os.environ.get("E2E_LOG", "warning"))).serve(), loop_factory=asyncio.SelectorEventLoop)

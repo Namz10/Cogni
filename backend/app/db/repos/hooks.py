@@ -62,7 +62,7 @@ async def checked_ideas(conn: Conn, user_id: str, book_id: str, limit: int) -> l
            ORDER BY i.page_no DESC, i.importance DESC, i.id LIMIT %s""", (user_id, book_id, limit))).fetchall()
 
 
-async def asked_jugnu(conn: Conn, user_id: str, book_id: str, limit: int) -> list[str]:
+async def asked_lumen(conn: Conn, user_id: str, book_id: str, limit: int) -> list[str]:
     rows = await (await conn.execute("SELECT question FROM doubts WHERE user_id = %s AND book_id = %s ORDER BY created_at DESC, id LIMIT %s", (user_id, book_id, limit))).fetchall()
     return [r["question"] for r in rows]
 

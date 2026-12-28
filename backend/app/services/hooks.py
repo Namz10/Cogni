@@ -1,7 +1,7 @@
 """The question that brings a reader back: about the part they are about to read, never what happens in it.
 
 It is written once for each place they stop at, from the end of what they read, the pages that come next, and what they did in between:
-what they said they remembered, what they asked Jugnu, what they told Axo. Those three never see each other's records. This service reads
+what they said they remembered, what they asked Lumen, what they told Axo. Those three never see each other's records. This service reads
 all of them, and nothing flows back.
 
 The model that writes the questions never gets the next pages or the title. Those pages only decide which question is asked, and hold the line
@@ -64,7 +64,7 @@ async def _place(user: dict[str, Any], book_id: str) -> Place | None:
             return None
         said = [f"They still wonder: {last['open_question']}"] if last["open_question"] else []
         said += [f"They said about what they read: {last['retelling'][:SAID_CHARS]}"] if last["retelling"] else []
-        said += [f"They asked: {q[:300]}" for q in await repo.asked_jugnu(conn, uid, book_id, 3)]
+        said += [f"They asked: {q[:300]}" for q in await repo.asked_lumen(conn, uid, book_id, 3)]
         said += [f"They told a friend: {t[:300]}" for t in await repo.told_axo(conn, uid, book_id, 4)]
         about = (book_id, last["page_to"], book["title"], book["author"])
         if slug := book["library_slug"]:

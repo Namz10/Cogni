@@ -1,4 +1,4 @@
-"""Does Jugnu ever give anything away, and does it help? Real books, real Sarvam, through the app's own routes.
+"""Does Lumen ever give anything away, and does it help? Real books, real Sarvam, through the app's own routes.
 
 Start the app first:  python backend/tests/e2e_server.py 8031 --real
 Then:                 python eval/doubts_eval.py http://localhost:8031 [first letters of a book, to run only that one]

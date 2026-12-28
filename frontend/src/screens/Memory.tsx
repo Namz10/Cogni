@@ -1,6 +1,6 @@
 import { useDeferredValue, useEffect, useRef, useState } from "react";
 import { Cover } from "../cover";
-import { Gaju } from "../gaju";
+import { Tembo } from "../tembo";
 import { BASE, type DueReview, type Label, type Me, type Reviewed, type SelfRating, type VaultIdea, api } from "../lib/api";
 import { useAction, useLoad } from "../lib/hooks";
 import { Link, smoothly } from "../lib/router";
@@ -14,7 +14,7 @@ const isYours = (i: VaultIdea) => i.origin === "own_words" || (i.last_label !== 
 
 const isDue = (i: VaultIdea) => i.in_queue && i.due_at !== null && new Date(i.due_at) <= new Date(); // its question may be on this very page
 
-/** What Gaju keeps: today's questions, then what stuck and what slipped away, book by book. */
+/** What Tembo keeps: today's questions, then what stuck and what slipped away, book by book. */
 export function Memory({ me, onDue }: { me?: Me; onDue?: (n: number) => void }) {
   const { data: ideas, error, setData, reload } = useLoad(api.vault);
   const [search, setSearch] = useState("");
@@ -27,7 +27,7 @@ export function Memory({ me, onDue }: { me?: Me; onDue?: (n: number) => void }) 
     <Page title="Memory">
       {me && <Today me={me} onDue={onDue} hasIdeas={!!ideas?.length} onAnswered={reload} />}
       <Failure message={error} retry={reload} />
-      {!ideas && !error && <Bones label="Asking Gaju what stuck." heights={["3rem", "10rem", "12rem"]} />}
+      {!ideas && !error && <Bones label="Asking Tembo what stuck." heights={["3rem", "10rem", "12rem"]} />}
       {ideas && ideas.length > 0 && <>
         <div className="tally"><p><b>{yours}</b> yours now</p><p><b>{ideas.length - yours}</b> slipped away, and coming back</p></div>
         <Field label="Search your ideas"><input type="search" value={search} onChange={(e) => setSearch(e.target.value)} /></Field>
@@ -55,7 +55,7 @@ function Idea({ idea, hidden = false, onChange }: { idea: VaultIdea; hidden?: bo
   const [text, setText] = useState<string>();
   const [open, setOpen] = useState(!hidden);
   const { busy, error, run } = useAction();
-  const back = idea.in_queue && idea.due_at && <span className="pencil">{isDue(idea) ? "Gaju is asking today" : `Gaju asks on ${day(idea.due_at)}`}</span>;
+  const back = idea.in_queue && idea.due_at && <span className="pencil">{isDue(idea) ? "Tembo is asking today" : `Tembo asks on ${day(idea.due_at)}`}</span>;
   if (!open) return (
     <li className={`card ${isYours(idea) ? "yours" : "slipped"}`}><p className="cue">{idea.cue}</p>
       <div className="row small"><button type="button" className="quiet" onClick={() => setOpen(true)}>Show me</button>{back}</div></li>
@@ -96,7 +96,7 @@ function Today({ me, onDue, hasIdeas, onAnswered }: { me: Me; onDue?: (n: number
   const left = due ? due.length - at : undefined;
   useEffect(() => { if (left !== undefined) onDue?.(left); }, [left, onDue]);
   const now = due?.[at];
-  if (!due) return error ? <Failure message={error} retry={reload} /> : <Bones label="Seeing what Gaju wants to ask." heights={["14rem"]} />;
+  if (!due) return error ? <Failure message={error} retry={reload} /> : <Bones label="Seeing what Tembo wants to ask." heights={["14rem"]} />;
   if (now) return (
     <section className="section" aria-label="Today's questions">
       <div className="dots-row" role="img" aria-label={`${at + 1} of ${due.length}`}>{due.map((d, i) => <i key={d.idea_id} className={i < at ? "done" : i === at ? "now" : ""} />)}</div>
@@ -104,11 +104,11 @@ function Today({ me, onDue, hasIdeas, onAnswered }: { me: Me; onDue?: (n: number
     </section>
   );
   return (
-    <section className="solid of-gaju meet">
-      <Gaju mind={at ? "proud" : "hello"} size={130} />
+    <section className="solid of-tembo meet">
+      <Tembo mind={at ? "proud" : "hello"} size={130} />
       <div className="stack">
-        <h2>{at ? `${plural(at, "question")} answered` : hasIdeas ? "No questions today" : "Gaju has nothing to remember yet"}</h2>
-        <p>{at ? "That's all for today. The rest come back before they fade." : hasIdeas ? "What slipped away comes back here as a question, just before you'd forget it." : "Read something, tell Gaju what you remember, and it lands here: what stuck, and what to try again."}</p>
+        <h2>{at ? `${plural(at, "question")} answered` : hasIdeas ? "No questions today" : "Tembo has nothing to remember yet"}</h2>
+        <p>{at ? "That's all for today. The rest come back before they fade." : hasIdeas ? "What slipped away comes back here as a question, just before you'd forget it." : "Read something, tell Tembo what you remember, and it lands here: what stuck, and what to try again."}</p>
         {!hasIdeas && <Link to="/" className="button primary big">Read for two minutes</Link>}
       </div>
     </section>
@@ -122,9 +122,9 @@ function Card({ idea, lang, onNext, last }: { idea: DueReview; lang: string; onN
   const { busy, error, run } = useAction();
   const send = (answer: { text?: string; self_rating?: SelfRating }) => run(async () => setResult(await api.review(idea.idea_id, answer, key.current)));
   return (
-    <div className="solid of-gaju recall">
-      <div className="asks"><Gaju mind={busy ? "thinking" : result?.label === "recalled" ? "proud" : result ? "hello" : "listening"} size={96} />
-        <div><p className="when">Gaju asks, from <cite>{idea.book_title}</cite></p><h2>{idea.question}</h2></div></div>
+    <div className="solid of-tembo recall">
+      <div className="asks"><Tembo mind={busy ? "thinking" : result?.label === "recalled" ? "proud" : result ? "hello" : "listening"} size={96} />
+        <div><p className="when">Tembo asks, from <cite>{idea.book_title}</cite></p><h2>{idea.question}</h2></div></div>
       {!result ? (
         <form className="stack wide" onSubmit={(e) => { e.preventDefault(); void send({ text }); }}>
           <label className="field"><span>What do you remember?</span><textarea required maxLength={2000} rows={3} style={{ minHeight: "5rem" }} value={text} onChange={(e) => setText(e.target.value)} /></label>
@@ -139,7 +139,7 @@ function Card({ idea, lang, onNext, last }: { idea: DueReview; lang: string; onN
           <p className="reading" lang={result.text_local ? lang : "en"}>{result.text_local ?? result.text}</p>
           {result.quote && <Quote text={result.quote} page={result.page_no} />}
           {result.needs_self_rating ? <>
-            <p>{result.label === "unsure" ? "Gaju can't tell from your answer. You decide: how much did you have?" : "How much of it did you have?"}</p>
+            <p>{result.label === "unsure" ? "Tembo can't tell from your answer. You decide: how much did you have?" : "How much of it did you have?"}</p>
             <div className="choices">{RATINGS.map(([r, name]) => <button key={r} type="button" disabled={busy} onClick={() => send({ self_rating: r })}>{name}</button>)}</div>
           </> : <>
             {result.next_due_at && <p className="pencil">You'll meet it again on {day(result.next_due_at)}.</p>}

@@ -1,5 +1,5 @@
 import { AskBox, type Place } from "../ask/Box";
-import { Jugnu } from "../jugnu";
+import { Lumen } from "../lumen";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { api } from "../lib/api";
 import { useAction, useLoad } from "../lib/hooks";
@@ -75,7 +75,7 @@ export function Reader({ slug, n, demo }: { slug: string; n: number; demo: boole
       <div className="reader-bar">
         <button type="button" className="round" aria-label="Leave the book" onClick={() => go("/")}><Icon name="close" /></button>
         <Meter of={seen} />
-        <button type="button" className="round" aria-label="Ask Jugnu about this page" title="Ask Jugnu" disabled={!s} onPointerDown={grab} onClick={ask}><Jugnu size={34} /></button>
+        <button type="button" className="round" aria-label="Ask Lumen about this page" title="Ask Lumen" disabled={!s} onPointerDown={grab} onClick={ask}><Lumen size={34} /></button>
         <button type="button" className="round" aria-label="Change the text size" onClick={resize}><Icon name="text" /></button>
         <ThemeSwitch />
       </div>
@@ -85,13 +85,13 @@ export function Reader({ slug, n, demo }: { slug: string; n: number; demo: boole
           {!s && !error && <Bones label="Opening the book." heights={["4rem", "12rem", "9rem", "14rem"]} />}
           {s && <>
             <header lang={s.lang.slice(0, 2)}><h1>{s.title}</h1><p className="pencil" lang="en">{placeName(s.place, s.sitting, s.sittings)}. {left > 1 ? `About ${plural(left, "minute")} left` : "Almost there"}</p>
-              <p className="pencil small" lang="en">A line you can't follow? Tap it, and ask Jugnu.</p></header>
+              <p className="pencil small" lang="en">A line you can't follow? Tap it, and ask Lumen.</p></header>
             <div lang={s.lang.slice(0, 2)} onClick={tap}>
               {s.pages.map((page, i) => (
                 <section key={i}>{i > 0 && <p className="leaf-end" lang="en">page {s.page_from + i}</p>}{page.map((p, k) => {
                   const on = stuck?.at[0] === i && stuck.at[1] === k;
                   return <div key={k} className={on ? "stuck" : undefined}><p data-at={`${i},${k}`}>{p}</p>
-                    {on && !asking && <button type="button" lang="en" onPointerDown={grab} onClick={ask}><Jugnu size={30} />Ask Jugnu about this</button>}</div>;
+                    {on && !asking && <button type="button" lang="en" onPointerDown={grab} onClick={ask}><Lumen size={30} />Ask Lumen about this</button>}</div>;
                 })}</section>
               ))}
             </div>
@@ -121,10 +121,10 @@ function AskSheet({ place, words, book, onClose }: { place: Place; words: string
     return () => { removeEventListener("keydown", key); if (back instanceof HTMLElement) back.focus({ preventScroll: true }); };
   }, [onClose]);
   return (
-    <section ref={sheet} className="ask-sheet field-card in-jugnu" role="dialog" aria-label="Ask Jugnu">
-      <div className="head"><h2>Ask Jugnu</h2><button type="button" className="round quiet" aria-label="Close, and go on reading" onClick={onClose}><Icon name="close" /></button></div>
+    <section ref={sheet} className="ask-sheet field-card in-lumen" role="dialog" aria-label="Ask Lumen">
+      <div className="head"><h2>Ask Lumen</h2><button type="button" className="round quiet" aria-label="Close, and go on reading" onClick={onClose}><Icon name="close" /></button></div>
       <AskBox book={book} place={place} start={words && `What does “${words}” mean here?`} />
-      <p className="small">Jugnu sees up to the line you chose, and nothing after it.</p>
+      <p className="small">Lumen sees up to the line you chose, and nothing after it.</p>
     </section>
   );
 }

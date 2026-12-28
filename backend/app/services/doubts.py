@@ -1,4 +1,4 @@
-"""Ask Jugnu: one doubt, one answer, from the pages a reader has already read.
+"""Ask Lumen: one doubt, one answer, from the pages a reader has already read.
 
 This file decides what counts as read. In a book that is read here: the parts that were finished, and the open one up to the paragraph
 that was tapped. In a book of the reader's own: the pages they added. It takes nothing from the memory check but the text of those pages.
@@ -13,7 +13,7 @@ import re
 from collections.abc import Sequence
 from typing import Any
 
-from app.agents import jugnu
+from app.agents import lumen
 from app.db.pool import transaction
 from app.db.repos import books, capture, works
 from app.db.repos import doubts as repo
@@ -42,7 +42,7 @@ def _caller(user: dict[str, Any]) -> Caller:
 
 
 def _plainly(e: AppError) -> AppError:
-    return AppError(e.status, e.code, "That's all Jugnu can answer today. Your answers so far are saved, and there's more tomorrow.") if e.code in _SPENT else e
+    return AppError(e.status, e.code, "That's all Lumen can answer today. Your answers so far are saved, and there's more tomorrow.") if e.code in _SPENT else e
 
 
 async def _book(conn: repo.Conn, user: dict[str, Any], book_id: str) -> dict[str, Any]:
@@ -60,7 +60,7 @@ async def _finished(conn: repo.Conn, user: dict[str, Any], slug: str) -> set[int
     return {r["page_to"] // PAGES_PER_SITTING for r in await books.library_pages(conn, user["id"]) if r["library_slug"] == slug}
 
 
-# The room: what Jugnu has to go on for this book
+# The room: what Lumen has to go on for this book
 
 
 async def room(user: dict[str, Any], book_id: str) -> dict[str, Any]:
@@ -179,7 +179,7 @@ async def _answer(user: dict[str, Any], book: dict[str, Any], question: str, sit
         else:
             kind, (read, about, seen) = await asyncio.gather(_kind(caller, question, old), _own_pages(user, book))
         if not read:
-            raise AppError(409, "no_pages_yet", "Jugnu needs the pages you've read first.")
+            raise AppError(409, "no_pages_yet", "Lumen needs the pages you've read first.")
 
         async def later(names: set[str]) -> bool:
             if not slug:
@@ -187,8 +187,8 @@ async def _answer(user: dict[str, Any], book: dict[str, Any], question: str, sit
             async with transaction() as conn:
                 return await library.named_later(conn, slug, seen, names)
 
-        doubt = jugnu.Doubt(question, read, about, old["answer"] if old else None, user["speak_lang"])
-        said = await jugnu.answer(caller, doubt, kind, later)
+        doubt = lumen.Doubt(question, read, about, old["answer"] if old else None, user["speak_lang"])
+        said = await lumen.answer(caller, doubt, kind, later)
     except AppError as e:
         raise _plainly(e) from None
     async with transaction() as conn:
@@ -198,7 +198,7 @@ async def _answer(user: dict[str, Any], book: dict[str, Any], question: str, sit
 
 
 async def _kind(caller: Caller, question: str, old: dict[str, Any] | None) -> str:
-    return str(old["kind"]) if old else await jugnu.sort(caller, question)
+    return str(old["kind"]) if old else await lumen.sort(caller, question)
 
 
 async def _own_pages(user: dict[str, Any], book: dict[str, Any]) -> tuple[list[Passage], None, list[int]]:
