@@ -8,7 +8,7 @@ The rules behind this are in [build_plan.md §5](build_plan.md#5-leaderboard-gam
 | Category | Target | Done so far | Still to do |
 |---|---|---|---|
 | Progress stage | 50 | Started: 10 | Pick **Building** in the 26 Dec update. Pick **Shipped** once the final submission is in |
-| Sarvam products | 45 | Ten used in the app: 105B, 105B conversations, Gemma 4, EmbeddingGemma, Prism, Saaras, Dictate, Bulbul, Document AI, Translate | Tick every one the form lists |
+| Sarvam products | 45 | Eight boxes on the form's list: 105B, Prism, Saaras, Bulbul, Document AI, Translate, Token Factory (Gemma 4 and EmbeddingGemma), Dictate | Tick all eight |
 | Build streak | 40 | 25 and 26 Dec | A real commit pushed on **27, 28 and 29 Dec**. Missing one day loses 5 plus the bonus 15 |
 | Project score | up to 50 | Days 1 to 3 built: loop, library, redesign, evaluation | Real phone, real voice, a few real readers |
 | Indian languages | 20 | Whole loop run in all ten ([results](eval/languages.json)) | Name all ten in the update |
@@ -66,7 +66,7 @@ Add the demo video link. Mention the README and the feedback form if they are do
 
 Only after the final submission is in, and after `books-and-doubts` is merged and live. Add the video link if there is one.
 
-Sarvam products to tick, where the form lists them: Sarvam 105B, 105B conversations, Gemma 4, EmbeddingGemma, Prism, Saaras, Dictate, Bulbul, Document AI, Translate.
+Sarvam products to tick, eight: Sarvam 105B, Prism, Saaras, Bulbul, Document AI, Mayura/Translate, Token Factory, Dictate.
 
 ```text
 Cogni is finished: it helps you remember what you read, and finish the book.
@@ -83,7 +83,7 @@ Code and every test result: https://github.com/Namz10/Cogni
 How it uses Sarvam:
 - Document AI reads page photos
 - Saaras v4 writes down what you say, and Dictate types spoken doubts
-- Gemma 4 answers doubts, EmbeddingGemma finds the right earlier pages, and Prism stops answers that go beyond them
+- On Token Factory, Gemma 4 answers doubts and EmbeddingGemma finds the right earlier pages. Prism stops answers that go beyond them
 - Prism also judges what you remembered
 - Sarvam 105B finds the ideas on a page, and 105B conversations speaks as Axo
 - Bulbul reads answers aloud, and Translate puts ideas in your language
