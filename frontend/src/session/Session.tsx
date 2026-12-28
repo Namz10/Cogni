@@ -1,8 +1,10 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { Gaju } from "../gaju";
 import { type Me, type Report as ReportData, type Status, api } from "../lib/api";
 import { messageOf, useLoad } from "../lib/hooks";
 import { placeName } from "../lib/plan";
-import { Link, smoothly } from "../lib/router";
+import { Link, go, smoothly } from "../lib/router";
+import { check } from "../screens/After";
 import { Bones, Busy, Failure, Icon, Page, ThemeSwitch, plural } from "../ui";
 import { Pages } from "./Pages";
 import { Report } from "./Report";
@@ -41,7 +43,7 @@ function useStatus(id: string) {
   return { status, error, update };
 }
 
-const STEPS = ["Pages", "Say it", "See what stayed"];
+const STEPS = ["Pages", "Say it", "See what stuck"];
 
 /** Where in the three steps this check is, and the way out. Nothing is lost by leaving. */
 export const Steps = ({ at }: { at: number }) => (
@@ -51,14 +53,21 @@ export const Steps = ({ at }: { at: number }) => (
   </div>
 );
 
+const OPENED = "cogni-opened-"; // and who has read the sample
 const LATER = "cogni-later-"; // this tab remembers who chose to talk first and photograph later
 
 export function Session({ id, me }: { id: string; me: Me }) {
   const { status, error, update } = useStatus(id);
   const [report, setReport] = useState<ReportData>();
   const [reportError, setReportError] = useState<string>();
-  const [opened, setOpened] = useState(false); // someone trying the sample reads it first
   const [adding, setAdding] = useState<boolean>(); // the pages step, asked for or left on purpose
+  const unready = !!report?.library && status?.state === "logged" && !status.ideas_count && !status.retold; // opened by its address, without choosing the check first
+  const asked = useRef(false);
+  useEffect(() => {
+    if (!unready || asked.current) return;
+    asked.current = true;
+    check(id).then(update, (e: unknown) => setReportError(messageOf(e)));
+  }, [unready, id, update]);
   const key = status && `${status.state} ${status.step} ${status.ideas_count}`;
   useEffect(() => {
     if (!key) return;
@@ -72,7 +81,7 @@ export function Session({ id, me }: { id: string; me: Me }) {
   const range = report.page_from === report.page_to ? `page ${report.page_from}` : `pages ${report.page_from} to ${report.page_to}`;
   const telling = !status.retold && ["logged", "capturing", "retelling"].includes(status.state);
   const reported = ["sealing", "sealed"].includes(status.state) && ["sealing", "sealed"].includes(report.state);
-  if (telling && me.is_demo && !report.library && !opened && status.step !== "say_again" && !status.clips) return <SamplePages from={report.page_from} onClose={() => { smoothly(() => setOpened(true)); scrollTo({ top: 0, behavior: "instant" }); }} />;
+  if (telling && me.is_demo && !report.library && !sessionStorage.getItem(OPENED + id) && status.step !== "say_again" && !status.clips) return <SamplePages from={report.page_from} onClose={() => { sessionStorage.setItem(OPENED + id, "1"); go(`/after/${id}`, { replace: true }); }} />;
 
   const canAdd = telling && !me.is_demo && !report.library;
   const pages = canAdd && (adding ?? (status.step === "idle" && !status.clips && !sessionStorage.getItem(LATER + id)));
@@ -93,12 +102,12 @@ export function Session({ id, me }: { id: string; me: Me }) {
     );
   }
   return (
-    <Page key={telling ? "tell" : reported ? report.state : "wait"} title={telling ? "What do you remember?" : reported ? heading(report) : "Comparing"} before={<Steps at={telling ? 1 : reported && report.state === "sealed" ? 3 : 2} />}>
+    <Page key={telling ? "tell" : reported ? report.state : "wait"} title={telling ? "Tell Gaju what you remember" : reported ? heading(report) : "Gaju is comparing"} before={<Steps at={telling ? 1 : reported && report.state === "sealed" ? 3 : 2} />}>
       {about}
       <Failure message={error} />
       {telling && <Retell id={id} isDemo={me.is_demo && !report.library} status={status} onStatus={update} onAddPages={canAdd ? () => show(true) : undefined} />}
       {!telling && !reported && (
-        <div className="field-card waiting" role="status"><Busy /><p className="reading">{status.progress_msg}</p><p className="small">You can leave. It carries on when you come back.</p></div>
+        <div className="field-card waiting" role="status"><Gaju mind="thinking" size={150} /><Busy /><p className="reading">{status.progress_msg}</p><p className="small">You can leave. It carries on when you come back.</p></div>
       )}
       {reported && <Report me={me} report={report} status={status} onReport={(r) => smoothly(() => setReport(r))} onStatus={update} />}
     </Page>
@@ -106,7 +115,7 @@ export function Session({ id, me }: { id: string; me: Me }) {
 }
 
 function heading(r: ReportData): string {
-  if (r.state === "sealed") return "That's yours now";
+  if (r.state === "sealed") return "Gaju will remember";
   const all = r.items.length;
   if (!all) return "In your own words";
   const count = (label: string) => r.items.filter((i) => i.label === label).length;
@@ -126,7 +135,7 @@ function SamplePages({ from, onClose }: { from: number; onClose: () => void }) {
         <header><h1>Meditations, Book II</h1><p className="pencil small">Marcus Aurelius wrote these to himself, before facing the day. About a minute.</p></header>
         <Failure message={error} retry={reload} />
         {data?.map((p, i) => <div key={i} lang="en">{i > 0 && i < 2 && <p className="leaf-end">page {from + i}</p>}<p>{p}</p></div>)}
-        <footer className="shut"><h2>What do you remember?</h2><p>Close the book, then say it in your own words. Cogni compares it with these two pages.</p>
+        <footer className="shut"><h2>That's both pages</h2><p>Close the book, then choose what to do with them.</p>
           <button type="button" className="primary big" onClick={onClose}>Close the book</button><p className="pencil small">Translated by George Long, 1862. In the public domain.</p></footer>
       </article></main>
     </div>

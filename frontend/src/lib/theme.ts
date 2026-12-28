@@ -2,7 +2,7 @@ import { useSyncExternalStore } from "react";
 
 export type Theme = "auto" | "light" | "dark";
 const KEY = "cogni-theme";
-const PAPER = { light: "#f5efe4", dark: "#191223" };
+const PAPER = { light: "#fdf5e8", dark: "#1a1130" };
 const dark = matchMedia("(prefers-color-scheme: dark)");
 const listeners = new Set<() => void>();
 

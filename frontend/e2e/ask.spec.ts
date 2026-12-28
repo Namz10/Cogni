@@ -10,6 +10,7 @@ const photo = (page: import("@playwright/test").Page) => page.evaluate(() => {
 });
 
 test("your own book: show the page, ask, hear it, ask for simpler words, and find it again", async ({ page }) => {
+  test.setTimeout(90_000); // eight screens, each checked in both themes
   const clean = watch(page);
   await signUp(page);
   await sound(page, "home");
@@ -101,7 +102,7 @@ test("a spoken doubt lands in the box, and a book not started yet opens instead"
   await expect(page.getByRole("heading", { name: "Read a little first" })).toBeVisible();
   await page.getByRole("link", { name: "Open the book" }).click();
   await page.getByRole("button", { name: "Close the book" }).click();
-  await expect(page.getByRole("button", { name: "Start speaking" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Part 1, done!" })).toBeVisible();
   await page.goto(`/ask/${id}`);
   await page.getByRole("button", { name: "Speak" }).click();
   await page.waitForTimeout(1500);

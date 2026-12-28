@@ -29,6 +29,17 @@ export async function signUp(page: Page) {
 export async function readSitting(page: Page, n: number) {
   await expect(page.getByText(`Part ${n} of`)).toBeVisible();
   await page.getByRole("button", { name: "Close the book" }).click();
+  await expect(page.getByRole("heading", { name: `Part ${n}, done!` })).toBeVisible();
+}
+
+/** Reads a part, and chooses the check at the end of it. */
+export async function readAndCheck(page: Page, n: number) {
+  await readSitting(page, n);
+  await tellGaju(page);
+}
+
+export async function tellGaju(page: Page) {
+  await page.getByRole("button", { name: "Tell Gaju" }).click();
   await expect(page.getByRole("button", { name: "Start speaking" })).toBeVisible();
 }
 
@@ -38,11 +49,11 @@ export async function type(page: Page, text: string) {
   await page.getByRole("button", { name: "Check it" }).click();
 }
 
-export async function keep(page: Page, takeaway: string, question?: string) {
-  await page.getByLabel("What are you taking from this?").fill(takeaway);
+/** Nothing has to be written to be done. */
+export async function finish(page: Page, question?: string) {
   if (question) await page.getByLabel("What are you still wondering? (optional)").fill(question);
-  await page.getByRole("button", { name: "Keep it" }).click();
-  await expect(page.getByRole("heading", { name: "That's yours now" })).toBeVisible();
+  await page.getByRole("button", { name: "Done", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "Gaju will remember" })).toBeVisible();
 }
 
 /** Nothing sticks out sideways, and axe finds no accessibility problem, in light and in dark. */
@@ -61,7 +72,7 @@ export async function sound(page: Page, name: string) {
 
 export const later = (page: Page, days: number) => page.request.post("/__test/later", { data: { days }, headers: { "X-Cogni-Request": "1" } });
 
-/** Axo belongs to Talk to Axo. On any screen of the check there must be no sign of it. */
+/** Axo never sits beside a verdict or a page. It is offered where a reading or a check has ended, and nowhere inside one. */
 export async function noAxo(page: Page) {
   await expect(page.locator("main")).not.toContainText("Axo");
   await expect(page.locator(".axo")).toHaveCount(0);

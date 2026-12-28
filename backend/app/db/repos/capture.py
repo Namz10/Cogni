@@ -16,7 +16,7 @@ _SESSION = """s.id, s.book_id, CASE WHEN s.state = 'probing' THEN 'sealing' ELSE
   b.title AS book_title, b.book_lang, b.library_slug, b.total_pages,
   (SELECT count(*) FROM ideas i WHERE i.session_id = s.id AND i.origin = 'page' AND i.deleted_at IS NULL) AS ideas_count,
   s.retold_at IS NOT NULL AS retold, COALESCE(EXTRACT(EPOCH FROM now() - s.retold_at), 0)::float8 AS retold_seconds,
-  s.retell_note, s.judge_attempts, s.takeaway, s.open_question, s.pages_counted, s.action_line,
+  s.retell_note, s.judge_attempts, s.takeaway, s.open_question, s.pages_counted, s.action_line, s.checking,
   (SELECT count(*) FROM audio_chunks a WHERE a.session_id = s.id) AS clips,
   EXISTS (SELECT 1 FROM utterances u WHERE u.session_id = s.id AND u.seq = 0) AS has_retelling"""
 
@@ -30,7 +30,7 @@ async def session(conn: Conn, user_id: str, session_id: str, *, lock: bool = Fal
 async def update_session(conn: Conn, user_id: str, session_id: str, version: int, **changes: Any) -> bool:
     """Optimistic lock: applies only if nobody changed the session since `version` was read."""
     columns = ("state", "verified_pages", "keyterms", "retake_request", "capture_note", "rejected_count", "extract_attempts",
-               "judge_attempts", "retell_note", "takeaway", "action_line", "open_question", "sealed_at")
+               "judge_attempts", "retell_note", "action_line", "open_question", "sealed_at", "checking")
     assert changes.keys() <= set(columns)
     values = [Jsonb(v) if k in ("keyterms", "retake_request") and v is not None else v for k, v in changes.items()]
     sets = "".join(f", {k} = %s" for k in changes)

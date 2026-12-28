@@ -9,7 +9,7 @@ from typing import Any
 from psycopg import AsyncConnection
 
 from app.clock import utcnow
-from app.db.repos import books, memory, reading, retell, users
+from app.db.repos import books, memory, reading, users
 from app.domain import streak
 from app.domain.pages import count_pages
 from app.domain.planner import BookView, SessionView, pages_by_day, plan_today
@@ -53,7 +53,7 @@ async def log_pages(conn: AsyncConnection[dict[str, Any]], user: dict[str, Any],
         session = await reading.create(conn, user["id"], {
             "id": new_id(), "book_id": book_id, "client_request_id": request_id, "page_from": page_from, "page_to": page_to,
             "pages_counted": count.pages_counted, "is_reread": count.is_reread, "lens": lens, "hunt_question": question,
-            "local_day": today, "state": "logged"})
+            "local_day": today, "state": "logged", "checking": False})
     history = _views(await reading.history(conn, user["id"]))
     session["streak"] = streak_out(streak.replay(pages_by_day(history), user["floor_pages"], today), user["goal_pages"])
     return session, created
@@ -82,6 +82,6 @@ async def today(conn: AsyncConnection[dict[str, Any]], user: dict[str, Any]) -> 
         "due_actions": [{"session_id": i, "book_id": history[i].book_id, "action_line": history[i].action_line,
                          "local_day": history[i].local_day} for i in plan.due_action_session_ids],
         "heat": [{"day": d, "pages": pages.get(d, 0)} for d in (day - timedelta(days=n) for n in range(HEAT_DAYS - 1, -1, -1))],
-        "previously": await retell.previously(conn, user["id"], plan.active_book_id) if plan.active_book_id else None,
         "open_session": await reading.latest_open(conn, user["id"], day),
+        "unchecked": await reading.last_unchecked(conn, user["id"]),
     }

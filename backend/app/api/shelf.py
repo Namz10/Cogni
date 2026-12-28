@@ -9,7 +9,7 @@ from app.api.schemas import Book, BookIn, BookPatch, FindIn, FoundBook, FoundBoo
 from app.db.pool import transaction
 from app.db.repos import books
 from app.errors import AppError, not_found
-from app.services import habit, library
+from app.services import habit, hooks, library, nudges
 from app.services.auth import new_id
 
 router = APIRouter()
@@ -51,7 +51,9 @@ async def log_pages(body: SessionIn, user: User, conn: Conn, response: Response,
 
 @router.get("/today", response_model=Today)
 async def today(user: User, conn: Conn) -> dict[str, Any]:
-    return await habit.today(conn, user)
+    now = await habit.today(conn, user)
+    book, page = now["active_book"], (now["next_page"] or 1) - 1
+    return {**now, "hook": await hooks.waiting(conn, user["id"], book["id"], page) if book and page else None}
 
 
 @router.get("/library", response_model=list[LibraryBook])
@@ -89,13 +91,13 @@ async def prepare_sitting(slug: str, sitting: int, user: Reader) -> None:
 
 
 @router.post("/library/{slug}/{sitting}/finish", status_code=201, response_model=SessionOut)
-async def finish_sitting(slug: str, sitting: int, user: Reader, response: Response, unchecked: bool = False,
+async def finish_sitting(slug: str, sitting: int, user: Reader, response: Response,
                          idempotency_key: Annotated[str | None, Header(min_length=8, max_length=100)] = None) -> dict[str, Any]:
-    """Count these pages and begin the check. With `unchecked`, only count them: the reader chose not to wait."""
-    if not unchecked:
-        await library.ready_to_close(user, slug, sitting)
+    """The book was closed: count these pages. What to do with them is the reader's next choice."""
     async with transaction() as conn:
         session, created = await library.finish(conn, user, slug, sitting, idempotency_key)
-    if not created:
+    if created:
+        await nudges.finished_reading(user)
+    else:
         response.status_code = 200
     return session

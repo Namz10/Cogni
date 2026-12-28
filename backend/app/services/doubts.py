@@ -182,7 +182,10 @@ async def _answer(user: dict[str, Any], book: dict[str, Any], question: str, sit
             raise AppError(409, "no_pages_yet", "Jugnu needs the pages you've read first.")
 
         async def later(names: set[str]) -> bool:
-            return await _named_later(slug, seen, names) if slug else False
+            if not slug:
+                return False
+            async with transaction() as conn:
+                return await library.named_later(conn, slug, seen, names)
 
         doubt = jugnu.Doubt(question, read, about, old["answer"] if old else None, user["speak_lang"])
         said = await jugnu.answer(caller, doubt, kind, later)
@@ -281,14 +284,6 @@ async def _search(caller: Caller, slug: str, question: str, about: str | None, p
             raise
         log.warning("search failed, answering from the nearest pages: %s", e.code)
     return [everything[i] for i in sorted(chosen)]
-
-
-async def _named_later(slug: str, seen: Sequence[int], names: set[str]) -> bool:
-    if slug not in library.ORDER:
-        async with transaction() as conn:
-            return await repo.named_later(conn, slug, seen, sorted(names))
-    whole = "\n".join(p for part in library.parts_of(slug) for page in part["pages"] for p in page)
-    return any(re.search(rf"\b{re.escape(n)}\b", whole) and not re.search(rf"\b{re.escape(n.lower())}\b", whole) for n in names)
 
 
 # Afterwards

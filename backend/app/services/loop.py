@@ -1,4 +1,4 @@
-"""Check my memory: retell, judge, show every result, seal. Axo has no part in it; that is `talks.py`.
+"""Check my memory: retell, judge, show every result, finish. Axo has no part in it; that is `talks.py`.
 
 Like page capture, nothing runs in the background. Each status poll does at most one step under a lease, and
 everything it learns is saved, so any poll from any tab can carry on from there.
@@ -12,19 +12,18 @@ from collections.abc import AsyncIterator, Sequence
 from contextlib import asynccontextmanager
 from typing import Any
 
-from app.agents import examiner, recap, spark
+from app.agents import examiner, spark
 from app.clock import utcnow
 from app.db.pool import transaction
 from app.db.repos import capture as sessions
 from app.db.repos import memory, retell, works
-from app.domain import evidence, seal
-from app.domain.leak import GENERIC_CUE
+from app.domain import evidence
 from app.domain.sittings import sitting_at
 from app.domain.text import spoken_language
 from app.errors import AppError, not_found
-from app.sarvam import prism, stt, translate, tts
+from app.sarvam import prism, stt, translate
 from app.sarvam.gateway import Caller
-from app.services import capture, uploads
+from app.services import capture, hooks, library, uploads
 from app.services.auth import new_id
 
 log = logging.getLogger("cogni.loop")
@@ -34,6 +33,7 @@ AUDIO_CLAIM_SECONDS = 150  # three attempts of 45 s plus waiting
 LEASE_SECONDS = 120
 MAX_JUDGE_ATTEMPTS = 2
 MAX_CHUNKS = 12
+OWN_WORDS_CHARS = 600
 CAN_RETELL = frozenset({"logged", "capturing", "retelling"})
 
 
@@ -86,7 +86,9 @@ async def add_audio(user: dict[str, Any], session_id: str, seq: int, data: bytes
 
 
 async def finish_retelling(user: dict[str, Any], session_id: str, text: str | None, chunks: int | None) -> dict[str, Any]:
-    uid = user["id"]
+    uid, now = user["id"], await _load(user, session_id)
+    if now["library_slug"] and now["state"] == "logged" and not now["verified_pages"]:
+        await begin(user, session_id, True)
     async with _locked(user, session_id) as (conn, s):
         if not s["retold"]:  # otherwise a double tap
             if s["state"] not in CAN_RETELL:
@@ -215,16 +217,6 @@ async def _in_readers_language(user: dict[str, Any], session_id: str, ideas: Seq
     return {i["id"]: t for i, t in zip(todo, done, strict=True) if isinstance(t, str) and t}
 
 
-async def recap_audio(user: dict[str, Any], session_id: str) -> bytes:
-    async with transaction() as conn:
-        s = await sessions.session(conn, user["id"], session_id)
-        before = await retell.previously(conn, user["id"], s["book_id"]) if s else None
-    if before is None or before["session_id"] != session_id:
-        raise not_found("recap")
-    text = " ".join(filter(None, (before["text"], before["open_question"])))
-    return await tts.speak(_caller(user, session_id), text, spoken_language(text, user["speak_lang"]))
-
-
 async def listen(user: dict[str, Any], data: bytes, session_id: str | None) -> dict[str, Any]:
     """Turn one short clip into text that the reader can correct before sending it anywhere."""
     kind = uploads.check([data], uploads.AUDIO)[0]
@@ -245,29 +237,19 @@ async def report(user: dict[str, Any], session_id: str) -> dict[str, Any]:
         said = await retell.utterances(conn, user["id"], session_id)
         items = await retell.verdicts(conn, user["id"], session_id)
         link = await retell.spark(conn, user["id"], session_id) if s["state"] == "sealed" else None
-        part = await works.part(conn, s["library_slug"], sitting_at(s["page_to"])) if s["library_slug"] else None
+        place = await _library(conn, s)
     answers = {u["seq"]: u["text"] for u in said if u["role"] == "reader"}
     return {
-        **{k: s[k] for k in ("id", "state", "book_title", "page_from", "page_to", "verified_pages", "takeaway", "action_line", "open_question", "hunt_question")},
+        **{k: s[k] for k in ("id", "state", "book_id", "book_title", "page_from", "page_to", "verified_pages", "takeaway", "action_line", "open_question", "hunt_question")},
         "logged_pages": s["page_to"] - s["page_from"] + 1,
         "transcript": answers.get(0),
         "items": [{**{k: i[k] for k in ("verdict_id", "idea_id", "label", "source", "excerpt", "note", "text", "text_local", "quote", "page_no")},
                    "core": i["importance"] == 3} for i in items],
         # Until 27 December 2026 a check also asked questions. Those stay readable.
         "questions": [{"question": u["text"], "answer": answers.get(u["seq"] + 1)} for u in said if u["role"] == "student"],
-        "suggested_question": _worth_wondering(items),
         "spark": link,
-        "library": {"slug": s["library_slug"], "sitting": sitting_at(s["page_to"]), "sittings": sitting_at(s["total_pages"]),
-                    "place": {k: part[k] for k in ("chapter", "chapter_part", "chapter_parts")} if part else None} if s["library_slug"] else None,
+        "library": place,
     }
-
-
-def _worth_wondering(items: Sequence[dict[str, Any]]) -> str | None:
-    """A question about the most important idea the reader left out, or got differently. It can become next time's opening."""
-    for missed in (("absent",), ("contradicted", "partial", "unsure")):
-        if cue := next((i["cue"] for i in items if i["label"] in missed and i["cue"] != GENERIC_CUE), None):
-            return str(cue)
-    return None
 
 
 async def override(user: dict[str, Any], verdict_id: str, label: str, note: str | None) -> dict[str, Any]:
@@ -295,47 +277,65 @@ async def trace(user: dict[str, Any], session_id: str) -> dict[str, Any]:
             "verdicts": [{k: i[k] for k in ("text", "label", "source", "probabilities", "threshold")} for i in items]}
 
 
-# Seal
+# Before and after
 
-async def close(user: dict[str, Any], session_id: str, takeaway: str, action_line: str | None, open_question: str | None) -> dict[str, Any]:
-    """Finish the session. Works at any point and with Sarvam down: a takeaway is never blocked by a check that can't run."""
+
+async def begin(user: dict[str, Any], session_id: str, wanted: bool) -> dict[str, Any]:
+    """The reader chose to check these pages, or chose something else. Only a wanted check gets its ideas ready and is waited for on Home."""
+    s = await _load(user, session_id)
+    if wanted and s["library_slug"] and s["state"] == "logged" and not s["verified_pages"]:
+        await library.ready_to_check(user, s["library_slug"], sitting_at(s["page_to"]))
+        async with _locked(user, session_id) as (conn, now):
+            if now["state"] == "logged" and not now["verified_pages"]:  # otherwise a double tap
+                await library.attach(conn, user, now)
+    async with _locked(user, session_id) as (conn, now):
+        if now["checking"] != wanted:
+            await sessions.update_session(conn, user["id"], session_id, now["version"], checking=wanted)
+    return await capture.view(user, session_id)
+
+
+async def after(user: dict[str, Any], session_id: str) -> dict[str, Any]:
+    """The end of a reading: where the reader is, and the answer to what they were asked before it. Nothing about how well they remembered."""
+    async with transaction() as conn:
+        s = await sessions.session(conn, user["id"], session_id)
+        if s is None:
+            raise not_found("session")
+        return {**{k: s[k] for k in ("id", "book_id", "book_title", "page_from", "page_to", "state")}, "library": await _library(conn, s),
+                "answered": await hooks.answered(conn, user["id"], s["book_id"], s["page_from"], s["page_to"]) if s["library_slug"] else None}
+
+
+async def _library(conn: Any, s: dict[str, Any]) -> dict[str, Any] | None:
+    if not s["library_slug"]:
+        return None
+    part = await works.part(conn, s["library_slug"], sitting_at(s["page_to"]))
+    return {"slug": s["library_slug"], "sitting": sitting_at(s["page_to"]), "sittings": sitting_at(s["total_pages"]),
+            "place": {k: part[k] for k in ("chapter", "chapter_part", "chapter_parts")} if part else None}
+
+
+async def close(user: dict[str, Any], session_id: str, action_line: str | None, open_question: str | None) -> dict[str, Any]:
+    """Finish the check. Works at any point and with Sarvam down."""
     uid, s = user["id"], await _load(user, session_id)
     if s["state"] == "sealed":
-        if s["takeaway"] == takeaway:
-            return await report(user, session_id)
-        raise AppError(409, "session_wrong_state", "This session is already sealed.")
+        return await report(user, session_id)
     async with transaction() as conn:
         ideas = await retell.page_ideas(conn, uid, session_id)
         pages = await sessions.pages(conn, uid, session_id)
-    check = seal.check_takeaway(takeaway, [i["quote"] for i in ideas])
-    if not check.ok:
-        raise AppError(422, check.code or "takeaway_refused", check.message or "")
-    if check.cross_script_quotes:
-        try:
-            if await prism.translated_quote_noul(_caller(user, session_id), takeaway, check.cross_script_quotes) > seal.TRANSLATION_COPY:
-                raise AppError(422, "takeaway_copied", seal.COPIED)
-        except AppError as e:
-            if e.code == "takeaway_copied":
-                raise
-            log.warning("translation check skipped: %s", e.code)
-    now = utcnow()
+        said = await retell.utterances(conn, uid, session_id)
     async with _locked(user, session_id) as (conn, current):
-        if current["state"] == "sealed":
-            raise AppError(409, "session_wrong_state", "This session is already sealed.")
-        await sessions.update_session(conn, uid, session_id, current["version"], state="sealed", takeaway=takeaway, action_line=action_line,
-                                      open_question=open_question, sealed_at=now)
-        await retell.delete_audio(conn, uid, session_id)
-        await sessions.purge_session_text(conn, uid, session_id)
-        if not ideas:
-            await sessions.add_own_words(conn, uid, s["book_id"], session_id, new_id(), takeaway,
-                                         f"What did you take away from pages {s['page_from']} to {s['page_to']} of {s['book_title']}?")
-        await memory.rebuild(conn, uid, user["scheduler"])
-        notes = await retell.takeaways(conn, uid, s["book_id"])
-        elsewhere = await retell.kept_elsewhere(conn, uid, s["book_id"], spark.MAX_IDEAS)
+        twice = current["state"] == "sealed"
+        if not twice:
+            await sessions.update_session(conn, uid, session_id, current["version"], state="sealed", action_line=action_line, open_question=open_question, sealed_at=utcnow())
+            await retell.delete_audio(conn, uid, session_id)
+            await sessions.purge_session_text(conn, uid, session_id)
+            if not ideas and said:  # no pages to check against, so their own words are what comes back
+                await sessions.add_own_words(conn, uid, s["book_id"], session_id, new_id(), said[0]["text"][:OWN_WORDS_CHARS],
+                                             f"What did you say about pages {s['page_from']} to {s['page_to']} of {s['book_title']}?")
+            await memory.rebuild(conn, uid, user["scheduler"])
+            elsewhere = await retell.kept_elsewhere(conn, uid, s["book_id"], spark.MAX_IDEAS)
+    if twice:
+        return await report(user, session_id)
     await capture.drop_copies(uid, pages)
-    text, link = await asyncio.gather(recap.compose(_caller(user, session_id), notes), spark.find(_caller(user, session_id), ideas, elsewhere))
-    async with transaction() as conn:
-        await retell.set_recap(conn, uid, session_id, text)
-        if link:
+    if link := await spark.find(_caller(user, session_id), ideas, elsewhere):
+        async with transaction() as conn:
             await retell.set_spark(conn, uid, session_id, link)
     return await report(user, session_id)

@@ -41,6 +41,9 @@ export interface Sitting {
   place: ChapterPlace | null;
 }
 export type NewBook = Pick<Book, "title" | "author" | "book_lang" | "lens" | "hunt_question">;
+export interface OpenSession { id: string; book_id: string; page_from: number; page_to: number; state: SessionState }
+/** The question that waits where the reader stopped. `pop` until it has been put in front of them. */
+export interface Hook { book_id: string; after_page: number; n: number; question: string; pop: boolean; guess: string | null }
 export interface Today {
   local_day: string;
   streak: { days: number; rest_days: number; pages_today: number; floor_met: boolean; goal_met: boolean };
@@ -48,8 +51,7 @@ export interface Today {
   due_ideas: { id: string; book_id: string; cue: string }[];
   due_actions: { session_id: string; book_id: string; action_line: string; local_day: string }[];
   heat: { day: string; pages: number }[];
-  previously: { session_id: string; text: string; open_question: string | null } | null;
-  open_session: { id: string; book_id: string; page_from: number; page_to: number; state: SessionState } | null;
+  hook: Hook | null; open_session: OpenSession | null; unchecked: OpenSession | null;
 }
 export interface Status {
   state: SessionState;
@@ -63,11 +65,16 @@ export interface ReportItem {
 }
 export interface Question { question: string; answer: string | null }
 export interface Report {
-  id: string; state: SessionState; book_title: string; page_from: number; page_to: number; logged_pages: number; verified_pages: number;
+  id: string; state: SessionState; book_id: string; book_title: string; page_from: number; page_to: number; logged_pages: number; verified_pages: number;
   hunt_question: string | null; transcript: string | null; items: ReportItem[]; questions: Question[];
-  suggested_question: string | null; takeaway: string | null; action_line: string | null; open_question: string | null;
+  takeaway: string | null; action_line: string | null; open_question: string | null;
   spark: { relation: "agrees" | "disagrees"; line: string; text: string; book_title: string } | null;
-  library: { slug: string; sitting: number; sittings: number; place: ChapterPlace | null } | null;
+  library: LibraryPlace | null;
+}
+export interface LibraryPlace { slug: string; sitting: number; sittings: number; place: ChapterPlace | null }
+export interface AfterReading {
+  id: string; book_id: string; book_title: string; page_from: number; page_to: number; state: SessionState; library: LibraryPlace | null;
+  answered: { question: string; guess: string | null; quote: string; page_no: number } | null;
 }
 export interface Trace {
   steps: { agent: string; step: number; tool: string | null; summary: string | null }[];
@@ -82,7 +89,7 @@ export interface Reviewed {
 }
 export interface VaultIdea {
   id: string; book_id: string; book_title: string; text: string; text_local: string | null; quote: string | null; page_no: number | null;
-  origin: "page" | "own_words"; importance: number; in_queue: boolean; due_at: string | null; last_label: Label | null; local_day: string;
+  origin: "page" | "own_words"; importance: number; cue: string; in_queue: boolean; due_at: string | null; last_label: Label | null; local_day: string;
 }
 export interface TalkTurn { n: number; said: string; reply: string | null }
 export interface Talk { id: string; title: string; book_id: string | null; updated_at: string; turns: TalkTurn[] }
@@ -113,14 +120,14 @@ export const BASE = "/api/v1";
 let signedOut = () => {};
 export const onSignedOut = (f: () => void) => { signedOut = f; };
 
-async function call<T>(method: string, path: string, body?: object, key?: string): Promise<T> {
+async function call<T>(method: string, path: string, body?: object, key?: string, keepalive = false): Promise<T> {
   const headers: Record<string, string> = method === "GET" ? {} : { "X-Cogni-Request": "1" };
   const form = body instanceof FormData;
   if (body && !form) headers["Content-Type"] = "application/json";
   if (key) headers["Idempotency-Key"] = key;
   let r: Response;
   try {
-    r = await fetch(BASE + path, { method, headers, body: form ? body : body && JSON.stringify(body) });
+    r = await fetch(BASE + path, { method, headers, body: form ? body : body && JSON.stringify(body), keepalive });
   } catch {
     throw new ApiError(0, "offline", OFFLINE, true);
   }
@@ -167,9 +174,11 @@ export const api = {
   findBook: (title: string, author: string | null) => call<{ matches: FoundBook[]; protected: boolean }>("POST", "/library/find", { title, author }),
   openBook: (ref: string) => call<Book>("POST", "/library/open", { ref }),
   prepareSitting: (slug: string, n: number) => call<void>("POST", `/library/${slug}/${n}/prepare`),
-  finishSitting: (slug: string, n: number, key: string, unchecked = false) => call<{ id: string }>("POST", `/library/${slug}/${n}/finish${unchecked ? "?unchecked=true" : ""}`, undefined, key),
+  finishSitting: (slug: string, n: number, key: string) => call<{ id: string }>("POST", `/library/${slug}/${n}/finish`, undefined, key),
 
   logPages: (book_id: string, page_from: number, page_to: number, key: string) => call<{ id: string }>("POST", "/sessions", { book_id, page_from, page_to }, key),
+  after: (id: string) => call<AfterReading>("GET", `/sessions/${id}/after`),
+  check: (id: string, wanted = true) => call<Status>("POST", `/sessions/${id}/check`, { wanted }),
   status: (id: string) => call<Status>("GET", `/sessions/${id}/status`),
   sendPages: (id: string, ...pages: Parameters<typeof pagesForm>) => call<Status>("POST", `/sessions/${id}/pages`, pagesForm(...pages)),
   sendAudio: (id: string, seq: number, clip: Blob) => call<void>("POST", `/sessions/${id}/audio?seq=${seq}`, fileForm(clip, `clip${seq}`)),
@@ -177,10 +186,16 @@ export const api = {
   fixTranscript: (id: string, text: string) => call<Status>("PATCH", `/sessions/${id}/transcript`, { text }),
   report: (id: string) => call<Report>("GET", `/sessions/${id}/report`),
   override: (verdictId: string, label: Label) => call<Report>("POST", `/verdicts/${verdictId}/override`, { label }),
-  seal: (id: string, takeaway: string, action_line: string | null, open_question: string | null) =>
-    call<Report>("POST", `/sessions/${id}/seal`, { takeaway, action_line, open_question }),
+  seal: (id: string, action_line: string | null, open_question: string | null) => call<Report>("POST", `/sessions/${id}/seal`, { action_line, open_question }),
   trace: (id: string) => call<Trace>("GET", `/sessions/${id}/trace`),
   listen: (clip: Blob, sessionId?: string) => call<{ text: string; lang: string | null }>("POST", "/speech", fileForm(clip, "clip", sessionId ? { session_id: sessionId } : {})),
+
+  hook: (bookId: string) => call<Hook | null>("POST", `/books/${bookId}/hook`),
+  hookSeen: (h: Hook, guess: string | null = null) => call<void>("POST", `/books/${h.book_id}/hook/seen`, { after_page: h.after_page, n: h.n, guess }),
+  presence: (away: boolean) => call<void>("POST", "/presence", { away }, undefined, true), // sent while the app is being put away
+  pushKey: () => call<{ key: string }>("GET", "/push/key"),
+  addDevice: (d: { endpoint: string; p256dh: string; auth: string }) => call<void>("POST", "/push/devices", d),
+  forgetDevice: (endpoint: string) => call<void>("POST", "/push/devices/forget", { endpoint }),
 
   talks: () => call<TalkLine[]>("GET", "/talks"),
   talk: (id: string) => call<Talk>("GET", `/talks/${id}`),

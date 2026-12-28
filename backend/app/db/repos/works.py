@@ -75,3 +75,13 @@ async def added_today(conn: Conn, user_id: str) -> int:
         """SELECT count(*) AS n FROM books b JOIN works w ON w.slug = b.library_slug
            WHERE b.user_id = %s AND b.created_at > now() - INTERVAL '24 hours'""", (user_id,))).fetchone()
     return int(row["n"]) if row else 0
+
+
+async def named_later(conn: Conn, slug: str, read: Sequence[int], names: Sequence[str]) -> bool:
+    """Whether any of these names is in a part the reader hasn't opened, and isn't just an ordinary word with a capital."""
+    row = await (await conn.execute(
+        r"""SELECT EXISTS (SELECT 1 FROM unnest(%s::text[]) AS name
+              WHERE EXISTS (SELECT 1 FROM work_parts WHERE slug = %s AND n <> ALL(%s) AND pages::text ~ ('\m' || name || '\M'))
+                AND NOT EXISTS (SELECT 1 FROM work_parts WHERE slug = %s AND pages::text ~ ('\m' || lower(name) || '\M'))) AS found""",
+        (list(names), slug, list(read), slug))).fetchone()
+    return bool(row and row["found"])

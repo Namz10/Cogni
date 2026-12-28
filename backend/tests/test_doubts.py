@@ -30,7 +30,7 @@ def sarvam(monkeypatch, database):
 async def open_story(c, *done, slug=STORY):
     book = (await c.post("/library/open", json={"ref": slug})).json()
     for n in done:
-        assert (await c.post(f"/library/{slug}/{n}/finish?unchecked=true")).status_code == 201
+        assert (await c.post(f"/library/{slug}/{n}/finish")).status_code == 201
     return f"/books/{book['id']}/doubts"
 
 
@@ -54,7 +54,7 @@ def test_jugnu_reaches_neither_axo_nor_what_the_check_found():
     queries = (APP / "db/repos/doubts.py").read_text(encoding="utf-8")
     tables = set(re.findall(r"(?:FROM|JOIN|INTO|UPDATE) ([a-z_]+)", queries))
     assert tables <= {"doubts", "doubt_pages", "part_vectors", "work_parts", "page_assets", "reading_sessions", "unnest", "now"}
-    assert not re.search(r"ideas|verdicts|utterances|takeaway|recap", queries)
+    assert not re.search(r"ideas|verdicts|utterances|takeaway|hooks", queries)
 
 
 async def test_nothing_about_the_reader_or_the_books_name_is_sent(sarvam, new_client, query):

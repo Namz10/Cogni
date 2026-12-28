@@ -31,7 +31,7 @@ async def fill(conn: capture.Conn, user: dict[str, Any]) -> None:
     first, last = data["pages"]
     session = await reading.create(conn, user["id"], {
         "id": new_id(), "book_id": book["id"], "client_request_id": "sample", "page_from": first, "page_to": last, "pages_counted": last - first + 1,
-        "is_reread": False, "lens": "absorb", "hunt_question": None, "local_day": today, "state": "retelling"})
+        "is_reread": False, "lens": "absorb", "hunt_question": None, "local_day": today, "state": "retelling", "checking": True})
     await capture.add_ideas(conn, user["id"], book["id"], session["id"], [{**i, "id": new_id()} for i in data["ideas"]])
     await capture.add_traces(conn, session["id"], [(a, n, t, s) for a, n, t, s in data["trace"]])
     await capture.update_session(conn, user["id"], session["id"], 0, verified_pages=last - first + 1, keyterms=data["keyterms"], rejected_count=data["rejected_count"])

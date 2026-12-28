@@ -25,13 +25,13 @@ async def settle(c, at):
     raise AssertionError(s)
 
 
-async def read_and_seal(c, slug, sitting, takeaway="I want to remember how carefully people were watched here."):
+async def read_and_seal(c, slug, sitting):
     r = await c.post(f"/library/{slug}/{sitting}/finish")
     assert r.status_code == 201, r.text
     at = f"/sessions/{r.json()['id']}"
     assert (await c.post(f"{at}/retell", json={"text": "I remember most of what happened in this part of the story."})).status_code == 200
     await settle(c, at)
-    sealed = await c.post(f"{at}/seal", json={"takeaway": takeaway})
+    sealed = await c.post(f"{at}/seal", json={})
     assert sealed.status_code == 200, sealed.text
     return sealed.json()
 
@@ -68,6 +68,9 @@ async def test_a_new_reader_can_read_retell_and_seal_without_a_book(sarvam, new_
     assert sarvam.parse_calls == 0 and not sarvam.chats and not sarvam.decisions  # closing the book costs nothing
 
     at = f"/sessions/{first.json()['id']}"
+    assert first.json()["state"] == "logged" and (await c.get(f"{at}/after")).json()["library"]["sitting"] == 1
+    assert [(await c.post(f"{at}/check", json={"wanted": True})).json()["state"] for _ in range(2)] == ["retelling"] * 2  # a double tap adds nothing twice
+    assert (await c.get(f"{at}/status")).json()["ideas_count"] == len(library.parts_of("kabuliwala")[0]["ideas"])
     await c.post(f"{at}/retell", json={"text": "Mini talks all day and is scared of the Cabuliwallah."})
     await settle(c, at)
     report = (await c.get(f"{at}/report")).json()

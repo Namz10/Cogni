@@ -73,13 +73,3 @@ async def vectors(conn: Conn, slug: str, numbers: Sequence[int]) -> dict[int, by
 async def keep_vectors(conn: Conn, slug: str, found: dict[int, bytes]) -> None:
     async with conn.cursor() as cur:
         await cur.executemany("INSERT INTO part_vectors (slug, n, vectors) VALUES (%s, %s, %s) ON CONFLICT DO NOTHING", [(slug, n, v) for n, v in found.items()])
-
-
-async def named_later(conn: Conn, slug: str, read: Sequence[int], names: Sequence[str]) -> bool:
-    """Whether any of these names is in a part the reader hasn't opened, and isn't just an ordinary word with a capital."""
-    row = await (await conn.execute(
-        r"""SELECT EXISTS (SELECT 1 FROM unnest(%s::text[]) AS name
-              WHERE EXISTS (SELECT 1 FROM work_parts WHERE slug = %s AND n <> ALL(%s) AND pages::text ~ ('\m' || name || '\M'))
-                AND NOT EXISTS (SELECT 1 FROM work_parts WHERE slug = %s AND pages::text ~ ('\m' || lower(name) || '\M'))) AS found""",
-        (list(names), slug, list(read), slug))).fetchone()
-    return bool(row and row["found"])

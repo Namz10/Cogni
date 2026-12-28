@@ -19,6 +19,7 @@ class Settings:
     database_url: str = field(repr=False)
     database_url_direct: str = field(repr=False)
     blob_token: str = field(repr=False)
+    cron_secret: str = field(repr=False)
     demo_user_cap_inr: float
     daily_user_cap_inr: float
     global_daily_cap_inr: float
@@ -47,6 +48,7 @@ def get_settings() -> Settings:
         # Neon's Vercel integration names the direct URL DATABASE_URL_UNPOOLED.
         database_url_direct=os.getenv("DATABASE_URL_DIRECT") or os.getenv("DATABASE_URL_UNPOOLED", ""),
         blob_token=os.getenv("BLOB_READ_WRITE_TOKEN", ""),
+        cron_secret=os.getenv("CRON_SECRET", ""),
         demo_user_cap_inr=float(os.getenv("DEMO_USER_CAP_INR") or 10),
         daily_user_cap_inr=float(os.getenv("DAILY_USER_CAP_INR") or 15),
         global_daily_cap_inr=float(os.getenv("GLOBAL_DAILY_CAP_INR") or 100),

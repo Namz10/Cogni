@@ -6,8 +6,7 @@ import { type Theme, setTheme, useTheme } from "./lib/theme";
 const PATHS = {
   today: "M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z",
   shelf: "M4 4h4v16H4zM8 6h4v14H8zM13.5 6.6l3.8-1 3.7 13.8-3.8 1z",
-  review: "M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5",
-  vault: "M6 3h12v18l-6-4.5L6 21z",
+  memory: "M12 5a3 3 0 0 0-5.5 1.5A3.5 3.5 0 0 0 5 13a3.5 3.5 0 0 0 4 5 3 3 0 0 0 3-2zM12 5a3 3 0 0 1 5.5 1.5A3.5 3.5 0 0 1 19 13a3.5 3.5 0 0 1-4 5 3 3 0 0 1-3-2zM12 5v11",
   settings: "M4 7h9M17 7h3M4 17h3M11 17h9M15 5v4M9 15v4",
   mic: "M9 5a3 3 0 0 1 6 0v6a3 3 0 0 1-6 0zM5 11a7 7 0 0 0 14 0M12 18v3",
   stop: "M7 7h10v10H7z",
@@ -38,9 +37,9 @@ export type IconName = keyof typeof PATHS;
 export const Icon = ({ name }: { name: IconName }) => <svg className="icon" viewBox="0 0 24 24" aria-hidden="true"><path d={PATHS[name]} /></svg>;
 
 export const VERDICTS: Record<Label, { text: string; icon: IconName; look: string }> = {
-  recalled: { text: "Kept", icon: "check", look: "kept" },
-  recalled_after_cue: { text: "Kept, when asked", icon: "check", look: "kept" },
-  partial: { text: "Partly", icon: "half", look: "kept" },
+  recalled: { text: "Remembered", icon: "check", look: "kept" },
+  recalled_after_cue: { text: "Remembered when asked", icon: "check", look: "kept" },
+  partial: { text: "Half of it", icon: "half", look: "kept" },
   contradicted: { text: "Page differs", icon: "differ", look: "mixed" },
   still_contradicted: { text: "Still differs", icon: "differ", look: "mixed" },
   absent: { text: "Didn't come up", icon: "gap", look: "none" },

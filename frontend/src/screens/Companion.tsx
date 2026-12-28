@@ -14,13 +14,13 @@ const saved = (book: string): Started | undefined => {
   try { const s = JSON.parse(sessionStorage.getItem(KEY) ?? "null") as Started | null; return s?.book === book ? s : undefined; } catch { return undefined; }
 };
 
-/** A timer for reading a book of your own. When it stops, the check begins. */
+/** A timer for reading a book of your own. When it stops, they say which pages, and choose what to do with them. */
 export function Companion({ id }: { id: string }) {
   const { data: books, error, reload } = useLoad(api.books);
   const [started, setStarted] = useState(() => saved(id));
   const book = books?.find((b) => b.id === id);
   const begin = (minutes: number) => { const s = { book: id, at: Date.now(), minutes }; sessionStorage.setItem(KEY, JSON.stringify(s)); smoothly(() => setStarted(s)); };
-  const stop = () => { sessionStorage.removeItem(KEY); go(`/check/${id}`, { replace: true }); };
+  const stop = () => { sessionStorage.removeItem(KEY); go(`/pages/${id}`, { replace: true }); };
   const back = <div><Link to="/" className="button quiet"><Icon name="back" />Home</Link></div>;
   if (!book) return <Page title="Your book" before={back}><Failure message={error ?? (books ? "That book isn't on your shelf." : undefined)} retry={error ? reload : undefined} />{!books && !error && <Bones label="Opening your book." heights={["20rem"]} />}</Page>;
   return (
@@ -31,7 +31,7 @@ export function Companion({ id }: { id: string }) {
           <Badge icon="book" />
           <p>Pick up your book. This keeps the time, and nothing else.</p>
           <div className="row" style={{ justifyContent: "center" }}>{LENGTHS.map((m) => <button key={m} type="button" className={m === 5 ? "primary big" : "big"} onClick={() => begin(m)}>{m} min</button>)}<button type="button" className="big" onClick={() => begin(0)}>No limit</button></div>
-          <Link to={`/check/${id}`} className="button quiet">I already read</Link>
+          <Link to={`/pages/${id}`} className="button quiet">I already read</Link>
         </section>
       )}
     </Page>

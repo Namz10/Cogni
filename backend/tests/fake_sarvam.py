@@ -36,7 +36,8 @@ class FakeSarvam:
         self.pointed_words = "marcus expects rude  people"
         self.doubt = lambda body: {"found": True, "quote": " ".join(re.sub(r"<[^>]+>", " ", body["messages"][1]["content"]).split()[:8]), "answer": "It means they are afraid."}
         self.doubt_kinds, self.doubts, self.embedded, self.dictated = {}, [], [], []  # kind by a phrase in the question; anything else asks for a word
-        self.recap = "A recap."
+        self.recap = "A recap."  # what a chat without tools says
+        self.curious = {}  # by a phrase in a question that brings a reader back: (ahead, matters, comes_up, answered)
         self.link = {"today": 0, "earlier": 0, "relation": "agrees", "line": ""}
 
     def patch(self, monkeypatch):
@@ -98,6 +99,11 @@ class FakeSarvam:
                 top = next((kind for phrase, kind in self.doubt_kinds.items() if phrase in body["state"]["question"]), "word")
                 self.labels = {**self.labels, "part-way through a book": top}
             return httpx.Response(200, json={"answers": {n: self._choose(q) for n, q in body["questions"].items()}, "model": "sarvam-prism", "usage": {"input_tokens": 90, "output_tokens": 0}})
+        if "what_they_read" in body.get("state", {}):
+            self.decisions.append(body)
+            order = ("ahead", "matters", "comes_up", "answered")
+            views = {n: next((v for phrase, v in self.curious.items() if phrase in q["instructions"]), (0.1, 0.9, 0.9, 0.9))[order.index(n.rpartition("_")[0])] for n, q in body["questions"].items()}
+            return httpx.Response(200, json={"answers": {n: {"type": "noul", "noul": v} for n, v in views.items()}, "model": "sarvam-prism", "usage": {"input_tokens": 50, "output_tokens": 0}})
         if "questions" in body:
             self.decisions.append(body)
             value = next(v for k, v in self.nouls.items() if k in body["state"])

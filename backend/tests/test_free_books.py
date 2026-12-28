@@ -82,6 +82,14 @@ def test_labels_read_like_chapter_names():
     assert label("") is None
 
 
+async def close_and_check(c, ref, n):
+    closed = await c.post(f"/library/{ref}/{n}/finish")
+    assert closed.status_code == 201 and closed.json()["state"] == "logged"
+    r = await c.post(f"/sessions/{closed.json()['id']}/check", json={"wanted": True})
+    assert r.status_code == 200, r.text
+    return r.json()["state"]
+
+
 async def test_find_open_read_and_check_a_free_book(sarvam, mirror, new_client):
     c = await new_client()
     found = (await c.post("/library/find", json={"title": "pride and prejudce", "author": "jane austin"})).json()
@@ -97,13 +105,12 @@ async def test_find_open_read_and_check_a_free_book(sarvam, mirror, new_client):
     quote = "wrote down every ship that failed to come home"
     sarvam.script = [tool_calls(("propose_ideas", {"ideas": [idea(quote, 1, "The captain noted each lost ship"), idea("The old captain counted the lamps", 2, "A captain counted some lamps"),
                                                              idea("counted the lamps along the harbour wall", 1, "There were lamps on a wall")]}))]
-    closed = await c.post(f"/library/{ref}/1/finish")  # the reader was quicker than the preparation
-    assert closed.status_code == 201 and closed.json()["state"] == "retelling"
+    assert await close_and_check(c, ref, 1) == "retelling"  # the reader was quicker than the preparation
 
     asked = len(sarvam.chats)
     other = await new_client()
     await other.post("/library/open", json={"ref": ref})
-    assert (await other.post(f"/library/{ref}/1/finish")).json()["state"] == "retelling"
+    assert await close_and_check(other, ref, 1) == "retelling"
     assert len(sarvam.chats) == asked and len(mirror["asked"]) == 1  # fetched once, prepared once, shared by all
 
     mine = next(b for b in (await c.get("/library")).json() if b["slug"] == ref)
@@ -128,19 +135,20 @@ async def test_opening_a_part_prepares_the_next_two_once(sarvam, mirror, new_cli
     assert len(sarvam.chats) == calls + 2 and [r["n"] for r in await query(ready)] == [1, 2, 3, 4]  # four readers at once, prepared once
 
 
-async def test_when_sarvam_is_down_the_book_stays_open_and_closing_can_be_tried_again(sarvam, mirror, new_client, query, monkeypatch):
+async def test_when_sarvam_is_down_the_pages_count_and_the_check_can_be_tried_again(sarvam, mirror, new_client, query, monkeypatch):
     monkeypatch.setattr(library, "WAIT_SECONDS", 0.5)
     c = await new_client()
     await query("DELETE FROM works")
     await c.post("/library/open", json={"ref": "pg-84"})
     sarvam.chat_status = 500
     assert (await c.get("/library/pg-84/1")).status_code == 200
-    r = await c.post("/library/pg-84/1/finish")
+    closed = (await c.post("/library/pg-84/1/finish")).json()
+    assert closed["streak"]["pages_today"] == 2  # reading always counts
+    r = await c.post(f"/sessions/{closed['id']}/check", json={"wanted": True})
     assert r.status_code == 503 and r.json()["error"] == {"code": "part_not_ready", "message": r.json()["error"]["message"], "retryable": True}
-    assert (await c.post("/library/pg-84/1/finish?unchecked=true")).json()["streak"]["pages_today"] == 2  # reading always counts
     sarvam.chat_status = 200
     sarvam.script = [tool_calls(("propose_ideas", {"ideas": [idea("The old captain counted the lamps", 3, "A captain counted some lamps")]}))]
-    assert (await c.post("/library/pg-84/2/finish")).json()["state"] == "retelling"
+    assert await close_and_check(c, "pg-84", 2) == "retelling"
     assert (await query("SELECT attempts FROM work_parts WHERE slug = 'pg-84' AND n = 1"))[0]["attempts"] == 0  # an outage is not the book's fault
 
 
@@ -149,7 +157,7 @@ async def test_a_part_that_gives_nothing_is_not_tried_for_ever(sarvam, mirror, n
     await query("DELETE FROM works")
     await c.post("/library/open", json={"ref": "pg-84"})
     monkeypatch.setattr(library.asyncio, "sleep", lambda _: _nothing())
-    assert (await c.post("/library/pg-84/1/finish")).json()["state"] == "logged"
+    assert await close_and_check(c, "pg-84", 1) == "logged"
     assert len(sarvam.chats) <= 2 * library.MAX_ATTEMPTS * 2
 
 
@@ -168,8 +176,8 @@ async def test_a_spent_allowance_still_counts_the_pages(sarvam, mirror, new_clie
     await query("DELETE FROM works")
     await c.post("/library/open", json={"ref": "pg-84"})
     env(DAILY_USER_CAP_INR=0.0001)
-    r = await c.post("/library/pg-84/1/finish")
-    assert r.status_code == 201 and r.json()["state"] == "logged" and r.json()["streak"]["pages_today"] == 2
+    assert await close_and_check(c, "pg-84", 1) == "logged"
+    assert (await c.get("/today")).json()["streak"]["pages_today"] == 2
 
 
 async def test_books_that_are_not_free_are_said_so(sarvam, mirror, new_client):

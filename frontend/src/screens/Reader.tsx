@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { api } from "../lib/api";
 import { useAction, useLoad } from "../lib/hooks";
 import { placeName } from "../lib/plan";
+import { mayCall } from "../lib/push";
 import { go, smoothly } from "../lib/router";
 import { Bones, Failure, Icon, Meter, ThemeSwitch, minutes, plural } from "../ui";
 
@@ -27,7 +28,7 @@ function middle(): Stuck {
 }
 
 /** One sitting of a library book: the page and nothing else. */
-export function Reader({ slug, n }: { slug: string; n: number }) {
+export function Reader({ slug, n, demo }: { slug: string; n: number; demo: boolean }) {
   const { data: s, error, reload } = useLoad(useCallback(() => api.sitting(slug, n), [slug, n]));
   const [size, setSize] = useState(() => Math.min(SIZES.length - 1, Number(localStorage.getItem(SIZE) ?? 1) || 0));
   const [seen, setSeen] = useState(0);
@@ -67,8 +68,7 @@ export function Reader({ slug, n }: { slug: string; n: number }) {
   }, [s, size]);
 
   const resize = () => { const next = (size + 1) % SIZES.length; setSize(next); localStorage.setItem(SIZE, String(next)); };
-  const close = () => run(async () => go(`/session/${(await api.finishSitting(slug, n, key.current)).id}`, { replace: true }));
-  const skip = () => run(async () => { await api.finishSitting(slug, n, key.current, true); go("/", { replace: true }); });
+  const close = () => { if (!demo) void mayCall(); return run(async () => go(`/after/${(await api.finishSitting(slug, n, key.current)).id}`, { replace: true })); };
   const left = s ? Math.ceil(minutes(s.words) * (1 - seen)) : 0;
   return (
     <div className="reader" style={{ "--size": `${SIZES[size]}rem` } as React.CSSProperties}>
@@ -96,11 +96,10 @@ export function Reader({ slug, n }: { slug: string; n: number }) {
               ))}
             </div>
             <footer className="shut">
-              <h2>What do you remember?</h2>
-              <p>Close the book, then say it in your own words. Cogni compares it with these pages and shows what you left out.</p>
-              <button type="button" className="primary big" disabled={busy} onClick={close}>{busy ? (s.place ? "Getting it ready…" : "Closing…") : "Close the book"}</button>
+              <h2>That's the end of this part</h2>
+              <p>Close the book, and these pages count. Then you choose what to do with them.</p>
+              <button type="button" className="primary big" disabled={busy} onClick={close}>{busy ? "Closing…" : "Close the book"}</button>
               <Failure message={failed} />
-              {failed && s.place && <button type="button" className="quiet" disabled={busy} onClick={skip}>Count these pages without a check</button>}
             </footer>
           </>}
         </article>
@@ -122,7 +121,7 @@ function AskSheet({ place, words, book, onClose }: { place: Place; words: string
     return () => { removeEventListener("keydown", key); if (back instanceof HTMLElement) back.focus({ preventScroll: true }); };
   }, [onClose]);
   return (
-    <section ref={sheet} className="ask-sheet field-card" role="dialog" aria-label="Ask Jugnu">
+    <section ref={sheet} className="ask-sheet field-card in-jugnu" role="dialog" aria-label="Ask Jugnu">
       <div className="head"><h2>Ask Jugnu</h2><button type="button" className="round quiet" aria-label="Close, and go on reading" onClick={onClose}><Icon name="close" /></button></div>
       <AskBox book={book} place={place} start={words && `What does “${words}” mean here?`} />
       <p className="small">Jugnu sees up to the line you chose, and nothing after it.</p>

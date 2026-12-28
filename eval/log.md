@@ -297,3 +297,53 @@ notes to volunteers. Typing slips made by volunteers stay.
 Tests: 290 on the server, 20 in the frontend, and 37 browser journeys and drills on desktop and phone.
 
 **Still not tested:** a real iPhone, a real voice, a photo taken by hand of a paper book.
+
+## 28 December, evening: Gaju, two doors, and a question that calls you back
+
+### The question that calls you back
+
+`eval/curiosity.py` puts readers at twenty places in twelve books, in English, Hindi, Bengali and Tamil, and asks the real app for the question they would be called back with. Claude read every one, knowing the books. No person has.
+
+**The first design gave stories away, and we nearly missed it.** The writer was shown the next pages, told to use them only for choosing a subject, and Prism was asked of each question whether it told the story ahead. The questions read well.
+Then we compared them with where each part ends:
+
+- *The Cabuliwallah*, after part 3: a question in Bengali said the police take Rahmun away with blood on his clothes. That is part 4. Prism had put the chance of a spoiler at 0.13.
+- *The Speckled Band*, after part 5: "What was Helen trying to point at before the convulsion choked her?" That is part 6, and it was Julia. Prism: 0.17.
+- The spare questions, for when none was good enough, came from the ideas of the next part, so they gave things away by nature.
+
+No bar would have fixed that without throwing out the good ones. So the order changed: a model that sees only pages already read, and not the title, writes six questions. Prism, which sees the next pages, picks the ones those pages go on with.
+A separate call then finds the line that answers it, and code checks that the line is there. The spare questions are gone: if nothing is good enough, nothing is asked. A test fails if a line of the next pages, or the title, reaches the writer.
+
+| Last run, new design | |
+|---|---|
+| Places that got a question | 19 of 20. A Tamil one took longer than 30 seconds and was given up; it is tried again the next time |
+| Questions that tell what happens next | 0 found |
+| Time | 1.8 to 4.4 s, median 3.2 s, after the reader has left |
+
+Good ones: "Where did that low clear whistle come from at three in the morning?" (*The Speckled Band*), "What were the passengers so excited about that they kept urging the driver to lash the horses harder?" (*Dracula*),
+"What specific new step is the young man too cowardly to take right now?" (*Crime and Punishment*).
+
+Slips we know of:
+
+- Some are only fairly interesting: "Why did the mother believe John's skin looked so yellow?" (*Jane Eyre*). The writer can't know what will matter, which is the price of not telling it.
+- Some ask two things at once, and some mix up a detail.
+- In stories told by "I", questions said "you" or "I". Code now drops those in English and Hindi. In other languages only the instructions prevent it.
+- The line that answers a question is sometimes only near the answer. It is shown after the part has been read.
+- The bars were set by reading these same questions, so a new set would do a little worse. Every question of the last run is in [curiosity.json](curiosity.json).
+
+### Notifications
+
+Sent for real, twice: from a server on this laptop through Google's message service to Chrome on the same laptop. A test message arrived at once, and 72 (simulated) minutes after leaving the book, so did "The Cabuliwallah left you a question".
+**Not tested on a phone, and the schedule has not run on Vercel yet.** Vercel starts it every 15 minutes, up to 15 minutes late, so "about an hour" means 60 to 90 minutes.
+
+The second time the app said nothing about it: no card, no switch, no test message. The browser asks its own permission question when a book is first closed, and the first thing to arrive is the question.
+Once, Chrome's sign-up with Google's message service hung on the busy laptop. The reader notices nothing, and the next closed book tries again.
+
+### The whole app, again
+
+`scripts/e2e_live.py` against a server on this laptop with real Sarvam calls: 23 of 23 checks. Axo's words came 0.40 s after a turn ended and the voice 0.62 s, medians of 20 turns. **Not yet run on the live site.**
+
+### Tests
+
+305 on the server, 20 in the frontend, 41 browser journeys and drills on desktop and phone, and 153 colour pairs.
+In the last full browser run 37 passed and 4 ran out of time. Databases left running by earlier test servers were slowing the laptop down; with them stopped, those 4 passed in 47 seconds, with the same time limits.
