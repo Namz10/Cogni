@@ -16,7 +16,7 @@ export function Seal({ report, onSealed }: { report: Report; onSealed: (r: Repor
         <Field label="What are you taking from this?" hint="At least six words, and yours rather than the book's.">
           <textarea required maxLength={600} rows={3} style={{ minHeight: "5rem" }} value={takeaway} onChange={(e) => setTakeaway(e.target.value)} />
         </Field>
-        <Dictate sessionId={report.id} disabled={busy} onText={(t) => setTakeaway((now) => (now ? `${now} ${t}` : t))} />
+        <Dictate listen={(clip) => api.listen(clip, report.id)} disabled={busy} onText={(t) => setTakeaway((now) => (now ? `${now} ${t}` : t))} />
         <Field label="What are you still wondering? (optional)" hint="It'll be waiting for you next time."><input maxLength={300} value={question} onChange={(e) => setQuestion(e.target.value)} /></Field>
         <details><summary>Add something you'll do</summary><Field label="I'll…" hint="Cogni asks about it in five days."><input maxLength={300} value={action} onChange={(e) => setAction(e.target.value)} /></Field></details>
         <button className="primary big" style={{ justifySelf: "start" }} disabled={busy || !takeaway.trim()}>{busy ? "Keeping it…" : "Keep it"}</button>

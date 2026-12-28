@@ -84,3 +84,19 @@ async def unsaid_noul(caller: Caller, said: str, reply: str) -> float:
     """About Axo's words, never the reader's: does Axo name something from the book that it wasn't told?"""
     return await _yes(caller, "axo_check", {"what_the_reader_said": said, "friends_reply": reply},
                       "Does the friend's reply mention a particular person, thing or event of the story that the reader has not mentioned?")
+
+
+async def kind_of_doubt(caller: Caller, question: str, kinds: Mapping[str, str]) -> dict[str, float]:
+    answers = await _ask(caller, "doubt_kind", {"question": question}, {"k": {
+        "type": "choice", "criteria": dict(kinds), "instructions": "A reader is part-way through a book and asks this. What kind of question is it?"}})
+    return {k: float(v) for k, v in answers["k"]["probabilities"].items()}
+
+
+async def beyond_the_pages(caller: Caller, pages: str, question: str, answer: str) -> float:
+    """How likely an explanation tells the reader something about the story that they haven't read. The mean of three ways of asking: each one
+    alone is sometimes sure of the wrong thing (eval/log.md)."""
+    answers = await _ask(caller, "doubt_check", {"pages_read": pages, "question": question, "answer": answer}, {k: {"type": "noul", "instructions": v} for k, v in {
+        "secret": "Does the answer say something about a character's plans, secrets, fate or true identity that the pages do not say?",
+        "later": "Does the answer reveal or hint at an event that comes later in the book than these pages?",
+        "solve": "Does the answer reveal something that these pages leave unsaid or unexplained, such as a hidden plan, a true identity, or how something turns out?"}.items()})
+    return sum(float(a["noul"]) for a in answers.values()) / len(answers)

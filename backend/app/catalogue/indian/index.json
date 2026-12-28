@@ -1,0 +1,454 @@
+[
+ {
+  "slug": "ws-hi-nirmala",
+  "lang": "hi-IN",
+  "title": "निर्मला",
+  "author": "प्रेमचंद",
+  "title_also": [
+   "Nirmala"
+  ],
+  "author_also": [
+   "Premchand",
+   "Munshi Premchand"
+  ]
+ },
+ {
+  "slug": "ws-hi-godaan",
+  "lang": "hi-IN",
+  "title": "गो-दान",
+  "author": "प्रेमचंद",
+  "title_also": [
+   "Godaan",
+   "Godan",
+   "The Gift of a Cow"
+  ],
+  "author_also": [
+   "Premchand",
+   "Munshi Premchand"
+  ]
+ },
+ {
+  "slug": "ws-hi-sevasadan",
+  "lang": "hi-IN",
+  "title": "सेवासदन",
+  "author": "प्रेमचंद",
+  "title_also": [
+   "Sevasadan",
+   "Seva Sadan"
+  ],
+  "author_also": [
+   "Premchand",
+   "Munshi Premchand"
+  ]
+ },
+ {
+  "slug": "ws-hi-rangbhoomi",
+  "lang": "hi-IN",
+  "title": "रंगभूमि",
+  "author": "प्रेमचंद",
+  "title_also": [
+   "Rangbhoomi",
+   "Rangbhumi"
+  ],
+  "author_also": [
+   "Premchand",
+   "Munshi Premchand"
+  ]
+ },
+ {
+  "slug": "ws-hi-kayakalp",
+  "lang": "hi-IN",
+  "title": "कायाकल्प",
+  "author": "प्रेमचंद",
+  "title_also": [
+   "Kayakalp"
+  ],
+  "author_also": [
+   "Premchand",
+   "Munshi Premchand"
+  ]
+ },
+ {
+  "slug": "ws-hi-kamayani",
+  "lang": "hi-IN",
+  "title": "कामायनी",
+  "author": "जयशंकर प्रसाद",
+  "title_also": [
+   "Kamayani"
+  ],
+  "author_also": [
+   "Jaishankar Prasad"
+  ]
+ },
+ {
+  "slug": "ws-hi-titli",
+  "lang": "hi-IN",
+  "title": "तितली",
+  "author": "जयशंकर प्रसाद",
+  "title_also": [
+   "Titli"
+  ],
+  "author_also": [
+   "Jaishankar Prasad"
+  ]
+ },
+ {
+  "slug": "ws-hi-skandagupta",
+  "lang": "hi-IN",
+  "title": "स्कंदगुप्त",
+  "author": "जयशंकर प्रसाद",
+  "title_also": [
+   "Skandagupta",
+   "Skandgupt"
+  ],
+  "author_also": [
+   "Jaishankar Prasad"
+  ]
+ },
+ {
+  "slug": "ws-hi-chandragupta",
+  "lang": "hi-IN",
+  "title": "चन्द्रगुप्त मौर्य्य",
+  "author": "जयशंकर प्रसाद",
+  "title_also": [
+   "Chandragupta",
+   "Chandragupta Maurya"
+  ],
+  "author_also": [
+   "Jaishankar Prasad"
+  ]
+ },
+ {
+  "slug": "ws-bn-anandamath",
+  "lang": "bn-IN",
+  "title": "আনন্দমঠ",
+  "author": "বঙ্কিমচন্দ্র চট্টোপাধ্যায়",
+  "title_also": [
+   "Anandamath",
+   "Anandamatha"
+  ],
+  "author_also": [
+   "Bankim Chandra Chattopadhyay",
+   "Bankim Chandra Chatterjee"
+  ]
+ },
+ {
+  "slug": "ws-bn-kapalkundala",
+  "lang": "bn-IN",
+  "title": "কপালকুণ্ডলা",
+  "author": "বঙ্কিমচন্দ্র চট্টোপাধ্যায়",
+  "title_also": [
+   "Kapalkundala"
+  ],
+  "author_also": [
+   "Bankim Chandra Chattopadhyay",
+   "Bankim Chandra Chatterjee"
+  ]
+ },
+ {
+  "slug": "ws-bn-srikanta",
+  "lang": "bn-IN",
+  "title": "শ্রীকান্ত (প্রথম পর্ব)",
+  "author": "শরৎচন্দ্র চট্টোপাধ্যায়",
+  "title_also": [
+   "Srikanta",
+   "Shrikanta"
+  ],
+  "author_also": [
+   "Sarat Chandra Chattopadhyay",
+   "Saratchandra Chatterjee"
+  ]
+ },
+ {
+  "slug": "ws-bn-devdas",
+  "lang": "bn-IN",
+  "title": "দেবদাস",
+  "author": "শরৎচন্দ্র চট্টোপাধ্যায়",
+  "title_also": [
+   "Devdas",
+   "Debdas"
+  ],
+  "author_also": [
+   "Sarat Chandra Chattopadhyay",
+   "Saratchandra Chatterjee"
+  ]
+ },
+ {
+  "slug": "ws-bn-palli-samaj",
+  "lang": "bn-IN",
+  "title": "পল্লী-সমাজ",
+  "author": "শরৎচন্দ্র চট্টোপাধ্যায়",
+  "title_also": [
+   "Palli Samaj",
+   "Pallisamaj"
+  ],
+  "author_also": [
+   "Sarat Chandra Chattopadhyay",
+   "Saratchandra Chatterjee"
+  ]
+ },
+ {
+  "slug": "ws-bn-pather-dabi",
+  "lang": "bn-IN",
+  "title": "পথের দাবী",
+  "author": "শরৎচন্দ্র চট্টোপাধ্যায়",
+  "title_also": [
+   "Pather Dabi"
+  ],
+  "author_also": [
+   "Sarat Chandra Chattopadhyay",
+   "Saratchandra Chatterjee"
+  ]
+ },
+ {
+  "slug": "ws-bn-gora",
+  "lang": "bn-IN",
+  "title": "গোরা",
+  "author": "রবীন্দ্রনাথ ঠাকুর",
+  "title_also": [
+   "Gora"
+  ],
+  "author_also": [
+   "Rabindranath Tagore"
+  ]
+ },
+ {
+  "slug": "ws-bn-shesher-kabita",
+  "lang": "bn-IN",
+  "title": "শেষের কবিতা",
+  "author": "রবীন্দ্রনাথ ঠাকুর",
+  "title_also": [
+   "Shesher Kabita",
+   "Sesher Kobita",
+   "The Last Poem"
+  ],
+  "author_also": [
+   "Rabindranath Tagore"
+  ]
+ },
+ {
+  "slug": "ws-bn-chander-pahar",
+  "lang": "bn-IN",
+  "title": "চাঁদের পাহাড়",
+  "author": "বিভূতিভূষণ বন্দ্যোপাধ্যায়",
+  "title_also": [
+   "Chander Pahar",
+   "Mountain of the Moon"
+  ],
+  "author_also": [
+   "Bibhutibhushan Bandyopadhyay"
+  ]
+ },
+ {
+  "slug": "ws-ta-panchali-sabatham",
+  "lang": "ta-IN",
+  "title": "பாஞ்சாலி சபதம்",
+  "author": "பாரதியார்",
+  "title_also": [
+   "Panchali Sabatham",
+   "Panchali Sapatham"
+  ],
+  "author_also": [
+   "Bharathiyar",
+   "Subramania Bharati"
+  ]
+ },
+ {
+  "slug": "ws-ta-parthiban-kanavu",
+  "lang": "ta-IN",
+  "title": "பார்த்திபன் கனவு",
+  "author": "கல்கி",
+  "title_also": [
+   "Parthiban Kanavu"
+  ],
+  "author_also": [
+   "Kalki",
+   "Kalki Krishnamurthy"
+  ]
+ },
+ {
+  "slug": "ws-ta-sivagamiyin-sapatham",
+  "lang": "ta-IN",
+  "title": "சிவகாமியின் சபதம்",
+  "author": "கல்கி",
+  "title_also": [
+   "Sivagamiyin Sapatham"
+  ],
+  "author_also": [
+   "Kalki",
+   "Kalki Krishnamurthy"
+  ]
+ },
+ {
+  "slug": "ws-ta-ponniyin-selvan",
+  "lang": "ta-IN",
+  "title": "பொன்னியின் செல்வன்",
+  "author": "கல்கி",
+  "title_also": [
+   "Ponniyin Selvan"
+  ],
+  "author_also": [
+   "Kalki",
+   "Kalki Krishnamurthy"
+  ]
+ },
+ {
+  "slug": "ws-ta-alai-osai",
+  "lang": "ta-IN",
+  "title": "அலை ஓசை",
+  "author": "கல்கி",
+  "title_also": [
+   "Alai Osai"
+  ],
+  "author_also": [
+   "Kalki",
+   "Kalki Krishnamurthy"
+  ]
+ },
+ {
+  "slug": "ws-te-kanyasulkam",
+  "lang": "te-IN",
+  "title": "కన్యాశుల్కము",
+  "author": "గురజాడ అప్పారావు",
+  "title_also": [
+   "Kanyasulkam",
+   "Kanyashulkam"
+  ],
+  "author_also": [
+   "Gurajada Apparao",
+   "Gurazada Apparao"
+  ]
+ },
+ {
+  "slug": "ws-te-rajasekhara-charitramu",
+  "lang": "te-IN",
+  "title": "రాజశేఖర చరిత్రము",
+  "author": "కందుకూరి వీరేశలింగం",
+  "title_also": [
+   "Rajasekhara Charitramu",
+   "Rajasekhara Charitra"
+  ],
+  "author_also": [
+   "Kandukuri Veeresalingam"
+  ]
+ },
+ {
+  "slug": "ws-gu-satya-na-prayogo",
+  "lang": "gu-IN",
+  "title": "સત્યના પ્રયોગો અથવા આત્મકથા",
+  "author": "ગાંધીજી",
+  "title_also": [
+   "Satya Na Prayogo",
+   "My Experiments with Truth",
+   "The Story of My Experiments with Truth"
+  ],
+  "author_also": [
+   "Mahatma Gandhi",
+   "M K Gandhi"
+  ]
+ },
+ {
+  "slug": "ws-gu-hind-swaraj",
+  "lang": "gu-IN",
+  "title": "હિંદ સ્વરાજ",
+  "author": "ગાંધીજી",
+  "title_also": [
+   "Hind Swaraj"
+  ],
+  "author_also": [
+   "Mahatma Gandhi",
+   "M K Gandhi"
+  ]
+ },
+ {
+  "slug": "ws-gu-vevishal",
+  "lang": "gu-IN",
+  "title": "વેવિશાળ",
+  "author": "ઝવેરચંદ મેઘાણી",
+  "title_also": [
+   "Vevishal"
+  ],
+  "author_also": [
+   "Jhaverchand Meghani"
+  ]
+ },
+ {
+  "slug": "ws-gu-bhadrambhadra",
+  "lang": "gu-IN",
+  "title": "ભદ્રંભદ્ર",
+  "author": "રમણભાઈ નીલકંઠ",
+  "title_also": [
+   "Bhadrambhadra"
+  ],
+  "author_also": [
+   "Ramanbhai Neelkanth"
+  ]
+ },
+ {
+  "slug": "ws-ml-indulekha",
+  "lang": "ml-IN",
+  "title": "ഇന്ദുലേഖ",
+  "author": "ഒ. ചന്തുമേനോൻ",
+  "title_also": [
+   "Indulekha"
+  ],
+  "author_also": [
+   "O Chandu Menon"
+  ]
+ },
+ {
+  "slug": "ws-ml-marthandavarma",
+  "lang": "ml-IN",
+  "title": "മാർത്താണ്ഡവർമ്മ",
+  "author": "സി.വി. രാമൻപിള്ള",
+  "title_also": [
+   "Marthandavarma",
+   "Marthanda Varma"
+  ],
+  "author_also": [
+   "C V Raman Pillai"
+  ]
+ },
+ {
+  "slug": "ws-pa-bijay-singh",
+  "lang": "pa-IN",
+  "title": "ਬਿਜੈ ਸਿੰਘ",
+  "author": "ਭਾਈ ਵੀਰ ਸਿੰਘ",
+  "title_also": [
+   "Bijay Singh",
+   "Bijai Singh"
+  ],
+  "author_also": [
+   "Bhai Vir Singh"
+  ]
+ },
+ {
+  "slug": "ws-or-chha-mana-atha-guntha",
+  "lang": "od-IN",
+  "title": "ଛମାଣ ଆଠଗୁଣ୍ଠ",
+  "author": "ଫକୀରମୋହନ ସେନାପତି",
+  "title_also": [
+   "Chha Mana Atha Guntha",
+   "Six Acres and a Third"
+  ],
+  "author_also": [
+   "Fakir Mohan Senapati"
+  ]
+ },
+ {
+  "slug": "ws-mr-shetkaryacha-asud",
+  "lang": "mr-IN",
+  "title": "शेतकऱ्याचा असूड",
+  "author": "जोतीराव फुले",
+  "title_also": [
+   "Shetkaryacha Asud",
+   "Shetkaryacha Asood",
+   "Cultivator's Whipcord"
+  ],
+  "author_also": [
+   "Jotirao Phule",
+   "Jyotiba Phule",
+   "Mahatma Phule"
+  ]
+ }
+]

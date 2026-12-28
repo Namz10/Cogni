@@ -5,7 +5,10 @@ python backend/tests/e2e_server.py [port] [--real]. Build the frontend first. Wi
 
 import asyncio
 import json
+import logging
 import os
+import re
+import shutil
 import sys
 from pathlib import Path
 
@@ -15,12 +18,11 @@ PORT = int(sys.argv[1]) if len(sys.argv) > 1 else 8020
 REAL = "--real" in sys.argv
 
 import pgserver  # noqa: E402
-import psycopg  # noqa: E402
 
-server = pgserver.get_server(ROOT / "scratch" / f"e2edb-{PORT}", cleanup_mode="stop")
-with psycopg.connect(server.get_uri(), autocommit=True) as conn:  # this folder belongs to this script, so every run starts empty
-    conn.execute("DROP SCHEMA public CASCADE")
-    conn.execute("CREATE SCHEMA public")
+# A new database every run. The last one was killed with its server, and mending it can take longer than making another.
+for old in (ROOT / "scratch").glob(f"e2edb-{PORT}*"):
+    shutil.rmtree(old, ignore_errors=True)
+server = pgserver.get_server(ROOT / "scratch" / f"e2edb-{PORT}-{os.getpid()}", cleanup_mode="stop")
 os.environ.update(DATABASE_URL=server.get_uri(), DATABASE_URL_DIRECT=server.get_uri(), CASSETTE="off", ENV="development")
 if not REAL:
     os.environ.update(SARVAM_API_KEY="test-key-not-real", GLOBAL_DAILY_CAP_INR="1000")
@@ -37,7 +39,7 @@ from app.db.migrate import migrate  # noqa: E402
 from app.db.pool import transaction  # noqa: E402
 from app.main import app  # noqa: E402
 from app.sarvam.gateway import gateway  # noqa: E402
-from app.services import uploads  # noqa: E402
+from app.services import fetcher, uploads  # noqa: E402
 
 PAGE = "We are made for co-operation, like feet, like hands, like eyelids. To act against one another, then, is contrary to nature."
 REPLIES = ("Oh, I like her already. Why is she so scared of him?", "Hm, that's sweet. What do you think he sees in her?", "I can picture that. Has a stranger ever surprised you like that?")
@@ -65,16 +67,21 @@ class Sarvam(FakeSarvam):
     def _say(self, body, calls, content=""):
         tools = {t["function"]["name"] for t in body.get("tools") or []}
         if "propose_ideas" in tools and not any(m["role"] == "tool" for m in body["messages"]):
-            calls = tool_calls(("propose_ideas", {"ideas": [idea("To act against one another, then, is contrary to nature", self.first_page)]}))
+            quotes = ["To act against one another, then, is contrary to nature"]
+            if "captain" in str(body["messages"]):
+                quotes = ["The old captain counted the lamps", "counted the lamps along the harbour wall", "wrote down every ship that failed to come home"]
+            pages = [int(n) for n in re.findall(r"page number=\\*\"(\d+)", str(body["messages"]))]
+            calls = tool_calls(("propose_ideas", {"ideas": [idea(q, min(pages, default=1), f"Something the page says, number {n}") for n, q in enumerate(quotes)]}))
         return super()._say(body, calls, content)
-
-    first_page = 1
 
 
 def fresh() -> Sarvam:
     fake = Sarvam({n: PAGE for n in range(1, 7)})
     fake.heard = {b"": SAID}
     fake.axo = lambda _: REPLIES[(len(fake.axo_requests) - 1) % 3]
+    fake.doubt = lambda body: {"found": True, "answer": "Like a small lamp in a dark room, it helps you see one thing at a time. Here it means the work is shared.",
+                               "quote": " ".join((re.search(r"stuck on:\n(.+)", body["messages"][1]["content"]) or re.search(r"<page[^>]*>\n(.+)", body["messages"][1]["content"]))[1].split()[:12])}
+    fake.doubt_kinds = {"in the end": "ahead"}
     fake.recap = "Mini talked to everyone, and was afraid of the Cabuliwallah until he made her laugh."
     gateway._client = AsyncSarvamAI(api_subscription_key="test-key-not-real", httpx_client=httpx.AsyncClient(transport=httpx.MockTransport(fake._handle)))
     return fake
@@ -103,6 +110,10 @@ async def discard(path: str) -> None:
     files.pop(path, None)
 
 
+TALE = "The old captain counted the lamps along the harbour wall and wrote down every ship that failed to come home. "
+FREE_BOOK = "<html><body><h2>INTRODUCTION</h2><p>" + "He drowns, says the critic. " * 20 + "</p>" + "".join(f"<h2>CHAPTER {n}.</h2>" + f"<p>{TALE * 8}</p>" * 6 for n in ("I", "II", "III")) + "</body></html>"
+if not REAL:
+    fetcher.new_client = lambda: httpx.AsyncClient(transport=httpx.MockTransport(lambda _: httpx.Response(200, text=FREE_BOOK)))
 uploads.store, uploads.fetch, uploads.discard, uploads.storage_configured = store, fetch, discard, lambda: True
 
 
@@ -130,7 +141,7 @@ async def columns(db) -> list[tuple[str, str]]:
     """Every date of what the reader did. Sign-ins stay valid."""
     cur = await db.execute("""SELECT c.table_name, c.column_name FROM information_schema.columns c JOIN information_schema.tables t USING (table_schema, table_name)
         WHERE c.table_schema = 'public' AND t.table_type = 'BASE TABLE' AND c.data_type IN ('date', 'timestamp with time zone')
-          AND c.table_name IN ('reading_sessions', 'idea_memory', 'review_events', 'ideas', 'day_plans', 'talks', 'talk_turns')""")
+          AND c.table_name IN ('reading_sessions', 'idea_memory', 'review_events', 'ideas', 'day_plans', 'talks', 'talk_turns', 'doubts', 'doubt_pages')""")
     return [(r["table_name"], r["column_name"]) for r in await cur.fetchall()]
 
 
@@ -146,5 +157,7 @@ async def web(path: str) -> Response:
 
 
 if __name__ == "__main__":
+    logging.basicConfig(format="%(name)s: %(message)s")
+    logging.getLogger("cogni.jugnu").setLevel("DEBUG" if REAL else "WARNING")
     migrate(server.get_uri())
     asyncio.run(uvicorn.Server(uvicorn.Config(app, host="127.0.0.1", port=PORT, log_level=os.environ.get("E2E_LOG", "warning"))).serve(), loop_factory=asyncio.SelectorEventLoop)

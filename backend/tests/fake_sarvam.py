@@ -26,7 +26,7 @@ class FakeSarvam:
         self.parse_calls = self.running_polls = self.failing_jobs = 0
         self.script = []  # tool calls per Archivist step; once empty, the model commits
         self.chats, self.decisions, self.languages = [], [], []
-        self.nouls = {"quote": 0.97, "question": 0.03, "idea": 0.9, "first": 0.9, "friends_reply": 0.05}  # by the key in state
+        self.nouls = {"pages_read": 0.05, "quote": 0.97, "question": 0.03, "idea": 0.9, "first": 0.9, "friends_reply": 0.05}  # by the key in state
         self.chat_status = self.speech_status = 200
         self.heard = {}  # transcript by audio bytes
         self.transcribed, self.spoken, self.translated = [], [], []
@@ -34,6 +34,8 @@ class FakeSarvam:
         self.probability = 0.95
         self.axo, self.axo_requests = "Oh, that sounds sad. Why do you think that happens?", []
         self.pointed_words = "marcus expects rude  people"
+        self.doubt = lambda body: {"found": True, "quote": " ".join(re.sub(r"<[^>]+>", " ", body["messages"][1]["content"]).split()[:8]), "answer": "It means they are afraid."}
+        self.doubt_kinds, self.doubts, self.embedded, self.dictated = {}, [], [], []  # kind by a phrase in the question; anything else asks for a word
         self.recap = "A recap."
         self.link = {"today": 0, "earlier": 0, "relation": "agrees", "line": ""}
 
@@ -73,7 +75,14 @@ class FakeSarvam:
                 return httpx.Response(self.speech_status, json={"error": {"message": "no", "code": "x"}})
             text = next((t for audio, t in self.heard.items() if audio in request.content), "")
             return httpx.Response(200, json={"request_id": "r", "transcript": text, "language_code": "hi-IN"})
+        if path.endswith("/v2/dictate"):
+            self.dictated.append(request.content)
+            text = next((t for audio, t in self.heard.items() if audio in request.content), "")
+            return httpx.Response(self.speech_status, json={"request_id": "r", "text": text, "transcript": text, "language_code": "hi-IN", "model": "dictate:v1", "corrections": [], "usage": {"audio_duration_s": 3.0, "words": 5}})
         body = json.loads(request.content)
+        if path.endswith("/v2/embeddings"):
+            self.embedded.append(body)
+            return httpx.Response(200, json={"data": [{"index": i, "embedding": self._embed(t)} for i, t in enumerate(body["input"])], "usage": {"total_tokens": 40}})
         if path.endswith("/text-to-speech/stream"):
             self.spoken.append(body)
             return httpx.Response(self.speech_status, content=b"\x00\x01" * 4000 if self.speech_status == 200 else b"{}")
@@ -85,6 +94,9 @@ class FakeSarvam:
             return httpx.Response(200, json={"request_id": "r", "translated_text": "अनुवाद: " + body["input"], "source_language_code": "en-IN"})
         if "questions" in body and any(q["type"] == "choice" for q in body["questions"].values()):
             self.decisions.append(body)
+            if "word" in body["questions"].get("k", {}).get("criteria", {}):
+                top = next((kind for phrase, kind in self.doubt_kinds.items() if phrase in body["state"]["question"]), "word")
+                self.labels = {**self.labels, "part-way through a book": top}
             return httpx.Response(200, json={"answers": {n: self._choose(q) for n, q in body["questions"].items()}, "model": "sarvam-prism", "usage": {"input_tokens": 90, "output_tokens": 0}})
         if "questions" in body:
             self.decisions.append(body)
@@ -95,6 +107,10 @@ class FakeSarvam:
         if self.chat_status != 200:
             return httpx.Response(self.chat_status, json={"error": {"message": "no", "code": "x"}})
         tools = {t["function"]["name"] for t in body.get("tools") or []}
+        if body["model"] == "gemma4":
+            self.doubts.append(body)
+            said = self.doubt(body) if callable(self.doubt) else self.doubt
+            return self._say(body, [], said if isinstance(said, str) else json.dumps(said, ensure_ascii=False))
         if body["model"] == "sarvam-105b-conversations":
             self.axo_requests.append(body)
             return self._say(body, [], self.axo(body) if callable(self.axo) else self.axo)
@@ -106,6 +122,14 @@ class FakeSarvam:
             return self._say(body, [], self.recap)
         calls = self.script.pop(0) if self.script else tool_calls(("commit_ideas", {}))
         return self._say(body, calls)
+
+    @staticmethod
+    def _embed(text):
+        """Texts that share words are close."""
+        vector = [0.001] * 768
+        for word in re.findall(r"\w{4,}", text.lower()):
+            vector[sum(ord(c) * 31**i for i, c in enumerate(word)) % 768] += 1.0
+        return vector
 
     @staticmethod
     def _say(body, calls, content=""):

@@ -7,7 +7,7 @@ test("a new reader sees what Cogni does, reads, checks their memory, keeps a lin
   test.setTimeout(120_000); // twelve screens, each checked in both themes
   const clean = watch(page);
   const me = await signUp(page);
-  for (const name of ["Check my memory", "Talk to Axo"]) {
+  for (const name of ["Ask Jugnu", "Check my memory", "Talk to Axo"]) {
     const box = (await page.getByRole("link", { name }).boundingBox())!;
     expect(box.y + box.height, `${name} is on the first screen`).toBeLessThan(isMobile ? 2 * 844 : 860); // a phone may need one short scroll
   }
@@ -49,7 +49,7 @@ test("a new reader sees what Cogni does, reads, checks their memory, keeps a lin
   await expect(page.getByText(/^0 of/)).toBeVisible();
 
   await page.goto("/shelf");
-  await expect(page.getByText("Up to page 2 of 12")).toBeVisible();
+  await expect(page.getByText("Next: part 2 of 6")).toBeVisible();
   await sound(page, "shelf");
   await page.goto("/settings");
   await page.getByText("Dark", { exact: true }).click();
@@ -186,4 +186,63 @@ test("a full shelf never freezes a screen that shows covers", async ({ page }) =
     const usable = await page.evaluate(() => new Promise<number>((done) => requestAnimationFrame(() => setTimeout(() => done(performance.now()), 0)))); // since this page began to load
     expect(usable, `${path} took ${Math.round(usable)} ms to be usable`).toBeLessThan(2000);
   }
+});
+
+test("any free book by its name opens here, and one that isn't free asks for your pages", async ({ page }) => {
+  test.setTimeout(90_000);
+  const clean = watch(page);
+  await signUp(page);
+  await page.getByRole("link", { name: "Find any other book" }).click();
+  await page.getByLabel("Title").fill("The Mysterious Affair at Styles");
+  await page.getByLabel("Author").fill("Agatha Christie");
+  await page.getByRole("button", { name: "Find it" }).click();
+  await expect(page.getByRole("heading", { name: "We couldn't find a free copy of The Mysterious Affair at Styles." })).toBeVisible();
+  await sound(page, "not-free");
+  await page.getByRole("button", { name: "Add my pages" }).click();
+  await expect(page.getByLabel("Title")).toHaveValue("The Mysterious Affair at Styles"); // nothing is typed twice
+  await expect(page.getByLabel("Author (optional)")).toHaveValue("Agatha Christie");
+  await page.getByRole("button", { name: "Cancel" }).click();
+
+  await page.getByLabel("Title").fill("pride and prejudce");
+  await page.getByLabel("Author").fill("jane austin");
+  await page.getByRole("button", { name: "Find it" }).click();
+  const match = page.getByRole("button", { name: /Pride and Prejudice/ });
+  await expect(match).toBeVisible();
+  await sound(page, "found-book");
+  await match.click();
+  await expect(page.getByRole("heading", { level: 1, name: "Pride and Prejudice" })).toBeVisible();
+  await expect(page.getByText("Chapter I, part 1 of 2")).toBeVisible();
+  await noAxo(page);
+  await sound(page, "reader-found");
+  await page.getByRole("button", { name: "Close the book" }).click();
+  await type(page, "The old captain counted every lamp on the harbour wall and noted the ships that were lost.");
+  await expect(page.getByRole("heading", { level: 1, name: RESULT })).toBeVisible();
+  await expect(page.getByText("Pride and Prejudice, Chapter I, part 1 of 2")).toBeVisible();
+  await keep(page, "He keeps count because nobody else will remember them.");
+
+  await page.goto("/");
+  await expect(page.getByText("Pride and Prejudice, Chapter I, part 2 of 2")).toBeVisible();
+  await page.goto("/shelf");
+  await expect(page.getByText("Next: Chapter I, part 2 of 2")).toBeVisible();
+  await sound(page, "shelf-found");
+  clean();
+});
+
+test("a classic in the reader's own language is picked from the list, or found in English letters", async ({ page }) => {
+  test.setTimeout(60_000);
+  const clean = watch(page);
+  await signUp(page);
+  await page.goto("/shelf?add");
+  await page.locator(".classics label", { hasText: "தமிழ்" }).click();
+  await expect(page.locator(".classics").getByRole("button", { name: /பொன்னியின் செல்வன்/ })).toBeVisible();
+  await sound(page, "classics");
+  await page.getByLabel("Title").fill("Nirmala");
+  await page.getByLabel("Author").fill("Munshi Premchand");
+  await page.getByRole("button", { name: "Find it" }).click();
+  await page.getByRole("button", { name: /निर्मला/ }).click();
+  await expect(page.getByRole("heading", { level: 1, name: "निर्मला" })).toBeVisible();
+  await expect(page.getByText(/बाबू उदयभानुलाल के परिवार में/)).toBeVisible();
+  await expect(page.getByText("Chapter १, part 1 of 3")).toBeVisible();
+  await sound(page, "reader-nirmala");
+  clean();
 });

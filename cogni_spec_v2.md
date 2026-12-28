@@ -14,6 +14,8 @@
 
 **Changed on 27 December 2026.** Checking what you remember and talking to Axo are now two separate features. Wherever this file says the student asks about gaps, probes, or appears in a session, D49 to D54 in §24 replace it.
 
+**Changed on 28 December 2026.** A third feature, Ask Jugnu, explains doubts from the pages read so far, and any free book can be opened by its name: D55 to D61.
+
 **How to read this file.** MUST means the build is wrong without it. SHOULD means drop it only with a reason written in the decision log (§24). **[VERIFY]** marks anything that has to be tested against the live API before code depends on it.
 
 **What changed from v1.0:** Aligned §1 hackathon scoring and §10 API details with live Sarvam docs; fixed the N5 keyterm-timing bug, Prism missing-quote bug, mixed-script `codemix` handling, post-probe re-grading gap, backlog explosion, DB schema omissions, and eval overfitting; elevated the "read more" hook (speak-first default + P0 cliffhanger `"Previously"` + lightweight cross-book spark); removed forced Coach agent bloat; added a zero-signup 90-second Demo Sandbox for judges; locked all 15 pending decisions directly into their sections and §24. Everything else from v1.0 is preserved verbatim.
@@ -1422,6 +1424,13 @@ Length and format are not yet announced. Plan for about 2 minutes 30. Use *Medit
 | D52 | **Axo's voice is streamed as raw sound** and played with Web Audio | MP3 in an `<audio>` element | It starts about half a second sooner, and iPhones won't play a streamed MP3 without a length |
 | D53 | **Torn between "recalled" and "partial" counts as "partial"** when together they reach 0.70 | "Can't tell" | With no follow-up question, 10 of 61 remembered ideas got no credit. Now 2 do, and still nothing left out is shown as remembered |
 | D54 | **Home shows both features side by side**, under the book to carry on (replaces "one next thing" there) | One button | A new reader has to see what the app does before they can want it |
+| D55 | **A third feature, Ask Jugnu**: one doubt, one simple answer, in text and voice. Not a chat | Letting Axo explain; a chat about the book | Axo has never read the book, so it can't. And a doubt in the middle of a page wants an answer, then the page again |
+| D56 | **Jugnu gets only passages from the pages read**, up to the tapped line, and never the title | Asking a model that knows the book not to spoil it | It can't give away what it was never given. Famous books are in every model's memory, so the title stays out too |
+| D57 | **Questions about later pages stop before the model.** Prism sorts each doubt first, and those get a fixed reply | Letting the model refuse | A refusal can hint. A fixed reply is the same for every book |
+| D58 | **Every answer needs a line on the pages behind it, names nobody new, and scores under 0.5** on the mean of three Prism questions: a secret, something later, a mystery solved | One question at 0.35 | On labelled answers the highest good one scored 0.41 and the lowest planted spoiler 0.75. A single question also stopped honest answers |
+| D59 | **Gemma 4 and EmbeddingGemma on Token Factory, and Dictate for spoken doubts** | 105B for answers; word search; Saaras | Simple explanations in under two seconds, passages found across languages, and names on the page heard correctly |
+| D60 | **Any free English book by its name**, from Project Gutenberg's mirrors, cut into parts on first opening. Only if free in India: every named writer died over 60 years ago | A fixed library; the reader's own files | People have their own book in mind |
+| D61 | **Classics in Indian languages ship with Cogni, whole**, made once from Wikisource and read through before being listed | Fetching from Wikisource when asked | It slows down anyone who asks for forty chapters at once, and its pages carry title pages, prefaces and notes that need checking book by book |
 
 ---
 

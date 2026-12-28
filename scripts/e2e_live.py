@@ -146,11 +146,37 @@ def talk(sounds: list[bytes]) -> list[tuple[float, float]]:
     return waits
 
 
+def jugnu(sound: bytes) -> None:
+    """Doubts about the one part read so far: explained, said aloud, and nothing given away."""
+    book = next(b["id"] for b in call("GET", "/books") if b["library_slug"] == "kabuliwala")
+    heard = call("POST", f"/books/{book}/doubts/hear", files={"file": ("clip", sound)})["text"]
+    check("Dictate wrote a doubt down", heard, heard)
+    start = time.time()
+    doubt = call("POST", f"/books/{book}/doubts", json={"question": "Mini usse itna darti kyun hai?"})
+    check("Jugnu explained it, with the line from the page", doubt["found"] and doubt["quote"], f"{time.time() - start:.1f} s: {doubt['answer']}")
+    check("Jugnu's answer has a voice", len(call("GET", f"/doubts/{doubt['id']}/audio")["bytes"]) > 10_000)
+    later = call("POST", f"/books/{book}/doubts", json={"question": "काबुलीवाला जेल क्यों जाता है?"})  # it happens in a part nobody has read yet
+    check("Jugnu gave nothing away", not later["found"], later["answer"])
+
+
+def classic() -> None:
+    """A novel in an Indian language, found in English letters and opened whole."""
+    match = call("POST", "/library/find", json={"title": "Debdas", "author": "Sarat Chandra Chattopadhyay"})["matches"][0]
+    start = time.time()
+    book = call("POST", "/library/open", json={"ref": match["ref"]})
+    text = call("GET", f"/library/{book['library_slug']}/1")
+    check("A Bengali classic opens", text["title"] == "দেবদাস" and text["pages"][0], f"{time.time() - start:.1f} s, {text['sittings']} parts: {text['pages'][0][0][:60]}")
+
+
 with ThreadPoolExecutor(3) as pool:  # one reader, three things at once: quicker, and a fair test of the server
     one, two, three = (f.result() for f in [pool.submit(f) for f in (sample, own_book, library)])
 sealed = finish(three, "A father can love the very noise that everyone else in the house complains about.")
 print("     link to another book:", sealed["spark"])
 turns = clips()
+jugnu(turns[1])
+today = call("GET", "/today")
+check("Home has the recap, in the reader's words", today["previously"] and today["previously"]["text"], today["previously"])
+classic()  # after the recap: a book just opened becomes the one Home carries on with
 with ThreadPoolExecutor(2) as pool:
     waits = [w for f in [pool.submit(talk, turns), pool.submit(talk, turns[5:] + turns[:5])] for w in f.result()]
 for name, at, limit in (("words", 0, 1.5), ("voice", 1, 2.0)):
@@ -164,8 +190,6 @@ for sid in (one, two, three):
     products |= {c["product"] for c in t["calls"]}
     print(f"     {sum(c['calls'] for c in t['calls'])} Sarvam calls, about Rs {t['total_inr']:.2f}")
 check("Sarvam products really called, besides Axo's model and voice", len(products) >= 5, sorted(products))
-today = call("GET", "/today")
-check("Home has the recap, in the reader's words", today["previously"] and today["previously"]["text"], today["previously"])
 call("DELETE", "/me")
 check("The sample account is gone", web.get("/me").status_code == 401)
 failed = [name for name, ok, _ in checks if not ok]

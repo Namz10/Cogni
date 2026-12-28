@@ -47,7 +47,7 @@ test("speech recognition fails: the recording is kept and typing still works", a
 test("a photo with no readable page is asked for again", async ({ page, request }) => {
   await signUp(page);
   await set(request, "sarvam", { pages: { 1: "" } });
-  await page.goto("/shelf?add");
+  await page.goto("/check");
   await page.getByLabel("Title").fill("Letters from a Stoic");
   await page.getByRole("button", { name: "Add this book" }).click();
   await page.getByLabel("To page").fill("2");

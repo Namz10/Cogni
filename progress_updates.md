@@ -8,7 +8,7 @@ The rules behind this are in [build_plan.md §5](build_plan.md#5-leaderboard-gam
 | Category | Target | Done so far | Still to do |
 |---|---|---|---|
 | Progress stage | 50 | Started: 10 | Pick **Building** in the 26 Dec update. Pick **Shipped** once the final submission is in |
-| Sarvam products | 45 | All six tick-boxes used on the live site, 26 Dec: 105B, Prism, Saaras, Bulbul, Document AI, Translate | Tick all six in the update |
+| Sarvam products | 45 | Eight boxes on the form's list: 105B, Prism, Saaras, Bulbul, Document AI, Translate, Token Factory (Gemma 4 and EmbeddingGemma), Dictate | Tick all eight |
 | Build streak | 40 | 25 and 26 Dec | A real commit pushed on **27, 28 and 29 Dec**. Missing one day loses 5 plus the bonus 15 |
 | Project score | up to 50 | Days 1 to 3 built: loop, library, redesign, evaluation | Real phone, real voice, a few real readers |
 | Indian languages | 20 | Whole loop run in all ten ([results](eval/languages.json)) | Name all ten in the update |
@@ -64,7 +64,32 @@ Add the demo video link. Mention the README and the feedback form if they are do
 
 ### Tue 29 Dec, by 8 pm, stage: Shipped
 
-Only after the final submission is in. Include the live link, video, repo and the six products.
+Only after the final submission is in, and after `books-and-doubts` is merged and live. Add the video link if there is one.
+
+Sarvam products to tick, eight: Sarvam 105B, Prism, Saaras, Bulbul, Document AI, Mayura/Translate, Token Factory, Dictate.
+
+```text
+Cogni is finished: it helps you remember what you read, and finish the book.
+
+New since the last update:
+- Ask Jugnu. Stuck on a word, a long sentence or a hidden meaning? Tap the line and ask, by voice or typing, in any mix of languages. Jugnu, a firefly, answers from the pages you've already read and shows the line it used.
+- 34 classics in nine Indian languages, free to read inside the app: Godaan, Devdas, Ponniyin Selvan, Indulekha, Kanyasulkam and more.
+
+So there are three separate things to do with a book: ask Jugnu while you read, check your memory when you close it, and talk to Axo, a curious friend who hasn't read it.
+
+Try it without signing up: https://cogni-tau-six.vercel.app
+Code and every test result: https://github.com/Namz10/Cogni
+
+How it uses Sarvam:
+- Document AI reads page photos
+- Saaras v4 writes down what you say, and Dictate types spoken doubts
+- On Token Factory, Gemma 4 answers doubts and EmbeddingGemma finds the right earlier pages. Prism stops answers that go beyond them
+- Prism also judges what you remembered
+- Sarvam 105B finds the ideas on a page, and 105B conversations speaks as Axo
+- Bulbul reads answers aloud, and Translate puts ideas in your language
+
+Tested on 152 questions, 113 of them fishing for spoilers: none was given away. An AI assistant wrote the questions and read the replies, not a person.
+```
 
 ## Posts
 
@@ -303,14 +328,16 @@ Cogni exports everything as Markdown, opens your saved ideas offline, and delete
 
 ### Tue 29 Dec, all five before 8 pm
 
+Post these once the new version is live.
+
 1. [ ]
 
 ```text
 Five days, one reading app.
 
-Cogni: close the book, say what stayed in any mix of languages, and see it next to the page. Then explain it to a student who hasn't read it.
+Cogni: ask about a line you can't follow, close the book and say what stayed, then talk it over with a friend who hasn't read it. In any mix of languages.
 
-Try it without signing up: https://cogni-tau-six.vercel.app
+No sign-up: https://cogni-tau-six.vercel.app
 
 @SarvamAI @SarvamForDevs #SarvamYearEndHackathon
 ```
@@ -318,11 +345,11 @@ Try it without signing up: https://cogni-tau-six.vercel.app
 2. [ ]
 
 ```text
-What Cogni can't do yet, honestly:
+Ask most AI about a novel and it may spoil the ending.
 
-- It checks up to 6 pages at a time, not a whole book
-- My test sets are small and mostly synthetic voices
-- Sometimes it says "Can't tell". I prefer that to a wrong verdict
+Jugnu, the firefly in Cogni, only sees pages you've already read. I tried 113 questions fishing for what comes next. No spoilers.
+
+Gemma 4 answers, Prism checks.
 
 @SarvamAI @SarvamForDevs #SarvamYearEndHackathon
 ```
@@ -330,9 +357,9 @@ What Cogni can't do yet, honestly:
 3. [ ]
 
 ```text
-Best design rule I followed this week: models propose, code decides.
+गो-दान. দেবদাস. பொன்னியின் செல்வன். ഇന്ദുലേഖ.
 
-The model suggests a quote, code finds it on the page. The model copies your words, code checks you said them. Prism gives a score, code sets the bar.
+34 classics in nine Indian languages, free inside Cogni. Stuck on a line? Ask in English, Hinglish or the book's language.
 
 @SarvamAI @SarvamForDevs #SarvamYearEndHackathon
 ```
@@ -340,11 +367,11 @@ The model suggests a quote, code finds it on the page. The model copies your wor
 4. [ ]
 
 ```text
-"एक सवाल पूछूँ?"
+Today's bug: ask about a Malayalam novel in English, and the answer came back in Malayalam.
 
-In Cogni you choose the language the student asks in. I ran the whole loop in English and ten Indian languages: speak, transcribe, judge, ask.
+Now code checks the script of every answer. Wrong one? The model is asked again.
 
-28 of 33 verdicts right, 5 a cautious "can't tell", none wrong.
+Models propose, code decides.
 
 @SarvamAI @SarvamForDevs #SarvamYearEndHackathon
 ```
@@ -352,12 +379,13 @@ In Cogni you choose the language the student asks in. I ran the whole loop in En
 5. [ ]
 
 ```text
-The part of reading I always skipped was the two minutes after closing the book.
+What Cogni can't do yet:
 
-Cogni is those two minutes. Code, test results and everything that went wrong:
+- Tests use synthetic voices and AI labels
+- No Kannada classics: I found none I could use
+- Sometimes it says "Can't tell". Better than a wrong verdict
 
-github.com/Namz10/Cogni
+Code: github.com/Namz10/Cogni
 
 @SarvamAI @SarvamForDevs #SarvamYearEndHackathon
 ```
-

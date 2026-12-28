@@ -4,8 +4,9 @@ from typing import Annotated, Any
 
 from fastapi import APIRouter, Header, Response
 
-from app.api.deps import Conn, User, changes
-from app.api.schemas import Book, BookIn, BookPatch, LibraryBook, SessionIn, SessionOut, Sitting, Today
+from app.api.deps import Conn, Reader, User, changes
+from app.api.schemas import Book, BookIn, BookPatch, FindIn, FoundBook, FoundBooks, LibraryBook, OpenIn, SessionIn, SessionOut, Sitting, Today
+from app.db.pool import transaction
 from app.db.repos import books
 from app.errors import AppError, not_found
 from app.services import habit, library
@@ -58,16 +59,43 @@ async def library_shelf(user: User, conn: Conn) -> list[dict[str, Any]]:
     return await library.shelf(conn, user)
 
 
+@router.get("/classics", response_model=list[FoundBook])
+async def classics(user: User) -> list[dict[str, Any]]:
+    """Whole books in Indian languages that open here."""
+    return library.classics()
+
+
 @router.get("/library/{slug}/{sitting}", response_model=Sitting)
-async def library_sitting(slug: str, sitting: int, user: User, response: Response) -> dict[str, Any]:
+async def library_sitting(slug: str, sitting: int, user: User, conn: Conn, response: Response) -> dict[str, Any]:
     response.headers["Cache-Control"] = "private, max-age=86400"  # the text never changes
-    return library.read(slug, sitting)
+    return await library.read(conn, slug, sitting)
+
+
+@router.post("/library/find", response_model=FoundBooks)
+async def find_book(body: FindIn, user: Reader) -> dict[str, Any]:
+    """Free books that match a title and author. Nothing is fetched yet: the reader says which one is theirs."""
+    return await library.find(user, body.title, body.author)
+
+
+@router.post("/library/open", status_code=201, response_model=Book)
+async def open_book(body: OpenIn, user: Reader) -> dict[str, Any]:
+    return await library.open_book(user, body.ref)
+
+
+@router.post("/library/{slug}/{sitting}/prepare", status_code=204)
+async def prepare_sitting(slug: str, sitting: int, user: Reader) -> None:
+    """Sent when a sitting is opened. It takes a few seconds, and the reader never waits for it."""
+    await library.prepare(user, slug, sitting)
 
 
 @router.post("/library/{slug}/{sitting}/finish", status_code=201, response_model=SessionOut)
-async def finish_sitting(slug: str, sitting: int, user: User, conn: Conn, response: Response,
+async def finish_sitting(slug: str, sitting: int, user: Reader, response: Response, unchecked: bool = False,
                          idempotency_key: Annotated[str | None, Header(min_length=8, max_length=100)] = None) -> dict[str, Any]:
-    session, created = await library.finish(conn, user, slug, sitting, idempotency_key)
+    """Count these pages and begin the check. With `unchecked`, only count them: the reader chose not to wait."""
+    if not unchecked:
+        await library.ready_to_close(user, slug, sitting)
+    async with transaction() as conn:
+        session, created = await library.finish(conn, user, slug, sitting, idempotency_key)
     if not created:
         response.status_code = 200
     return session

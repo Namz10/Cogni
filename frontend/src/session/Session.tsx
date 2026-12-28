@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { type Me, type Report as ReportData, type Status, api } from "../lib/api";
 import { messageOf, useLoad } from "../lib/hooks";
+import { placeName } from "../lib/plan";
 import { Link, smoothly } from "../lib/router";
 import { Bones, Busy, Failure, Icon, Page, ThemeSwitch, plural } from "../ui";
 import { Pages } from "./Pages";
@@ -76,7 +77,7 @@ export function Session({ id, me }: { id: string; me: Me }) {
   const canAdd = telling && !me.is_demo && !report.library;
   const pages = canAdd && (adding ?? (status.step === "idle" && !status.clips && !sessionStorage.getItem(LATER + id)));
   const show = (on: boolean) => { if (!on) sessionStorage.setItem(LATER + id, "1"); smoothly(() => setAdding(on)); scrollTo({ top: 0, behavior: "instant" }); };
-  const about = <p className="pencil"><cite>{report.book_title}</cite>, {report.library ? `part ${report.library.sitting} of ${report.library.sittings}` : range}{report.hunt_question && <>. Looking for: {report.hunt_question}</>}</p>;
+  const about = <p className="pencil"><cite>{report.book_title}</cite>, {report.library ? placeName(report.library.place, report.library.sitting, report.library.sittings).replace(/^Part /, "part ") : range}{report.hunt_question && <>. Looking for: {report.hunt_question}</>}</p>;
   if (pages) {
     return (
       <Page key="pages" title="Show Cogni the pages" before={<Steps at={0} />}>
@@ -85,7 +86,7 @@ export function Session({ id, me }: { id: string; me: Me }) {
         <section className="field-card section">
           <p>Your words will be checked against these.</p>
           {(status.retake_request || status.step === "no_source") && <p><strong>{status.progress_msg}</strong></p>}
-          <Pages id={id} from={report.page_from} to={report.page_to} status={status} onStatus={(s) => { update(s); show(false); }} />
+          <Pages from={report.page_from} to={report.page_to} retake={status.retake_request} send={async (...sent) => { update(await api.sendPages(id, ...sent)); show(false); }} />
           <div><button type="button" className="quiet" onClick={() => show(false)}>I'll add them later</button></div>
         </section>
       </Page>

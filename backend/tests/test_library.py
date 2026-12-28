@@ -71,7 +71,7 @@ async def test_a_new_reader_can_read_retell_and_seal_without_a_book(sarvam, new_
     await c.post(f"{at}/retell", json={"text": "Mini talks all day and is scared of the Cabuliwallah."})
     await settle(c, at)
     report = (await c.get(f"{at}/report")).json()
-    assert report["items"] and report["library"] == {"slug": "kabuliwala", "sitting": 1, "sittings": 6} and report["verified_pages"] == 2
+    assert report["items"] and report["library"] == {"slug": "kabuliwala", "sitting": 1, "sittings": 6, "place": None} and report["verified_pages"] == 2
 
     today = (await c.get("/today")).json()
     assert today["active_book"]["library_slug"] == "kabuliwala" and today["active_book"]["last_page"] == 2 and today["next_page"] == 3

@@ -24,9 +24,9 @@ VOICES = {
 }
 
 
-async def speak(caller: Caller, text: str, lang: str) -> bytes:
+async def speak(caller: Caller, text: str, lang: str, limit: int = MAX_CHARS) -> bytes:
     """MP3 audio. Long text is cut at a word, never refused."""
-    text, (model, speaker) = _cut(text), VOICES[lang]
+    text, (model, speaker) = _cut(text, limit), VOICES[lang]
 
     async def send(client: AsyncSarvamAI, options: dict[str, Any]) -> BaseModel:
         return await client.text_to_speech.convert(text=text, language_code=lang, model=model, speaker=speaker,  # type: ignore[no-any-return]
@@ -49,5 +49,5 @@ async def stream(caller: Caller, text: str, lang: str) -> AsyncIterator[bytes]:
     return await gateway.stream(caller, purpose="axo_voice", product=model, send=send, cost=Cost(len(text), len(text) * INR_PER_CHAR[model]), timeout=30)
 
 
-def _cut(text: str) -> str:
-    return text if len(text) <= MAX_CHARS else text[:MAX_CHARS].rsplit(" ", 1)[0]
+def _cut(text: str, limit: int = MAX_CHARS) -> str:
+    return text if len(text) <= limit else text[:limit].rsplit(" ", 1)[0]

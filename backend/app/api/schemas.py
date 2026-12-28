@@ -260,17 +260,27 @@ class Heard(BaseModel):
     lang: str | None
 
 
+class ChapterPlace(BaseModel):
+    """Where a part sits in a long book. "Chapter 3, part 2 of 5" is kinder than "part 37 of 424"."""
+
+    chapter: str | None
+    chapter_part: int
+    chapter_parts: int
+
+
 class LibraryBook(BaseModel):
     slug: str
     title: str
     author: str
-    year: int
+    year: int | None
     lang: Lang
     lens: Lens
     hook: str
     sittings: int
     words: int
     done: list[int]
+    added: bool  # this reader asked for it by name
+    next_place: ChapterPlace | None
 
 
 class Sitting(BaseModel):
@@ -283,6 +293,29 @@ class Sitting(BaseModel):
     words: int
     page_from: int
     pages: list[list[str]]
+    place: ChapterPlace | None
+
+
+class FindIn(Request):
+    title: Line
+    author: Line | None = None
+
+
+class FoundBook(BaseModel):
+    ref: str
+    title: str
+    author: str
+    lang: Lang
+    source: Literal["cogni", "gutenberg", "wikisource"]
+
+
+class FoundBooks(BaseModel):
+    matches: list[FoundBook]
+    protected: bool  # we know the book, but it isn't free in India yet
+
+
+class OpenIn(Request):
+    ref: Annotated[str, StringConstraints(pattern=r"^[\w-]{1,80}$")]
 
 
 class Place(BaseModel):
@@ -291,6 +324,7 @@ class Place(BaseModel):
     slug: str
     sitting: int
     sittings: int
+    place: ChapterPlace | None
 
 
 class Spark(BaseModel):
@@ -460,6 +494,39 @@ class TalkLine(BaseModel):
     updated_at: datetime
     turns: int
     last_said: str
+
+
+class DoubtIn(Request):
+    question: Annotated[str, StringConstraints(strip_whitespace=True, min_length=2, max_length=800)]
+    sitting: Annotated[int, Field(ge=1, le=20_000)] | None = None  # the part that is open, when asking while reading
+    spot: Annotated[list[Annotated[int, Field(ge=0, le=5_000)]], Field(min_length=2, max_length=2)] | None = None  # the page and paragraph that were tapped
+
+    @model_validator(mode="after")
+    def _spot_needs_a_part(self) -> DoubtIn:
+        if self.spot is not None and self.sitting is None:
+            raise ValueError("spot needs a sitting")
+        return self
+
+
+class Doubt(BaseModel):
+    id: str
+    book_id: str
+    question: str
+    answer: str
+    found: bool  # false for a fixed reply: nothing on the pages answers it
+    quote: str | None
+    page_no: int | None
+    sitting: int | None
+    created_at: datetime
+
+
+class DoubtRoom(BaseModel):
+    book: Book
+    parts_read: int  # of a book that is read here
+    pages: list[int]  # of the reader's own book, ready to ask about
+    reading: int  # pages still being read
+    unreadable: list[int]
+    doubts: list[Doubt]
 
 
 class Spoken(BaseModel):

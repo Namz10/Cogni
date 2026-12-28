@@ -68,7 +68,7 @@ export const Wave = ({ levels }: { levels: number[] }) => (
 );
 
 /** Speak instead of typing, for short answers. The words land in the text box, where they can be corrected before sending. */
-export function Dictate({ sessionId, onText, disabled }: { sessionId?: string; onText: (text: string) => void; disabled?: boolean }) {
+export function Dictate({ listen = api.listen, onText, disabled }: { listen?: (clip: Blob) => Promise<{ text: string }>; onText: (text: string) => void; disabled?: boolean }) {
   const [listening, setListening] = useState(false);
   const [error, setError] = useState<string>();
   const clip = useRef<Blob | null>(null);
@@ -76,7 +76,7 @@ export function Dictate({ sessionId, onText, disabled }: { sessionId?: string; o
     if (!clip.current) return;
     setListening(true);
     try {
-      onText((await api.listen(clip.current, sessionId)).text);
+      onText((await listen(clip.current)).text);
     } catch (e) {
       setError(messageOf(e));
     }

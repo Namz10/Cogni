@@ -2,13 +2,11 @@ import { useRef, useState } from "react";
 import { Cover } from "../cover";
 import { type Book, type Me, api } from "../lib/api";
 import { useAction, useLoad } from "../lib/hooks";
-import { sittingAt } from "../lib/plan";
+import { nextPart } from "../lib/plan";
 import { Link, go } from "../lib/router";
 import { Steps } from "../session/Session";
 import { Bones, Failure, Field, Icon, Page } from "../ui";
 import { AddBook } from "./Shelf";
-
-const nextPart = (b: Book) => `/read/${b.library_slug}/${b.last_page && b.last_page < b.total_pages! ? sittingAt(b.last_page + 1) : 1}`;
 
 /** The first step of a check: which book. */
 export function CheckWhich({ me }: { me: Me }) {

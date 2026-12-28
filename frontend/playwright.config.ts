@@ -36,6 +36,8 @@ export default defineConfig({
   use: { ...chrome, baseURL: "http://localhost:8021", locale: "en-IN", timezoneId: "Asia/Kolkata", trace: "retain-on-failure" },
   projects: [
     { name: "desktop", testMatch: "app.spec.ts", use: { viewport: { width: 1280, height: 860 } } },
+    { name: "ask", testMatch: "ask.spec.ts", use: { ...talking, viewport: { width: 1280, height: 860 } } },
+    { name: "ask-phone", testMatch: "ask.spec.ts", use: { ...talking, viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, deviceScaleFactor: 2 } },
     { name: "phone", testMatch: "app.spec.ts", use: { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, deviceScaleFactor: 2 } },
     { name: "talk", testMatch: "talk.spec.ts", use: { ...talking, viewport: { width: 1280, height: 860 } } },
     { name: "talk-phone", testMatch: "talk.spec.ts", use: { ...talking, viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, deviceScaleFactor: 2 } },
