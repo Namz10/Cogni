@@ -55,7 +55,8 @@ DONE = {"done", "idle", "no_source", "no_verdicts"}
 
 def sample() -> str:
     """Speech, verdicts, and done. Nobody asks anything."""
-    sid = call("GET", "/today")["open_session"]["id"]
+    sid = call("POST", "/library/speckled-band/1/finish")["id"]  # the part the sample recording is about (SAMPLE in frontend/src/lib/plan.ts)
+    call("POST", f"/sessions/{sid}/check", json={"wanted": True})
     call("POST", f"/sessions/{sid}/audio?seq=0", files={"file": ("clip", (ROOT / "frontend/public/sample-retelling.mp3").read_bytes())})
     call("POST", f"/sessions/{sid}/retell", json={"chunks": 1})
     _, took = until(sid, {"no_verdicts", "done"})

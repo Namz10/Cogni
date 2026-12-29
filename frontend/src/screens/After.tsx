@@ -19,7 +19,7 @@ export function After({ id }: { id: string }) {
       {a.finished && <Finished f={a.finished} />}
       {a.answered && <Answered a={a.answered} />}
       {l && !over && <div><Link to={`/read/${l.slug}/${l.sitting + 1}`} className="button primary big">Read part {l.sitting + 1}<Icon name="next" /></Link></div>}
-      {a.skipped && <section className="card stack"><p>You skipped ahead to this part, so next time Cogni goes on from here.</p><div><TakeBack id={a.id} label="Only looking? Take it back" sure="Don't count this part" /></div></section>}
+      {a.skipped && <section className="card stack"><p>You skipped ahead to this part{over ? ". The ones you passed over are still there, in Books." : ", so next time Cogni goes on from here."}</p><div><TakeBack id={a.id} label="Only looking? Take it back" sure="Don't count this part" /></div></section>}
       <Doors a={a} heading="What would you like to do with it?" />
       <div className="row">
         {over && <Link to="/shelf" className="button big">Pick the next book</Link>}
