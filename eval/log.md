@@ -394,7 +394,7 @@ On the 184 labels, ideas rightly called remembered went from 50 to 58 of 61, wit
 ## 29 December, afternoon: the last runs, on the final code
 
 **The live site**, `scripts/e2e_live.py`, one run from India: 21 of 23 checks. The two that failed are Axo's speed. Words came 2.2 s after a turn ended and the voice 2.9 s, medians of 20 turns, slowest 3.5 and 4.3 s.
-The same script against a server on the laptop, the same morning: 23 of 23, words 0.4 s and voice 0.6 s. The code is the same, so this is distance: an empty request to Frankfurt and back takes 0.3 to 0.5 s, and a turn needs several.
+The same script against a server on the laptop, the same morning: 23 of 23, words 0.4 s and voice 0.6 s. An empty request to the live site takes 0.3 to 0.5 s and a turn needs several, so distance is the likely reason. That wasn't measured on its own.
 
 | | Local | Live |
 |---|---|---|
@@ -410,6 +410,6 @@ The same script against a server on the laptop, the same morning: 23 of 23, word
 - Outside this test, while the README's pictures were taken: told of "dried fruit" in *The Cabuliwallah*, Axo said "raisins and almonds". Prism let it through.
 
 **The question that calls a reader back**, `eval/curiosity.py`: 20 of 20 places got one. Nine are the hand-picked ones of the four books inside Cogni, eleven were written on the spot in 3.1 to 16.8 s, median 4.3 s. Claude read them all and found none that tells what happens next.
-None of the eleven came with a line that answers it in the very next part.
+Five of the nine came with the line in the next part that answers them, and none of the eleven did. The question still works as a question, but a reader who comes back for the answer doesn't get it pointed out.
 
-**Tests:** 369 on the server, 27 in the frontend, 45 browser runs on desktop and phone, and 156 colour pairs. All pass.
+**Tests:** 369 on the server, 27 in the frontend, 45 browser runs on desktop and phone, with 1 more skipped, and 156 colour pairs. All pass.
