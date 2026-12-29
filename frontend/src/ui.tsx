@@ -40,8 +40,8 @@ export const VERDICTS: Record<Label, { text: string; icon: IconName; look: strin
   recalled: { text: "Remembered", icon: "check", look: "kept" },
   recalled_after_cue: { text: "Remembered when asked", icon: "check", look: "kept" },
   partial: { text: "Half of it", icon: "half", look: "kept" },
-  contradicted: { text: "Page differs", icon: "differ", look: "mixed" },
-  still_contradicted: { text: "Still differs", icon: "differ", look: "mixed" },
+  contradicted: { text: "The book says otherwise", icon: "differ", look: "mixed" },
+  still_contradicted: { text: "Still not what it says", icon: "differ", look: "mixed" },
   absent: { text: "Didn't come up", icon: "gap", look: "none" },
   could_not_answer: { text: "Not yet", icon: "gap", look: "none" },
   unsure: { text: "Can't tell", icon: "unsure", look: "none" },
@@ -59,6 +59,10 @@ export const Quote = ({ text, page }: { text: string; page: number | null }) => 
 export const Failure = ({ message, retry }: { message?: string; retry?: () => void }) => message
   ? <div className="error" role="alert"><Icon name="alert" /><p>{message} {retry && <button type="button" className="quiet" onClick={retry}>Try again</button>}</p></div>
   : null;
+
+/** Says so before a box is full. Without it, pasted words are cut off in silence. */
+export const Room = ({ text, max }: { text: string; max: number }) => text.length > max * 0.9
+  ? <small role="status">{text.length >= max ? `That's all that fits: ${max.toLocaleString("en-IN")} letters. Anything after that was left out.` : `Room for ${max - text.length} more letters.`}</small> : null;
 
 /** Something is happening. */
 export const Busy = () => <span className="busy" aria-hidden="true"><i /><i /><i /><i /></span>;

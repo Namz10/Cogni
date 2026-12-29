@@ -114,7 +114,7 @@ async def test_find_open_read_and_check_a_free_book(sarvam, mirror, new_client):
     assert len(sarvam.chats) == asked and len(mirror["asked"]) == 1  # fetched once, prepared once, shared by all
 
     mine = next(b for b in (await c.get("/library")).json() if b["slug"] == ref)
-    assert mine["added"] and mine["done"] == [1] and mine["next_place"] == {"chapter": "Chapter I", "chapter_part": 2, "chapter_parts": 2}
+    assert mine["added"] and mine["done"] == [1] and mine["next_sitting"] == 2 and mine["next_place"] == {"chapter": "Chapter I", "chapter_part": 2, "chapter_parts": 2}
     assert (await c.get("/today")).json()["next_page"] == 3
 
 
@@ -146,6 +146,7 @@ async def test_when_sarvam_is_down_the_pages_count_and_the_check_can_be_tried_ag
     assert closed["streak"]["pages_today"] == 2  # reading always counts
     r = await c.post(f"/sessions/{closed['id']}/check", json={"wanted": True})
     assert r.status_code == 503 and r.json()["error"] == {"code": "part_not_ready", "message": r.json()["error"]["message"], "retryable": True}
+    monkeypatch.setattr(library, "WAIT_SECONDS", 20)
     sarvam.chat_status = 200
     sarvam.script = [tool_calls(("propose_ideas", {"ideas": [idea("The old captain counted the lamps", 3, "A captain counted some lamps")]}))]
     assert await close_and_check(c, "pg-84", 2) == "retelling"
@@ -176,8 +177,27 @@ async def test_a_spent_allowance_still_counts_the_pages(sarvam, mirror, new_clie
     await query("DELETE FROM works")
     await c.post("/library/open", json={"ref": "pg-84"})
     env(DAILY_USER_CAP_INR=0.0001)
-    assert await close_and_check(c, "pg-84", 1) == "logged"
-    assert (await c.get("/today")).json()["streak"]["pages_today"] == 2
+    s = (await c.post("/library/pg-84/1/finish")).json()
+    r = await c.post(f"/sessions/{s['id']}/check", json={"wanted": True})
+    assert r.status_code == 402 and "checked tomorrow" in r.json()["error"]["message"]  # said before they talk for two minutes, not after
+    t = (await c.get("/today")).json()
+    assert (t["streak"]["pages_today"], t["open_session"], t["unchecked"]["id"]) == (2, None, s["id"])
+    env(DAILY_USER_CAP_INR=15)
+    sarvam.script = [tool_calls(("propose_ideas", {"ideas": [idea("The old captain counted the lamps", 1, "A captain counted some lamps")]}))]
+    # A reading marked as checked by an earlier version, with nothing to check it against, gets its ideas as well.
+    await query("UPDATE reading_sessions SET verified_pages = 2 WHERE id = %s", (s["id"],))
+    assert (await c.post(f"/sessions/{s['id']}/check", json={"wanted": True})).json()["state"] == "retelling"
+
+
+async def test_words_said_when_the_allowance_is_spent_are_kept(sarvam, mirror, new_client, query, env):
+    c = await new_client()
+    await query("DELETE FROM works")
+    await c.post("/library/open", json={"ref": "pg-84"})
+    s = (await c.post("/library/pg-84/1/finish")).json()
+    env(DAILY_USER_CAP_INR=0.0001)
+    assert (await c.post(f"/sessions/{s['id']}/retell", json={"text": "A captain counted lamps."})).json()["state"] == "sealing"
+    r = (await c.get(f"/sessions/{s['id']}/report")).json()
+    assert (r["transcript"], r["items"], r["verified_pages"]) == ("A captain counted lamps.", [], 0)
 
 
 async def test_books_that_are_not_free_are_said_so(sarvam, mirror, new_client):

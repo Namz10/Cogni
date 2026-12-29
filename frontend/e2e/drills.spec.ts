@@ -88,7 +88,7 @@ test("five days later: ideas come back as questions, and missed days are not a s
   await later(page, 5);
   await page.goto("/");
   await page.getByRole("dialog").getByRole("button", { name: "Not now" }).click(); // the question about the next part comes first
-  await expect(page.getByRole("heading", { name: /Gaju has \d+ questions?/ })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /Tembo has \d+ questions?/ })).toBeVisible();
   await sound(page, "home-due");
   await page.getByRole("link", { name: "Answer from memory" }).click();
   await expect(page.getByLabel("What do you remember?")).toBeVisible();

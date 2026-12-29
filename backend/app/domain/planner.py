@@ -7,6 +7,7 @@ from dataclasses import dataclass
 from datetime import date, datetime
 
 from app.domain import streak
+from app.domain.nudges import FORGOTTEN
 from app.domain.scheduler import DueIdea, due_queue
 
 ACTION_AFTER_DAYS = 5
@@ -20,6 +21,7 @@ class BookView:
     status: str
     created_at: datetime
     total_pages: int | None
+    last_page: int | None = None  # how far this reading of it has got
 
 
 @dataclass(frozen=True)
@@ -28,9 +30,9 @@ class SessionView:
     book_id: str
     local_day: date
     created_at: datetime
-    page_to: int
     pages_counted: int
     action_line: str | None = None
+    floor_pages: int | None = None  # the minimum that held on that day
 
 
 @dataclass(frozen=True)
@@ -51,16 +53,30 @@ def pages_by_day(sessions: Sequence[SessionView]) -> dict[date, int]:
     return totals
 
 
+def floors(sessions: Sequence[SessionView]) -> dict[date, int]:
+    out: dict[date, int] = {}
+    for s in sessions:
+        if s.floor_pages:
+            out[s.local_day] = min(s.floor_pages, out.get(s.local_day, s.floor_pages))
+    return out
+
+
 def plan_today(*, today: date, now: datetime, floor_pages: int, goal_pages: int, review_cap: int,
                books: Sequence[BookView], sessions: Sequence[SessionView], ideas: Sequence[DueIdea]) -> Plan:
-    habit = streak.replay(pages_by_day(sessions), floor_pages, today)
-    last_read = {s.book_id: s for s in sorted(sessions, key=lambda s: s.created_at)}
-    reading = [b for b in books if b.status == "reading"]
-    active = max(reading, default=None,
-                 key=lambda b: max(b.created_at, last_read[b.id].created_at) if b.id in last_read else b.created_at)
+    habit = streak.replay(pages_by_day(sessions), floor_pages, today, floors(sessions))
+    last_read = {s.book_id: s.created_at for s in sorted(sessions, key=lambda s: s.created_at)}
+    # A book that was just read to its end stays until another is begun, so there is something to celebrate.
+    reading = [b for b in books if b.status == "reading"] or [
+        b for b in books if b.status == "finished" and b.total_pages and (b.last_page or 0) >= b.total_pages]
+
+    def in_hand(b: BookView) -> tuple[bool, datetime]:
+        """The book read last leads for as long as the phone may ask about it, so Home and the phone always speak of the same one. After that, the newest."""
+        read = last_read.get(b.id)
+        return read is not None and now - read <= FORGOTTEN, max(b.created_at, read) if read else b.created_at
+    active = max(reading, default=None, key=in_hand)
     next_page = None
     if active:
-        next_page = last_read[active.id].page_to + 1 if active.id in last_read else 1
+        next_page = (active.last_page or 0) + 1
         if active.total_pages and next_page > active.total_pages:
             next_page = None
     actions = [s for s in sessions if s.action_line

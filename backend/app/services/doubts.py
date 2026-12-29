@@ -1,4 +1,4 @@
-"""Ask Jugnu: one doubt, one answer, from the pages a reader has already read.
+"""Ask Lumen: one doubt, one answer, from the pages a reader has already read.
 
 This file decides what counts as read. In a book that is read here: the parts that were finished, and the open one up to the paragraph
 that was tapped. In a book of the reader's own: the pages they added. It takes nothing from the memory check but the text of those pages.
@@ -13,7 +13,7 @@ import re
 from collections.abc import Sequence
 from typing import Any
 
-from app.agents import jugnu
+from app.agents import lumen
 from app.db.pool import transaction
 from app.db.repos import books, capture, works
 from app.db.repos import doubts as repo
@@ -23,7 +23,7 @@ from app.domain.text import spoken_language
 from app.errors import AppError, not_found
 from app.sarvam import dictate, docai, embeddings, tts
 from app.sarvam.gateway import Caller
-from app.services import demo, library, uploads
+from app.services import library, uploads
 from app.services.auth import new_id
 
 log = logging.getLogger("cogni.doubts")
@@ -34,7 +34,7 @@ NEAREST = 8  # earlier passages looked up for one question
 OWN_WORDS = 6_000  # words of the reader's own pages sent with one question: about fifteen pages, the latest ones
 VOICE_CHARS = 900
 _SPENT = frozenset({"user_cap_reached", "global_cap_reached", "ai_credits_exhausted"})
-SAMPLE = ("meditations-2", 1)  # the two pages a visitor reads in the sample are this part of Cogni's own copy
+HAND_WORDS = 500  # of the page in front of them, to tell what kind of question it is
 
 
 def _caller(user: dict[str, Any]) -> Caller:
@@ -42,7 +42,7 @@ def _caller(user: dict[str, Any]) -> Caller:
 
 
 def _plainly(e: AppError) -> AppError:
-    return AppError(e.status, e.code, "That's all Jugnu can answer today. Your answers so far are saved, and there's more tomorrow.") if e.code in _SPENT else e
+    return AppError(e.status, e.code, "That's all Lumen can answer today. Your answers so far are saved, and there's more tomorrow.") if e.code in _SPENT else e
 
 
 async def _book(conn: repo.Conn, user: dict[str, Any], book_id: str) -> dict[str, Any]:
@@ -52,15 +52,11 @@ async def _book(conn: repo.Conn, user: dict[str, Any], book_id: str) -> dict[str
     return book
 
 
-def _is_sample(user: dict[str, Any], book: dict[str, Any]) -> bool:
-    return bool(user["is_demo"] and not book["library_slug"] and book["title"] == demo.seed()["book"]["title"])
-
-
 async def _finished(conn: repo.Conn, user: dict[str, Any], slug: str) -> set[int]:
     return {r["page_to"] // PAGES_PER_SITTING for r in await books.library_pages(conn, user["id"]) if r["library_slug"] == slug}
 
 
-# The room: what Jugnu has to go on for this book
+# The room: what Lumen has to go on for this book
 
 
 async def room(user: dict[str, Any], book_id: str) -> dict[str, Any]:
@@ -72,11 +68,11 @@ async def room(user: dict[str, Any], book_id: str) -> dict[str, Any]:
         parts = 0
         if book["library_slug"]:
             parts = len(await _finished(conn, user, book["library_slug"]))
-        elif not _is_sample(user, book):
+        else:
             own = await repo.pages(conn, user["id"], book_id)
         ready = {p["page_no"] for p in own if p["status"] == "ready"}
         if not book["library_slug"]:
-            ready |= set(demo.seed()["pages"]) if _is_sample(user, book) else {p["page_no"] for p in await repo.pages_for_a_check(conn, user["id"], book_id)}
+            ready |= {p["page_no"] for p in await repo.pages_for_a_check(conn, user["id"], book_id)}
         return {"book": book, "parts_read": parts, "pages": sorted(ready), "reading": sum(p["status"] == "reading" for p in own),
                 "unreadable": sorted(p["page_no"] for p in own if p["status"] == "failed"), "doubts": await repo.of_book(conn, user["id"], book_id)}
 
@@ -124,10 +120,17 @@ async def _read_pages(user: dict[str, Any], book_id: str) -> None:
         waiting = [p for p in await repo.pages(conn, user["id"], book_id) if p["status"] == "reading"]
     for job in {p["remote_job_id"] for p in waiting}:
         mine = [p for p in waiting if p["remote_job_id"] == job]
-        state = await docai.status(_caller(user), job)
-        if not (state.finished or state.failed or mine[0]["age_seconds"] > GIVE_UP_SECONDS):
+        texts: dict[int, str] = {}
+        try:
+            state = await docai.status(_caller(user), job)
+            done = state.finished or state.failed
+            if state.finished:
+                texts = await docai.page_texts(_caller(user), job)
+        except AppError as e:  # the rest of the room must not wait for this
+            log.warning("page reading is unavailable: %s", e.code)
+            done = False
+        if not done and mine[0]["age_seconds"] <= GIVE_UP_SECONDS:
             continue
-        texts = await docai.page_texts(_caller(user), job) if state.finished else {}
         async with transaction() as conn:
             for p in mine:
                 text = texts.get(p["position"], "").strip()
@@ -139,12 +142,18 @@ async def _read_pages(user: dict[str, Any], book_id: str) -> None:
 # Asking
 
 
-async def hear(user: dict[str, Any], book_id: str, data: bytes, sitting: int | None) -> dict[str, Any]:
+async def hear(user: dict[str, Any], book_id: str, data: bytes, sitting: int | None, spot: list[int] | None = None) -> dict[str, Any]:
     """A spoken doubt as a clean question. The sound isn't kept, and the reader can correct the words before asking."""
     kind = uploads.check([data], uploads.AUDIO)[0]
     async with transaction() as conn:
         book = await _book(conn, user, book_id)
-        near = await _library_part(conn, book["library_slug"], sitting) if book["library_slug"] and sitting else []
+        near: list[list[str]] = []
+        if book["library_slug"] and sitting:
+            near = await _library_part(conn, book["library_slug"], sitting)
+            if spot:
+                near = _up_to(near, spot)[0]
+            elif sitting not in await _finished(conn, user, book["library_slug"]):
+                near = []  # a name further down the page would be one they haven't met
     names = sorted(names_in("\n".join(p for page in near for p in page)))
     try:
         text = await dictate.write_down(_caller(user), data, kind, names)
@@ -155,10 +164,10 @@ async def hear(user: dict[str, Any], book_id: str, data: bytes, sitting: int | N
     return {"text": text}
 
 
-async def ask(user: dict[str, Any], book_id: str, question: str, sitting: int | None, spot: list[int] | None) -> dict[str, Any]:
+async def ask(user: dict[str, Any], book_id: str, question: str, sitting: int | None, spot: list[int] | None, read_to: list[int] | None = None) -> dict[str, Any]:
     async with transaction() as conn:
         book = await _book(conn, user, book_id)
-    return await _answer(user, book, question, sitting, spot, None)
+    return await _answer(user, book, question, sitting, spot, None, read_to)
 
 
 async def simpler(user: dict[str, Any], doubt_id: str) -> dict[str, Any]:
@@ -171,15 +180,16 @@ async def simpler(user: dict[str, Any], doubt_id: str) -> dict[str, Any]:
     return await _answer(user, book, old["question"], old["sitting"], old["spot"], old)
 
 
-async def _answer(user: dict[str, Any], book: dict[str, Any], question: str, sitting: int | None, spot: list[int] | None, old: dict[str, Any] | None) -> dict[str, Any]:
+async def _answer(user: dict[str, Any], book: dict[str, Any], question: str, sitting: int | None, spot: list[int] | None, old: dict[str, Any] | None,
+                  read_to: list[int] | None = None) -> dict[str, Any]:
     caller, slug = _caller(user), book["library_slug"]
     try:
         if slug:
-            kind, (read, about, seen) = await asyncio.gather(_kind(caller, question, old), _library_pages(user, slug, question, sitting, spot))
+            kind, (read, about, seen) = await asyncio.gather(_kind(user, book, question, old, sitting, spot), _library_pages(user, slug, question, sitting, spot, read_to))
         else:
-            kind, (read, about, seen) = await asyncio.gather(_kind(caller, question, old), _own_pages(user, book))
+            kind, (read, about, seen) = await asyncio.gather(_kind(user, book, question, old, sitting, spot), _own_pages(user, book))
         if not read:
-            raise AppError(409, "no_pages_yet", "Jugnu needs the pages you've read first.")
+            raise AppError(409, "no_pages_yet", "Lumen needs the pages you've read first.")
 
         async def later(names: set[str]) -> bool:
             if not slug:
@@ -187,8 +197,8 @@ async def _answer(user: dict[str, Any], book: dict[str, Any], question: str, sit
             async with transaction() as conn:
                 return await library.named_later(conn, slug, seen, names)
 
-        doubt = jugnu.Doubt(question, read, about, old["answer"] if old else None, user["speak_lang"])
-        said = await jugnu.answer(caller, doubt, kind, later)
+        doubt = lumen.Doubt(question, read, about, old["answer"] if old else None, user["speak_lang"])
+        said = await lumen.answer(caller, doubt, kind, later)
     except AppError as e:
         raise _plainly(e) from None
     async with transaction() as conn:
@@ -197,16 +207,21 @@ async def _answer(user: dict[str, Any], book: dict[str, Any], question: str, sit
             "page_no": said.page_no, "sitting": sitting if slug else None, "spot": spot if slug else None})
 
 
-async def _kind(caller: Caller, question: str, old: dict[str, Any] | None) -> str:
-    return str(old["kind"]) if old else await jugnu.sort(caller, question)
+async def _kind(user: dict[str, Any], book: dict[str, Any], question: str, old: dict[str, Any] | None, sitting: int | None, spot: list[int] | None) -> str:
+    """Told with the page in front of them: without it, a question about a book's argument looks like small talk."""
+    if old:
+        return str(old["kind"])
+    if slug := book["library_slug"]:
+        async with transaction() as conn:
+            part = sitting or max(await _finished(conn, user, slug), default=0)
+            pages = await _library_part(conn, slug, part) if part else []
+        near = "\n".join(p for page in (_up_to(pages, spot)[0] if spot else [] if sitting else pages) for p in page)
+    else:
+        near = "\n".join(t for _, t in (await _own_pages(user, book))[0])
+    return await lumen.sort(_caller(user), question, " ".join(near.split()[-HAND_WORDS:]))
 
 
 async def _own_pages(user: dict[str, Any], book: dict[str, Any]) -> tuple[list[Passage], None, list[int]]:
-    if _is_sample(user, book):
-        first = demo.seed()["pages"][0]
-        async with transaction() as conn:
-            pages = await _library_part(conn, *SAMPLE)
-        return [(first + i, "\n".join(p)) for i, p in enumerate(pages)], None, []
     async with transaction() as conn:
         found = {p["page_no"]: p["page_text"] for p in await repo.pages_for_a_check(conn, user["id"], book["id"])}
         found |= {p["page_no"]: p["page_text"] for p in await repo.pages(conn, user["id"], book["id"]) if p["status"] == "ready"}
@@ -222,18 +237,25 @@ async def _library_part(conn: repo.Conn, slug: str, n: int) -> list[list[str]]:
     return list((await library.part(conn, slug, n))["pages"])
 
 
-async def _library_pages(user: dict[str, Any], slug: str, question: str, sitting: int | None, spot: list[int] | None) -> tuple[list[Passage], str | None, list[int]]:
-    """(pages to answer from, the paragraph that was tapped, every part seen so far)."""
+def _up_to(pages: list[list[str]], spot: list[int]) -> tuple[list[list[str]], str]:
+    """The pages up to the tapped paragraph, and that paragraph. Nothing after it."""
+    page, line = spot
+    if not (0 <= page < len(pages) and 0 <= line < len(pages[page])):
+        raise not_found("paragraph")
+    return [*pages[:page], pages[page][:line + 1]], pages[page][line]
+
+
+async def _library_pages(user: dict[str, Any], slug: str, question: str, sitting: int | None, spot: list[int] | None,
+                         read_to: list[int] | None = None) -> tuple[list[Passage], str | None, list[int]]:
+    """(pages to answer from, the paragraph that was tapped, every part read to its end)."""
     async with transaction() as conn:
         done = await _finished(conn, user, slug)
         open_part = await _library_part(conn, slug, sitting) if sitting else []
         about = None
         if sitting and spot:
-            page, line = spot
-            if not (0 <= page < len(open_part) and 0 <= line < len(open_part[page])):
-                raise not_found("paragraph")
-            about = open_part[page][line]
-            open_part = [*open_part[:page], open_part[page][:line + 1]]  # nothing after the tapped paragraph
+            about = _up_to(open_part, spot)[1]
+            if sitting not in done:  # opened again, all of it has been read
+                open_part = _up_to(open_part, max(spot, read_to or spot))[0]
         elif sitting and sitting not in done:
             open_part = []  # opened, but nothing says how much of it was read
         earlier = sorted(done - ({sitting} if sitting else set()))
@@ -241,7 +263,7 @@ async def _library_pages(user: dict[str, Any], slug: str, question: str, sitting
             earlier = [n for n in earlier if n < sitting]  # reading part 3 again, the reader may have forgotten part 9
         near = await _parts(conn, slug, earlier[-1:] if open_part else earlier[-2:])
         far = await _parts(conn, slug, [n for n in earlier if n not in near])
-    seen = [*earlier, *([sitting] if sitting and open_part else [])]
+    seen = [*earlier, *([sitting] if sitting and open_part and not spot else [])]
     close = [p for n, pages in sorted(near.items()) for p in passages(pages, pages_of(n)[0])]
     close += passages(open_part, pages_of(sitting)[0]) if sitting else []
     return [*(await _search(_caller(user), slug, question, about, far) if far else []), *close], about, seen

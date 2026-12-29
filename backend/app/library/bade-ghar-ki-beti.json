@@ -19,95 +19,89 @@
    "words": 430,
    "ideas": [
     {
-     "text": "Benimadhav Singh was the zamindar and numberdar of Gauripur village, and his ancestors had once been very wealthy.",
-     "quote": "बेनीमाधव सिंह गौरीपुर-गाँव के ज़मींदार और नम्बरदार थे। उनके पितामह किसी समय बड़े धन-धान्य संपन्न थे।",
-     "page_no": 1,
-     "kind": "event",
-     "importance": 3,
-     "in_queue": true,
-     "cue": "What was the original status of the family that owned the large house?",
-     "answer_terms": [
-      "Benimadhav Singh",
-      "Gauripur",
-      "zamindar",
-      "numberdar",
-      "wealthy"
-     ],
-     "verify_score": 100.0
-    },
-    {
-     "text": "Benimadhav Singh had lost more than half his property to lawyers and now earned no more than a thousand rupees a year.",
-     "quote": "बेनीमाधव सिंह अपनी आधी से अधिक संपत्ति वकीलों की भेंट कर चुके थे। उनकी वर्तमान आय एक हज़ार रुपए वार्षिक से अधिक न थी।",
-     "page_no": 1,
-     "kind": "claim",
-     "importance": 3,
-     "in_queue": true,
-     "cue": "How did the family's financial condition change from the past to the present?",
-     "answer_terms": [
-      "half property",
-      "lawyers",
-      "thousand rupees",
-      "annual income"
-     ],
-     "verify_score": 100.0
-    },
-    {
-     "text": "Those two letters, the B.A., made his body weak and his face dull.",
-     "quote": "इन दो अक्षरों ने उनके शरीर को निर्बल और चेहरे को कांतिहीन बना दिया था।",
-     "page_no": 1,
-     "kind": "claim",
-     "importance": 3,
-     "in_queue": true,
-     "cue": "How did the degree affect his physical state?",
-     "answer_terms": [
-      "B.A.",
-      "weak body",
-      "dull face"
-     ],
-     "verify_score": 100.0
-    },
-    {
-     "text": "The elder son Shrikanth Singh earned a B.A. degree after long effort and industry.",
-     "quote": "बड़े का नाम श्रीकंठ सिंह था। उसने बहुत दिनों के परिश्रम और उद्योग के बाद बी॰ ए॰ की डिग्री प्राप्त की थी।",
+     "text": "Benimadhav Singh's family used to be rich but isn't any more.",
+     "quote": "कहते हैं, इस दरवाजे पर हाथी झूमता था, अब उसकी जगह एक बूढ़ी भैंस थी",
      "page_no": 1,
      "kind": "event",
      "importance": 2,
      "in_queue": false,
-     "cue": "What academic credential did Shrikanth Singh earn?",
+     "cue": "How have things changed for Benimadhav Singh's family?",
+     "answer_terms": [
+      "poor",
+      "rich",
+      "lost"
+     ],
+     "verify_score": 100.0
+    },
+    {
+     "text": "Benimadhav Singh spent more than half of his property on lawyers.",
+     "quote": "बेनीमाधव सिंह अपनी आधी से अधिक संपत्ति वकीलों की भेंट कर चुके थे",
+     "page_no": 1,
+     "kind": "reason",
+     "importance": 2,
+     "in_queue": false,
+     "cue": "Where did much of Benimadhav Singh's property go?",
+     "answer_terms": [
+      "lawyers"
+     ],
+     "verify_score": 100.0
+    },
+    {
+     "text": "The elder son, Shrikanth, has a B.A. and works in an office.",
+     "quote": "उसने बहुत दिनों के परिश्रम और उद्योग के बाद बी॰ ए॰ की डिग्री प्राप्त की थी। अब एक दफ्तर में नौकर था",
+     "page_no": 1,
+     "kind": "event",
+     "importance": 3,
+     "in_queue": true,
+     "cue": "What does the elder son do?",
      "answer_terms": [
       "B.A.",
+      "office",
       "degree"
      ],
-     "verify_score": 99.04
+     "verify_score": 100.0
     },
     {
-     "text": "Lalbihari Singh drank two seers of fresh buffalo milk every morning, while Shrikanth Singh's condition was exactly the opposite.",
-     "quote": "भैंस का दो सेर ताज़ा दूध, वह उठकर सबेरे पी जाता था। श्रीकंठसिंह की दशा बिलकुल विपरीत थी।",
+     "text": "The younger son, Lalbihari, is a strong, well-built young man.",
+     "quote": "छोटा लड़का लालबिहारी सिंह दोहरे बदन का, सजीला जवान था",
      "page_no": 1,
      "kind": "event",
-     "importance": 2,
-     "in_queue": false,
-     "cue": "How did the daily morning diet of the younger brother differ from that of the elder brother?",
+     "importance": 3,
+     "in_queue": true,
+     "cue": "What is the younger son like?",
      "answer_terms": [
-      "buffalo milk",
-      "opposite"
+      "strong",
+      "well-built"
      ],
      "verify_score": 100.0
     },
     {
-     "text": "Despite holding an English degree, Srinkant Singh was not a lover of English social customs.",
-     "quote": "श्रीकंठ इस अँगरेज़ी डिग्री के अधिपति होने पर भी अँगरेज़ी सामाजिक प्रथाओं के विशेष प्रेमी न थे;",
+     "text": "Shrikanth firmly believes that a joint family should stay together.",
+     "quote": "सम्मिलित कुटुम्ब के तो वह एक-मात्र उपासक थे",
      "page_no": 2,
      "kind": "claim",
      "importance": 3,
      "in_queue": true,
-     "cue": "How did Srinkant Singh react to British etiquette despite his academic background?",
+     "cue": "What does Shrikanth believe about families?",
      "answer_terms": [
-      "English degree",
-      "not a lover",
-      "social customs"
+      "joint",
+      "together"
      ],
-     "verify_score": 98.94
+     "verify_score": 100.0
+    },
+    {
+     "text": "Shrikanth's wife thinks it is better to live apart than to quarrel every day.",
+     "quote": "आये दिन की कलह से जीवन को नष्ट करने की अपेक्षा यही उत्तम है, कि अपनी खिचड़ी अलग पकाई जाय",
+     "page_no": 2,
+     "kind": "claim",
+     "importance": 3,
+     "in_queue": true,
+     "cue": "What does Shrikanth's wife think about living together?",
+     "answer_terms": [
+      "apart",
+      "separate"
+     ],
+     "verify_score": 100.0
     }
    ],
    "keyterms": [
@@ -127,52 +121,23 @@
     "लालबिहारी सिंह",
     "रामलीला"
    ],
-   "rejected_count": 10,
-   "proposed": 26,
-   "rejected": {
-    "span": 10,
-    "repeat": 3,
-    "duplicate": 5,
-    "over_limit": 2
-   },
+   "rejected_count": 0,
+   "proposed": 6,
+   "rejected": {},
    "trace": [
     [
-     "archivist",
+     "editor",
      1,
-     "get_book_terms",
-     "0 terms"
-    ],
-    [
-     "archivist",
-     2,
-     "propose_ideas",
-     "proposed 8, accepted 6, rejected 2 (span)"
-    ],
-    [
-     "archivist",
-     1,
-     "get_book_terms",
-     "0 terms"
-    ],
-    [
-     "archivist",
-     2,
-     "propose_ideas",
-     "proposed 7, accepted 2, rejected 5 (span)"
-    ],
-    [
-     "archivist",
-     3,
-     "propose_ideas",
-     "proposed 6, accepted 3, rejected 3 (repeat, span)"
-    ],
-    [
-     "archivist",
-     4,
-     "propose_ideas",
-     "proposed 5, accepted 0, rejected 5 (span, duplicate, repeat)"
+     "choose_ideas",
+     "6 ideas chosen ahead of time, each checked against the page"
     ]
-   ]
+   ],
+   "question": {
+    "en-IN": "Shrikanth wants the family to stay together, and his wife doesn't. What will it take to break this house?",
+    "hi-IN": "श्रीकंठ चाहते हैं कि घर एक रहे, पर उनकी पत्नी ऐसा नहीं सोचतीं। यह घर किस बात पर टूटेगा?",
+    "page_no": 4,
+    "quote": "उसने खड़ाऊँ उठाकर आनन्दी की ओर जोर से फेंकी"
+   }
   },
   {
    "pages": [
@@ -194,92 +159,87 @@
    "words": 569,
    "ideas": [
     {
-     "text": "Anandi is a girl from a very high-status family whose father is a talukedar of a small princely state.",
-     "quote": "आनन्दी एक बड़े उच्च कुल की लड़की थी। उसके बाप एक छोटी-सी रियासत के ताल्लुकेदार थे।",
+     "text": "Anandi comes from a very well-off family.",
+     "quote": "आनन्दी एक बड़े उच्च कुल की लड़की थी",
      "page_no": 3,
      "kind": "event",
      "importance": 3,
      "in_queue": true,
-     "cue": "What was Anandi's family background and her father's position?",
+     "cue": "What kind of home does Anandi come from?",
      "answer_terms": [
-      "Anandi",
-      "talukedar",
-      "high family"
+      "rich",
+      "high family",
+      "well-off"
      ],
      "verify_score": 100.0
     },
     {
-     "text": "Anandi's father owned many luxuries including a huge mansion, an elephant, dogs, hawks, and honorary magistracy, along with debts.",
-     "quote": "विशाल-भवन, एक हाथी, तीन कुत्ते, बाज़, बहरी-शिकरे, झाड़-फानूस, आनरेरी मजिस्ट्रेटी और ऋण",
+     "text": "Anandi's new home is simple, but she soon gets used to it.",
+     "quote": "आनन्दी ने थोड़े ही दिनों में अपने को इस नई अवस्था के ऐसा अनुकूल बना लिया",
      "page_no": 3,
      "kind": "event",
-     "importance": 3,
-     "in_queue": true,
-     "cue": "What kind of lifestyle did Anandi's father have before her marriage?",
-     "answer_terms": [
-      "mansion",
-      "elephant",
-      "debts"
-     ],
-     "verify_score": 100.0
-    },
-    {
-     "text": "The luxury and pomp she was used to since childhood was not present even in name in her new home.",
-     "quote": "जिस टीम-टाम की उसे बचपन से ही आदत पड़ी हुई थी, वह यहाँ नाम-मात्र को भी न थी।",
-     "page_no": 3,
-     "kind": "event",
-     "importance": 3,
-     "in_queue": true,
-     "cue": "What else mattered in that part?",
-     "answer_terms": [
-      "luxury",
-      "pomp"
-     ],
-     "verify_score": 100.0
-    },
-    {
-     "text": "The father Bhup Singh was generous and talented, but unfortunately none of his sons inherited these qualities.",
-     "quote": "नाम था भूपसिंह। बड़े उदार-चित्त और प्रतिभाशाली पुरुष थे; पर दुर्भाग्य से लड़का एक भी न था।",
-     "page_no": 3,
-     "kind": "claim",
      "importance": 2,
      "in_queue": false,
-     "cue": "Why did the patriarch's lineage fail to reflect his character?",
+     "cue": "How does Anandi get on in her husband's home?",
      "answer_terms": [
-      "Bhup Singh",
-      "generous",
-      "talented",
-      "sons"
+      "used to it",
+      "adapts"
      ],
      "verify_score": 100.0
     },
     {
-     "text": "There was not more than a quarter measure of ghee, and Anandi put all of it into the meat because she was used to a wealthy household.",
-     "quote": "घी पाव-भर से अधिक न था। बड़े घर की बेटी, किफ़ायत क्या जाने। उसने सब घी मांस में डाल दिया।",
+     "text": "Anandi puts all the ghee in the meat, so there is none for the dal.",
+     "quote": "उसने सब घी मांस में डाल दिया",
      "page_no": 4,
      "kind": "event",
      "importance": 3,
      "in_queue": true,
-     "cue": "What did Anandi do with the quarter measure of clarified butter in the curry?",
+     "cue": "What starts the trouble at the meal?",
      "answer_terms": [
       "ghee",
-      "meat",
       "dal"
      ],
      "verify_score": 100.0
     },
     {
-     "text": "Lal Bihari threw his wooden sandals at Anandi and threatened to punish both her and the person she had forgotten him for.",
-     "quote": "उसने खड़ाऊँ उठाकर आनन्दी की ओर जोर से फेंकी, और बोला-जिससे गुमान पर भूली हुई हो, उसे भी देखूँगा और तुम्हें भी!",
+     "text": "Lalbihari makes a nasty remark about Anandi's parents' home.",
+     "quote": "तनककर बोला-मैके में तो चाहे घी की नदी बहती हो",
+     "page_no": 4,
+     "kind": "event",
+     "importance": 3,
+     "in_queue": true,
+     "cue": "What does Lalbihari say that hurts Anandi?",
+     "answer_terms": [
+      "parents",
+      "family",
+      "home"
+     ],
+     "verify_score": 100.0
+    },
+    {
+     "text": "Anandi answers back that at her parents' house even the servants eat that much ghee.",
+     "quote": "वहाँ इतना घी नित्य नाई-कहार खा जाते हैं",
      "page_no": 4,
      "kind": "event",
      "importance": 2,
      "in_queue": false,
-     "cue": "What violent action did Lal Bihari take against Anandi during their argument?",
+     "cue": "How does Anandi answer Lalbihari?",
      "answer_terms": [
-      "wooden sandals",
-      "threw",
-      "threatened"
+      "servants"
+     ],
+     "verify_score": 100.0
+    },
+    {
+     "text": "In anger Lalbihari throws a wooden sandal at Anandi.",
+     "quote": "उसने खड़ाऊँ उठाकर आनन्दी की ओर जोर से फेंकी",
+     "page_no": 4,
+     "kind": "event",
+     "importance": 3,
+     "in_queue": true,
+     "cue": "How does the quarrel with Lalbihari turn dangerous?",
+     "answer_terms": [
+      "sandal",
+      "throws"
      ],
      "verify_score": 100.0
     }
@@ -300,58 +260,23 @@
     "गुमान",
     "टीम-टाम"
    ],
-   "rejected_count": 6,
-   "proposed": 19,
-   "rejected": {
-    "span": 3,
-    "support": 3,
-    "over_limit": 5,
-    "duplicate": 2
-   },
+   "rejected_count": 0,
+   "proposed": 6,
+   "rejected": {},
    "trace": [
     [
-     "archivist",
+     "editor",
      1,
-     "get_book_terms",
-     "0 terms"
-    ],
-    [
-     "archivist",
-     2,
-     "propose_ideas",
-     "invalid arguments: ideas.3.answer_terms: Field required; ideas.4.answer_terms: Field required; ideas.5.answer_terms: Field required; ideas.6.answer_terms: Field required; ideas.7.answer_terms: Field required"
-    ],
-    [
-     "archivist",
-     3,
-     "propose_ideas",
-     "proposed 8, accepted 5, rejected 3 (support, span)"
-    ],
-    [
-     "archivist",
-     4,
-     null,
-     "stopped: out of time"
-    ],
-    [
-     "archivist",
-     1,
-     "get_book_terms",
-     "0 terms"
-    ],
-    [
-     "archivist",
-     2,
-     "propose_ideas",
-     "proposed 8, accepted 5, rejected 3 (span, support)"
-    ],
-    [
-     "archivist",
-     3,
-     "propose_ideas",
-     "proposed 3, accepted 1, rejected 2 (over limit)"
+     "choose_ideas",
+     "6 ideas chosen ahead of time, each checked against the page"
     ]
-   ]
+   ],
+   "question": {
+    "en-IN": "Lalbihari has thrown a sandal at his brother's wife. What will Shrikanth do when he hears of it?",
+    "hi-IN": "लालबिहारी ने अपनी भाभी पर खड़ाऊँ फेंक मारी। श्रीकंठ को पता चलेगा तो वह क्या करेंगे?",
+    "page_no": 8,
+    "quote": "लाल बिहारी को मैं अब अपना भाई नहीं समझता"
+   }
   },
   {
    "pages": [
@@ -377,89 +302,86 @@
    "words": 493,
    "ideas": [
     {
-     "text": "Lalbihari warned the brother to advise his sister-in-law to watch her tongue in conversation, or else disaster would strike one day.",
-     "quote": "लालबिहारी ने कहा-भैया, आप ज़रा भाभी को समझा दीजियेगा, कि मुँह सँभालकर बातचीत किया करें, नहीं तो एक दिन अनर्थ हो जायगा।",
+     "text": "Anandi saves her head from the flying sandal but hurts her finger.",
+     "quote": "आनन्दी ने हाथ से खड़ाऊँ रोकी; सिर बच गया; पर उँगली में बड़ी चोट आई",
      "page_no": 5,
      "kind": "event",
      "importance": 3,
      "in_queue": true,
-     "cue": "What consequence did Lalbihari imply would follow if the sister-in-law spoke carelessly?",
+     "cue": "What happens to Anandi when the sandal is thrown?",
      "answer_terms": [
-      "disaster",
+      "finger",
+      "hand"
+     ],
+     "verify_score": 100.0
+    },
+    {
+     "text": "Anandi eats nothing for two days and waits for her husband.",
+     "quote": "दो दिन तक आनन्दी कोप-भवन में रही। न कुछ खाया, न पिया, उनकी बाट देखती रही",
+     "page_no": 5,
+     "kind": "event",
+     "importance": 2,
+     "in_queue": false,
+     "cue": "What does Anandi do until Shrikanth comes home?",
+     "answer_terms": [
+      "eats nothing",
+      "waits"
+     ],
+     "verify_score": 100.0
+    },
+    {
+     "text": "Lalbihari complains to Shrikanth about Anandi first.",
+     "quote": "भैया, आप ज़रा भाभी को समझा दीजियेगा, कि मुँह सँभालकर बातचीत किया करें",
+     "page_no": 5,
+     "kind": "event",
+     "importance": 3,
+     "in_queue": true,
+     "cue": "What does Lalbihari tell his brother?",
+     "answer_terms": [
+      "complains",
       "watch her tongue"
      ],
      "verify_score": 100.0
     },
     {
-     "text": "A woman's strength and courage, honor and dignity extend only to her husband, and she takes pride in her husband's strength and masculinity.",
-     "quote": "स्त्री का बल और साहस, मान और मर्यादा पति तक है। उसे अपने पति के ही बल और पुरुषत्व का घमण्ड होता है।",
+     "text": "The brothers' father takes Lalbihari's side.",
+     "quote": "बेनीमाधव सिंह ने बेटे की ओर साक्षी दी",
      "page_no": 5,
-     "kind": "claim",
-     "importance": 2,
-     "in_queue": false,
-     "cue": "What aspect of a woman's honor is directed solely toward her spouse?",
-     "answer_terms": [
-      "husband",
-      "strength",
-      "masculinity"
-     ],
-     "verify_score": 100.0
-    },
-    {
-     "text": "Benimadhav Singh testified in favor of his son that it is not good for daughters-in-law and women to argue with men.",
-     "quote": "बेनीमाधव सिंह ने बेटे की ओर साक्षी दी-हाँ, बहू-बेटियों का यह स्वभाव अच्छा नहीं, कि मर्दों के मुँह लगें।",
-     "page_no": 5,
-     "kind": "claim",
-     "importance": 2,
-     "in_queue": false,
-     "cue": "What did Benimadhav Singh say regarding household disputes between women and male relatives?",
-     "answer_terms": [
-      "daughters-in-law",
-      "argue with men"
-     ],
-     "verify_score": 100.0
-    },
-    {
-     "text": "Lalbihari retorted that since she is the daughter of a big house, they are not lowly laborers either.",
-     "quote": "लालबिहारी-वह बड़े घर की बेटी है, तो हम भी कोई कुर्मी कहार नहीं हैं।",
-     "page_no": 5,
-     "kind": "claim",
-     "importance": 2,
-     "in_queue": false,
-     "cue": "What did Lalbihari claim about her family's social standing?",
-     "answer_terms": [
-      "big house",
-      "laborers"
-     ],
-     "verify_score": 100.0
-    },
-    {
-     "text": "Srikant's eyes turned red, and he exclaimed that it had gone this far and questioned the boy's audacity.",
-     "quote": "श्रीकंठ की आँखें लाल हो गईं। बोले-यहाँ तक हो गया! इस छोकरे का यह साहस!",
-     "page_no": 6,
      "kind": "event",
      "importance": 2,
      "in_queue": false,
-     "cue": "How did Srikant react upon learning the full extent of what happened to Anandi?",
+     "cue": "Whose side does the father take?",
      "answer_terms": [
-      "audacity",
-      "eyes turned red"
+      "Lalbihari"
      ],
      "verify_score": 100.0
     },
     {
-     "text": "Anandi said that when the brother-in-law asked why there was no ghee in the lentils, he began insulting her maternal home, which she could not bear.",
-     "quote": "कहने लगा-दाल में घी क्यों नहीं है? बस, इसी पर मेरे मैके को भला-बुरा कहने लगा-मुझसे न रहा गया।",
+     "text": "Anandi tells her husband how the sandal was thrown at her over so small a thing.",
+     "quote": "बस, इतनी-सी बात पर इस अन्यायी ने मुझ पर खड़ाऊँ फेंक मारी",
      "page_no": 6,
      "kind": "event",
-     "importance": 2,
-     "in_queue": false,
-     "cue": "Why did Anandi react when her brother-in-law commented on the cooking?",
+     "importance": 3,
+     "in_queue": true,
+     "cue": "What does Anandi tell her husband?",
      "answer_terms": [
-      "ghee in the lentils",
-      "insult her maternal home"
+      "sandal"
      ],
-     "verify_score": 93.48
+     "verify_score": 100.0
+    },
+    {
+     "text": "Shrikanth becomes furious with his brother.",
+     "quote": "श्रीकंठ की आँखें लाल हो गईं। बोले-यहाँ तक हो गया! इस छोकरे का यह साहस",
+     "page_no": 6,
+     "kind": "event",
+     "importance": 3,
+     "in_queue": true,
+     "cue": "How does Shrikanth take the news?",
+     "answer_terms": [
+      "furious",
+      "angry"
+     ],
+     "verify_score": 100.0
     }
    ],
    "keyterms": [
@@ -476,39 +398,23 @@
     "मैके",
     "दाल में घी"
    ],
-   "rejected_count": 4,
-   "proposed": 12,
-   "rejected": {
-    "span": 3,
-    "support": 1,
-    "over_limit": 2
-   },
+   "rejected_count": 0,
+   "proposed": 6,
+   "rejected": {},
    "trace": [
     [
-     "archivist",
+     "editor",
      1,
-     "get_book_terms",
-     "0 terms"
-    ],
-    [
-     "archivist",
-     2,
-     "propose_ideas",
-     "proposed 8, accepted 5, rejected 3 (span, support)"
-    ],
-    [
-     "archivist",
-     3,
-     "propose_ideas",
-     "proposed 4, accepted 1, rejected 3 (span, over limit)"
-    ],
-    [
-     "archivist",
-     1,
-     null,
-     "no tool called, finish=length"
+     "choose_ideas",
+     "6 ideas chosen ahead of time, each checked against the page"
     ]
-   ]
+   ],
+   "question": {
+    "en-IN": "Shrikanth always told others to keep the family together. What will he say now that his own wife has been hurt?",
+    "hi-IN": "श्रीकंठ तो सबको मिलकर रहने की सीख देते थे। अब जब चोट उनकी अपनी पत्नी को लगी है, वह क्या कहेंगे?",
+    "page_no": 7,
+    "quote": "दादा, अब इस घर में मेरा निबाह न होगा"
+   }
   },
   {
    "pages": [
@@ -531,86 +437,86 @@
    "words": 571,
    "ideas": [
     {
-     "text": "Shrikant declares he can no longer live in this house.",
-     "quote": "अब इस घर में मेरा निबाह न होगा।",
+     "text": "Shrikanth tells his father that he can't live in this house any more.",
+     "quote": "दादा, अब इस घर में मेरा निबाह न होगा",
      "page_no": 7,
      "kind": "event",
      "importance": 3,
      "in_queue": true,
-     "cue": "What decision does Shrikant announce to his father about staying in the house?",
+     "cue": "What does Shrikanth tell his father in the morning?",
      "answer_terms": [
-      "निबाह",
-      "घर"
+      "leave",
+      "can't live"
      ],
      "verify_score": 100.0
     },
     {
-     "text": "Shrikant finds the gross injustice and animal-like behavior toward the woman whose honor he is answerable for to be unbearable.",
-     "quote": "जिस स्त्री की मान-प्रतिष्ठा का मैं ईश्वर के दर्बार में उत्तरदाता हूँ, उसके प्रति ऐसा घोर अन्याय और पशुवत् व्ययहार मुझे असह्य है।",
-     "page_no": 7,
-     "kind": "reason",
-     "importance": 3,
-     "in_queue": true,
-     "cue": "What makes Shrikant say the treatment in the house is unbearable?",
-     "answer_terms": [
-      "घोर अन्याय",
-      "पशुवत् व्ययहार"
-     ],
-     "verify_score": 100.0
-    },
-    {
-     "text": "Shrikant says he is treated like a servant and women throw shoes at him from behind.",
-     "quote": "मैं दूसरे का नौकर ठहरा, घर पर रहता नहीं; यहाँ मेरे पीछे स्त्रियों पर खड़ाऊँ और जूतों की बौछारें होती हैं",
+     "text": "It is strange that Shrikanth wants to leave, because he always told others not to break up their families.",
+     "quote": "आज उन्हें स्वयं वे ही बातें अपने मुँह से कहनी पड़ीं! दूसरों को उपदेश देना भी कितना सहज है",
      "page_no": 7,
      "kind": "claim",
-     "importance": 3,
-     "in_queue": true,
-     "cue": "What mistreatment does Shrikant describe happening to him in the house?",
+     "importance": 2,
+     "in_queue": false,
+     "cue": "What is ironic about what Shrikanth says?",
      "answer_terms": [
-      "नौकर",
-      "खड़ाऊँ",
-      "जूतों की बौछारें"
-     ],
-     "verify_score": 96.12
-    },
-    {
-     "text": "Shrikant repeats that he no longer considers Lal Bihari his brother.",
-     "quote": "लाल बिहारी को मैं अब अपना भाई नहीं समझता।",
-     "page_no": 8,
-     "kind": "event",
-     "importance": 3,
-     "in_queue": true,
-     "cue": "In the conversation with his father, what does Shrikant say about his relationship with Lal Bihari?",
-     "answer_terms": [
-      "लाल बिहारी",
-      "भाई"
+      "advice",
+      "told others"
      ],
      "verify_score": 100.0
     },
     {
-     "text": "Benimadhav Singh tells Shrikant to do as he wishes, acknowledging that the boy has now committed a fault.",
-     "quote": "तुम्हारा जो जी चाहे करो, अब तो लड़के से अपराध हो गया।",
-     "page_no": 8,
-     "kind": "event",
+     "text": "The father thinks that women ruin families this way.",
+     "quote": "स्त्रियाँ इसी तरह घर का नाश कर देती हैं",
+     "page_no": 7,
+     "kind": "claim",
      "importance": 2,
      "in_queue": false,
-     "cue": "What concession does the Thakur finally make to Shrikant?",
+     "cue": "Whom does the father blame?",
      "answer_terms": [
-      "अपराध"
+      "women"
      ],
-     "verify_score": 98.11
+     "verify_score": 100.0
     },
     {
-     "text": "Some crooked villagers claim that Shrikant is submissive to his father and a bookworm because he studied.",
-     "quote": "श्रीकंठ अपने बाप से दबता है; इसलिए वह दब्बू है। उसने विद्या पढ़ी; इसलिए वह किताबों का कीड़ा है।",
+     "text": "Shrikanth says that Lalbihari is no longer his brother.",
+     "quote": "लाल बिहारी को मैं अब अपना भाई नहीं समझता",
      "page_no": 8,
-     "kind": "example",
-     "importance": 2,
-     "in_queue": false,
-     "cue": "What had some jealous villagers previously claimed about Shrikant's character?",
+     "kind": "event",
+     "importance": 3,
+     "in_queue": true,
+     "cue": "How far does Shrikanth go in his anger?",
      "answer_terms": [
-      "दब्बू",
-      "किताबों का कीड़ा"
+      "no longer",
+      "brother"
+     ],
+     "verify_score": 100.0
+    },
+    {
+     "text": "Neighbours come over, happy to watch the family quarrel.",
+     "quote": "कई स्त्रियों ने जब यह सुना, कि श्रीकंठ पत्नी के पीछे पिता से लड़ने पर तैयार हैं, तो उन्हें बड़ा हर्ष हुआ",
+     "page_no": 8,
+     "kind": "event",
+     "importance": 3,
+     "in_queue": true,
+     "cue": "How do people in the village take the quarrel?",
+     "answer_terms": [
+      "happy",
+      "pleased",
+      "enjoy"
+     ],
+     "verify_score": 100.0
+    },
+    {
+     "text": "To stop the neighbours gloating, the father gives in to Shrikanth.",
+     "quote": "उन्होंने निश्चय किया, कि चाहे कुछ ही क्यों न हो, उन द्रोहियों को ताली बजाने का अवसर न दूँगा",
+     "page_no": 8,
+     "kind": "event",
+     "importance": 3,
+     "in_queue": true,
+     "cue": "Why does the father suddenly speak gently?",
+     "answer_terms": [
+      "gloat",
+      "neighbours"
      ],
      "verify_score": 100.0
     }
@@ -625,46 +531,23 @@
     "लाल बिहारी",
     "ठाकुर"
    ],
-   "rejected_count": 6,
-   "proposed": 16,
-   "rejected": {
-    "support": 2,
-    "span": 4,
-    "duplicate": 1,
-    "over_limit": 3
-   },
+   "rejected_count": 0,
+   "proposed": 6,
+   "rejected": {},
    "trace": [
     [
-     "archivist",
+     "editor",
      1,
-     "get_book_terms",
-     "0 terms"
-    ],
-    [
-     "archivist",
-     2,
-     "propose_ideas",
-     "proposed 8, accepted 6, rejected 2 (support, span)"
-    ],
-    [
-     "archivist",
-     1,
-     "propose_ideas",
-     "invalid arguments: ideas: Field required"
-    ],
-    [
-     "archivist",
-     2,
-     "propose_ideas",
-     "proposed 8, accepted 4, rejected 4 (support, span)"
-    ],
-    [
-     "archivist",
-     3,
-     null,
-     "no tool called, finish=length"
+     "choose_ideas",
+     "6 ideas chosen ahead of time, each checked against the page"
     ]
-   ]
+   ],
+   "question": {
+    "en-IN": "The neighbours have come to watch the family fall apart. Who will have to leave the house?",
+    "hi-IN": "गाँववाले तमाशा देखने आ बैठे हैं। अब घर छोड़कर किसे जाना पड़ेगा?",
+    "page_no": 10,
+    "quote": "इसलिए मैं अब जाता हूँ, उन्हें फिर मुँह न दिखाऊँगा"
+   }
   },
   {
    "pages": [
@@ -681,92 +564,84 @@
    "words": 467,
    "ideas": [
     {
-     "text": "श्रीकंठ declares he can no longer live in the house with Lal Bihari.",
-     "quote": "मैं लाल बिहारी के साथ अब इस घर में नहीं रह सकता।",
+     "text": "Shrikanth insists: either Lalbihari leaves the house or he does.",
+     "quote": "या तो वही घर में रहेगा, या मैं ही",
      "page_no": 9,
      "kind": "event",
      "importance": 3,
      "in_queue": true,
-     "cue": "What declaration did the first-named person make about cohabitation with the second-named person?",
-     "answer_terms": [
-      "Lal Bihari",
-      "house",
-      "Srīkanth"
-     ],
-     "verify_score": 100.0
-    },
-    {
-     "text": "Srīkanth declares that either Lal Bihari will remain in the house or he himself will.",
-     "quote": "या तो वही घर में रहेगा, या मैं ही।",
-     "page_no": 9,
-     "kind": "claim",
-     "importance": 2,
-     "in_queue": false,
-     "cue": "What did the landlord say about the occupancy of the house?",
+     "cue": "What does Shrikanth demand of his father?",
      "answer_terms": [
       "either",
-      "Lal Bihari",
-      "Srīkanth"
+      "leaves"
      ],
      "verify_score": 100.0
     },
     {
-     "text": "Srinkanth says that if his father finds Lal Bihari more dear, he should bid him farewell and he will manage his own burden.",
-     "quote": "आपको यदि वह अधिक प्यारा है, तो मुझे बिदा कीजिये, मैं अपना भार आप सँभाल लूँगा।",
+     "text": "The father asks Shrikanth to forgive his foolish younger brother.",
+     "quote": "उससे जो कुछ भूल हुई, उसे तुम बड़े होकर क्षमा करो",
      "page_no": 9,
-     "kind": "claim",
+     "kind": "event",
      "importance": 2,
      "in_queue": false,
-     "cue": "What burden did he claim he could handle independently after a farewell?",
+     "cue": "What does the father ask of Shrikanth?",
      "answer_terms": [
-      "either",
-      "Lal Bihari",
-      "Srinkanth",
-      "leave"
+      "forgive"
      ],
      "verify_score": 100.0
     },
     {
-     "text": "Benimadhav advises his son that wise people do not pay attention to the words of fools.",
-     "quote": "बेनीमाधव-बेटा, बुद्धिमान् लोग मूर्खों की बात पर ध्यान नहीं देते।",
-     "page_no": 9,
-     "kind": "claim",
+     "text": "Lalbihari hears all of it from the doorway.",
+     "quote": "लालबिहारीसिंह दरवाज़े की चौखट पर चुपचाप खड़ा बड़े भाई की बातें सुन रहा था",
+     "page_no": 10,
+     "kind": "event",
      "importance": 2,
      "in_queue": false,
-     "cue": "What does Benimadhav tell his son about ignoring speech?",
+     "cue": "Who was listening to the talk?",
      "answer_terms": [
-      "wise people",
-      "fools"
+      "Lalbihari"
      ],
      "verify_score": 100.0
     },
     {
-     "text": "Lal Bihari feels great anguish upon hearing heart-rending words from his brother.",
-     "quote": "ऐसे भाई के मुँह से आज ऐसी हृदय-विदारक बात सुनकर लाल बिहारी को बड़ी ग्लानि हुई।",
+     "text": "Until now, Shrikanth has always loved his brother.",
+     "quote": "श्रीकंठ का भी उस पर हार्दिक स्नेह था",
      "page_no": 10,
      "kind": "event",
      "importance": 3,
      "in_queue": true,
-     "cue": "What emotion did the subject experience after hearing the heart-rending words?",
+     "cue": "How did Shrikanth feel about Lalbihari before all this?",
      "answer_terms": [
-      "Lal Bihari",
-      "anguish",
-      "brother"
+      "loved",
+      "love"
      ],
      "verify_score": 100.0
     },
     {
-     "text": "Lal Bihari informs his sister-in-law Anandi that Srīkanth has decided not to live with him anymore.",
-     "quote": "भाभी, भैया ने निश्चय किया है, कि वह मेरे साथ इस घर में न रहेंगे।",
+     "text": "Hearing his brother's words, Lalbihari cries and is sorry for what he did.",
+     "quote": "वह फूट-फूटकर रोने लगा। इसमें सन्देह नहीं, कि वह अपने किये पर पछता रहा था",
      "page_no": 10,
      "kind": "event",
      "importance": 3,
      "in_queue": true,
-     "cue": "What change in living arrangements did the man relay to his sister-in-law?",
+     "cue": "How does Lalbihari feel when he hears his brother?",
      "answer_terms": [
-      "Anandi",
-      "Srīkanth",
-      "Lal Bihari"
+      "sorry",
+      "cries"
+     ],
+     "verify_score": 100.0
+    },
+    {
+     "text": "Lalbihari tells Anandi that he is leaving, and asks her to forgive him.",
+     "quote": "इसलिए मैं अब जाता हूँ, उन्हें फिर मुँह न दिखाऊँगा। मुझसे जो कुछ अपराध हुआ, उसे क्षमा करना",
+     "page_no": 10,
+     "kind": "event",
+     "importance": 3,
+     "in_queue": true,
+     "cue": "What does Lalbihari say at Anandi's door?",
+     "answer_terms": [
+      "leaving",
+      "forgive"
      ],
      "verify_score": 100.0
     }
@@ -779,71 +654,23 @@
     "भैया",
     "निर्दयता"
    ],
-   "rejected_count": 10,
-   "proposed": 26,
-   "rejected": {
-    "support": 8,
-    "span": 2,
-    "duplicate": 5,
-    "repeat": 1,
-    "over_limit": 4
-   },
+   "rejected_count": 0,
+   "proposed": 6,
+   "rejected": {},
    "trace": [
     [
-     "archivist",
+     "editor",
      1,
-     "get_book_terms",
-     "0 terms"
-    ],
-    [
-     "archivist",
-     2,
-     "propose_ideas",
-     "invalid arguments: ideas.0.page: Field required; ideas.1.page: Field required; ideas.2.page: Field required; ideas.3.page: Field required; ideas.4.page: Field required"
-    ],
-    [
-     "archivist",
-     3,
-     "propose_ideas",
-     "proposed 6, accepted 4, rejected 2 (support, span)"
-    ],
-    [
-     "archivist",
-     4,
-     "propose_ideas",
-     "proposed 2, accepted 1, rejected 1 (support)"
-    ],
-    [
-     "archivist",
-     5,
-     "propose_ideas",
-     "proposed 1, accepted 0, rejected 1 (support)"
-    ],
-    [
-     "archivist",
-     1,
-     "get_book_terms",
-     "0 terms"
-    ],
-    [
-     "archivist",
-     2,
-     "propose_ideas",
-     "proposed 9, accepted 4, rejected 5 (support, span)"
-    ],
-    [
-     "archivist",
-     3,
-     "propose_ideas",
-     "invalid arguments: ideas.0.importance: Field required; ideas.1.importance: Field required; ideas.2.importance: Field required; ideas.3.importance: Field required; ideas.4.importance: Field required"
-    ],
-    [
-     "archivist",
-     4,
-     "propose_ideas",
-     "proposed 8, accepted 2, rejected 6 (duplicate, repeat, support, over limit)"
+     "choose_ideas",
+     "6 ideas chosen ahead of time, each checked against the page"
     ]
-   ]
+   ],
+   "question": {
+    "en-IN": "Lalbihari stands at Anandi's door to say goodbye for ever. What will she say to the man who hurt her?",
+    "hi-IN": "लालबिहारी हमेशा के लिए विदा लेने आनंदी के दरवाज़े पर खड़ा है। जिसने उसे चोट पहुँचाई, उससे वह क्या कहेगी?",
+    "page_no": 12,
+    "quote": "अन्त में आनंदी कमरे से निकली, और उसका हाथ पकड़ लिया"
+   }
   },
   {
    "pages": [
@@ -875,90 +702,86 @@
    "words": 484,
    "ideas": [
     {
-     "text": "श्रीकंठ अपने भाई को देखकर घृणा से आँखें फेर लेते हैं और कतराकर निकल जाते हैं।",
-     "quote": "भाई को खड़ा देखा, तो घृणा से आँखें फेर लीं, और कतराकर निकल गये।",
+     "text": "Shrikanth turns away from his brother in disgust.",
+     "quote": "भाई को खड़ा देखा, तो घृणा से आँखें फेर लीं, और कतराकर निकल गये",
      "page_no": 11,
      "kind": "event",
      "importance": 2,
      "in_queue": false,
-     "cue": "श्रीकंठ ने अपने भाई को देखकर क्या प्रतिक्रिया दी?",
+     "cue": "What does Shrikanth do when he sees his brother at the door?",
      "answer_terms": [
-      "घृणा",
-      "कतराकर निकल गये"
+      "turns away"
      ],
      "verify_score": 100.0
     },
     {
-     "text": "Anandi stops Lalbihari from leaving by grabbing his hand as he tries to walk out.",
-     "quote": "लाल बिहारी इतना कहकर लौट पड़ा, और शीघ्रता से दरवाज़े की ओर बढ़ा। अन्त में आनंदी कमरे से निकली, और उसका हाथ पकड़ लिया।",
+     "text": "Anandi is sorry that she complained about Lalbihari.",
+     "quote": "आनन्दी ने लाल बिहारी की शिकायत तो की थी। लेकिन अब मन में पछता रही थी",
+     "page_no": 11,
+     "kind": "event",
+     "importance": 3,
+     "in_queue": true,
+     "cue": "How does Anandi feel now about what she started?",
+     "answer_terms": [
+      "sorry",
+      "regrets"
+     ],
+     "verify_score": 100.0
+    },
+    {
+     "text": "Anandi begs her husband to call his brother in, but he refuses.",
+     "quote": "भीतर बुला लो। मेरी जीभ में आग लगे! मैंने कहाँ से यह झगड़ा उठाया",
+     "page_no": 11,
+     "kind": "event",
+     "importance": 2,
+     "in_queue": false,
+     "cue": "What does Shrikanth answer when Anandi speaks up for his brother?",
+     "answer_terms": [
+      "refuses",
+      "won't"
+     ],
+     "verify_score": 100.0
+    },
+    {
+     "text": "Anandi stops Lalbihari from leaving.",
+     "quote": "अन्त में आनंदी कमरे से निकली, और उसका हाथ पकड़ लिया",
      "page_no": 12,
      "kind": "event",
      "importance": 3,
      "in_queue": true,
-     "cue": "What action does the woman take to prevent the man from departing?",
+     "cue": "Who keeps Lalbihari from going, and how?",
      "answer_terms": [
       "Anandi",
-      "Lalbihari",
-      "hand",
-      "stop"
+      "hand"
      ],
      "verify_score": 100.0
     },
     {
-     "text": "Benimadhavsingh praises that daughters of big families mend a ruined situation.",
-     "quote": "बड़े घर की बेटियाँ ऐसी ही होती हैं। बिगड़ता हुआ काम बना लेती हैं।",
+     "text": "Shrikanth's heart melts, and the brothers embrace and weep.",
+     "quote": "उन्होंने बाहर आकर लालबिहारी को गले लगा लिया। दोनों भाई खूब फूट-फूटकर रोये",
+     "page_no": 12,
+     "kind": "event",
+     "importance": 3,
+     "in_queue": true,
+     "cue": "How does the quarrel between the brothers end?",
+     "answer_terms": [
+      "embrace",
+      "hug",
+      "weep"
+     ],
+     "verify_score": 100.0
+    },
+    {
+     "text": "The father says that daughters of great houses are like this: they mend what is going wrong.",
+     "quote": "बड़े घर की बेटियाँ ऐसी ही होती हैं। बिगड़ता हुआ काम बना लेती हैं",
      "page_no": 12,
      "kind": "claim",
      "importance": 3,
      "in_queue": true,
-     "cue": "How does Benimadhavsingh describe the daughters of big families?",
+     "cue": "What are the father's last words about Anandi?",
      "answer_terms": [
-      "big family",
       "mend",
-      "ruined"
-     ],
-     "verify_score": 100.0
-    },
-    {
-     "text": "श्रीकंठ का हृदय पिघलने के बाद वे बाहर आकर लालबिहारी को गले लगा लेते हैं।",
-     "quote": "अब श्रीकंठ का हृदय भी पिघला। उन्होंने बाहर आकर लालबिहारी को गले लगा लिया।",
-     "page_no": 12,
-     "kind": "event",
-     "importance": 3,
-     "in_queue": true,
-     "cue": "श्रीकंठ का हृदय पिघलने के बाद उन्होंने क्या किया?",
-     "answer_terms": [
-      "हृदय पिघला",
-      "गले लगा लिया"
-     ],
-     "verify_score": 100.0
-    },
-    {
-     "text": "The villagers praise Anandi's generosity in these words.",
-     "quote": "गाँव में जिसने यह वृत्तांत सुना, उसी ने इन शब्दों में आनन्दी की उदारता को सराहा",
-     "page_no": 12,
-     "kind": "event",
-     "importance": 3,
-     "in_queue": true,
-     "cue": "What do the locals say about Anandi's giving nature?",
-     "answer_terms": [
-      "villagers",
-      "praise",
-      "generosity"
-     ],
-     "verify_score": 100.0
-    },
-    {
-     "text": "बेनीमाधवसिंह दोनों भाइयों को गले मिलते देखकर आनंद से पुलकित हो जाते हैं।",
-     "quote": "बेनीमाधवसिंह बाहर से आ रहे थे। दोनो भाइयों को गले मिलते देखकर आनन्द से पुलकित हो गये।",
-     "page_no": 12,
-     "kind": "event",
-     "importance": 2,
-     "in_queue": false,
-     "cue": "बेनीमाधवसिंह दोनों भाइयों को एक-दूसरे से मिलते कैसे महसूस करते हैं?",
-     "answer_terms": [
-      "गले मिलते देखकर",
-      "आनन्द से पुलकित"
+      "great house"
      ],
      "verify_score": 100.0
     }
@@ -975,57 +798,15 @@
     "आनन्दी",
     "गाँव"
    ],
-   "rejected_count": 13,
-   "proposed": 31,
-   "rejected": {
-    "span": 6,
-    "support": 7,
-    "repeat": 6,
-    "duplicate": 1,
-    "over_limit": 5
-   },
+   "rejected_count": 0,
+   "proposed": 6,
+   "rejected": {},
    "trace": [
     [
-     "archivist",
+     "editor",
      1,
-     "get_book_terms",
-     "0 terms"
-    ],
-    [
-     "archivist",
-     2,
-     "propose_ideas",
-     "proposed 9, accepted 5, rejected 4 (span, support)"
-    ],
-    [
-     "archivist",
-     3,
-     "propose_ideas",
-     "proposed 8, accepted 1, rejected 7 (repeat, support)"
-    ],
-    [
-     "archivist",
-     1,
-     "get_book_terms",
-     "0 terms"
-    ],
-    [
-     "archivist",
-     2,
-     "propose_ideas",
-     "invalid arguments: ideas.0.page: Field required; ideas.1.page: Field required; ideas.2.page: Field required; ideas.3.page: Field required; ideas.4.page: Field required"
-    ],
-    [
-     "archivist",
-     3,
-     "propose_ideas",
-     "proposed 8, accepted 3, rejected 5 (span, support)"
-    ],
-    [
-     "archivist",
-     4,
-     "propose_ideas",
-     "proposed 6, accepted 3, rejected 3 (support, span)"
+     "choose_ideas",
+     "6 ideas chosen ahead of time, each checked against the page"
     ]
    ]
   }

@@ -141,16 +141,31 @@ async def test_one_bad_idea_does_not_sink_the_batch_and_repeats_cost_nothing(sta
     assert len([d for d in sarvam.decisions if "quote" in d["state"]]) == 2
 
 
-async def test_archivist_quote_only_noul(start, sarvam, query):
+async def test_an_idea_needs_its_quote_and_the_lines_around_it(start, sarvam, query):
     c = await start()
-    sarvam.nouls["quote"] = lambda body: 0.84 if "natural" in body["questions"]["q"]["instructions"] else 0.85
-    sarvam.script = [tool_calls(("propose_ideas", {"ideas": [idea(Q1, 43), idea(Q1, 43, "Working against others is perfectly natural")]}))]
+    sarvam.nouls["quote"] = lambda body: 0.49 if "weather" in body["questions"]["q"]["instructions"] else 0.5
+    sarvam.nouls["passage"] = lambda body: 0.84 if "natural" in body["questions"]["q"]["instructions"] else 0.85
+    sarvam.script = [tool_calls(("propose_ideas", {"ideas": [idea(Q1, 43), idea(Q1, 43, "Working against others is perfectly natural"), idea(Q1, 43, "The weather was bad that morning")]}))]
     await send(c, 43)
     s = await finish(c)
     support = [d for d in sarvam.decisions if "quote" in d["state"]]
-    assert len(support) == 2 and all(d["state"] == {"quote": Q1} for d in support)
-    assert all("eyelids" not in json.dumps(d) for d in sarvam.decisions)
+    assert len(support) == 3 and all(d["state"] == {"quote": Q1} for d in support)  # a wrong quote must not be excused by its surroundings
+    assert all(Q1 in d["state"]["passage"] for d in sarvam.decisions if "passage" in d["state"])
+    assert (s["ideas_count"], s["rejected_count"]) == (1, 2)
+
+
+async def test_told_first_and_proved_after(start, sarvam, query):
+    """What a friend would hear comes first. What the check stops goes to the Archivist to mend, and what passes isn't asked for again."""
+    sarvam.told = [{"say": "People are made to work together with one another", "page": 43, "quote": Q1, "ask": "What are people made for?", "answer": ["work together"], "core": True},
+                   {"say": "Everyone should sleep late", "page": 43, "quote": INVENTED, "ask": "What should everyone do?", "answer": ["sleep"], "core": False}]
+    c = await start()
+    await send(c, 43)
+    s = await finish(c)
     assert (s["ideas_count"], s["rejected_count"]) == (1, 1)
+    asked = sarvam.chats[0]["messages"][1]["content"]
+    assert "Everyone should sleep late" in asked and "Already saved" in asked and "People are made to work together" in asked
+    rows = await query("SELECT quote, importance FROM ideas WHERE session_id = %s", (c.at.split("/")[-1],))
+    assert [(r["quote"], r["importance"]) for r in rows] == [(Q1, 3)]
 
 
 async def test_injection_page(start, sarvam, query):

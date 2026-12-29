@@ -161,9 +161,10 @@ export class Talker {
       try {
         await this.sound.play(`${BASE}/talks/${this.id}/turns/${n}/audio`);
       } catch {
-        this.set({ note: "Axo's voice didn't come through, so read this one." });
+        if (n === this.view.turns.length - 1) this.set({ note: "Axo's voice didn't come through, so read this one." });
       }
     }
+    if (n !== this.view.turns.length - 1) return; // they typed on while Axo was still talking
     if (this.view.phase === "speaking" || this.view.phase === "thinking") this.listen();
   }
 

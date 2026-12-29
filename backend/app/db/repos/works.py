@@ -40,6 +40,11 @@ async def part(conn: Conn, slug: str, n: int) -> dict[str, Any] | None:
         "SELECT n, chapter, chapter_part, chapter_parts, pages, words, prepared, attempts FROM work_parts WHERE slug = %s AND n = %s", (slug, n))).fetchone()
 
 
+async def chapters(conn: Conn, slug: str) -> list[dict[str, Any]]:
+    """Where each chapter starts."""
+    return await (await conn.execute("SELECT chapter AS name, n AS sitting FROM work_parts WHERE slug = %s AND chapter_part = 1 AND chapter IS NOT NULL ORDER BY n", (slug,))).fetchall()
+
+
 async def pages_up_to(conn: Conn, slug: str, numbers: Sequence[int]) -> dict[int, list[list[str]]]:
     rows = await (await conn.execute("SELECT n, pages FROM work_parts WHERE slug = %s AND n = ANY(%s)", (slug, list(numbers)))).fetchall()
     return {r["n"]: r["pages"] for r in rows}
@@ -59,7 +64,7 @@ async def lease(conn: Conn, slug: str, n: int, seconds: int, max_attempts: int) 
     return await (await conn.execute(
         """UPDATE work_parts SET lease_until = now() + %s, attempts = attempts + 1
            WHERE slug = %s AND n = %s AND prepared IS NULL AND attempts < %s AND (lease_until IS NULL OR lease_until < now())
-           RETURNING n, pages""", (timedelta(seconds=seconds), slug, n, max_attempts))).fetchone()
+           RETURNING n, pages, chapter""", (timedelta(seconds=seconds), slug, n, max_attempts))).fetchone()
 
 
 async def ready(conn: Conn, slug: str, n: int, prepared: dict[str, Any]) -> None:
@@ -78,10 +83,11 @@ async def added_today(conn: Conn, user_id: str) -> int:
 
 
 async def named_later(conn: Conn, slug: str, read: Sequence[int], names: Sequence[str]) -> bool:
-    """Whether any of these names is in a part the reader hasn't opened, and isn't just an ordinary word with a capital."""
+    """Whether any of these names is first met outside the parts they have read, and isn't just an ordinary word with a capital."""
     row = await (await conn.execute(
         r"""SELECT EXISTS (SELECT 1 FROM unnest(%s::text[]) AS name
               WHERE EXISTS (SELECT 1 FROM work_parts WHERE slug = %s AND n <> ALL(%s) AND pages::text ~ ('\m' || name || '\M'))
+                AND NOT EXISTS (SELECT 1 FROM work_parts WHERE slug = %s AND n = ANY(%s) AND pages::text ~ ('\m' || name || '\M'))
                 AND NOT EXISTS (SELECT 1 FROM work_parts WHERE slug = %s AND pages::text ~ ('\m' || lower(name) || '\M'))) AS found""",
-        (list(names), slug, list(read), slug))).fetchone()
+        (list(names), slug, list(read), slug, list(read), slug))).fetchone()
     return bool(row and row["found"])

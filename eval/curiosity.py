@@ -15,7 +15,7 @@ from pathlib import Path
 import httpx
 
 OUT = Path(__file__).with_name("curiosity.json")
-# (book, parts read, the reader's language, what they asked Jugnu, what they told Axo)
+# (book, parts read, the reader's language, what they asked Lumen, what they told Axo)
 CASES = [
     ("speckled-band", 1, "en-IN", None, None), ("speckled-band", 2, "en-IN", "Why did her sister's hair turn white?", "I think the stepfather is behind it"),
     ("speckled-band", 3, "hi-IN", None, None), ("speckled-band", 4, "en-IN", None, "Why would anyone screw a bed to the floor"), ("speckled-band", 5, "en-IN", None, None),

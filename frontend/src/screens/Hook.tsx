@@ -5,6 +5,7 @@ import { justArrived, onReturn, settled } from "../lib/arrival";
 import { go } from "../lib/router";
 import { Icon } from "../ui";
 
+const LATE_MS = 2500; // by then they are reading Home or reaching for a button, and nothing may slide over it
 const popped = new Set<string>(); // in this tab. The server remembers for good
 
 /** The question waiting where they stopped. Written on the spot if it isn't ready, and put in front of them once, if they only just came. */
@@ -16,7 +17,8 @@ export function useHook(t: Today | undefined, wanted: boolean) {
   useEffect(() => {
     if (!need) return;
     let current = true;
-    api.hook(book!).then((h) => { if (current) setFound(h); }, () => undefined); // without it Home is still whole
+    const start = Date.now();
+    api.hook(book!).then((h) => { if (current) setFound(h && Date.now() - start > LATE_MS ? { ...h, pop: false } : h); }, () => undefined); // without it Home is still whole
     return () => { current = false; };
   }, [need, book, after]);
   const hook = !wanted ? null : ready ?? (found && found.book_id === book && found.after_page === after ? found : null);
@@ -50,9 +52,9 @@ export function Question({ hook, book, to, onClose }: { hook: Hook; book: NonNul
       <form className="stack" onSubmit={(e) => { e.preventDefault(); open(); }}>
         <Cover title={book.title} author={book.author} slug={book.library_slug} />
         <p className="when">Before you read on in <cite>{book.title}</cite></p>
-        <h2 id="question">{hook.question}</h2>
+        <h2 id="question" className="wonder">{hook.question}</h2>
         {guessing && <label className="field"><span>Your guess</span><input autoFocus maxLength={300} value={guess} onChange={(e) => setGuess(e.target.value)} /></label>}
-        <div className="row"><button className="primary big" autoFocus>{guessing && guess.trim() ? "See if I'm right" : "Find out"}<Icon name="next" /></button>
+        <div className="row"><button className="primary big" autoFocus>{guessing && guess.trim() ? "Read on and see" : "Find out"}<Icon name="next" /></button>
           {!guessing && <button type="button" onClick={() => setGuessing(true)}>I have a guess</button>}
           <button type="button" className="quiet" style={{ margin: 0 }} onClick={onClose}>Not now</button></div>
       </form>

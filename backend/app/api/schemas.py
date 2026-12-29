@@ -2,11 +2,13 @@
 
 from __future__ import annotations
 
+import re
+import unicodedata
 from datetime import date, datetime
 from typing import Annotated, Literal
 from zoneinfo import available_timezones
 
-from pydantic import AfterValidator, BaseModel, ConfigDict, Field, StringConstraints, model_validator
+from pydantic import AfterValidator, BaseModel, BeforeValidator, ConfigDict, Field, StringConstraints, model_validator
 
 Lens = Literal["absorb", "hunt", "story"]
 BookStatus = Literal["reading", "finished", "paused", "quit"]
@@ -23,7 +25,17 @@ def _known_timezone(v: str) -> str:
 
 TimeZone = Annotated[str, AfterValidator(_known_timezone)]
 Line = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=300)]
-Handle = Annotated[str, StringConstraints(strip_whitespace=True, to_lower=True, pattern=r"^[A-Za-z0-9_.-]{3,30}$")]
+
+
+def _same_name(v: object) -> object:
+    """However a keyboard writes a name, it is the same one: spacing, small letters, and marks that can't be seen don't count."""
+    if not isinstance(v, str):
+        return v
+    v = re.sub("[\u200b-\u200f\u2060\ufeff]", "", unicodedata.normalize("NFKC", v))
+    return " ".join(v.split()).lower()
+
+
+Handle = Annotated[str, BeforeValidator(_same_name), StringConstraints(pattern=r"^[\p{L}\p{M}\p{N}_. -]{2,30}$")]  # any script, spaces too
 Password = Annotated[str, StringConstraints(min_length=8, max_length=200)]
 Page = Annotated[int, Field(ge=1, le=20_000)]
 
@@ -52,6 +64,11 @@ class RegisterIn(Request):
 class LoginIn(Request):
     handle: Handle
     password: Annotated[str, StringConstraints(min_length=1, max_length=200)]
+
+
+class KeepIn(Request):
+    handle: Handle
+    password: Password
 
 
 class DemoIn(Request):
@@ -89,6 +106,7 @@ class BookIn(Request):
     book_lang: Lang = "en-IN"
     lens: Lens = "absorb"
     hunt_question: Line | None = None
+    status: Literal["reading", "paused"] = "reading"  # paused: added only to ask about it, so it doesn't push aside what they are reading
 
     @model_validator(mode="after")
     def _hunt_needs_a_question(self) -> BookIn:
@@ -143,6 +161,7 @@ class StreakOut(BaseModel):
     pages_today: int
     floor_met: bool
     goal_met: bool
+    rested: list[date]  # the latest days off that kept the streak
 
 
 class SessionOut(BaseModel):
@@ -162,6 +181,7 @@ class SessionOut(BaseModel):
 class DueIdeaOut(BaseModel):
     id: str
     book_id: str
+    book_title: str
     cue: str
 
 
@@ -182,7 +202,11 @@ class OpenSession(BaseModel):
     book_id: str
     page_from: int
     page_to: int
+    local_day: date
     state: SessionState
+    book_title: str
+    step: Literal["tell", "told", "results", "kept"]
+    declined: bool  # its check was opened, and then skipped
 
 
 class Hook(BaseModel):
@@ -269,6 +293,11 @@ class Heard(BaseModel):
     lang: str | None
 
 
+class Chapter(BaseModel):
+    name: str
+    sitting: int  # where it starts
+
+
 class ChapterPlace(BaseModel):
     """Where a part sits in a long book. "Chapter 3, part 2 of 5" is kinder than "part 37 of 424"."""
 
@@ -289,6 +318,7 @@ class LibraryBook(BaseModel):
     words: int
     done: list[int]
     added: bool  # this reader asked for it by name
+    next_sitting: int
     next_place: ChapterPlace | None
 
 
@@ -303,6 +333,7 @@ class Sitting(BaseModel):
     page_from: int
     pages: list[list[str]]
     place: ChapterPlace | None
+    chapters: list[Chapter]  # empty when the parts are all there is
 
 
 class FindIn(Request):
@@ -339,8 +370,15 @@ class Place(BaseModel):
 class Answered(BaseModel):
     question: str
     guess: str | None
-    quote: str
-    page_no: int
+    quote: str | None
+    page_no: int | None
+    still_open: bool  # the book answers it later
+
+
+class Finished(BaseModel):
+    days: int
+    since: date
+    ideas: int  # that they remembered
 
 
 class AfterReading(BaseModel):
@@ -352,6 +390,12 @@ class AfterReading(BaseModel):
     state: SessionState
     library: Place | None
     answered: Answered | None
+    finished: Finished | None  # after the last part, if they have read them all
+    skipped: bool  # they jumped ahead to this part, and may take it back
+
+
+class ActionIn(Request):
+    done: bool
 
 
 class HookSeenIn(Request):
@@ -548,10 +592,14 @@ class TalkLine(BaseModel):
     last_said: str
 
 
+Spot = Annotated[list[Annotated[int, Field(ge=0, le=5_000)]], Field(min_length=2, max_length=2)]  # the page and paragraph
+
+
 class DoubtIn(Request):
     question: Annotated[str, StringConstraints(strip_whitespace=True, min_length=2, max_length=800)]
     sitting: Annotated[int, Field(ge=1, le=20_000)] | None = None  # the part that is open, when asking while reading
-    spot: Annotated[list[Annotated[int, Field(ge=0, le=5_000)]], Field(min_length=2, max_length=2)] | None = None  # the page and paragraph that were tapped
+    spot: Spot | None = None  # what was tapped, or is in the middle of the screen
+    read_to: Spot | None = None  # the last one on the screen, so what they have in front of them isn't called unknown
 
     @model_validator(mode="after")
     def _spot_needs_a_part(self) -> DoubtIn:

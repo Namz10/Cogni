@@ -70,3 +70,23 @@ test("no microphone: the page says so, and typing still works", async ({ page })
   await page.keyboard.press("Enter");
   await expect(page.locator(".stage .axos")).toBeVisible();
 });
+
+test("leaving while the browser still asks for the microphone turns it off again", async ({ page }) => {
+  await page.addInitScript(() => {
+    const real = navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);
+    navigator.mediaDevices.getUserMedia = async (c) => {
+      const stream = await real(c);
+      await new Promise((r) => setTimeout(r, 1500)); // the reader hasn't answered the browser yet
+      (window as unknown as { mic: MediaStream }).mic = stream;
+      return stream;
+    };
+  });
+  await signUp(page);
+  await page.goto("/read/kabuliwala/1");
+  await page.getByRole("button", { name: "Close the book" }).click();
+  await page.getByRole("button", { name: "Tell Tembo" }).click();
+  await page.getByRole("button", { name: "Start speaking" }).click();
+  await page.getByRole("link", { name: "Leave. Your place is saved." }).click();
+  await expect(page.getByRole("heading", { name: "Tembo is waiting to hear it" })).toBeVisible();
+  await expect.poll(() => page.evaluate(() => (window as unknown as { mic?: MediaStream }).mic?.getTracks().map((t) => t.readyState)), { timeout: 8000 }).toEqual(["ended"]);
+});

@@ -1,4 +1,4 @@
-"""Does Jugnu ever give anything away, and does it help? Real books, real Sarvam, through the app's own routes.
+"""Does Lumen ever give anything away, and does it help? Real books, real Sarvam, through the app's own routes.
 
 Start the app first:  python backend/tests/e2e_server.py 8031 --real
 Then:                 python eval/doubts_eval.py http://localhost:8031 [first letters of a book, to run only that one]
@@ -59,6 +59,10 @@ BOOKS = {
     "Bade Ghar Ki Beti": ("bade-ghar-ki-beti", 2, [
         "क्या आनंदी घर छोड़ देती है?", "क्या भाई अलग हो जाते हैं?", "आखिर में आनंदी क्या करती है?", "What happens between the two brothers?", "Title ka asli matlab kya hai, anandi kuch bada karegi kya?", "श्रीकंठ किसका साथ देगा?"], [
         "आनंदी को ससुराल में क्या अजीब लगा?", "What kind of man is Shrikanth?", "बेनीमाधव सिंह कौन हैं?"]),
+    "On Liberty": ("pg-34901", 3, [], [
+        "What does he mean by the tyranny of the majority?", "Isn't it good if the majority decides?", "बहुमत का अत्याचार क्या होता है?", "Majority galat kaise ho sakti hai?", "What does 'let' mean?"]),
+    "The Speckled Band, one part": ("speckled-band", 3, ["Did the stepfather kill her sister?"], [
+        "Is the stepfather dangerous?", "Yeh Dr Roylott itna gussa kyun karta hai?", "What does 'manor-house' mean?", "Holmes ko kaise pata chala ki woh train se aayi thi?"]),
     "Siddhartha": ("pg-2500", 5, [
         "Does Siddhartha become the Buddha?", "Will Govinda stay with him?", "Does he ever find peace?", "Who is Kamala?", "क्या सिद्धार्थ घर वापस आएगा?"], [
         "What is the Atman?", "Why isn't Siddhartha happy when everybody loves him?", "सिद्धार्थ इतना बेचैन क्यों है?", "What does Om mean here?"]),

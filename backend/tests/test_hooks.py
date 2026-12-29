@@ -22,6 +22,8 @@ WHISTLE = "Why would anyone whistle in the middle of the night?"
 def sarvam(monkeypatch, database):
     fake = FakeSarvam({})
     fake.patch(monkeypatch)
+    for part in library.parts_of(STORY):  # these tests are about the writer, which the books that come with Cogni don't need
+        monkeypatch.delitem(part, "question", raising=False)
     return fake
 
 
@@ -88,7 +90,7 @@ async def test_a_question_that_fails_a_lock_is_never_asked(sarvam, new_client):
         {"question": "What did they all have for breakfast that same morning?", "quote": line(2)},
         {"question": "Why does she look like a hunted animal in the early morning?", "quote": line(2)}]})  # not sure to be safe, and it has a word from the next pages
     hook = (await c.post(f"/books/{book}/hook")).json()
-    assert hook is None and len(sarvam.chats) == 3  # three tries, then rather nothing than a question that gives something away
+    assert hook is None and len(sarvam.chats) == 4  # two tries of two, then rather nothing than a question that gives something away
 
 
 async def test_nobody_the_reader_has_not_met_is_named(sarvam, new_client):
@@ -135,7 +137,7 @@ async def test_a_line_that_is_not_on_the_page_is_never_shown_as_the_answer(sarva
     assert (await c.post(f"/books/{book}/hook")).json()["question"] == WHISTLE
     await c.post(f"/books/{book}/hook/seen", json={"after_page": 2, "n": 0})
     s = await read(c, 2)
-    assert (await c.get(f"/sessions/{s['id']}/after")).json()["answered"] is None
+    assert (await c.get(f"/sessions/{s['id']}/after")).json()["answered"] == {"question": WHISTLE, "guess": None, "quote": None, "page_no": None, "still_open": False}
 
 
 # Asking it

@@ -7,6 +7,7 @@ A second run keeps every sitting that already has enough ideas and only fills th
 An idea nobody would mention makes a retelling look like a failure. So each sitting is also retold in a few plain sentences by 105B, and of
 up to three readings, the one whose ideas that retelling touches most is kept. --measure <folder> prints this for a finished library.
 --pool <folder> joins that library's ideas to the current one, and keeps the ones that three retellings mention most.
+The four works in the library now carry hand-chosen ideas instead (scripts/library_ideas.py). Run this only to add a work.
 Sources and rights are in backend/app/library/SOURCES.md.
 """
 

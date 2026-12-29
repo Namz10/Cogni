@@ -1,9 +1,9 @@
-"""Can a reader ask Jugnu out loud in each language, about a photo of their own page? Live, about Rs 6. Writes eval/doubts_voice.json.
+"""Can a reader ask Lumen out loud in each language, about a photo of their own page? Live, about Rs 6. Writes eval/doubts_voice.json.
 
 Start the app first:  python backend/tests/e2e_server.py 8031 --real
 Then:                 python eval/doubts_voice.py http://localhost:8031
 A photo of a page is added to a new book. For each language, Sarvam Translate writes the doubt, Bulbul speaks it, and the app does the rest: Dictate hears
-it, Jugnu answers, Bulbul reads the answer out. The voices are synthetic, so this shows that a language works, not how well real readers are heard.
+it, Lumen answers, Bulbul reads the answer out. The voices are synthetic, so this shows that a language works, not how well real readers are heard.
 """
 
 import asyncio
@@ -57,7 +57,7 @@ async def main() -> None:
             rows.append({"lang": lang, "works": bool(a.get("found")), "typed": question, "answer": a.get("answer") or a})
     save("doubts_voice.json", rows)
     for r in rows:
-        print("works " if r["works"] else "FAILED", r["lang"], r.get("seconds", ""), "\n   heard:", r.get("heard") or r.get("typed"), "\n   Jugnu:", r["answer"])
+        print("works " if r["works"] else "FAILED", r["lang"], r.get("seconds", ""), "\n   heard:", r.get("heard") or r.get("typed"), "\n   Lumen:", r["answer"])
 
 
 run(main())

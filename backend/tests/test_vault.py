@@ -9,7 +9,7 @@ from test_loop import settle, start, tell  # noqa: F401
 
 from app.clock import utcnow
 from app.domain.review import question
-from app.services import demo, vault
+from app.services import library, vault
 
 SAID = "Difficult people cannot harm who I really am"
 
@@ -53,6 +53,23 @@ async def test_review_of_a_proved_idea(start, sarvam, later, query):  # noqa: F8
     r = [(await c.post(f"/reviews/{idea}", json={"text": "no clue"}, headers={"Idempotency-Key": "same-key"})).json() for _ in range(2)]
     assert r[0]["label"] == r[1]["label"] == "could_not_answer" and "quote" in r[0]["quote"] and r[0]["next_due_at"]
     assert [e["rating"] for e in await query("SELECT rating FROM review_events WHERE idea_id = %s", (idea,))] == [1]
+
+
+async def test_the_reader_has_the_last_word_in_memory_too(start, sarvam, later, query):  # noqa: F811
+    c = await sealed(start)
+    later(2)
+    idea, key = c.ideas[0], {"Idempotency-Key": "one-answer"}
+    before = len((await c.get("/reviews/due")).json())
+    sarvam.labels = {"Idea one": "absent"}
+    assert (await c.post(f"/reviews/{idea}", json={"text": "she will go crazy"}, headers=key)).json()["label"] == "could_not_answer"
+    mine = [(await c.post(f"/reviews/{idea}", json={"self_rating": "kept"}, headers=key)).json() for _ in range(2)]
+    assert mine[0] == mine[1] and mine[0]["label"] == "recalled"
+    assert [(e["verdict"], bool(e["previous_event_id"])) for e in await query("SELECT * FROM review_events WHERE idea_id = %s ORDER BY previous_event_id NULLS FIRST", (idea,))] == [
+        ("could_not_answer", False), ("recalled", True)]
+    alone = await sealed(start)  # someone who was judged right from the start is asked again on the same day
+    sarvam.labels = {}
+    assert (await alone.post(f"/reviews/{alone.ideas[0]}", json={"text": "she will go mad"})).json()["next_due_at"][:10] == mine[0]["next_due_at"][:10]
+    assert len((await c.get("/reviews/due")).json()) == before - 1
 
 
 async def test_review_easy_and_own_words(start, sarvam, later, query):  # noqa: F811
@@ -122,15 +139,16 @@ async def test_delete_me_wipes_all(start, sarvam, query):  # noqa: F811
 
 
 async def test_demo_lifecycle(new_client, sarvam, later):
-    """Everything a judge can do, in order, with nothing prepared beyond the two pages."""
+    """Everything a visitor can do, in order, with nothing prepared beyond the book's first part."""
     c = await new_client("demo")
-    session = (await c.get("/today")).json()["open_session"]
+    session = (await c.post("/library/speckled-band/1/finish")).json()
     c.at = f"/sessions/{session['id']}"
-    ideas = demo.seed()["ideas"]
+    await c.post(f"{c.at}/check", json={"wanted": True})
+    ideas = library._work("speckled-band")["parts"][0]["ideas"]
     before = (await c.get(f"{c.at}/report")).json()
     assert before["items"] == [] and before["verified_pages"] == 2  # nothing is judged in advance
     sarvam.labels = {ideas[0]["text"]: "partial", ideas[1]["text"]: "contradicted"}
-    await c.post(f"{c.at}/retell", json={"text": demo.seed()["sample_text"]})
+    await c.post(f"{c.at}/retell", json={"text": "Holmes ने Watson को जल्दी जगाया, a young lady had come"})
     assert (await settle(c))["state"] == "sealing"
     sealed_report = (await c.post(f"{c.at}/seal", json={"open_question": "Why be kind to them?"})).json()
     assert len(sealed_report["items"]) == len(ideas)
@@ -138,5 +156,5 @@ async def test_demo_lifecycle(new_client, sarvam, later):
     later(3)
     due = (await c.get("/reviews/due")).json()
     assert due and (await c.post(f"/reviews/{due[0]['idea_id']}", json={"text": "People don't know better"})).status_code == 200
-    assert "# Meditations" in (await c.get("/export.md")).text
+    assert "# The Speckled Band" in (await c.get("/export.md")).text
     assert (await c.get(f"{c.at}/trace")).json()["calls"]

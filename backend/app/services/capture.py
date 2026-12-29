@@ -16,6 +16,7 @@ from typing import Any
 from app.agents import archivist
 from app.db.pool import transaction
 from app.db.repos import capture as repo
+from app.db.repos import users
 from app.errors import AppError, not_found
 from app.sarvam import docai
 from app.sarvam.gateway import Caller
@@ -326,6 +327,16 @@ async def _extract(user: dict[str, Any], s: dict[str, Any], pages: Sequence[dict
         await repo.add_ideas(conn, uid, s["book_id"], s["id"], [{"id": new_id(), **asdict(i)} for i in ctx.accepted])
         await repo.mark_extracted(conn, uid, [p["id"] for p in pages])
         await repo.add_traces(conn, s["id"], ctx.trace.steps)
+
+
+async def clean_up() -> None:
+    """What the schedule does after its calls, so nothing outlives its promise because nobody happened to visit. Never costs anyone their call."""
+    try:
+        await sweep()
+        async with transaction() as conn:
+            await users.delete_expired(conn)  # after the sweep: an account waits until its files are gone
+    except Exception as e:  # noqa: BLE001 - the next run tries again
+        log.error("cleaning up failed: %s", type(e).__name__)
 
 
 async def sweep() -> None:

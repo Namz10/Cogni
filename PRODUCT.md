@@ -19,12 +19,12 @@ Two purposes: remember what you read, and get back to the book and finish it.
 
 Three characters, each with one job. They share nothing:
 
-- **Ask Jugnu.** For a word, a long sentence or a hidden meaning, while reading. One question, one simple answer, in text and voice, from the pages read so far. Never a spoiler.
-- **Tell Gaju** (check my memory). A baby elephant, because an elephant never forgets. The reader says what they read, in any language. Cogni compares it with their own pages and shows what they remembered and what they left out, with the
+- **Ask Lumen.** For a word, a long sentence or a hidden meaning, while reading. One question, one simple answer, in text and voice, from the pages read so far. Never a spoiler.
+- **Tell Tembo** (check my memory). An elephant, because an elephant never forgets. The reader says what they read, in any language. Cogni compares it with their own pages and shows what they remembered and what they left out, with the
   book's words. It asks nothing.
 - **Talk to Axo.** A friend who has never read the book. The reader goes first, and Axo reacts, asks, and offers another way to see it. It checks nothing.
 
-At the end of every reading there are two doors, Gaju and Axo, and neither has to be opened. What was read, and whatever was said about it, becomes one question about the next part. It opens the app
+At the end of every reading there are two doors, Tembo and Axo, and neither has to be opened. What was read, and whatever was said about it, becomes one question about the next part. It opens the app
 next time, and reaches the phone about an hour after leaving, if the browser may send notifications. That call is a surprise: the app never mentions it.
 
 It works if someone opens the book again tomorrow, and can still talk about it in a month.
@@ -57,7 +57,7 @@ Warm, curious, honest. Axo is a friend who wants to know what happens next, neve
 2. **Show the page, not the score.** A verdict without its quote is an opinion.
 3. **Doubt out loud.** "Can't tell" is a proper answer. Never round it up.
 4. **Reading always counts.** Logging pages and the day's streak work with every AI service down.
-5. **Explaining, checking and chatting never mix.** No verdicts from Axo, no Axo beside a verdict, no small talk from Jugnu. The choice between them is offered only where something has ended. The question that calls a reader back is the one place that learns from all three, and nothing flows back.
+5. **Explaining, checking and chatting never mix.** No verdicts from Axo, no Axo beside a verdict, no small talk from Lumen. The choice between them is offered only where something has ended. The question that calls a reader back is the one place that learns from all three, and nothing flows back.
 6. **Never spoil a book.** If the pages read so far don't say it, neither does Cogni.
 7. **Never say what only the page can prove.** No feature may tell the reader something about the book without a quote.
 

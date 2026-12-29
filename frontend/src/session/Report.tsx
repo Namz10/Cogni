@@ -1,10 +1,11 @@
 import { Suspense, lazy, useState } from "react";
-import { Gaju } from "../gaju";
+import { Tembo } from "../tembo";
 import { type Label, type Me, type Report as ReportData, type ReportItem, type Status, api } from "../lib/api";
 import { useAction } from "../lib/hooks";
+import { sums } from "../lib/results";
 import { Link } from "../lib/router";
 import { Doors } from "../screens/After";
-import { Failure, Quote, VERDICTS, Verdict, plural } from "../ui";
+import { Failure, Quote, Room, Verdict, VERDICTS } from "../ui";
 import { Pages } from "./Pages";
 import { Seal } from "./Seal";
 
@@ -16,8 +17,8 @@ interface Props { me: Me; report: ReportData; status: Status; onReport: (r: Repo
 
 const GROUPS: { name: string; labels: Label[]; about?: string }[] = [
   { name: "You remembered", labels: ["recalled", "recalled_after_cue", "partial"] },
-  { name: "You left out", labels: ["absent", "could_not_answer"], about: "These are on your pages, and you didn't mention them. They come back as questions in Memory." },
   { name: "The book says it differently", labels: ["contradicted", "still_contradicted"] },
+  { name: "You left out", labels: ["absent", "could_not_answer"], about: "Tembo didn't find these in what you said. They come back as questions in Memory." },
   { name: "Couldn't tell", labels: ["unsure"], about: "You came near these, but not clearly enough for Cogni to judge." },
 ];
 
@@ -27,12 +28,12 @@ export function Report({ me, report, status, onReport, onStatus }: Props) {
   const results = GROUPS.map((g) => ({ ...g, items: items.filter((i) => g.labels.includes(i.label)) })).filter((g) => g.items.length).map((g) => (
     <section key={g.name} className="section results">
       <div><h2>{g.name} <span className="pencil num">{g.items.length}</span></h2>{g.about && <p className="pencil small">{g.about}</p>}</div>
-      <ol className="pairs">{g.items.map((i) => <Pair key={i.idea_id} item={i} lang={me.speak_lang} open={state !== "sealed"} onReport={onReport} />)}</ol>
+      <ol className="pairs">{g.items.map((i) => <Pair key={i.idea_id} item={i} session={report.id} lang={me.speak_lang} open={state !== "sealed"} onReport={onReport} />)}</ol>
     </section>
   ));
-  const stuck = items.filter((i) => ["recalled", "recalled_after_cue", "partial"].includes(i.label)).length;
-  const checked = items.length > 0 && <div className="solid of-gaju meet"><Gaju mind={stuck * 2 >= items.length ? "proud" : "hello"} size={110} />
-    <div className="stack"><h2>{stuck === items.length ? "It all stuck!" : stuck ? "Look what stuck" : "Now we know what to ask you"}</h2><p>Gaju checked your words against {verified === logged ? (logged === 1 ? "the page" : "every page") : `${verified} of the ${logged} pages`} you read.</p></div></div>;
+  const { came, cheer, detail } = sums(items.map((i) => i.label));
+  const checked = items.length > 0 && <div className="solid of-tembo meet"><Tembo mind={came * 2 >= items.length ? "proud" : "hello"} size={110} />
+    <div className="stack"><h2>{cheer}</h2><p>{detail}Tembo compares your words with the main {items.length === 1 ? "idea" : "ideas"} of {verified === logged ? (logged === 1 ? "your page" : "these pages") : `${verified} of the ${logged} pages you read`}, and nothing else. Anything else you said isn't marked, and Tembo can miss a mistake.</p></div></div>;
   const heard = report.transcript && <Transcript report={report} onStatus={onStatus} />;
   return (
     <>
@@ -42,7 +43,8 @@ export function Report({ me, report, status, onReport, onStatus }: Props) {
       </> : <>
         {checked}
         {status.step === "no_verdicts" && <p>{status.progress_msg}</p>}
-        {!verified && (
+        {!verified && report.library && <p>The check for this part couldn't be made, so there is nothing to compare your words with. They are kept.</p>}
+        {!verified && !report.library && (
           <section className="card section"><h2>Nothing to check this against yet</h2>
             <p>Cogni has your words, but not the pages, so it can't say what you remembered or left out.{!me.is_demo && " Add them and it will."}</p>
             {!me.is_demo && <Pages from={report.page_from} to={report.page_to} retake={status.retake_request} send={async (...sent) => onStatus(await api.sendPages(report.id, ...sent))} />}</section>
@@ -50,6 +52,7 @@ export function Report({ me, report, status, onReport, onStatus }: Props) {
         {results}
         <Seal report={report} onSealed={onReport} />
         <Asked report={report} />
+        {verified > 0 && !report.library && <p>A line you still can't follow? <Link to={`/ask/${report.book_id}`}>Ask Lumen now</Link>, while your pages are here. Cogni deletes them when you're done.</p>}
         {heard}
       </>}
       <div><button type="button" onClick={() => setShowing(true)}>Show the working</button></div>
@@ -66,14 +69,13 @@ const Asked = ({ report }: { report: ReportData }) => report.questions.length > 
 
 function Finished({ report }: { report: ReportData }) {
   const { library, spark } = report;
-  const gone = report.items.filter((i) => !["recalled", "recalled_after_cue", "partial"].includes(i.label)).length;
   const next = library && library.sitting < library.sittings ? library.sitting + 1 : undefined;
   return (
     <>
-      <section className="solid of-gaju finished">
-        <Gaju mind="proud" size={150} />
+      <section className="solid of-tembo finished">
+        <Tembo mind="proud" size={150} />
         {report.takeaway ? <p className="keepsake">{report.takeaway}</p>
-          : <p className="keepsake">{gone ? `${plural(gone, "idea")} slipped away. Gaju will ask you about ${gone === 1 ? "it" : "them"} again.` : report.items.length ? "It all stuck. Gaju keeps it for you." : "Your words are safe with Gaju."}</p>}
+          : <p className="keepsake">{sums(report.items.map((i) => i.label)).keep}</p>}
         <Link to="/memory" className="button">See it in Memory</Link>
       </section>
       {spark && (
@@ -81,8 +83,8 @@ function Finished({ report }: { report: ReportData }) {
           <p>{spark.line}</p><blockquote>{spark.text} <cite>{spark.book_title}</cite></blockquote></section>
       )}
       <section className="card next-up">
-        {report.open_question && <div><p className="pencil small">Still open</p><h2>{report.open_question}</h2></div>}
-        {report.action_line && <p><span className="pencil">You said you'd</span> {report.action_line}</p>}
+        {report.open_question && <div><p className="pencil small">Still open</p><h2 className="wonder">{report.open_question}</h2><Link to={`/ask/${report.book_id}?q=${encodeURIComponent(report.open_question)}`}>Ask Lumen about it</Link></div>}
+        {report.action_line && <p><span className="pencil">Your plan:</span> {report.action_line}</p>}
         <div className="row" style={{ flexWrap: "wrap" }}>
           {next && <Link to={`/read/${library!.slug}/${next}`} className="button primary big">Read part {next}</Link>}
           {library && !next && <Link to="/shelf" className="button primary big">You finished it. Pick the next one</Link>}
@@ -94,7 +96,9 @@ function Finished({ report }: { report: ReportData }) {
   );
 }
 
-function Pair({ item, lang, open, onReport }: { item: ReportItem; lang: string; open: boolean; onReport: (r: ReportData) => void }) {
+const SAY: Partial<Record<Label, string>> = { recalled: "I remembered it", partial: "I had half of it", contradicted: "The book says otherwise", absent: "I left it out" };
+
+function Pair({ item, session, lang, open, onReport }: { item: ReportItem; session: string; lang: string; open: boolean; onReport: (r: ReportData) => void }) {
   const { busy, error, run } = useAction();
   return (
     <li className="card pair">
@@ -107,8 +111,9 @@ function Pair({ item, lang, open, onReport }: { item: ReportItem; lang: string; 
       {open ? (
         <details>
           <summary className="small pencil">Cogni is wrong</summary>
-          <div className="choices" role="group" aria-label="What is the right verdict?">
-            {CHOICES.filter((c) => c !== item.label).map((c) => <button key={c} type="button" disabled={busy} onClick={() => run(async () => onReport(await api.override(item.verdict_id, c)))}>{VERDICTS[c].text}</button>)}
+          <div className="choices" role="group" aria-label="What is right?">
+            {CHOICES.filter((c) => c !== item.label).map((c) => <button key={c} type="button" disabled={busy} onClick={() => run(async () => onReport(await api.override(item.verdict_id, c)))}>{SAY[c] ?? VERDICTS[c].text}</button>)}
+            <button type="button" disabled={busy} onClick={() => run(async () => { await api.deleteIdea(item.idea_id); onReport(await api.report(session)); })}>This idea is wrong. Drop it</button>
           </div>
           <Failure message={error} />
         </details>
@@ -128,7 +133,7 @@ function Transcript({ report, onStatus }: { report: ReportData; onStatus: (s: St
         {report.state === "sealing" && <div><button type="button" onClick={() => setText(report.transcript ?? "")}>Fix my words</button></div>}
       </> : (
         <form className="stack wide" onSubmit={(e) => { e.preventDefault(); void run(async () => { onStatus(await api.fixTranscript(report.id, text)); setText(undefined); }); }}>
-          <label className="field"><span className="sr">Your words</span><textarea required maxLength={6000} value={text} onChange={(e) => setText(e.target.value)} /></label>
+          <label className="field"><span className="sr">Your words</span><textarea required maxLength={6000} value={text} onChange={(e) => setText(e.target.value)} /><Room text={text} max={6000} /></label>
           <div className="row"><button className="primary" disabled={busy || !text.trim()}>{busy ? "Saving…" : "Save and check again"}</button><button type="button" className="quiet" onClick={() => setText(undefined)}>Leave it</button></div>
           <Failure message={error} />
         </form>

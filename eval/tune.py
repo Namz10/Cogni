@@ -12,7 +12,7 @@ from pathlib import Path
 
 HERE = Path(__file__).parent
 sys.path.insert(0, str(HERE.parent / "backend"))
-from app.domain.evidence import CAME_UP, TAU, judge  # noqa: E402
+from app.domain.evidence import CAME_UP, TAU, WHOLE, judge  # noqa: E402
 
 LABELS = ("recalled", "partial", "contradicted", "absent")
 
@@ -83,8 +83,8 @@ def confusion():
 
 
 def came_up():
-    """What the rule for a tie between "recalled" and "partial" does: the ideas it turns from "can't tell" into "partly", by their true label."""
-    tied = [r for r in ROWS if judge(r["prism"]).label == "partial" and r["prism"]["partial"] < TAU["partial"]]
+    """What the rule for a tie between "recalled" and "partial" does: the ideas it saves from "can't tell", by their true label."""
+    tied = [r for r in ROWS if judge(r["prism"]).label in ("recalled", "partial") and max(r["prism"].values()) < TAU["partial"]]
     return Counter(r["truth"] for r in tied)
 
 
@@ -99,22 +99,17 @@ def in_every_language(rows):
 
 def library():
     works = [json.loads(p.read_text(encoding="utf-8")) for p in sorted((HERE.parent / "backend" / "app" / "library").glob("*.json"))]
-    parts = [p for w in works for p in w["parts"]]
-    why = Counter()
-    for p in parts:
-        why.update(p["rejected"])
-    return works, parts, why
+    return works, [p for w in works for p in w["parts"]]
 
 
 def write():
     folds, cv = cross_validate()
     fresh, first = (SUMMARY["prism"][k] for k in ("fresh", "first"))
     new = [r for r in ROWS if r["set"] == "fresh" and r["passage"] not in {x["passage"] for x in ROWS if x["set"] == "first"}]
-    works, parts, why = library()
-    proposed, kept = sum(p["proposed"] for p in parts), sum(len(p["ideas"]) for p in parts)
+    works, parts = library()
+    kept = sum(len(p["ideas"]) for p in parts)
     speech, languages = load("stt.json"), load("languages.json")
     terms = sum(len(r["terms"]) for r in speech)
-    names = {"span": "the quote is not on the page", "support": "the quote doesn't back the idea up", "repeat": "already refused once", "duplicate": "same as another idea", "over_limit": "true, but more than a sitting needs"}
     text = f"""# How well does Cogni judge?
 
 Written by `python eval/tune.py` from saved runs. Live calls to Sarvam, 25 to 27 December 2026.
@@ -142,9 +137,11 @@ On those, Prism decided {share(fresh["decided"], fresh["labels"])} and was right
 
 {table(("Truth", *LABELS, "can't tell"), confusion())}
 
-Since 27 December a tie counts. When "recalled" and "partial" together reach {CAME_UP:.2f}, but neither is sure alone, the reader sees "partly", because the idea did come up.
+Since 27 December a tie counts. When "recalled" and "partial" together reach {CAME_UP:.2f}, but neither is sure alone, it did come up, and the reader gets credit for it.
 Here that covers {came_up().total()} ideas: {came_up()["recalled"]} the reader did recall, {came_up()["partial"]} they recalled in part and {came_up()["absent"] + came_up()["contradicted"]} they left out or got wrong.
-The bar was picked on these same labels, so expect a little less on new ones. Only the table just above uses the rule. The other numbers on this page leave it out.
+Since 29 December a second bar says how much: "recalled" at {WHOLE:.2f} or more is the whole idea, less is "partly". People who tell a story in their own words were shown "Half of it" for things
+they had told in full. The ten true halves reach 0.17 at most, typed or spoken, so the bar sits in the empty space above them.
+Both bars were picked on these same labels, so expect a little less on new ones. Only the table just above uses the rule. The other numbers on this page leave it out.
 
 ### Is a high score worth trusting?
 
@@ -159,13 +156,11 @@ The app uses {TAU["recalled"]:.2f} / {TAU["contradicted"]:.2f}. Picking on every
 
 ## Are the ideas really on the page?
 
-The built-in library went through the same page reader as a photo: {len(works)} works, {len(parts)} sittings. It proposed {proposed} ideas over all readings, and
-**{kept} are in the books**. For the three stories, ideas that passed every check in either of two readings were pooled, and the six that plain retellings mention most were kept.
-{len([1 for p in parts if len(p["ideas"]) >= 3])} of {len(parts)} sittings have three or more. Code checks that each quote is on the page, word for word; Prism checks that the quote backs the idea up.
+The {len(works)} built-in works have {len(parts)} parts and **{kept} ideas**, {min(len(p["ideas"]) for p in parts)} to {max(len(p["ideas"]) for p in parts)} in each. Claude chose them by hand, because a story's first check decides
+whether a reader trusts the second. Code checks that each quote is on its page, word for word, and that no question gives its answer away. Prism checks that the quote
+backs the idea up, and Claude read the ones it doubted again (`scripts/library_ideas.py`). No person has checked them.
 
-{table(("Refused because", "Ideas"), [(names.get(k, k), n) for k, n in why.most_common()])}
-
-A few ideas were refused in runs that were rate limited, so the reasons do not add up exactly.
+Every other book goes through the app's own page reader. Its numbers are in `eval/log.md`.
 
 ## The rest
 

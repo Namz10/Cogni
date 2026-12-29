@@ -7,12 +7,13 @@ import { Failure, Icon } from "../ui";
 const BARS = 28;
 
 /** The microphone's state. `onDone` runs once, after the last clip, however the recording ended. */
-export function useRecorder(onClip: (clip: Blob) => void, onDone: () => void, maxSeconds: number) {
+export function useRecorder(onClip: (clip: Blob) => void, onDone: () => void, maxSeconds: number, whole = false) {
   const [state, setState] = useState<"idle" | "starting" | "recording" | "stopping">("idle");
   const [seconds, setSeconds] = useState(0);
   const [levels, setLevels] = useState<number[]>([]);
   const [error, setError] = useState<string>();
   const live = useRef<Recording | null>(null);
+  const gone = useRef(false);
   const handlers = useRef({ onClip, onDone });
   handlers.current = { onClip, onDone };
 
@@ -32,11 +33,13 @@ export function useRecorder(onClip: (clip: Blob) => void, onDone: () => void, ma
     setSeconds(0);
     setLevels([]);
     try {
-      live.current = await record({
-        onClip: (clip) => handlers.current.onClip(clip),
+      const recording = await record({
+        onClip: (clip) => { if (!gone.current) handlers.current.onClip(clip); },
         onLevel: (level) => setLevels((l) => [...l.slice(1 - BARS), level]),
         onInterrupted: () => void stop(),
-      });
+      }, whole);
+      if (gone.current) return void recording.stop(); // they left while the browser was still asking
+      live.current = recording;
       setState("recording");
     } catch (e) {
       setState("idle");
@@ -55,7 +58,10 @@ export function useRecorder(onClip: (clip: Blob) => void, onDone: () => void, ma
     return () => clearInterval(timer);
   }, [state, maxSeconds, stop]);
 
-  useEffect(() => () => { void live.current?.stop(); live.current = null; }, []);
+  useEffect(() => {
+    gone.current = false;
+    return () => { gone.current = true; void live.current?.stop(); live.current = null; };
+  }, []);
   return { state, seconds, levels, error, start, stop };
 }
 
@@ -82,7 +88,7 @@ export function Dictate({ listen = api.listen, onText, disabled }: { listen?: (c
     }
     clip.current = null;
     setListening(false);
-  }, 27);
+  }, 27, true);
   const on = mic.state === "recording";
   return (
     <span className="row">

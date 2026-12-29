@@ -20,6 +20,7 @@ export function Pages({ from, to, retake, anyPage = false, keeps = "the page tex
   const [first, setFirst] = useState(1);
   const [printed, setPrinted] = useState(from);
   const [count, setCount] = useState(Math.min(MAX, to - from + 1));
+  const [left, setLeft] = useState(0); // photos there was no room for
   const { busy, error, run } = useAction();
   const urls = useRef<string[]>([]);
   useEffect(() => () => urls.current.forEach(URL.revokeObjectURL), []);
@@ -30,6 +31,7 @@ export function Pages({ from, to, retake, anyPage = false, keeps = "the page tex
     if (document) {
       if (document.size > 4_000_000) throw new Error("That PDF is over 4 MB. Take photos of the pages instead.");
       setShots([]);
+      setLeft(0);
       return setPdf(document);
     }
     const room = picked.slice(0, MAX - shots.length);
@@ -41,6 +43,7 @@ export function Pages({ from, to, retake, anyPage = false, keeps = "the page tex
       urls.current.push(url);
       return { image, url, page: Math.min(to, next + i) };
     })]);
+    setLeft(picked.length - room.length);
   });
 
   const send = () => run(async () => {
@@ -81,6 +84,7 @@ export function Pages({ from, to, retake, anyPage = false, keeps = "the page tex
         </div>
       )}
       {(shots.length > 0 || pdf) && <button type="button" className="primary" style={{ justifySelf: "start" }} disabled={busy} onClick={send}>{busy ? "Sending…" : "Use these pages"}</button>}
+      {left > 0 && <p role="status"><strong>{MAX} pages at a time.</strong> {left === 1 ? "The last photo was" : `The last ${left} photos were`} left out.</p>}
       <Failure message={error} />
       <p className="hint">Up to {MAX} pages. Sarvam reads them for Cogni under its own data terms. Cogni deletes its copy of the photos once they are read, and {keeps}.</p>
     </div>

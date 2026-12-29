@@ -16,9 +16,9 @@ from app.agents import examiner, spark
 from app.clock import utcnow
 from app.db.pool import transaction
 from app.db.repos import capture as sessions
-from app.db.repos import memory, retell, works
+from app.db.repos import books, memory, reading, retell, works
 from app.domain import evidence
-from app.domain.sittings import sitting_at
+from app.domain.sittings import PAGES_PER_SITTING, sitting_at
 from app.domain.text import spoken_language
 from app.errors import AppError, not_found
 from app.sarvam import prism, stt, translate
@@ -31,6 +31,7 @@ log = logging.getLogger("cogni.loop")
 KEYTERM_WAIT_SECONDS = 45  # after this, transcribe without the book's terms
 AUDIO_CLAIM_SECONDS = 150  # three attempts of 45 s plus waiting
 LEASE_SECONDS = 120
+CREDIT = {"recalled": 2, "recalled_after_cue": 2, "partial": 1}  # how much a verdict gives the reader
 MAX_JUDGE_ATTEMPTS = 2
 MAX_CHUNKS = 12
 OWN_WORDS_CHARS = 600
@@ -87,9 +88,15 @@ async def add_audio(user: dict[str, Any], session_id: str, seq: int, data: bytes
 
 async def finish_retelling(user: dict[str, Any], session_id: str, text: str | None, chunks: int | None) -> dict[str, Any]:
     uid, now = user["id"], await _load(user, session_id)
-    if now["library_slug"] and now["state"] == "logged" and not now["verified_pages"]:
-        await begin(user, session_id, True)
+    if now["library_slug"] and now["state"] == "logged":
+        try:
+            await begin(user, session_id, True)
+        except AppError as e:
+            if e.status != 402:
+                raise  # and otherwise their words are kept, even if nothing can be checked today
     async with _locked(user, session_id) as (conn, s):
+        if s["retold"] and text and any(u["seq"] == 0 and u["text"] != text for u in await retell.utterances(conn, uid, session_id)):
+            raise AppError(409, "already_told", "You've already told this part, perhaps in another tab. Reload to see how that went. To change it, choose Fix my words there.")
         if not s["retold"]:  # otherwise a double tap
             if s["state"] not in CAN_RETELL:
                 raise AppError(409, "session_wrong_state", "This retelling is already finished.")
@@ -173,8 +180,9 @@ async def _judge(user: dict[str, Any], s: dict[str, Any]) -> None:
     async with transaction() as conn:
         ideas = await retell.page_ideas(conn, uid, sid)
         said = await retell.utterances(conn, uid, sid)
-    if not said:
-        await _move(user, s, state="retelling")
+    if not said:  # the recording was deleted before anyone came back to have it written down
+        async with transaction() as conn:
+            await retell.mark_retold(conn, uid, sid, False, "no_speech")
         return
     if not ideas:
         await _move(user, s, state="sealing")
@@ -182,7 +190,7 @@ async def _judge(user: dict[str, Any], s: dict[str, Any]) -> None:
     try:
         findings, local = await asyncio.gather(
             examiner.examine(_caller(user, sid), book_title=s["book_title"], lens=s["lens"], retelling=said[0]["text"], ideas=ideas),
-            _in_readers_language(user, sid, ideas))
+            _in_readers_language(user, sid, s["book_title"], ideas))
     except AppError as e:
         log.warning("judging failed: %s", e.code)
         if e.status == 402 or s["judge_attempts"] + 1 >= MAX_JUDGE_ATTEMPTS:
@@ -191,10 +199,18 @@ async def _judge(user: dict[str, Any], s: dict[str, Any]) -> None:
             await _move(user, s, judge_attempts=s["judge_attempts"] + 1)
         return
     importance = {i["id"]: i["importance"] for i in ideas}
+    judged = {f.idea_id: f.judgement.label for f in findings}
     async with transaction() as conn:
         if not await sessions.update_session(conn, uid, sid, s["version"], state="sealing"):
             return
         await retell.set_local_texts(conn, uid, local)
+        # The reader has the last word about what they said. Only new words that say more than their own verdict are judged afresh.
+        theirs = {i: v for i, v in (await retell.corrected(conn, uid, sid)).items()
+                  if (v["excerpt"] and v["excerpt"] in said[0]["text"]) or CREDIT.get(judged.get(i, ""), 0) <= CREDIT.get(v["label"], 0)}
+        for f in findings:
+            if f.idea_id in theirs:
+                await retell.set_excerpt(conn, uid, theirs[f.idea_id]["id"], f.excerpt)
+        findings = [f for f in findings if f.idea_id not in theirs]
         for f in findings:
             label = f.judgement.label
             await retell.set_verdict(conn, uid, sid, f.idea_id, label, "initial", probabilities=f.probabilities, threshold=f.judgement.threshold,
@@ -202,19 +218,19 @@ async def _judge(user: dict[str, Any], s: dict[str, Any]) -> None:
             await memory.add_event(conn, f.idea_id, label, evidence.rating(label), f"judge:{sid}:{f.idea_id}:{s['version']}", at=now, session_id=sid,
                                    previous=await memory.last_event(conn, f.idea_id, sid), probabilities=f.probabilities, threshold=f.judgement.threshold,
                                    model=prism.MODEL)
-        await retell.set_queue(conn, uid, [f.idea_id for f in findings if evidence.should_queue(importance[f.idea_id], f.judgement.label)], True)
+        for wanted in (True, False):
+            await retell.set_queue(conn, uid, [f.idea_id for f in findings if evidence.should_queue(importance[f.idea_id], f.judgement.label) is wanted], wanted)
         await memory.rebuild(conn, uid, user["scheduler"], [f.idea_id for f in findings])
         counts = {label: n for label in evidence.TAU | {"unsure": 0} if (n := sum(f.judgement.label == label for f in findings))}
         await sessions.add_traces(conn, sid, [("examiner", 1, "judge", f"{len(findings)} ideas: " + ", ".join(f"{n} {label}" for label, n in counts.items()))])
 
 
-async def _in_readers_language(user: dict[str, Any], session_id: str, ideas: Sequence[dict[str, Any]]) -> dict[str, str]:
+async def _in_readers_language(user: dict[str, Any], session_id: str, book_title: str, ideas: Sequence[dict[str, Any]]) -> dict[str, str]:
     """A missing translation is not worth stopping for: the English is still there."""
     if user["speak_lang"] == "en-IN":
         return {}
     todo = [i for i in ideas if not i["text_local"]]
-    done = await asyncio.gather(*(translate.from_english(_caller(user, session_id), i["text"], user["speak_lang"]) for i in todo), return_exceptions=True)
-    return {i["id"]: t for i, t in zip(todo, done, strict=True) if isinstance(t, str) and t}
+    return {i["id"]: t for i, t in zip(todo, await translate.ideas(_caller(user, session_id), book_title, todo, user["speak_lang"]), strict=True) if t}
 
 
 async def listen(user: dict[str, Any], data: bytes, session_id: str | None) -> dict[str, Any]:
@@ -283,10 +299,10 @@ async def trace(user: dict[str, Any], session_id: str) -> dict[str, Any]:
 async def begin(user: dict[str, Any], session_id: str, wanted: bool) -> dict[str, Any]:
     """The reader chose to check these pages, or chose something else. Only a wanted check gets its ideas ready and is waited for on Home."""
     s = await _load(user, session_id)
-    if wanted and s["library_slug"] and s["state"] == "logged" and not s["verified_pages"]:
+    if wanted and s["library_slug"] and s["state"] == "logged":  # nothing is attached yet
         await library.ready_to_check(user, s["library_slug"], sitting_at(s["page_to"]))
         async with _locked(user, session_id) as (conn, now):
-            if now["state"] == "logged" and not now["verified_pages"]:  # otherwise a double tap
+            if now["state"] == "logged":  # otherwise a double tap
                 await library.attach(conn, user, now)
     async with _locked(user, session_id) as (conn, now):
         if now["checking"] != wanted:
@@ -300,8 +316,37 @@ async def after(user: dict[str, Any], session_id: str) -> dict[str, Any]:
         s = await sessions.session(conn, user["id"], session_id)
         if s is None:
             raise not_found("session")
+        read = await _parts_read(conn, user, s)
         return {**{k: s[k] for k in ("id", "book_id", "book_title", "page_from", "page_to", "state")}, "library": await _library(conn, s),
-                "answered": await hooks.answered(conn, user["id"], s["book_id"], s["page_from"], s["page_to"]) if s["library_slug"] else None}
+                "skipped": _skipped(s, read) and s["state"] == "logged" and not s["checking"],
+                "answered": await hooks.answered(conn, user["id"], s["book_id"], s["page_from"], s["page_to"]) if s["library_slug"] else None,
+                "finished": await reading.whole_book(conn, user["id"], s["book_id"]) if len(read) * PAGES_PER_SITTING >= (s["total_pages"] or 0) > 0 and s["page_to"] >= s["total_pages"] else None}
+
+
+async def _parts_read(conn: Any, user: dict[str, Any], s: dict[str, Any]) -> set[int]:
+    return {sitting_at(r["page_to"]) for r in await reading.ranges(conn, user["id"], s["book_id"])} if s["library_slug"] else set()
+
+
+def _skipped(s: dict[str, Any], read: set[int]) -> bool:
+    """They jumped to this part, past at least one they haven't read. Perhaps only to look."""
+    return bool(s["library_slug"]) and (n := sitting_at(s["page_to"])) > 1 and n - 1 not in read
+
+
+async def undo(user: dict[str, Any], session_id: str) -> None:
+    """The wrong pages were logged. Only before anything was made of them: after that, they are part of what the reader said."""
+    async with _locked(user, session_id) as (conn, s):
+        looked = _skipped(s, await _parts_read(conn, user, s)) and not s["checking"]
+        if s["state"] != "logged" or s["clips"] or (s["library_slug"] and not looked):  # a part read here is read, unless they only looked ahead
+            raise AppError(409, "already_used", "These pages can't be taken back any more.")
+        await reading.remove(conn, user["id"], session_id)
+        if looked and s["page_to"] >= s["total_pages"]:
+            await books.update(conn, user["id"], s["book_id"], {"status": "reading"})  # closing the last part had finished it
+
+
+async def answer_action(user: dict[str, Any], session_id: str, done: bool) -> None:
+    async with transaction() as conn:
+        if not await reading.set_action_done(conn, user["id"], session_id, done):
+            raise not_found("session")
 
 
 async def _library(conn: Any, s: dict[str, Any]) -> dict[str, Any] | None:

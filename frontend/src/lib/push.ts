@@ -9,19 +9,30 @@ const bytes = (text: string) => Uint8Array.from(atob(text.replaceAll("-", "+").r
     Whatever goes wrong here is nobody's trouble but ours. */
 export async function mayCall(): Promise<void> {
   if (!able() || Notification.permission === "denied") return;
+  let old: PushSubscription | null = null;
   try {
     if (Notification.permission === "default") {
       if (localStorage.getItem(ASKED)) return;
       localStorage.setItem(ASKED, "1");
       if ((await Notification.requestPermission()) !== "granted") return;
     }
-    if (await current()) return;
+    old = await current();
+    if (old) return await register(old); // whoever closes a book here is the one to call from now on
     const [{ key }, worker] = await Promise.all([api.pushKey(), navigator.serviceWorker.ready]);
-    const { endpoint, keys } = (await worker.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: bytes(key) })).toJSON();
-    await api.addDevice({ endpoint: endpoint!, p256dh: keys!.p256dh!, auth: keys!.auth! });
+    await register(await worker.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: bytes(key) }));
   } catch {
-    await turnOff().catch(() => undefined); // so the next closed book tries again
+    if (!old) await turnOff().catch(() => undefined); // so the next closed book tries again
   }
+}
+
+async function register(sub: PushSubscription): Promise<void> {
+  const { endpoint, keys } = sub.toJSON();
+  await api.addDevice({ endpoint: endpoint!, p256dh: keys!.p256dh!, auth: keys!.auth! });
+}
+
+/** When a login has run out, the server can't be told who is leaving. The browser stops listening, and the server learns of it at the next call. */
+export async function stopListening(): Promise<void> {
+  await (able() ? await current() : null)?.unsubscribe();
 }
 
 /** When signing out: the next person on this browser must not get these. */

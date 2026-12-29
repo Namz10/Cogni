@@ -43,9 +43,10 @@ function Conversation({ talk }: { talk: TalkData }) {
           {now ? <Exchange turn={now} /> : phase === "off" && <p className="reading">You go first. Any language, or two at once. Axo hasn't read it and won't check anything.</p>}
           {saying && <p className="mine">{saying}</p>}
         </div>
+        {now?.reply?.includes(HELPLINE) && <Helplines />}
         <Axo mood={MOOD[phase]} size={170} level={phase === "listening" ? Math.min(1, Math.sqrt(view.level) * 2.2) : 0} />
         <p className="turn-status" role="status">{status}</p>
-        {typing && !on ? <TypeBox busy={phase === "starting"} onSay={t.type} onSpeak={() => setTyping(false)} /> : <>
+        {typing && phase !== "listening" ? <TypeBox busy={phase === "starting" || phase === "thinking"} onSay={t.type} onSpeak={() => { setTyping(false); void t.begin(); }} /> : <>
           {phase === "listening" ? <button type="button" className="primary big" onClick={() => void t.finish()}><Icon name="check" />Done</button>
             : phase === "speaking" ? <button type="button" className="primary big" onClick={t.interrupt}><Icon name="stop" />Cut in</button>
             : phase === "thinking" ? <button type="button" className="primary big" disabled>One moment</button>
@@ -63,6 +64,12 @@ function Conversation({ talk }: { talk: TalkData }) {
     </Page>
   );
 }
+
+const HELPLINE = "14416"; // the same as in backend/app/agents/axo.py, which says it when someone may be in danger
+const Helplines = () => (
+  <div className="card helplines"><a className="button primary big" href={`tel:${HELPLINE}`}>Call {HELPLINE}</a><a className="button big" href="tel:112">Emergency: 112</a>
+    <p className="small">{HELPLINE} is Tele-MANAS, India's mental health line. Free, day and night, in about twenty languages. Outside India, call your local emergency number.</p></div>
+);
 
 const Exchange = ({ turn }: { turn: TalkTurn }) => (
   <><p className="mine"><span className="sr">You said: </span>{turn.said}</p>{turn.reply !== null && <p className="axos" key={turn.n}><span className="sr">Axo said: </span>{turn.reply}</p>}</>

@@ -62,6 +62,17 @@ async def register(conn: AsyncConnection[dict[str, Any]], handle: str, password:
         raise AppError(409, "handle_taken", "That name is taken. Try another.") from None
 
 
+async def keep(conn: AsyncConnection[dict[str, Any]], user: dict[str, Any], handle: str, password: str) -> dict[str, Any]:
+    """The sample becomes an account."""
+    if not user["is_demo"]:
+        raise AppError(409, "not_a_sample", "This is your account already.")
+    pw_hash = await asyncio.to_thread(_hasher.hash, password)
+    try:
+        return await users.update(conn, user["id"], {"handle": handle, "pw_hash": pw_hash, "is_demo": False})
+    except UniqueViolation:
+        raise AppError(409, "handle_taken", "That name is taken. Try another.") from None
+
+
 async def login(conn: AsyncConnection[dict[str, Any]], handle: str, password: str) -> dict[str, Any]:
     found = await users.credentials(conn, handle)
     stored = found["pw_hash"] if found and found["pw_hash"] else None

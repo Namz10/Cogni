@@ -1,4 +1,4 @@
-"""Ask Jugnu: answers from the pages that were read, and never a word about the rest. Real routes and Postgres; only Sarvam's servers are fake."""
+"""Ask Lumen: answers from the pages that were read, and never a word about the rest. Real routes and Postgres; only Sarvam's servers are fake."""
 
 import json
 import re
@@ -10,7 +10,7 @@ from fake_sarvam import FakeSarvam
 from test_capture import photo
 from test_talks import CHECKING, TALKING, WAV, imports
 
-from app.agents import jugnu
+from app.agents import lumen
 from app.domain.passages import names_in, passages, unknown_names
 from app.domain.text import spoken_language
 from app.sarvam import embeddings
@@ -47,10 +47,10 @@ def text_of(n, slug=STORY):
 # The wall
 
 
-def test_jugnu_reaches_neither_axo_nor_what_the_check_found():
-    assert not imports("app.agents.jugnu") & (set(CHECKING) | set(TALKING))
+def test_lumen_reaches_neither_axo_nor_what_the_check_found():
+    assert not imports("app.agents.lumen") & (set(CHECKING) | set(TALKING))
     for module in TALKING:
-        assert not imports(module) & {"app.services.doubts", "app.agents.jugnu", "app.db.repos.doubts", "app.api.doubts"}
+        assert not imports(module) & {"app.services.doubts", "app.agents.lumen", "app.db.repos.doubts", "app.api.doubts"}
     queries = (APP / "db/repos/doubts.py").read_text(encoding="utf-8")
     tables = set(re.findall(r"(?:FROM|JOIN|INTO|UPDATE) ([a-z_]+)", queries))
     assert tables <= {"doubts", "doubt_pages", "part_vectors", "work_parts", "page_assets", "reading_sessions", "unnest", "now"}
@@ -84,7 +84,7 @@ async def test_only_finished_parts_are_sent(sarvam, new_client):
     assert said["found"] and said["quote"] in sent and said["page_no"] == 1
 
 
-async def test_a_tapped_paragraph_is_the_last_thing_jugnu_sees(sarvam, new_client):
+async def test_a_tapped_paragraph_is_the_last_thing_lumen_sees(sarvam, new_client):
     c = await new_client()
     at = await open_story(c, 1)
     page = library.parts_of(STORY)[1]["pages"][0]
@@ -138,7 +138,7 @@ async def test_what_comes_later_never_reaches_the_writer(sarvam, new_client, que
     c = await new_client()
     said = await ask(c, await open_story(c, 1), question)
     assert sarvam.doubts == [] and not said["found"] and said["quote"] is None
-    assert said["answer"] == jugnu._FIXED["ahead"][lang]
+    assert said["answer"] == lumen._FIXED["ahead"][lang]
 
 
 async def test_a_small_chance_of_asking_ahead_is_enough(sarvam, new_client):
@@ -164,7 +164,7 @@ async def test_an_answer_that_fails_a_lock_is_never_shown(sarvam, new_client, re
     sarvam.doubt = reply
     c = await new_client()
     said = await ask(c, await open_story(c, 1))
-    assert not said["found"] and said["answer"] == jugnu._FIXED[why]["en-IN"]
+    assert not said["found"] and said["answer"] == lumen._FIXED[why]["en-IN"]
     assert len(sarvam.doubts) == (1 if reply == {"found": False, "quote": "", "answer": ""} else 2)
 
 
@@ -183,7 +183,7 @@ async def test_prism_has_the_last_word_and_no_answer_goes_out_without_it(sarvam,
     c = await new_client()
     at = await open_story(c, 1)
     sarvam.nouls["pages_read"] = 0.7
-    assert (await ask(c, at))["answer"] == jugnu._FIXED["unsure"]["en-IN"]
+    assert (await ask(c, at))["answer"] == lumen._FIXED["unsure"]["en-IN"]
     sarvam.nouls["pages_read"] = lambda body: 1 / 0
     with pytest.raises(ZeroDivisionError):
         await c.post(at, json={"question": "What is this?"})
@@ -194,8 +194,8 @@ async def test_prism_has_the_last_word_and_no_answer_goes_out_without_it(sarvam,
     ("Why is she afraid?", "ta-IN", "English for English"), ("Wo itni dari hui kyun hai?", "hi-IN", "Hinglish for Hinglish"), ("वह डरी हुई क्यों है?", "en-IN", "Answer in Hindi,"),
     ("ती का घाबरली आहे?", "mr-IN", "Answer in Marathi,"), ("What does “trembling” mean here?", "ta-IN", "Answer in Tamil,"), ("What does “trembling” mean here?", "en-IN", "Answer in English,"),
     ("Tell me in Bengali why she is afraid", "en-IN", "If they ask for a language"), ("Why is the English officer angry?", "en-IN", "the language of their question")])
-def test_jugnu_is_told_which_language_to_answer_in(question, speaks, rule):
-    assert rule in jugnu._messages(jugnu.Doubt(question, ((1, "A page."),), language=speaks), "deeper", 0)[0]["content"]
+def test_lumen_is_told_which_language_to_answer_in(question, speaks, rule):
+    assert rule in lumen._messages(lumen.Doubt(question, ((1, "A page."),), language=speaks), "deeper", 0)[0]["content"]
 
 
 async def test_an_answer_in_another_script_is_asked_for_again(sarvam, new_client):
@@ -210,17 +210,23 @@ async def test_an_answer_in_another_script_is_asked_for_again(sarvam, new_client
 
 
 def test_two_lines_run_together_are_proof_by_the_one_that_is_there():
-    doubt = jugnu.Doubt("Why?", ((3, "He pushed me and ran away? Bhulo went on crying. The master said, really?"),))
-    assert jugnu._on_the_pages("He pushed me and ran away? Really?", doubt) == (3, "He pushed me and ran away")
-    assert jugnu._on_the_pages("He killed the old captain. Really? Yes.", doubt) is None
+    doubt = lumen.Doubt("Why?", ((3, "He pushed me and ran away? Bhulo went on crying. The master said, really?"),))
+    assert lumen._on_the_pages("He pushed me and ran away? Really?", doubt) == (3, "He pushed me and ran away")
+    assert lumen._on_the_pages("He killed the old captain. Really? Yes.", doubt) is None
 
 
 def test_fixed_replies_speak_every_language_and_hint_at_nothing():
-    for replies in jugnu._FIXED.values():
+    for replies in lumen._FIXED.values():
         assert len(replies) == 11
         for lang, text in replies.items():
             assert spoken_language(text, lang) == lang, (lang, text)
-            assert not jugnu._HINT.search(text), text
+            assert not lumen._HINT.search(text), text
+    assert lumen._FIXED_HINGLISH.keys() == lumen._FIXED.keys()
+
+
+@pytest.mark.parametrize(("question", "starts"), [("Aage kya hoga? Kaun marega?", "Mere paas"), ("What happens next?", "I only know"), ("आगे क्या होगा?", "मेरे पास")])
+def test_a_fixed_reply_is_in_the_language_of_the_question(question, starts):
+    assert lumen.fixed("ahead", lumen.Doubt(question, "Dracula", ())).text.startswith(starts)
 
 
 # The reader's own book
@@ -271,15 +277,6 @@ async def test_page_text_is_gone_after_a_day(sarvam, new_client, query):
     assert [r["page_no"] for r in await query("SELECT page_no FROM doubt_pages WHERE user_id = %s", (c.user["id"],))] == [6]
 
 
-async def test_a_visitor_can_ask_about_the_sample(sarvam, new_client):
-    c = await new_client("demo")
-    book = next(b for b in (await c.get("/books")).json() if b["title"] == "Meditations")
-    at = f"/books/{book['id']}/doubts"
-    assert (await c.get(at)).json()["pages"] == [12, 13]
-    said = await ask(c, at, "Why does he expect rude people?")
-    assert said["found"] and said["page_no"] == 12 and "Begin the morning" in sarvam.doubts[0]["messages"][1]["content"]
-
-
 # Speaking, hearing, simpler, and keeping
 
 
@@ -316,7 +313,7 @@ async def test_silence_and_an_empty_day(sarvam, new_client, env):
     assert (await c.post(f"{at}/hear", files={"file": ("a.wav", WAV)})).json()["error"]["code"] == "no_speech"
     env(DAILY_USER_CAP_INR="0")
     r = await c.post(at, json={"question": "What is this?"})
-    assert r.status_code == 402 and "Jugnu" in r.json()["error"]["message"]
+    assert r.status_code == 402 and "Lumen" in r.json()["error"]["message"]
 
 
 async def test_doubts_belong_to_one_reader(sarvam, new_client):

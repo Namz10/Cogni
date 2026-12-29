@@ -1,6 +1,6 @@
 # Design
 
-The logo's world, turned up: three small friends, one thick ink line around everything drawn, and full blocks of colour. Warm paper by day, deep violet by night.
+A well-made book jacket: full blocks of colour, confident type, one ink line around everything drawn. Made for adults who are tired, curious and a little guilty about their unread shelf. Bold, never cute. Warm paper by day, deep violet by night.
 
 ## Colour
 
@@ -8,8 +8,8 @@ Colour has a job here: it says whose screen this is before a word is read. Every
 
 | World | Block | Where |
 |---|---|---|
-| Jugnu | Indigo `#3a45c2` | Ask Jugnu. Night, so its light shows |
-| Gaju | Coral `#ff9577` | Tell Gaju, results, Memory |
+| Lumen | Indigo `#3a45c2` | Ask Lumen. Night, so its light shows |
+| Tembo | Coral `#ff9577` | Tell Tembo, results, Memory |
 | Axo | Teal `#56cdb5` | Talk to Axo |
 | The way back into the book | Marigold `#ffb52e` | The book to carry on, the question that calls you back, the place you are in the menu |
 | Cogni itself | Violet `#5524b0` | The front page and the menu |
@@ -36,25 +36,28 @@ saturated field with one button in the opposite colour, as the apps people open 
 
 | Family | Job |
 |---|---|
-| Baloo 2 | Headings and buttons. Drawn for Indian scripts as well as Latin, and round like the logo |
-| Mukta | Everything else in the interface, in Latin and Devanagari |
+| Anek Latin | Headings, buttons, names. A sturdy grotesque by Ek Type, set tight and large |
+| Mukta | Everything else in the interface, in Latin and Devanagari. By the same foundry, so Hindi headings fall back to it |
 | Literata | Books, quotes and the reader's own words. If it's in Literata, somebody wrote it |
+
+**The question that calls a reader back is set in Literata, large** (`.wonder`). It comes from the book, so it looks like the book. It is the loudest thing on any screen it appears on.
 
 Fonts are served from our own site. Reading size is adjustable in the reader.
 
 ## Shape and space
 
-Cards have 22 px corners, fields 28 px, buttons are pills. Drawings use a thick aubergine line; interface borders are thin and quiet. No shadows, no colour blends, no glass.
+Blocks and cards have 18 px corners, buttons 12, fields 10, small marks 8. Only the microphone and icon-only buttons are round. Nothing is tilted. Drawings use a thick aubergine line; interface borders are thin and quiet.
+Books are objects, so covers cast a soft shadow, and so does a notification. Nothing else does. No colour blends, no glass. No small label above a heading: what a thing is for comes under its name.
 Phones get a bottom bar and one column. From 1060 px, a dark side rail carries the navigation.
 
-## The three friends
+## The three companions
 
 All three are drawn in code, in the same 5 px aubergine line, and follow what is happening. None of them is ever disappointed.
 
-**Jugnu, the firefly** (`frontend/src/jugnu.tsx`). Ask Jugnu, and beside a line you tap while reading. Its light is the only sign it gives: a soft glow when it's ready, a pulse while it looks through your
+**Lumen, the firefly** (`frontend/src/lumen.tsx`). Drawn from above like a plate in a field guide, with no face. Ask Lumen, and beside a line you tap while reading. Its light is the only sign it gives: a soft glow when it's ready, a pulse while it looks through your
 pages, bright when it found an answer, dim when your pages don't have one. It answers once and stops. It isn't a chat, so it has no bubbles.
 
-**Gaju, the baby elephant** (`frontend/src/gaju.tsx`), from *gaja*. Tell Gaju and Memory. An elephant never forgets, and the red thread on its trunk is the knot people tie to remember something. It flaps its ears while
+**Tembo, the elephant** (`frontend/src/tembo.tsx`), Swahili for elephant. Tell Tembo and Memory. An elephant never forgets. A grown animal in profile, with tusks. It moves its ears while
 you talk, looks up while it compares, and lifts its trunk when something stuck. After a poor result it is friendly, not sad.
 
 **Axo, the axolotl** (`frontend/src/axo.tsx`). Talk to Axo. It has moods, not opinions. Axo never sits beside a verdict or a page, because someone who sees it there will think Axo is judging; browser tests fail
@@ -63,10 +66,10 @@ if it does. It is offered only where something has ended: the end of a reading, 
 ## Motion
 
 Pages change with the browser's View Transitions; a tapped book cover travels to the next screen. Presses give a little. Progress fills once, when something was
-really finished. With reduced motion switched on, all of it stops.
+really finished, and the highlighter is drawn across a line when it arrives in a result. With reduced motion switched on, all of it stops.
 
 ## Words
 
 Plain and short. Say what happened and what to do next. Never "Oops". A result says "You left out", which is a fact, and never scolds.
-The three features have fixed names, each with what it is for: "Ask Jugnu" clears a doubt, "Tell Gaju" checks my memory, "Talk to Axo" is just a chat.
-In Memory an idea is "Yours now" or it "Slipped away". A question that calls someone back is about the book, never about Cogni. Results have fixed headings: "You remembered", "You left out", "The book says it differently", "Couldn't tell".
+The three features have fixed names, each with what it is for: "Ask Lumen" clears a doubt, "Tell Tembo" checks my memory, "Talk to Axo" is just a chat.
+In Memory an idea is "Yours now", it "Slipped away", or Tembo is "Not sure yet". A question that calls someone back is about the book, never about Cogni. Results have fixed headings: "You remembered", "You left out", "The book says it differently", "Couldn't tell".

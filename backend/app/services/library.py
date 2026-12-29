@@ -10,7 +10,7 @@ import asyncio
 import json
 import logging
 import re
-from collections.abc import Sequence
+from collections.abc import Collection, Mapping, Sequence
 from dataclasses import asdict
 from functools import lru_cache
 from pathlib import Path
@@ -22,6 +22,7 @@ from app.db.pool import transaction
 from app.db.repos import books, capture, works
 from app.domain.bookcut import Part
 from app.domain.sittings import PAGES_PER_SITTING, pages_of, sitting_at
+from app.domain.text import tidy
 from app.domain.titles import AUTHOR_MATCH, TITLE_MATCH, author_score, plain, title_score
 from app.errors import AppError, not_found
 from app.sarvam.gateway import Caller
@@ -84,12 +85,16 @@ async def text_up_to(conn: capture.Conn, slug: str, sitting: int) -> str:
     return "\n".join(p for n in sorted(found) for page in found[n] for p in page)
 
 
-async def named_later(conn: capture.Conn, slug: str, seen: Sequence[int], names: set[str]) -> bool:
-    """Whether any of these names is in a part the reader hasn't opened, and isn't just an ordinary word with a capital."""
+async def named_later(conn: capture.Conn, slug: str, finished: Sequence[int], names: set[str]) -> bool:
+    """Whether any of these names is first met after the finished parts, and isn't just an ordinary word with a capital."""
     if slug not in _works():
-        return await works.named_later(conn, slug, seen, sorted(names))
-    whole = "\n".join(p for part in parts_of(slug) for page in part["pages"] for p in page)
-    return any(re.search(rf"\b{re.escape(n)}\b", whole) and not re.search(rf"\b{re.escape(n.lower())}\b", whole) for n in names)
+        return await works.named_later(conn, slug, finished, sorted(names))
+    text = {n: "\n".join(p for page in part["pages"] for p in page) for n, part in enumerate(parts_of(slug), 1)}
+
+    def there(word: str, parts: Collection[int]) -> bool:
+        return any(re.search(rf"\b{re.escape(word)}\b", text[n]) for n in parts)
+    known = set(finished)
+    return any(there(name, text.keys() - known) and not there(name, known & text.keys()) and not there(name.lower(), text) for name in names)
 
 
 def _place(row: dict[str, Any]) -> dict[str, Any]:
@@ -101,20 +106,27 @@ async def shelf(conn: capture.Conn, user: dict[str, Any]) -> list[dict[str, Any]
     done: dict[str, set[int]] = {}
     for r in await books.library_pages(conn, user["id"]):
         done.setdefault(r["library_slug"], set()).add(r["page_to"] // PAGES_PER_SITTING)
-    own = await works.many(conn, [s for b in await books.list_all(conn, user["id"]) if (s := b["library_slug"]) and s not in _works()])
-    nexts = {w["slug"]: next((n for n in range(1, w["sittings"] + 1) if n not in done.get(w["slug"], set())), 1) for w in own}
+    furthest = {b["library_slug"]: b["last_page"] or 0 for b in await books.list_all(conn, user["id"]) if b["library_slug"]}
+    own = await works.many(conn, [s for s in furthest if s not in _works()])
+
+    def after(slug: str, sittings: int) -> int:
+        """The part after the furthest one, as on Home: whoever skips ahead goes on from there."""
+        n = furthest.get(slug, 0) // PAGES_PER_SITTING + 1
+        return n if n <= sittings else 1
+    nexts = {w["slug"]: after(w["slug"], w["sittings"]) for w in own}
     places = await works.places(conn, list(nexts.items())) if own else {}
     return [
         *({**{k: w[k] for k in ("title", "author", "lang", "lens")}, "slug": w["slug"], "sittings": w["sittings"], "words": w["words"], "year": None, "hook": "",
-           "done": sorted(done.get(w["slug"], set())), "added": True, "next_place": _place(places[w["slug"]]) if w["slug"] in places else None} for w in own),
+           "done": sorted(done.get(w["slug"], set())), "added": True, "next_sitting": nexts[w["slug"]], "next_place": _place(places[w["slug"]]) if w["slug"] in places else None} for w in own),
         *({**{k: w[k] for k in ("title", "author", "year", "lang", "lens", "hook")}, "slug": slug, "sittings": len(w["parts"]),
-           "words": sum(p["words"] for p in w["parts"]), "done": sorted(done.get(slug, set())), "added": False, "next_place": None} for slug, w in _works().items())]
+           "words": sum(p["words"] for p in w["parts"]), "done": sorted(done.get(slug, set())), "added": False, "next_sitting": after(slug, len(w["parts"])), "next_place": None} for slug, w in _works().items())]
 
 
 async def read(conn: capture.Conn, slug: str, sitting: int) -> dict[str, Any]:
     work, now = await about(conn, slug), await part(conn, slug, sitting)
     return {"slug": slug, "title": work["title"], "author": work["author"], "lang": work["lang"], "sitting": sitting, "sittings": work["sittings"],
-            "words": now["words"], "page_from": pages_of(sitting)[0], "pages": now["pages"], "place": now["place"]}
+            "words": now["words"], "page_from": pages_of(sitting)[0], "pages": now["pages"], "place": now["place"],
+            "chapters": [] if slug in _works() else await works.chapters(conn, slug)}
 
 
 # Finding and opening a book ------------------------------------------------------------------------------------------------------------
@@ -140,8 +152,16 @@ def _in_catalogue(title: str, author: str | None) -> tuple[list[dict[str, Any]],
     return [*map(_as_match, originals), *({"ref": f"pg-{f.number}", "title": f.title, "author": f.author, "lang": "en-IN", "source": "gutenberg"} for f in found if f.free)], any(not f.free for f in found)
 
 
+def _by_writer(name: str) -> list[dict[str, Any]]:
+    own = [{"ref": slug, "title": w["title"], "author": w["author"], "lang": w["lang"], "source": "cogni"} for slug, w in _works().items() if plain(w["author"]) == plain(name)]
+    return [*own, *map(_as_match, finder.classics_by(name)),
+            *({"ref": f"pg-{f.number}", "title": f.title, "author": f.author, "lang": "en-IN", "source": "gutenberg"} for f in finder.by_author(name, utcnow().year))][:9]
+
+
 async def find(user: dict[str, Any], title: str, author: str | None) -> dict[str, Any]:
     """What the reader typed first. Only if that finds nothing is the AI asked what they might have meant."""
+    if not author and (theirs := await asyncio.to_thread(_by_writer, title)):
+        return {"matches": theirs, "protected": False}
     matches, protected = await asyncio.to_thread(_in_catalogue, title, author)
     matches = [*_own_four(title, author), *matches]
     if not matches and not protected:
@@ -225,9 +245,9 @@ async def _prepare_one(user: dict[str, Any], slug: str, n: int) -> None:
     keyterms: list[str] = []
     rejected, trace, error = 0, [], None
     for _ in range(2):  # the model has thin days: a second look, told what it already has
-        ctx = archivist.Context(Caller(user["id"], user["is_demo"]), pages, work["lens"], None, terms, can_ask_retake=False, known=[i.text for i in ideas])
+        ctx = archivist.Context(Caller(user["id"], user["is_demo"]), pages, work["lens"], None, terms, can_ask_retake=False, known=[i.text for i in ideas], known_quotes=[i.quote for i in ideas])
         try:
-            await archivist.extract(ctx, work["title"])
+            await archivist.extract(ctx, f"{work['title']}, {row['chapter']}" if row["chapter"] else work["title"])  # "Jonathan Harker's Journal" says who "I" is
         except AppError as e:
             error = e
         except asyncio.CancelledError:  # whoever asked stopped waiting. The next one must be able to start at once
@@ -244,18 +264,18 @@ async def _prepare_one(user: dict[str, Any], slug: str, n: int) -> None:
         if not ideas or (error and len(ideas) < ENOUGH):  # only a part that was read properly and gave nothing counts as a failed attempt
             await works.let_go(conn, slug, n, count_it=error is None or not (error.retryable or error.status == 402))
         else:
-            await works.ready(conn, slug, n, {"ideas": _best(ideas), "keyterms": keyterms, "rejected_count": rejected, "trace": trace})
+            await works.ready(conn, slug, n, {"ideas": _best(ideas, pages), "keyterms": keyterms, "rejected_count": rejected, "trace": trace})
     if error and len(ideas) < ENOUGH:
         raise error
 
 
-def _best(ideas: Sequence[archivist.Idea]) -> list[dict[str, Any]]:
-    """At most six, and at most four of them core, as for the four books that come with Cogni."""
+def _best(ideas: Sequence[archivist.Idea], pages: Mapping[int, str]) -> list[dict[str, Any]]:
+    """At most six, and at most four of them core, as for the four books that come with Cogni. In the order of the book, so they tell the story again."""
     core, out = 0, []
-    for i in sorted(ideas, key=lambda i: -i.importance)[:6]:
+    for i in sorted(sorted(ideas, key=lambda i: -i.importance)[:6], key=lambda i: (i.page_no, tidy(pages[i.page_no]).find(i.quote))):
         core += i.in_queue
         out.append({**asdict(i), "in_queue": i.in_queue and core <= 4})
-    return sorted(out, key=lambda i: (i["page_no"], -i["importance"]))
+    return out
 
 
 async def ready_to_check(user: dict[str, Any], slug: str, sitting: int) -> None:
@@ -273,8 +293,8 @@ async def ready_to_check(user: dict[str, Any], slug: str, sitting: int) -> None:
                 try:
                     await _prepare_one(user, slug, sitting)
                 except AppError as e:
-                    if e.status == 402:  # today's allowance is spent: the pages still count
-                        return
+                    if e.status == 402:
+                        raise AppError(402, e.code, "Your pages count, but today's AI allowance is used up. You can have this part checked tomorrow.") from None
                 if await is_ready():
                     return
                 await asyncio.sleep(1.5)  # another request is preparing it, or Sarvam is busy
@@ -286,12 +306,12 @@ async def finish(conn: capture.Conn, user: dict[str, Any], slug: str, sitting: i
     """The reader closed the book: count the pages. Nothing is waited for, because they may not want a check at all."""
     await part(conn, slug, sitting)  # there is such a part
     book = await _to_shelf(conn, user, slug)
-    if book["status"] != "reading":
-        await books.update(conn, user["id"], book["id"], {"status": "reading"})
     first, last = pages_of(sitting)
     session, created = await habit.log_pages(conn, user, request_id, book["id"], first, last, None, None)
     if session["book_id"] != book["id"]:
         raise AppError(409, "request_reused", "That request was already used for another book.")
+    if created and last >= (book["total_pages"] or last + 1):
+        await books.update(conn, user["id"], book["id"], {"status": "finished"})
     return session, created
 
 
@@ -301,5 +321,5 @@ async def attach(conn: capture.Conn, user: dict[str, Any], session: dict[str, An
     ideas = now.get("ideas") or []
     await capture.add_ideas(conn, user["id"], session["book_id"], session["id"], [{**i, "id": new_id()} for i in ideas])
     await capture.add_traces(conn, session["id"], [(a, n, t, s) for a, n, t, s in now.get("trace") or []])
-    await capture.update_session(conn, user["id"], session["id"], session["version"], state="retelling" if ideas else "logged", verified_pages=PAGES_PER_SITTING,
+    await capture.update_session(conn, user["id"], session["id"], session["version"], state="retelling" if ideas else "logged", verified_pages=PAGES_PER_SITTING if ideas else 0,
                                  keyterms=now.get("keyterms") or [], rejected_count=now.get("rejected_count") or 0, checking=True)

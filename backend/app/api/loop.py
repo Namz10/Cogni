@@ -5,7 +5,7 @@ from typing import Annotated, Any
 from fastapi import APIRouter, File, Form, Query, UploadFile
 
 from app.api.deps import Reader
-from app.api.schemas import AfterReading, CheckIn, Heard, OverrideIn, Report, RetellIn, SealIn, SessionStatus, TraceOut, TranscriptIn
+from app.api.schemas import ActionIn, AfterReading, CheckIn, Heard, OverrideIn, Report, RetellIn, SealIn, SessionStatus, TraceOut, TranscriptIn
 from app.errors import AppError
 from app.services import capture, loop, uploads
 
@@ -22,6 +22,17 @@ async def _read(file: UploadFile) -> bytes:
 @router.get("/sessions/{session_id}/after", response_model=AfterReading)
 async def after(session_id: str, user: Reader) -> dict[str, Any]:
     return await loop.after(user, session_id)
+
+
+@router.delete("/sessions/{session_id}", status_code=204)
+async def undo(session_id: str, user: Reader) -> None:
+    await loop.undo(user, session_id)
+
+
+@router.post("/sessions/{session_id}/action", status_code=204)
+async def answer_action(session_id: str, body: ActionIn, user: Reader) -> None:
+    """Whether they did what they said they would. Asked once."""
+    await loop.answer_action(user, session_id, body.done)
 
 
 @router.post("/sessions/{session_id}/check", response_model=SessionStatus)

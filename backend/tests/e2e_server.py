@@ -150,7 +150,7 @@ async def columns(db) -> list[tuple[str, str]]:
     """Every date of what the reader did. Sign-ins stay valid."""
     cur = await db.execute("""SELECT c.table_name, c.column_name FROM information_schema.columns c JOIN information_schema.tables t USING (table_schema, table_name)
         WHERE c.table_schema = 'public' AND t.table_type = 'BASE TABLE' AND c.data_type IN ('date', 'timestamp with time zone')
-          AND c.table_name IN ('reading_sessions', 'idea_memory', 'review_events', 'ideas', 'day_plans', 'talks', 'talk_turns', 'doubts', 'doubt_pages', 'hooks', 'nudges')""")
+          AND c.table_name IN ('reading_sessions', 'idea_memory', 'review_events', 'ideas', 'day_plans', 'talks', 'talk_turns', 'doubts', 'doubt_pages', 'hooks', 'nudges', 'books')""")
     return [(r["table_name"], r["column_name"]) for r in await cur.fetchall()]
 
 
@@ -167,7 +167,7 @@ async def web(path: str) -> Response:
 
 if __name__ == "__main__":
     logging.basicConfig(format="%(name)s: %(message)s")
-    for part in ("jugnu", "curiosity"):
+    for part in ("lumen", "curiosity"):
         logging.getLogger(f"cogni.{part}").setLevel("DEBUG" if REAL else "WARNING")
     migrate(server.get_uri())
     asyncio.run(uvicorn.Server(uvicorn.Config(app, host="127.0.0.1", port=PORT, log_level=os.environ.get("E2E_LOG", "warning"))).serve(), loop_factory=asyncio.SelectorEventLoop)

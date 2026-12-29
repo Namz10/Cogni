@@ -9,105 +9,99 @@
   {
    "pages": [
     [
-     "Begin the morning by saying to thyself, I shall meet with the busybody, the ungrateful, arrogant, deceitful, envious, unsocial. All these things happen to them by reason of their ignorance of what is good and evil. But I who have seen the nature of the good that it is beautiful, and of the bad that it is ugly, and the nature of him who does wrong, that it is akin to me; not [only] of the same blood or seed, but that it participates in [the same] intelligence and [the same] portion of the divinity, I can neither be injured by any of them, for no one can fix on me what is ugly, nor can I be angry with my kinsman, nor hate him. For we are made for co-operation, like feet, like hands, like eyelids, like the rows of the upper and lower teeth. To act against one another, then, is contrary to nature; and it is acting against one another to be vexed and to turn away.",
-     "Xenophon, Mem. ii. 3. 18."
+     "1. Begin the morning by saying to thyself, I shall meet with the busybody, the ungrateful, arrogant, deceitful, envious, unsocial. All these things happen to them by reason of their ignorance of what is good and evil. But I who have seen the nature of the good that it is beautiful, and of the bad that it is ugly, and the nature of him who does wrong, that it is akin to me; not [only] of the same blood or seed, but that it participates in [the same] intelligence and [the same] portion of the divinity, I can neither be injured by any of them, for no one can fix on me what is ugly, nor can I be angry with my kinsman, nor hate him. For we are made for co-operation, like feet, like hands, like eyelids, like the rows of the upper and lower teeth. To act against one another, then, is contrary to nature; and it is acting against one another to be vexed and to turn away."
     ],
     [
      "2. Whatever this is that I am, it is a little flesh and breath, and the ruling part. Throw away thy books; no longer distract thyself: it is not allowed; but as if thou wast now dying, despise the flesh; it is blood and bones and network, a contexture of nerves, veins, and arteries. See the breath also, what kind of a thing it is; air, and not always the same, but every moment sent out and again sucked in. The third, then, is the ruling part; consider thus: Thou art an old man; no longer let this be a slave, no longer be pulled by the strings like a puppet to unsocial movements, no longer be either dissatisfied with thy present lot, or shrink from the future.",
      "3. All that is from the gods is full of providence. That which is from fortune is not separated from nature or without an interweaving and involution with the things which are ordered by providence. From thence all things flow; and there is besides necessity, and that which is for the advantage of the whole universe, of which thou art a part. But that is good for every part of nature which the nature of the whole brings, and what serves to maintain this nature. Now the universe is preserved, as by the changes of the elements so by the changes of things compounded of the elements. Let these principles be enough for thee; let them always be fixed opinions. But cast away the thirst after books, that thou mayest not die murmuring, but cheerfully, truly, and from thy heart thankful to the gods."
     ]
    ],
-   "words": 447,
+   "words": 443,
    "ideas": [
     {
-     "text": "The bad behavior of others stems from their ignorance of what is good and evil.",
-     "quote": "All these things happen to them by reason of their ignorance of what is good and evil",
-     "page_no": 1,
-     "kind": "reason",
-     "importance": 3,
-     "in_queue": true,
-     "cue": "Why do the busybody and other flawed people act as they do?",
-     "answer_terms": [
-      "ignorance",
-      "good",
-      "evil"
-     ],
-     "verify_score": 100.0
-    },
-    {
-     "text": "The good is beautiful and the bad is ugly in its nature.",
-     "quote": "I who have seen the nature of the good that it is beautiful, and of the bad that it is ugly",
+     "text": "Every morning, remind yourself that you will meet difficult people.",
+     "quote": "Begin the morning by saying to thyself, I shall meet with the busybody, the ungrateful, arrogant, deceitful, envious, unsocial",
      "page_no": 1,
      "kind": "claim",
      "importance": 3,
      "in_queue": true,
-     "cue": "What distinction does the speaker draw between the nature of good and bad?",
+     "cue": "What should you tell yourself each morning?",
      "answer_terms": [
-      "beautiful",
-      "ugly"
+      "difficult people",
+      "busybody",
+      "ungrateful"
      ],
      "verify_score": 100.0
     },
     {
-     "text": "Humans are naturally made to cooperate, compared to body parts like feet, hands, eyelids, and teeth.",
+     "text": "People behave badly because they don't know good from evil.",
+     "quote": "All these things happen to them by reason of their ignorance of what is good and evil",
+     "page_no": 1,
+     "kind": "reason",
+     "importance": 2,
+     "in_queue": false,
+     "cue": "Why do people behave badly, according to Marcus?",
+     "answer_terms": [
+      "ignorance",
+      "don't know"
+     ],
+     "verify_score": 100.0
+    },
+    {
+     "text": "We are made to work together, like hands and feet.",
      "quote": "we are made for co-operation, like feet, like hands, like eyelids, like the rows of the upper and lower teeth",
      "page_no": 1,
      "kind": "claim",
      "importance": 3,
      "in_queue": true,
-     "cue": "What analogy does the text use to describe how humans should relate to one another?",
+     "cue": "What are human beings made for?",
      "answer_terms": [
-      "co-operation",
-      "feet",
-      "hands",
-      "eyelids",
-      "teeth"
+      "together",
+      "co-operation"
      ],
      "verify_score": 100.0
     },
     {
-     "text": "Everything that comes from the gods is full of providence.",
-     "quote": "All that is from the gods is full of providence",
-     "page_no": 2,
-     "kind": "claim",
-     "importance": 3,
-     "in_queue": true,
-     "cue": "What quality does the text attribute to everything that comes from the gods?",
-     "answer_terms": [
-      "providence"
-     ],
-     "verify_score": 100.0
-    },
-    {
-     "text": "The speaker expects to encounter people who are busybody, ungrateful, arrogant, deceitful, envious, and unsocial.",
-     "quote": "I shall meet with the busybody, the ungrateful, arrogant, deceitful, envious, unsocial",
-     "page_no": 1,
-     "kind": "event",
-     "importance": 2,
-     "in_queue": false,
-     "cue": "What kinds of people does the morning self-reminder say the speaker will meet?",
-     "answer_terms": [
-      "busybody",
-      "ungrateful",
-      "arrogant",
-      "deceitful",
-      "envious",
-      "unsocial"
-     ],
-     "verify_score": 100.0
-    },
-    {
-     "text": "A person consists of little flesh, breath, and a ruling part.",
+     "text": "A person is only a little flesh, some breath, and a mind that rules them.",
      "quote": "Whatever this is that I am, it is a little flesh and breath, and the ruling part",
      "page_no": 2,
      "kind": "definition",
-     "importance": 2,
-     "in_queue": false,
-     "cue": "According to the second meditation, what three things make up what a person is?",
+     "importance": 3,
+     "in_queue": true,
+     "cue": "What is a person made of, according to Marcus?",
      "answer_terms": [
       "flesh",
       "breath",
-      "ruling part"
+      "mind",
+      "ruling"
+     ],
+     "verify_score": 100.0
+    },
+    {
+     "text": "Don't let your mind be pulled about like a puppet.",
+     "quote": "no longer let this be a slave, no longer be pulled by the strings like a puppet to unsocial movements",
+     "page_no": 2,
+     "kind": "claim",
+     "importance": 2,
+     "in_queue": false,
+     "cue": "What should you not let happen to your mind?",
+     "answer_terms": [
+      "puppet",
+      "slave"
+     ],
+     "verify_score": 100.0
+    },
+    {
+     "text": "Stop being so hungry for books.",
+     "quote": "cast away the thirst after books, that thou mayest not die murmuring, but cheerfully",
+     "page_no": 2,
+     "kind": "claim",
+     "importance": 2,
+     "in_queue": false,
+     "cue": "What does Marcus tell himself about his reading?",
+     "answer_terms": [
+      "stop",
+      "books"
      ],
      "verify_score": 100.0
     }
@@ -130,32 +124,23 @@
     "unsocial",
     "ruling part"
    ],
-   "rejected_count": 1,
-   "proposed": 8,
-   "rejected": {
-    "over_limit": 1,
-    "span": 1
-   },
+   "rejected_count": 0,
+   "proposed": 6,
+   "rejected": {},
    "trace": [
     [
-     "archivist",
+     "editor",
      1,
-     "get_book_terms",
-     "0 terms"
-    ],
-    [
-     "archivist",
-     2,
-     "propose_ideas",
-     "invalid arguments: ideas.0.page: Field required; ideas.1.page: Field required; ideas.2.page: Field required; ideas.3.page: Field required; ideas.4.page: Field required"
-    ],
-    [
-     "archivist",
-     3,
-     "propose_ideas",
-     "proposed 8, accepted 6, rejected 2 (over limit, span)"
+     "choose_ideas",
+     "6 ideas chosen ahead of time, each checked against the page"
     ]
-   ]
+   ],
+   "question": {
+    "en-IN": "Marcus doesn't want to be pulled about like a puppet. What is it that pulls our strings?",
+    "hi-IN": "मार्कस नहीं चाहते कि कोई उन्हें कठपुतली की तरह नचाए। आख़िर हमारी डोर खींचता कौन है?",
+    "page_no": null,
+    "quote": null
+   }
   },
   {
    "pages": [
@@ -164,109 +149,114 @@
      "5. Every moment think steadily as a Roman and a man to do what thou hast in hand with perfect and simple dignity, and feeling of affection, and freedom, and justice, and to give thyself relief from all other thoughts. And thou wilt give thyself relief if thou doest every act of thy life as if it were the last, laying aside all carelessness and passionate aversion from the commands of reason, and all hypocrisy, and self-love, and discontent with the portion which has been given to thee. Thou seest how few the things are, the which if a man lays hold of, he is able to live a life which flows in quiet, and is like the existence of the gods; for the gods on their part will require nothing more from him who observes these things."
     ],
     [
-     "6. Do wrong to thyself, do wrong to thyself, my soul; but thou wilt no longer have the opportunity of honoring thyself. Every man's life is sufficient.+ But thine is nearly finished, though thy soul reverences not itself, but places thy felicity in the souls of others.",
-     "Perhaps it should be, \"thou art doing violence to thyself.\" [Greek: hybrizeis] not [Greek: hybrize].",
+     "6. Do wrong to thyself, do wrong to thyself, my soul; but thou wilt no longer have the opportunity of honoring thyself. Every man's life is sufficient. But thine is nearly finished, though thy soul reverences not itself, but places thy felicity in the souls of others.",
      "7. Do the things external which fall upon thee distract thee? Give thyself time to learn something new and good, and cease to be whirled around. But then thou must also avoid being carried about the other way; for those too are triflers who have wearied themselves in life by their activity, and yet have no object to which to direct every movement, and, in a word, all their thoughts.",
      "8. Through not observing what is in the mind of another a man has seldom been seen to be unhappy; but those who do not observe the movements of their own minds must of necessity be unhappy.",
      "9. This thou must always bear in mind, what is the nature of the whole, and what is my nature, and how this is related to that, and what kind of a part it is of what kind of a whole, and that there is no one who hinders thee from always doing and saying the things which are according to the nature of which thou art a part."
     ]
    ],
-   "words": 465,
+   "words": 450,
    "ideas": [
     {
-     "text": "One should perform every act as if it were the last, setting aside carelessness and aversion to reason's commands.",
-     "quote": "doest every act of thy life as if it were the last, laying aside all carelessness and passionate aversion from the commands of reason",
+     "text": "You keep putting things off, though you have had many chances.",
+     "quote": "Remember how long thou hast been putting off these things, and how often thou hast received an opportunity from the gods",
      "page_no": 3,
      "kind": "claim",
      "importance": 3,
      "in_queue": true,
-     "cue": "How should a person carry out each action to gain relief from other thoughts?",
+     "cue": "What does Marcus blame himself for?",
      "answer_terms": [
-      "as if it were the last",
-      "laying aside all carelessness",
-      "passionate aversion from the commands of reason"
+      "putting off",
+      "delay"
      ],
-     "verify_score": 98.86
+     "verify_score": 100.0
     },
     {
-     "text": "Those who do not observe the movements of their own minds must necessarily be unhappy.",
+     "text": "Your time is limited, and it won't come back.",
+     "quote": "a limit of time is fixed for thee, which if thou dost not use for clearing away the clouds from thy mind, it will go",
+     "page_no": 3,
+     "kind": "claim",
+     "importance": 3,
+     "in_queue": true,
+     "cue": "What does Marcus say about the time you have?",
+     "answer_terms": [
+      "limited",
+      "limit"
+     ],
+     "verify_score": 100.0
+    },
+    {
+     "text": "Do everything as if it were the last thing you do.",
+     "quote": "thou wilt give thyself relief if thou doest every act of thy life as if it were the last",
+     "page_no": 3,
+     "kind": "claim",
+     "importance": 3,
+     "in_queue": true,
+     "cue": "What attitude should you bring to whatever you do?",
+     "answer_terms": [
+      "last"
+     ],
+     "verify_score": 100.0
+    },
+    {
+     "text": "Don't let your happiness depend on what other people think.",
+     "quote": "thy soul reverences not itself, but places thy felicity in the souls of others",
+     "page_no": 4,
+     "kind": "claim",
+     "importance": 2,
+     "in_queue": false,
+     "cue": "Where do people wrongly look for their happiness?",
+     "answer_terms": [
+      "others",
+      "other people"
+     ],
+     "verify_score": 100.0
+    },
+    {
+     "text": "When things distract you, take time to learn something good.",
+     "quote": "Give thyself time to learn something new and good, and cease to be whirled around",
+     "page_no": 4,
+     "kind": "claim",
+     "importance": 2,
+     "in_queue": false,
+     "cue": "What should you do when the world distracts you?",
+     "answer_terms": [
+      "learn"
+     ],
+     "verify_score": 100.0
+    },
+    {
+     "text": "If you don't watch your own mind, you will be unhappy.",
      "quote": "those who do not observe the movements of their own minds must of necessity be unhappy",
      "page_no": 4,
      "kind": "claim",
      "importance": 3,
      "in_queue": true,
-     "cue": "What else mattered in that part?",
+     "cue": "What makes a person unhappy, according to Marcus?",
      "answer_terms": [
-      "do not observe the movements of their own minds",
-      "must of necessity be unhappy"
-     ],
-     "verify_score": 100.0
-    },
-    {
-     "text": "One's life is nearly finished if the soul does not reverence itself but places its felicity in the souls of others.",
-     "quote": "thine is nearly finished, though thy soul reverences not itself, but places thy felicity in the souls of others",
-     "page_no": 4,
-     "kind": "claim",
-     "importance": 2,
-     "in_queue": false,
-     "cue": "What happens to a person who makes the happiness of other people the center of their existence?",
-     "answer_terms": [
-      "nearly finished",
-      "soul reverences not itself",
-      "places thy felicity in the souls of others"
-     ],
-     "verify_score": 100.0
-    },
-    {
-     "text": "When external things distract, one should give oneself time to learn something new and good and cease being whirled around.",
-     "quote": "Do the things external which fall upon thee distract thee? Give thyself time to learn something new and good, and cease to be whirled around",
-     "page_no": 4,
-     "kind": "reason",
-     "importance": 2,
-     "in_queue": false,
-     "cue": "What should a person do when external things cause distraction?",
-     "answer_terms": [
-      "Give thyself time to learn something new and good",
-      "cease to be whirled around"
+      "own mind"
      ],
      "verify_score": 100.0
     }
    ],
    "keyterms": [],
-   "rejected_count": 11,
-   "proposed": 20,
-   "rejected": {
-    "span": 5,
-    "repeat": 1,
-    "support": 6,
-    "duplicate": 4
-   },
+   "rejected_count": 0,
+   "proposed": 6,
+   "rejected": {},
    "trace": [
     [
-     "archivist",
+     "editor",
      1,
-     "get_book_terms",
-     "0 terms"
-    ],
-    [
-     "archivist",
-     2,
-     "propose_ideas",
-     "proposed 8, accepted 4, rejected 4 (span)"
-    ],
-    [
-     "archivist",
-     3,
-     "propose_ideas",
-     "proposed 6, accepted 0, rejected 6 (repeat, support, duplicate, span)"
-    ],
-    [
-     "archivist",
-     4,
-     "propose_ideas",
-     "proposed 6, accepted 0, rejected 6 (support, duplicate)"
+     "choose_ideas",
+     "6 ideas chosen ahead of time, each checked against the page"
     ]
-   ]
+   ],
+   "question": {
+    "en-IN": "Marcus says to do everything as if it were the last thing you do. How could anyone live like that every day?",
+    "hi-IN": "मार्कस कहते हैं, हर काम ऐसे करो जैसे वह आख़िरी हो। कोई रोज़ ऐसे कैसे जी सकता है?",
+    "page_no": 6,
+    "quote": "Since it is possible that thou mayest depart from life this very moment, regulate every act and thought accordingly"
+   }
   },
   {
    "pages": [
@@ -275,80 +265,79 @@
     ],
     [
      "11. Since it is possible that thou mayest depart from life this very moment, regulate every act and thought accordingly. But to go away from among men, if there are gods, is not a thing to be afraid of, for the gods will not involve thee in evil; but if indeed they do not exist, or if they have no concern about human affairs, what is it to me to live in a universe devoid of gods or devoid of providence? But in truth they do exist, and they do care for human things, and they have put all the means in man's power to enable him not to fall into real evils. And as to the rest, if there was anything evil, they would have provided for this also, that it should be altogether in a man's power not to fall into it. Now that which does not make a man worse, how can it make a man's life worse?",
-     "But neither through ignorance, nor--having the knowledge but not the power to guard against or correct these things, is it possible that the nature of the universe has overlooked them; nor is it possible that it has made so great a mistake, either through want of power or want of skill, that good and evil should happen indiscriminately to the good and the bad. But death certainly, and life, honor and dishonor, pain and pleasure,--all these things equally happen to good men and bad, being things which make us neither better nor worse. Therefore they are neither good nor evil.",
-     "Or it may mean, \"since it is in thy power to depart;\" which gives a meaning somewhat different.",
-     "See Cicero, Tuscul., i. 49."
+     "But neither through ignorance, nor--having the knowledge but not the power to guard against or correct these things, is it possible that the nature of the universe has overlooked them; nor is it possible that it has made so great a mistake, either through want of power or want of skill, that good and evil should happen indiscriminately to the good and the bad. But death certainly, and life, honor and dishonor, pain and pleasure,--all these things equally happen to good men and bad, being things which make us neither better nor worse. Therefore they are neither good nor evil."
     ]
    ],
-   "words": 444,
+   "words": 421,
    "ideas": [
     {
-     "text": "Offenses committed through desire are more blamable than those committed through anger.",
+     "text": "Wrongs done out of desire are worse than wrongs done out of anger.",
      "quote": "the offenses which are committed through desire are more blamable than those which are committed through anger",
      "page_no": 5,
      "kind": "claim",
      "importance": 3,
      "in_queue": true,
-     "cue": "What kind of offense does Theophrastus consider more blamable?",
+     "cue": "Which wrongs are worse: those of anger or of something else?",
      "answer_terms": [
-      "desire",
-      "anger"
+      "desire"
      ],
      "verify_score": 100.0
     },
     {
-     "text": "A person who offends through desire seems more intemperate and more womanish in his offences.",
-     "quote": "he who offends through desire, being overpowered by pleasure, seems to be in a manner more intemperate and more womanish in his offences",
+     "text": "An angry person has usually been hurt first.",
+     "quote": "the one is more like a person who has been first wronged and through pain is compelled to be angry",
      "page_no": 5,
      "kind": "reason",
-     "importance": 3,
-     "in_queue": true,
-     "cue": "Why does Theophrastus think desire-based offenses are worse than anger-based ones?",
+     "importance": 2,
+     "in_queue": false,
+     "cue": "Why is anger easier to forgive?",
      "answer_terms": [
-      "intemperate",
-      "womanish",
-      "pleasure"
+      "hurt",
+      "wronged"
      ],
      "verify_score": 100.0
     },
     {
-     "text": "One should regulate every act and thought because it is possible to depart from life this very moment.",
+     "text": "You could die at any moment, so live with that in mind.",
      "quote": "Since it is possible that thou mayest depart from life this very moment, regulate every act and thought accordingly",
      "page_no": 6,
      "kind": "claim",
      "importance": 3,
      "in_queue": true,
-     "cue": "Why must the mind and every action be controlled according to the subject?",
+     "cue": "What should shape everything you do and think?",
      "answer_terms": [
-      "depart from life",
-      "regulate"
+      "die",
+      "death"
      ],
      "verify_score": 100.0
     },
     {
-     "text": "Those things are neither good nor evil.",
-     "quote": "Therefore they are neither good nor evil",
+     "text": "Marcus is sure that the gods exist and care about people.",
+     "quote": "in truth they do exist, and they do care for human things",
+     "page_no": 6,
+     "kind": "claim",
+     "importance": 2,
+     "in_queue": false,
+     "cue": "What does Marcus believe about the gods?",
+     "answer_terms": [
+      "exist",
+      "care"
+     ],
+     "verify_score": 100.0
+    },
+    {
+     "text": "Life and death, pain and pleasure come to good and bad people alike.",
+     "quote": "death certainly, and life, honor and dishonor, pain and pleasure,--all these things equally happen to good men and bad",
      "page_no": 6,
      "kind": "claim",
      "importance": 3,
      "in_queue": true,
-     "cue": "What are death, life, honor, dishonor, pain, and pleasure?",
+     "cue": "What do good and bad people have in common?",
      "answer_terms": [
-      "neither good nor evil"
-     ],
-     "verify_score": 100.0
-    },
-    {
-     "text": "A person excited by anger seems to turn away from reason with a certain pain and unconscious contraction.",
-     "quote": "he who is excited by anger seems to turn away from reason with a certain pain and unconscious contraction",
-     "page_no": 5,
-     "kind": "example",
-     "importance": 2,
-     "in_queue": false,
-     "cue": "How does a person excited by anger seem to turn away from reason?",
-     "answer_terms": [
+      "life",
+      "death",
       "pain",
-      "unconscious contraction"
+      "pleasure"
      ],
      "verify_score": 100.0
     }
@@ -357,121 +346,103 @@
     "Theophrastus",
     "offenses"
    ],
-   "rejected_count": 4,
-   "proposed": 15,
-   "rejected": {
-    "span": 4
-   },
+   "rejected_count": 0,
+   "proposed": 5,
+   "rejected": {},
    "trace": [
     [
-     "archivist",
+     "editor",
      1,
-     "get_book_terms",
-     "0 terms"
-    ],
-    [
-     "archivist",
-     2,
-     "propose_ideas",
-     "proposed 9, accepted 5, rejected 4 (span)"
+     "choose_ideas",
+     "5 ideas chosen ahead of time, each checked against the page"
     ]
-   ]
+   ],
+   "question": {
+    "en-IN": "Death comes to good and bad people alike. What reason could there be not to fear it?",
+    "hi-IN": "मौत अच्छे-बुरे सबको आती है। फिर उससे न डरने की क्या वजह हो सकती है?",
+    "page_no": 7,
+    "quote": "he will then consider it to be nothing else than an operation of nature"
+   }
   },
   {
    "pages": [
     [
-     "12. How quickly all things disappear,--in the universe the bodies themselves, but in time the remembrance of them. What is the nature of all sensible things, and particularly those which attract with the bait of pleasure or terrify by pain, or are noised abroad by vapory fame; how worthless, and contemptible, and sordid, and perishable, and dead they are,--all this it is the part of the intellectual faculty to observe. To observe too who these are whose opinions and voices give reputation; what death is, and the fact that, if a man looks at it in itself, and by the abstractive power of reflection resolves into their parts all the things which present themselves to the imagination in it, he will then consider it to be nothing else than an operation of nature; and if any one is afraid of an operation of nature, he is a child. This, however, is not only an operation of nature, but it is also a thing which conduces to the purposes of nature. To observe too how man comes near to the Deity, and by what part of him, and when this part of man is so disposed+ (vi. 28).",
+     "12. How quickly all things disappear,--in the universe the bodies themselves, but in time the remembrance of them. What is the nature of all sensible things, and particularly those which attract with the bait of pleasure or terrify by pain, or are noised abroad by vapory fame; how worthless, and contemptible, and sordid, and perishable, and dead they are,--all this it is the part of the intellectual faculty to observe. To observe too who these are whose opinions and voices give reputation; what death is, and the fact that, if a man looks at it in itself, and by the abstractive power of reflection resolves into their parts all the things which present themselves to the imagination in it, he will then consider it to be nothing else than an operation of nature; and if any one is afraid of an operation of nature, he is a child. This, however, is not only an operation of nature, but it is also a thing which conduces to the purposes of nature. To observe too how man comes near to the Deity, and by what part of him, and when this part of man is so disposed (vi. 28).",
      "13. Nothing is more wretched than a man who traverses everything in a round, and pries into the things beneath the earth, as the poet says, and seeks by conjecture what is in the minds of his neighbors, without perceiving that it is sufficient to attend to the daemon within him, and to reverence it sincerely. And reverence of the daemon consists in keeping it pure from passion and thoughtlessness, and dissatisfaction with what comes from gods and men. For the things from the gods merit veneration for their excellence; and the things from men should be dear to us by reason of kinship; and sometimes even, in a manner, they move our pity by reason of men's ignorance of good and bad; this defect being not less than that which deprives us of the power of distinguishing things that are white and black."
     ],
     [
-     "Pindar, in the Theaetetus of Plato. See xi. 1.",
-     "14. Though thou shouldest be going to live three thousand years and as many times ten thousand years, still remember that no man loses any other life than this which he now lives, nor lives any other than this which he now loses. The longest and shortest are thus brought to the same. For the present is the same to all, though that which perish is not the same;+ and so that which is lost appears to be a mere moment. For a man cannot lose either the past or the future: for what a man has not, how can any one take this from him? These two things then thou must bear in mind; the one, that all things from eternity are of like forms and come round in a circle, and that it makes no difference whether a man shall see the same things during a hundred years, or two hundred, or an infinite time; and the second, that the longest liver and he who will die soonest lose just the same. For the present is the only thing of which a man can be deprived, if it is true that this is the only thing which he has, and that a man cannot lose a thing if he has it not.",
-     "See Gataker's note."
+     "14. Though thou shouldest be going to live three thousand years and as many times ten thousand years, still remember that no man loses any other life than this which he now lives, nor lives any other than this which he now loses. The longest and shortest are thus brought to the same. For the present is the same to all, though that which perish is not the same; and so that which is lost appears to be a mere moment. For a man cannot lose either the past or the future: for what a man has not, how can any one take this from him? These two things then thou must bear in mind; the one, that all things from eternity are of like forms and come round in a circle, and that it makes no difference whether a man shall see the same things during a hundred years, or two hundred, or an infinite time; and the second, that the longest liver and he who will die soonest lose just the same. For the present is the only thing of which a man can be deprived, if it is true that this is the only thing which he has, and that a man cannot lose a thing if he has it not."
     ]
    ],
-   "words": 567,
+   "words": 555,
    "ideas": [
     {
-     "text": "Anyone who fears an operation of nature is a child.",
+     "text": "Everything disappears quickly, and is soon forgotten.",
+     "quote": "How quickly all things disappear,--in the universe the bodies themselves, but in time the remembrance of them",
+     "page_no": 7,
+     "kind": "claim",
+     "importance": 2,
+     "in_queue": false,
+     "cue": "What happens to all things in the end?",
+     "answer_terms": [
+      "disappear",
+      "forgotten"
+     ],
+     "verify_score": 100.0
+    },
+    {
+     "text": "Death is only a part of nature, and it is childish to fear it.",
      "quote": "if any one is afraid of an operation of nature, he is a child",
      "page_no": 7,
      "kind": "claim",
      "importance": 3,
      "in_queue": true,
-     "cue": "According to the text, what should we think of someone who is afraid of a natural operation?",
+     "cue": "What does Marcus say about being afraid of death?",
      "answer_terms": [
+      "nature",
+      "childish",
       "child"
      ],
      "verify_score": 100.0
     },
     {
-     "text": "No man loses any life other than the one he now lives, nor lives any other than the one he now loses.",
-     "quote": "no man loses any other life than this which he now lives, nor lives any other than this which he now loses",
+     "text": "Nobody is more miserable than someone always guessing what others think.",
+     "quote": "seeks by conjecture what is in the minds of his neighbors, without perceiving that it is sufficient to attend to the daemon within him",
+     "page_no": 7,
+     "kind": "claim",
+     "importance": 2,
+     "in_queue": false,
+     "cue": "Who does Marcus say is truly wretched?",
+     "answer_terms": [
+      "others think",
+      "neighbours"
+     ],
+     "verify_score": 100.0
+    },
+    {
+     "text": "You can only lose the present, because it is all you have.",
+     "quote": "the present is the only thing of which a man can be deprived",
+     "page_no": 8,
+     "kind": "reason",
+     "importance": 3,
+     "in_queue": true,
+     "cue": "What is the only thing you can lose?",
+     "answer_terms": [
+      "present"
+     ],
+     "verify_score": 100.0
+    },
+    {
+     "text": "Someone who lives long and someone who dies soon lose the same.",
+     "quote": "the longest liver and he who will die soonest lose just the same",
      "page_no": 8,
      "kind": "claim",
      "importance": 3,
      "in_queue": true,
-     "cue": "What does the author say about the lives a person actually loses and lives?",
+     "cue": "How does a long life compare with a short one?",
      "answer_terms": [
-      "this which he now lives",
-      "this which he now loses"
-     ],
-     "verify_score": 100.0
-    },
-    {
-     "text": "Reverence for the inner daemon consists in keeping it pure from passion and thoughtlessness, and in being dissatisfied with what comes from gods and men.",
-     "quote": "reverence of the daemon consists in keeping it pure from passion and thoughtlessness, and dissatisfaction with what comes from gods and men",
-     "page_no": 7,
-     "kind": "definition",
-     "importance": 2,
-     "in_queue": false,
-     "cue": "How does the text define reverence for the daemon within a person?",
-     "answer_terms": [
-      "pure from passion",
-      "thoughtlessness",
-      "dissatisfaction"
-     ],
-     "verify_score": 100.0
-    },
-    {
-     "text": "Things from the gods merit veneration for their excellence, and things from men should be dear to us because of kinship.",
-     "quote": "the things from the gods merit veneration for their excellence; and the things from men should be dear to us by reason of kinship",
-     "page_no": 7,
-     "kind": "claim",
-     "importance": 2,
-     "in_queue": false,
-     "cue": "What two sources of things does the author say deserve particular attitudes, and what are those attitudes?",
-     "answer_terms": [
-      "veneration",
-      "excellence",
-      "kinship"
-     ],
-     "verify_score": 100.0
-    },
-    {
-     "text": "A man cannot lose the past or the future because he does not possess them.",
-     "quote": "a man cannot lose either the past or the future: for what a man has not, how can any one take this from him",
-     "page_no": 8,
-     "kind": "reason",
-     "importance": 2,
-     "in_queue": false,
-     "cue": "Why does the author say a person cannot lose the past or the future?",
-     "answer_terms": [
-      "has not",
-      "take this from him"
-     ],
-     "verify_score": 100.0
-    },
-    {
-     "text": "The longest liver and the one who will die soonest lose just the same.",
-     "quote": "the longest liver and he who will die soonest lose just the same",
-     "page_no": 8,
-     "kind": "claim",
-     "importance": 2,
-     "in_queue": false,
-     "cue": "What do the longest liver and the soonest to die have in common according to the passage?",
-     "answer_terms": [
-      "lose just the same"
+      "same",
+      "equal"
      ],
      "verify_score": 100.0
     }
@@ -481,26 +452,23 @@
     "daemon",
     "gods"
    ],
-   "rejected_count": 2,
-   "proposed": 8,
-   "rejected": {
-    "span": 1,
-    "support": 1
-   },
+   "rejected_count": 0,
+   "proposed": 5,
+   "rejected": {},
    "trace": [
     [
-     "archivist",
+     "editor",
      1,
-     "get_book_terms",
-     "0 terms"
-    ],
-    [
-     "archivist",
-     2,
-     "propose_ideas",
-     "proposed 8, accepted 6, rejected 2 (span, support)"
+     "choose_ideas",
+     "5 ideas chosen ahead of time, each checked against the page"
     ]
-   ]
+   ],
+   "question": {
+    "en-IN": "Marcus says the longest life and the shortest lose the same thing. Then what is there to hold on to?",
+    "hi-IN": "मार्कस कहते हैं कि लंबी और छोटी ज़िंदगी, दोनों एक ही चीज़ खोती हैं। फिर इंसान किस सहारे जिए?",
+    "page_no": 10,
+    "quote": "What then is that which is able to conduct a man? One thing, and only one, philosophy"
+   }
   },
   {
    "pages": [
@@ -516,116 +484,99 @@
    "words": 479,
    "ideas": [
     {
-     "text": "Being vexed at anything which happens is a separation of ourselves from nature.",
+     "text": "Everything is a matter of opinion.",
+     "quote": "Remember that all is opinion. For what was said by the Cynic Monimus is manifest",
+     "page_no": 9,
+     "kind": "claim",
+     "importance": 2,
+     "in_queue": false,
+     "cue": "What does Marcus say everything comes down to?",
+     "answer_terms": [
+      "opinion"
+     ],
+     "verify_score": 100.0
+    },
+    {
+     "text": "To be angry about what happens is to cut yourself off from nature.",
      "quote": "to be vexed at anything which happens is a separation of ourselves from nature",
      "page_no": 9,
-     "kind": "reason",
+     "kind": "claim",
      "importance": 3,
      "in_queue": true,
-     "cue": "What does the text say about reacting to events?",
+     "cue": "What happens when you resent what life brings?",
      "answer_terms": [
-      "vexed",
+      "cut off",
       "separation",
       "nature"
      ],
      "verify_score": 100.0
     },
     {
-     "text": "Of human life the time is a point and the substance is in a flux.",
+     "text": "You harm your soul when you pretend and are not sincere.",
+     "quote": "when it plays a part, and does or says anything insincerely and untruly",
+     "page_no": 9,
+     "kind": "claim",
+     "importance": 2,
+     "in_queue": false,
+     "cue": "How does pretending affect the soul?",
+     "answer_terms": [
+      "harm"
+     ],
+     "verify_score": 100.0
+    },
+    {
+     "text": "Life is short, and everything in it keeps changing.",
      "quote": "Of human life the time is a point, and the substance is in a flux",
      "page_no": 10,
      "kind": "claim",
      "importance": 3,
      "in_queue": true,
-     "cue": "According to this passage, what is the nature of the substance of human life?",
+     "cue": "How does Marcus describe human life?",
      "answer_terms": [
-      "point",
+      "short",
+      "changing",
       "flux"
      ],
      "verify_score": 100.0
     },
     {
-     "text": "Everything which belongs to the body is a stream, and what belongs to the soul is a dream and vapor.",
-     "quote": "everything which belongs to the body is a stream, and what belongs to the soul is a dream and vapor",
+     "text": "Only philosophy can guide us through life.",
+     "quote": "What then is that which is able to conduct a man? One thing, and only one, philosophy",
      "page_no": 10,
      "kind": "claim",
      "importance": 3,
      "in_queue": true,
-     "cue": "What metaphor describes the body, and what two images describe the soul?",
-     "answer_terms": [
-      "stream",
-      "dream",
-      "vapor"
-     ],
-     "verify_score": 100.0
-    },
-    {
-     "text": "One thing, and only one, philosophy.",
-     "quote": "One thing, and only one, philosophy",
-     "page_no": 10,
-     "kind": "claim",
-     "importance": 3,
-     "in_queue": true,
-     "cue": "What is the only thing able to conduct a man through life?",
+     "cue": "What can guide a person through all this?",
      "answer_terms": [
       "philosophy"
      ],
      "verify_score": 100.0
     },
     {
-     "text": "The soul turns away from any man or moves toward him with the intention of injuring.",
-     "quote": "when it turns away from any man, or even moves towards him with the intention of injuring",
-     "page_no": 9,
-     "kind": "example",
-     "importance": 2,
-     "in_queue": false,
-     "cue": "What else mattered in that part?",
-     "answer_terms": [
-      "turns away",
-      "intention of injuring"
-     ],
-     "verify_score": 100.0
-    },
-    {
-     "text": "Nothing is evil which is according to nature.",
+     "text": "Wait for death calmly, because nothing natural is evil.",
      "quote": "nothing is evil which is according to nature",
      "page_no": 10,
-     "kind": "reason",
-     "importance": 2,
-     "in_queue": false,
-     "cue": "Why should a man not fear the dissolution of the elements?",
+     "kind": "claim",
+     "importance": 3,
+     "in_queue": true,
+     "cue": "How should we feel about death, and why?",
      "answer_terms": [
-      "according to nature"
+      "natural",
+      "nature"
      ],
      "verify_score": 100.0
     }
    ],
    "keyterms": [],
-   "rejected_count": 9,
-   "proposed": 18,
-   "rejected": {
-    "support": 8,
-    "span": 1,
-    "repeat": 3
-   },
+   "rejected_count": 0,
+   "proposed": 6,
+   "rejected": {},
    "trace": [
     [
-     "archivist",
+     "editor",
      1,
-     "get_book_terms",
-     "0 terms"
-    ],
-    [
-     "archivist",
-     2,
-     "propose_ideas",
-     "proposed 9, accepted 3, rejected 6 (support, span)"
-    ],
-    [
-     "archivist",
-     3,
-     "propose_ideas",
-     "proposed 9, accepted 3, rejected 6 (support, repeat)"
+     "choose_ideas",
+     "6 ideas chosen ahead of time, each checked against the page"
     ]
    ]
   }

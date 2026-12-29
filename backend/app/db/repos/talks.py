@@ -37,6 +37,10 @@ async def get(conn: Conn, user_id: str, talk_id: str) -> dict[str, Any] | None:
     return await (await conn.execute("SELECT id, title, book_id, updated_at FROM talks WHERE user_id = %s AND id = %s", (user_id, talk_id))).fetchone()
 
 
+async def forget(conn: Conn, user_id: str, talk_id: str) -> bool:
+    return (await conn.execute("DELETE FROM talks WHERE user_id = %s AND id = %s", (user_id, talk_id))).rowcount == 1
+
+
 async def turns(conn: Conn, user_id: str, talk_id: str) -> list[dict[str, Any]]:
     return await (await conn.execute(
         """SELECT said.n, said.text AS said, axo.text AS reply

@@ -29,6 +29,11 @@ async def one(talk_id: str, user: Reader) -> dict[str, Any]:
     return await talks.one(user, talk_id)
 
 
+@router.delete("/{talk_id}", status_code=204)
+async def forget(talk_id: str, user: Reader) -> None:
+    await talks.forget(user, talk_id)
+
+
 @router.post("/{talk_id}/hear", response_model=Spoken)
 async def hear(talk_id: str, user: Reader, file: Annotated[UploadFile, File()]) -> dict[str, Any]:
     """Words for up to 30 seconds of speech. The sound is not stored."""

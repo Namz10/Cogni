@@ -74,9 +74,15 @@ def test_thresholds_turn_doubt_into_unsure():
 
 
 def test_torn_between_remembered_and_partly_still_gives_credit():
-    assert ev.judge({"recalled": 0.44, "partial": 0.44, "contradicted": 0.02, "absent": 0.10}).label == "partial"
+    assert ev.judge({"recalled": 0.17, "partial": 0.54, "contradicted": 0.04, "absent": 0.25}).label == "partial"
     assert ev.judge({"recalled": 0.13, "partial": 0.49, "contradicted": 0.03, "absent": 0.35}).label == "unsure"  # may well have been left out
     assert ev.judge({"recalled": 0.02, "partial": 0.22, "contradicted": 0.39, "absent": 0.37}).label == "unsure"
+
+
+def test_told_in_your_own_words_is_not_half_of_it():
+    assert ev.judge({"recalled": 0.46, "partial": 0.44, "contradicted": 0.03, "absent": 0.07}).label == "recalled"  # "every January he goes home to his country"
+    assert ev.judge({"recalled": 0.30, "partial": 0.56, "contradicted": 0.04, "absent": 0.10}).label == "recalled"
+    assert ev.judge({"recalled": 0.11, "partial": 0.81, "contradicted": 0.02, "absent": 0.06}).label == "partial"  # a cheetah, but not that it walks free
 
 
 def test_backlog_keeps_minor_ideas_out_of_queue():
@@ -111,13 +117,13 @@ def test_recall_probability_falls_over_time():
 def test_plan_picks_the_book_in_hand_and_old_actions():
     today = T0.date()
 
-    def session(i, book, ago, page_to, action=None):
+    def session(i, book, ago, action=None):
         when = T0 - timedelta(days=ago)
-        return SessionView(i, book, when.date(), when, page_to, 5, action)
+        return SessionView(i, book, when.date(), when, 5, action)
 
-    books = [BookView("a", "reading", T0 - timedelta(days=30), 300), BookView("b", "reading", T0 - timedelta(days=9), None),
+    books = [BookView("a", "reading", T0 - timedelta(days=30), 300, 52), BookView("b", "reading", T0 - timedelta(days=9), None, 20),
              BookView("c", "finished", T0, None)]
-    sessions = [session("s1", "b", 8, 20, "Call Asha"), session("s2", "a", 2, 52, "Too soon"), session("s3", "b", 20, 5, "Expired")]
+    sessions = [session("s1", "b", 8, "Call Asha"), session("s2", "a", 2, "Too soon"), session("s3", "b", 20, "Expired")]
     p = plan_today(today=today, now=T0, floor_pages=2, goal_pages=10, review_cap=8, books=books, sessions=sessions, ideas=[])
     assert (p.active_book_id, p.next_page, p.due_action_session_ids) == ("a", 53, ["s1"])
     assert plan_today(today=today, now=T0, floor_pages=2, goal_pages=10, review_cap=8, books=[], sessions=[], ideas=[]).active_book_id is None

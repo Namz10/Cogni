@@ -218,6 +218,20 @@ async def test_ideas_are_shown_in_the_readers_language(start, sarvam):
     assert sarvam.translated[0]["target_language_code"] == "ta-IN"
 
 
+async def test_ideas_are_translated_together_so_people_keep_their_gender(start, sarvam):
+    c = await start([("Idea one", 3), ("Idea two", 2)], speak_lang="hi-IN")
+    sarvam.together = ["पहली बात", "दूसरी बात"]
+    await tell(c)
+    assert {i["text_local"] for i in (await report(c))["items"]} == {"पहली बात", "दूसरी बात"} and not sarvam.translated
+
+
+async def test_a_translation_that_lost_a_line_is_not_used(start, sarvam):
+    c = await start([("Idea one", 3), ("Idea two", 2)], speak_lang="hi-IN")
+    sarvam.together = ["पहली बात"]
+    await tell(c)
+    assert {i["text_local"] for i in (await report(c))["items"]} == {"अनुवाद: Idea one", "अनुवाद: Idea two"}
+
+
 # The results
 
 async def test_a_check_shows_everything_at_once_and_asks_nothing(start, sarvam):
@@ -324,3 +338,10 @@ async def test_results_are_kept_even_if_the_reader_just_leaves(start, sarvam):
     assert (await c.get("/vault")).json() == []  # before the retelling this would give the ideas away
     await tell(c)
     assert [i["text"] for i in (await c.get("/vault")).json()] == ["Idea one"]
+
+
+async def test_a_second_telling_is_not_dropped_in_silence(start, sarvam):
+    c = await start()
+    await tell(c)
+    assert (await c.post(f"{c.at}/retell", json={"text": RETELLING})).status_code == 200  # the same words: a double tap
+    assert (await c.post(f"{c.at}/retell", json={"text": "Something else, from another tab"})).json()["error"]["code"] == "already_told"

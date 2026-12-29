@@ -26,7 +26,7 @@ class FakeSarvam:
         self.parse_calls = self.running_polls = self.failing_jobs = 0
         self.script = []  # tool calls per Archivist step; once empty, the model commits
         self.chats, self.decisions, self.languages = [], [], []
-        self.nouls = {"pages_read": 0.05, "quote": 0.97, "question": 0.03, "idea": 0.9, "first": 0.9, "friends_reply": 0.05}  # by the key in state
+        self.nouls = {"pages_read": 0.05, "quote": 0.97, "question": 0.03, "idea": 0.9, "first": 0.9, "friends_reply": 0.05, "what_they_said": 0.02, "passage": 0.97, "line": 0.9}  # by the key in state
         self.chat_status = self.speech_status = 200
         self.heard = {}  # transcript by audio bytes
         self.transcribed, self.spoken, self.translated = [], [], []
@@ -36,6 +36,9 @@ class FakeSarvam:
         self.pointed_words = "marcus expects rude  people"
         self.doubt = lambda body: {"found": True, "quote": " ".join(re.sub(r"<[^>]+>", " ", body["messages"][1]["content"]).split()[:8]), "answer": "It means they are afraid."}
         self.doubt_kinds, self.doubts, self.embedded, self.dictated = {}, [], [], []  # kind by a phrase in the question; anything else asks for a word
+        self.asides = []  # the telling and the translating, kept apart so that a test can count the rest
+        self.told = []  # what a friend would hear about the pages; nothing, and the Archivist reads them alone
+        self.together = []  # a whole check's ideas in the reader's language; nothing, and they are translated one by one
         self.recap = "A recap."  # what a chat without tools says
         self.curious = {}  # by a phrase in a question that brings a reader back: (ahead, matters, comes_up, answered)
         self.link = {"today": 0, "earlier": 0, "relation": "agrees", "line": ""}
@@ -102,18 +105,25 @@ class FakeSarvam:
         if "what_they_read" in body.get("state", {}):
             self.decisions.append(body)
             order = ("ahead", "matters", "comes_up", "answered")
-            views = {n: next((v for phrase, v in self.curious.items() if phrase in q["instructions"]), (0.1, 0.9, 0.9, 0.9))[order.index(n.rpartition("_")[0])] for n, q in body["questions"].items()}
+            order += ("known",)
+            views = {n: 0.1 if n.startswith("known") else next((v for phrase, v in self.curious.items() if phrase in q["instructions"]), (0.1, 0.9, 0.9, 0.9))[order.index(n.rpartition("_")[0])] for n, q in body["questions"].items()}
             return httpx.Response(200, json={"answers": {n: {"type": "noul", "noul": v} for n, v in views.items()}, "model": "sarvam-prism", "usage": {"input_tokens": 50, "output_tokens": 0}})
         if "questions" in body:
             self.decisions.append(body)
             value = next(v for k, v in self.nouls.items() if k in body["state"])
             value = value(body) if callable(value) else value
             return httpx.Response(200, json={"answers": {q: {"type": "noul", "noul": value} for q in body["questions"]}, "model": "sarvam-prism", "usage": {"input_tokens": 50, "output_tokens": 0}})
-        self.chats.append(body)
+        side = body["messages"][0]["content"].startswith(("Someone read these pages", "Translate these sentences"))
+        (self.asides if side else self.chats).append(body)
         if self.chat_status != 200:
             return httpx.Response(self.chat_status, json={"error": {"message": "no", "code": "x"}})
         tools = {t["function"]["name"] for t in body.get("tools") or []}
-        if body["model"] == "gemma4":
+        told = body["messages"][0]["content"]
+        if told.startswith("Someone read these pages"):
+            return self._say(body, [], json.dumps({"told": self.told}))
+        if told.startswith("Translate these sentences"):
+            return self._say(body, [], json.dumps({"lines": self.together}, ensure_ascii=False))
+        if told.startswith("You explain a book"):
             self.doubts.append(body)
             said = self.doubt(body) if callable(self.doubt) else self.doubt
             return self._say(body, [], said if isinstance(said, str) else json.dumps(said, ensure_ascii=False))
