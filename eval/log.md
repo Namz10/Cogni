@@ -390,3 +390,26 @@ Nine ways to say it, in English, Hindi, Hinglish and Tamil, most of them indirec
 
 Readers in the second user test were told "Half of it" for things they had told in full: when "remembered" and "partly" came out nearly even, the check always took "partly". Now it says "remembered" when Prism gives that at least 0.25.
 On the 184 labels, ideas rightly called remembered went from 50 to 58 of 61, with no new mistakes. The ten that were truly half told reach 0.17 at most, typed or spoken. Of 16 "Half of it" from that user test, the 12 undeserved ones are gone and the 4 fair ones stay.
+
+## 29 December, afternoon: the last runs, on the final code
+
+**The live site**, `scripts/e2e_live.py`, one run from India: 21 of 23 checks. The two that failed are Axo's speed. Words came 2.2 s after a turn ended and the voice 2.9 s, medians of 20 turns, slowest 3.5 and 4.3 s.
+The same script against a server on the laptop, the same morning: 23 of 23, words 0.4 s and voice 0.6 s. The code is the same, so this is distance: an empty request to Frankfurt and back takes 0.3 to 0.5 s, and a turn needs several.
+
+| | Local | Live |
+|---|---|---|
+| Typed doubt to Lumen's answer | 1.9 s | 1.2 s |
+| Spoken sample to full results | 4.1 s | 3.9 s |
+| Typed retelling to full results | 2.0 s | 3.0 s |
+| Photo to checked ideas | 7.4 s | 6.5 s |
+
+**Axo**, `eval/axo.py`, 112 replies on the current instructions. Claude read them all. No name, event or ending the reader hadn't mentioned, and no marks. The slips:
+
+- Asked who did it in *The Speckled Band*, both runs suspected "someone close to her". Nobody had said that.
+- 13 replies asked two things at once, and 3 were longer than 40 words.
+- Outside this test, while the README's pictures were taken: told of "dried fruit" in *The Cabuliwallah*, Axo said "raisins and almonds". Prism let it through.
+
+**The question that calls a reader back**, `eval/curiosity.py`: 20 of 20 places got one. Nine are the hand-picked ones of the four books inside Cogni, eleven were written on the spot in 3.1 to 16.8 s, median 4.3 s. Claude read them all and found none that tells what happens next.
+None of the eleven came with a line that answers it in the very next part.
+
+**Tests:** 369 on the server, 27 in the frontend, 45 browser runs on desktop and phone, and 156 colour pairs. All pass.
