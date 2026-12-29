@@ -19,7 +19,7 @@ from collections.abc import Awaitable, Callable, Sequence
 from dataclasses import dataclass
 
 from app.domain.passages import Passage, unknown_names
-from app.domain.text import LANGUAGES, find_span, spoken_language, tidy, words
+from app.domain.text import LANGUAGES, find_span, is_hinglish, spoken_language, tidy, words
 from app.domain.verifier import verify_quote
 from app.sarvam import prism
 from app.sarvam.gateway import Caller, gateway
@@ -50,6 +50,12 @@ _HOW = {
 }
 
 # Never written by a model, so they can't give anything away: not even whether there is something to give away.
+_FIXED_HINGLISH = {  # for Hindi typed in English letters, which is how many people type it
+    "ahead": "Mere paas sirf wahi pages hain jo aapne padhe hain, isliye aage ki baat yahan nahi milegi. In pages ke baare mein kuch bhi poochhiye.",
+    "missing": "Aapke padhe hue pages mein iska jawab nahi hai. Inmein se kisi word, line ya insaan ke baare mein poochhiye.",
+    "other": "Yahan sirf is kitaab par madad milti hai, aapke padhe hue pages se. Kisi word ya line ke baare mein poochhiye.",
+    "unsure": "Bina andaaza lagaye ise samjhana mumkin nahi, isliye rehne dete hain. Kisi ek word ya ek line ke baare mein poochhiye.",
+}
 _FIXED = {
     "ahead": {
         "en-IN": "I only know the pages you've read, so I can't say what comes later. Ask me about anything on them.",
@@ -133,7 +139,8 @@ class Answer:
 
 
 def fixed(why: str, doubt: Doubt) -> Answer:
-    return Answer(why, _FIXED[why][spoken_language(doubt.question, doubt.language)], False)
+    lang = spoken_language(doubt.question, doubt.language)
+    return Answer(why, _FIXED_HINGLISH[why] if lang == "en-IN" and is_hinglish(doubt.question) else _FIXED[why][lang], False)
 
 
 async def sort(caller: Caller, question: str, page: str = "") -> str:

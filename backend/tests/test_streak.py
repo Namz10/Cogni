@@ -50,12 +50,13 @@ def test_today_unread_does_not_break_the_streak():
 
 def test_below_floor_breaks_without_a_rest_day():
     assert run(3, 1, 3).days == 1
+    assert run(*[2] * 5, 0, 2, 0, 2).rested == ()  # the day off that saved the last streak isn't part of this one
 
 
 def test_five_days_earn_a_rest_day_that_saves_the_streak():
     assert run(*[2] * 5).rest_days == 1
     s = run(*[2] * 5, 0, 2)
-    assert (s.days, s.rest_days) == (6, 0)
+    assert (s.days, s.rest_days, s.rested) == (6, 0, (D + timedelta(days=5),))
 
 
 def test_bank_is_capped_at_two():

@@ -79,7 +79,9 @@ async def _place(user: dict[str, Any], book_id: str) -> Place | None:
             after = await library.part(conn, slug, n + 1)
             by_hand = before[-1].get("question")
             ahead = {pages_of(n + 1)[0] + i: "\n".join(p) for i, p in enumerate(after["pages"])}
-            return Place(*about, " ".join("\n".join(p for part in before for page in part["pages"] for p in page).split()[-END_WORDS:]), ahead, tuple(said), slug, last["open_question"],
+            chapter = (before[-1]["place"] or {}).get("chapter")  # it can say who "I" is
+            text = " ".join("\n".join(p for part in before for page in part["pages"] for p in page).split()[-END_WORDS:])
+            return Place(*about, f"{chapter}\n{text}" if chapter else text, ahead, tuple(said), slug, last["open_question"],
                          {"question": by_hand[user["speak_lang"]], "quote": by_hand["quote"], "page_no": by_hand["page_no"]} if by_hand and user["speak_lang"] in by_hand else None)
         ideas = await repo.checked_ideas(conn, uid, book_id, 8)
     if not ideas and not last["open_question"]:

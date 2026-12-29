@@ -221,6 +221,12 @@ def test_fixed_replies_speak_every_language_and_hint_at_nothing():
         for lang, text in replies.items():
             assert spoken_language(text, lang) == lang, (lang, text)
             assert not lumen._HINT.search(text), text
+    assert lumen._FIXED_HINGLISH.keys() == lumen._FIXED.keys()
+
+
+@pytest.mark.parametrize(("question", "starts"), [("Aage kya hoga? Kaun marega?", "Mere paas"), ("What happens next?", "I only know"), ("आगे क्या होगा?", "मेरे पास")])
+def test_a_fixed_reply_is_in_the_language_of_the_question(question, starts):
+    assert lumen.fixed("ahead", lumen.Doubt(question, "Dracula", ())).text.startswith(starts)
 
 
 # The reader's own book

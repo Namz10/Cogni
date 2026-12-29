@@ -143,6 +143,18 @@ async def test_a_finished_paper_book_starts_again_where_it_is_opened(new_client)
     assert await log(5, 8) == 11
 
 
+async def test_a_favourite_part_once_more_leaves_the_book_finished(new_client):
+    c = await new_client()
+    for n in range(1, 7):
+        await c.post(f"/library/kabuliwala/{n}/finish")
+    await c.post("/library/kabuliwala/2/finish")
+    book = (await c.get("/books")).json()[0]
+    assert (book["status"], book["last_page"]) == ("finished", book["total_pages"])
+    await c.post("/library/kabuliwala/1/finish")  # from the beginning: a second reading
+    book = (await c.get("/books")).json()[0]
+    assert (book["status"], book["last_page"]) == ("reading", 2)
+
+
 # Questions written by hand, and questions that are kept
 
 
@@ -218,3 +230,16 @@ def test_every_part_that_comes_with_cogni_has_its_question():
             answer = parts[(q["page_no"] - 1) // 2]["pages"][(q["page_no"] - 1) % 2]
             assert q["quote"] in " ".join(answer), (work, n)
         assert "question" not in parts[-1]
+
+
+async def test_who_only_looked_ahead_can_take_it_back(new_client):
+    c = await new_client()
+    first = (await c.post("/library/kabuliwala/1/finish")).json()["id"]
+    assert (await c.get(f"/sessions/{first}/after")).json()["skipped"] is False
+    assert (await c.delete(f"/sessions/{first}")).status_code == 409  # read is read
+    last = (await c.post("/library/kabuliwala/6/finish")).json()["id"]
+    after = (await c.get(f"/sessions/{last}/after")).json()
+    assert after["skipped"] is True and after["finished"] is None  # four parts are still unread
+    assert (await c.delete(f"/sessions/{last}")).status_code == 204
+    book = (await c.get("/books")).json()[0]
+    assert (book["status"], book["last_page"]) == ("reading", 2)

@@ -1,9 +1,11 @@
 import { type FormEvent, useEffect, useRef, useState } from "react";
-import { type Me, api } from "../lib/api";
+import { BASE, type Me, api } from "../lib/api";
 import { useAction } from "../lib/hooks";
 import { turnOff } from "../lib/push";
+import { Link } from "../lib/router";
 import { Confirm, Failure, Field, Page, ThemePicker } from "../ui";
-import { LanguagePicker, NameField, Promises, timeZone } from "./Landing";
+import { asName } from "./Home";
+import { LanguagePicker, NameField, PasswordField, Promises, timeZone } from "./Landing";
 
 /** The sample becomes an account, with everything in it. */
 function KeepIt({ onMe }: { onMe: (me: Me) => void }) {
@@ -20,7 +22,7 @@ function KeepIt({ onMe }: { onMe: (me: Me) => void }) {
       <div><h2>Keep what you've read</h2><p>The sample is deleted a day after you started. Give it a name and a password, and it's your account, with everything in it.</p></div>
       <form className="stack wide" onSubmit={submit}>
         <NameField isNew />
-        <Field label="Password" hint="At least 8 characters. It can't be recovered, so keep it safe."><input name="password" type="password" autoComplete="new-password" required minLength={8} maxLength={200} /></Field>
+        <PasswordField isNew />
         <Failure message={error} />
         <div><button className="primary big" disabled={busy}>{busy ? "One moment…" : "Keep it"}</button></div>
       </form>
@@ -31,6 +33,7 @@ function KeepIt({ onMe }: { onMe: (me: Me) => void }) {
 export function Settings({ me, onMe, onSignOut }: { me: Me; onMe: (me: Me) => void; onSignOut: () => void }) {
   const [draft, setDraft] = useState(me);
   const [saved, setSaved] = useState(false);
+  const [sampled] = useState(me.is_demo);
   const { busy, error, run } = useAction();
   const { busy: leaving, error: leaveError, run: leave } = useAction();
   const set = (changes: Partial<Me>) => { setSaved(false); setDraft({ ...draft, ...changes }); };
@@ -47,7 +50,7 @@ export function Settings({ me, onMe, onSignOut }: { me: Me; onMe: (me: Me) => vo
   });
   return (
     <Page title="Settings">
-      {me.is_demo && <KeepIt onMe={onMe} />}
+      {me.is_demo ? <KeepIt onMe={onMe} /> : sampled && <section className="solid sun section" style={{ maxWidth: "40rem" }} role="status"><div><h2>It's yours now, {asName(me.handle)}</h2><p>Your pages, ideas and talks are all here, and they stay. Next time, sign in with this name and your password.</p></div><div><Link to="/" className="button primary">Read on</Link></div></section>}
       <section className="card" style={{ maxWidth: "40rem" }}><ThemePicker /></section>
       <form className="card stack wide" style={{ maxWidth: "40rem", gap: "1.5rem" }} onSubmit={(e) => { e.preventDefault(); void save(); }}>
         <Field label="Your language" hint="Tembo, Lumen and Axo use this one. You can speak in any. Cogni's buttons are in English for now."><LanguagePicker value={draft.speak_lang} onChange={(speak_lang) => set({ speak_lang })} /></Field>
@@ -68,8 +71,9 @@ export function Settings({ me, onMe, onSignOut }: { me: Me; onMe: (me: Me) => vo
         <Failure message={error} />
       </form>
       <section className="card stack" style={{ maxWidth: "40rem" }}>
-        <h2>{me.is_demo ? "This is a sample account" : `Signed in as ${me.handle}`}</h2>
+        <h2>{me.is_demo ? "This is a sample account" : `Signed in as ${asName(me.handle)}`}</h2>
         <button type="button" disabled={leaving} onClick={() => leave(async () => { await turnOff(); await api.logout(); onSignOut(); })}>{me.is_demo ? "Leave the sample" : "Sign out"}</button>
+        <a className="button quiet" href={`${BASE}/export.md`} download>Take your Memory with you (Markdown)</a>
         <Confirm label="Delete my account" sure="Delete everything now" busy={leaving} onConfirm={() => leave(async () => { await turnOff(); await api.deleteMe(); onSignOut(); })} />
         <Failure message={leaveError} />
       </section>

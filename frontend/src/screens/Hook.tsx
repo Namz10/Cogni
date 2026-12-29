@@ -5,6 +5,7 @@ import { justArrived, onReturn, settled } from "../lib/arrival";
 import { go } from "../lib/router";
 import { Icon } from "../ui";
 
+const LATE_MS = 2500; // by then they are reading Home or reaching for a button, and nothing may slide over it
 const popped = new Set<string>(); // in this tab. The server remembers for good
 
 /** The question waiting where they stopped. Written on the spot if it isn't ready, and put in front of them once, if they only just came. */
@@ -16,7 +17,8 @@ export function useHook(t: Today | undefined, wanted: boolean) {
   useEffect(() => {
     if (!need) return;
     let current = true;
-    api.hook(book!).then((h) => { if (current) setFound(h); }, () => undefined); // without it Home is still whole
+    const start = Date.now();
+    api.hook(book!).then((h) => { if (current) setFound(h && Date.now() - start > LATE_MS ? { ...h, pop: false } : h); }, () => undefined); // without it Home is still whole
     return () => { current = false; };
   }, [need, book, after]);
   const hook = !wanted ? null : ready ?? (found && found.book_id === book && found.after_page === after ? found : null);

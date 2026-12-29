@@ -1,14 +1,15 @@
 import { useEffect, useState } from "react";
 import { Cover } from "../cover";
-import { type Book, type BookStatus, type FoundBook, LANGUAGES, type Lang, type Lens, type Me, type NewBook, api } from "../lib/api";
+import { type AfterReading, type Book, type BookStatus, type FoundBook, LANGUAGES, type Lang, type Lens, type Me, type NewBook, api } from "../lib/api";
 import { useAction, useLoad } from "../lib/hooks";
 import { PAGES_PER_SITTING, nextPart, placeName, sittingAt } from "../lib/plan";
 import { Link, go, smoothly } from "../lib/router";
 import { Bones, Failure, Field, Icon, Meter, Page, Working } from "../ui";
+import { Finished } from "./After";
 import { LanguagePicker } from "./Landing";
 import { Rail } from "./Home";
 
-const STATUS: Record<BookStatus, string> = { reading: "Reading", paused: "Paused", finished: "Finished", quit: "Let go" };
+const STATUS: Record<BookStatus, string> = { reading: "Reading", paused: "Not reading now", finished: "Finished", quit: "Let go" };
 const LENSES: [Lens, string, string][] = [
   ["absorb", "To understand it", "Cogni looks for the main ideas."],
   ["hunt", "To answer a question", "Only what bears on your question counts."],
@@ -32,7 +33,7 @@ export function FindBook({ me, onCancel }: { me: Me; onCancel: () => void }) {
       <form className="stack wide" onSubmit={(e) => { e.preventDefault(); void find(); }}>
         <Field label="Title, or a writer"><input autoFocus required maxLength={300} value={title} onChange={change(setTitle)} /></Field>
         <Field label="Author (optional)" hint="It helps to find the right one."><input maxLength={300} value={author} onChange={change(setAuthor)} /></Field>
-        {!found && <div className="row"><button className="primary big" disabled={busy || !title.trim()}>{busy ? <Looking /> : "Find it"}</button><button type="button" className="quiet" onClick={onCancel}>Cancel</button></div>}
+        {!found && <div className="row"><button className="primary big" disabled={busy || !title.trim()}>{busy ? <Looking /> : "Find it"}</button><button type="button" onClick={() => smoothly(() => setOwn(true))}>I have my own copy</button><button type="button" className="quiet" onClick={onCancel}>Cancel</button></div>}
       </form>
       <div className="section" role="status">
         {opening && <Working>Fetching the whole of {opening.title}. {opening.source === "wikisource" ? "One moment." : "This takes up to 20 seconds, once."}</Working>}
@@ -118,15 +119,22 @@ export function Shelf({ me }: { me: Me }) {
   const { data: library } = useLoad(api.library);
   const [adding, setAdding] = useState(() => location.search === "?add");
   const { busy, error: failed, run } = useAction();
+  const [ended, setEnded] = useState<{ title: string; f: NonNullable<AfterReading["finished"]> }>();
   const [leaving, setLeaving] = useState<string>();
   const remove = (b: Book) => run(async () => { await api.removeBook(b.id); setLeaving(undefined); setData(books!.filter((x) => x.id !== b.id)); });
-  const change = (b: Book, status: BookStatus) => run(async () => { const now = await api.updateBook(b.id, { status }); setData(books!.map((x) => (x.id === b.id ? now : x))); });
+  const change = (b: Book, status: BookStatus) => run(async () => { const now = await api.updateBook(b.id, { status }); setData(books!.map((x) => (x.id === b.id ? now : x)));
+    // Only they know when a book of their own is over. It took more than one read here, and gets the same end.
+    const end = status === "finished" && !b.library_slug ? await api.finishedBook(b.id) : null;
+    smoothly(() => setEnded(end ? { title: b.title, f: end } : undefined));
+    if (end) scrollTo({ top: 0, behavior: "instant" });
+  });
   const waiting = library?.filter((l) => !books?.some((b) => b.library_slug === l.slug));
   const upNext = (b: Book) => { const l = library?.find((x) => x.slug === b.library_slug); return l && l.done.length === l.sittings ? "read it again" : placeName(l?.next_place, b.last_page! < b.total_pages! ? sittingAt(b.last_page! + 1) : 1, b.total_pages! / PAGES_PER_SITTING).replace(/^Part /, "part "); };
   const toggle = (on: boolean) => smoothly(() => setAdding(on));
   return (
     <Page title="Books">
       <Failure message={error ?? failed} retry={error ? reload : undefined} />
+      {ended && <div role="status" className="section"><p>You finished <cite>{ended.title}</cite>.</p><Finished f={ended.f} own /></div>}
       {adding ? <FindBook me={me} onCancel={() => toggle(false)} />
         : <div><button type="button" className="primary big" onClick={() => toggle(true)}><Icon name="plus" />Add a book</button></div>}
       {!books && !error && <Bones label="Fetching your books." heights={["16rem"]} />}

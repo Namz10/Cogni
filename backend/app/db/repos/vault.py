@@ -40,7 +40,7 @@ async def delete(conn: Conn, user_id: str, idea_id: str) -> bool:
 
 async def event_by_key(conn: Conn, user_id: str, key: str) -> dict[str, Any] | None:
     return await (await conn.execute(
-        "SELECT e.verdict, e.idea_id FROM review_events e JOIN ideas i ON i.id = e.idea_id WHERE i.user_id = %s AND e.idempotency_key = %s", (user_id, key))).fetchone()
+        "SELECT e.id, e.verdict, e.idea_id, e.model FROM review_events e JOIN ideas i ON i.id = e.idea_id WHERE i.user_id = %s AND e.idempotency_key = %s", (user_id, key))).fetchone()
 
 
 async def sealed_sessions(conn: Conn, user_id: str) -> list[dict[str, Any]]:

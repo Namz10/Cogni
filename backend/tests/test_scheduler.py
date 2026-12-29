@@ -74,9 +74,15 @@ def test_thresholds_turn_doubt_into_unsure():
 
 
 def test_torn_between_remembered_and_partly_still_gives_credit():
-    assert ev.judge({"recalled": 0.44, "partial": 0.44, "contradicted": 0.02, "absent": 0.10}).label == "partial"
+    assert ev.judge({"recalled": 0.17, "partial": 0.54, "contradicted": 0.04, "absent": 0.25}).label == "partial"
     assert ev.judge({"recalled": 0.13, "partial": 0.49, "contradicted": 0.03, "absent": 0.35}).label == "unsure"  # may well have been left out
     assert ev.judge({"recalled": 0.02, "partial": 0.22, "contradicted": 0.39, "absent": 0.37}).label == "unsure"
+
+
+def test_told_in_your_own_words_is_not_half_of_it():
+    assert ev.judge({"recalled": 0.46, "partial": 0.44, "contradicted": 0.03, "absent": 0.07}).label == "recalled"  # "every January he goes home to his country"
+    assert ev.judge({"recalled": 0.30, "partial": 0.56, "contradicted": 0.04, "absent": 0.10}).label == "recalled"
+    assert ev.judge({"recalled": 0.11, "partial": 0.81, "contradicted": 0.02, "absent": 0.06}).label == "partial"  # a cheetah, but not that it walks free
 
 
 def test_backlog_keeps_minor_ideas_out_of_queue():

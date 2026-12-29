@@ -9,9 +9,12 @@ export const sittingAt = (page: number) => Math.ceil(page / PAGES_PER_SITTING);
 export const nextPart = (b: Book) => `/read/${b.library_slug}/${b.last_page && b.last_page < b.total_pages! ? sittingAt(b.last_page + 1) : 1}`;
 
 /** "Chapter 3, part 2 of 5". A long book by its chapters, a short one by its parts. */
+/** Some books only number their chapters, in any script. */
+export const chapterName = (name: string) => (/^[\p{Nd}.]+$|^[IVXLC]+$/u.test(name) ? `Chapter ${name}` : name);
+
 export function placeName(place: ChapterPlace | null | undefined, sitting: number, sittings: number): string {
   if (!place?.chapter) return `Part ${sitting} of ${sittings}`;
-  const name = /^[\p{Nd}.]+$|^[IVXLC]+$/u.test(place.chapter) ? `Chapter ${place.chapter}` : place.chapter; // some books only number them, in any script
+  const name = chapterName(place.chapter);
   return place.chapter_parts > 1 ? `${name}, part ${place.chapter_part} of ${place.chapter_parts}` : name;
 }
 

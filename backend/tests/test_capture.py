@@ -164,8 +164,8 @@ async def test_told_first_and_proved_after(start, sarvam, query):
     assert (s["ideas_count"], s["rejected_count"]) == (1, 1)
     asked = sarvam.chats[0]["messages"][1]["content"]
     assert "Everyone should sleep late" in asked and "Already saved" in asked and "People are made to work together" in asked
-    rows = await query("SELECT text, quote, importance FROM ideas")
-    assert (rows[0]["quote"], rows[0]["importance"]) == (Q1, 3)
+    rows = await query("SELECT quote, importance FROM ideas WHERE session_id = %s", (c.at.split("/")[-1],))
+    assert [(r["quote"], r["importance"]) for r in rows] == [(Q1, 3)]
 
 
 async def test_injection_page(start, sarvam, query):

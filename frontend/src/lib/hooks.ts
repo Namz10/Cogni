@@ -11,13 +11,14 @@ export function useLoad<T>(load: () => Promise<T>) {
   const [data, show] = useState(() => seen.get(load) as T | undefined);
   const setData = useCallback((d: T) => { seen.set(load, d); show(d); }, [load]);
   const [error, setError] = useState<string>();
+  const [gone, setGone] = useState(false); // there is no such thing, so trying again won't help
   const [turn, setTurn] = useState(0);
   useEffect(() => {
     let current = true;
-    load().then((d) => { if (current) { setData(d); setError(undefined); } }, (e: unknown) => { if (current) setError(messageOf(e)); });
+    load().then((d) => { if (current) { setData(d); setError(undefined); } }, (e: unknown) => { if (current) { setError(messageOf(e)); setGone(e instanceof ApiError && e.status === 404); } });
     return () => { current = false; };
   }, [load, turn, setData]);
-  return { data, error, setData, reload: useCallback(() => setTurn((n) => n + 1), []) };
+  return { data, error, gone, setData, reload: useCallback(() => setTurn((n) => n + 1), []) };
 }
 
 /** Runs one action at a time and turns a failure into a sentence. */
@@ -39,5 +40,6 @@ export function useAction() {
       setBusy(false);
     }
   }, []);
-  return { busy, error, run };
+  const clear = useCallback(() => setError(undefined), []);
+  return { busy, error, run, clear };
 }

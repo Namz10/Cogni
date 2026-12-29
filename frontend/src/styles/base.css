@@ -17,7 +17,7 @@
   --mark: light-dark(#f7d65a, #6a540f);
   --kept: light-dark(#1f6b48, #86d9ae);
   --mixed: light-dark(#a83222, #ffa692);
-  --indigo: #3a45c2; --coral: #ff9577; --teal: #56cdb5; --marigold: #ffb52e; --grape: #5524b0; --aubergine: #2f1a4d; --moon: #ffffff;
+  --indigo: #3a45c2; --coral: light-dark(#ff9577, #e98268); --teal: light-dark(#56cdb5, #46b39c); --marigold: light-dark(#ffb52e, #e8a02a); --grape: #5524b0; --aubergine: #2f1a4d; --moon: #ffffff;
   --show: "Anek Latin Variable", "Mukta", system-ui, sans-serif;
   --ui: "Mukta", "Noto Sans", system-ui, sans-serif;
   --read: "Literata Variable", "Mukta", Georgia, serif;
@@ -48,7 +48,7 @@ body { margin: 0; min-height: 100dvh; overflow-x: clip; }
 h1, h2, h3, p, ul, ol, dl, dd, figure, blockquote, fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
 ul, ol { list-style: none; }
 h1, h2, h3 { font-family: var(--show); font-weight: 700; line-height: 1.12; text-wrap: balance; }
-h1 { font-size: 2.125rem; letter-spacing: -0.022em; }
+h1 { font-size: 2.125rem; letter-spacing: -0.022em; overflow-wrap: anywhere; }
 h2 { font-size: 1.4375rem; letter-spacing: -0.012em; }
 h3 { font-size: 1.125rem; }
 p { text-wrap: pretty; max-width: 66ch; }

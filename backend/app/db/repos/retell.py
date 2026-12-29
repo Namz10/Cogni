@@ -85,11 +85,11 @@ async def verdicts(conn: Conn, user_id: str, session_id: str) -> list[dict[str, 
         (user_id, session_id))).fetchall()
 
 
-async def corrected(conn: Conn, user_id: str, session_id: str) -> dict[str, str]:
+async def corrected(conn: Conn, user_id: str, session_id: str) -> dict[str, dict[str, Any]]:
     """The ideas this reader has corrected, with the verdict that is theirs."""
     rows = await (await conn.execute(
-        "SELECT id, idea_id FROM verdicts WHERE user_id = %s AND session_id = %s AND is_current AND source = 'override'", (user_id, session_id))).fetchall()
-    return {r["idea_id"]: r["id"] for r in rows}
+        "SELECT id, idea_id, label, transcript_excerpt AS excerpt FROM verdicts WHERE user_id = %s AND session_id = %s AND is_current AND source = 'override'", (user_id, session_id))).fetchall()
+    return {r["idea_id"]: r for r in rows}
 
 
 async def set_excerpt(conn: Conn, user_id: str, verdict_id: str, excerpt: str | None) -> None:

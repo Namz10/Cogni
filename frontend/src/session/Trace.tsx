@@ -20,7 +20,7 @@ export default function Trace({ id, onClose }: { id: string; onClose: () => void
         {t && <>
           <section className="section">
             <h2>How each verdict was reached</h2>
-            <p>Prism scores every possible verdict. Code accepts the top one only if it clears a threshold, and otherwise says it can't tell. Torn between remembered and partly, it says partly.</p>
+            <p>Prism scores every possible verdict. Code accepts the top one only if it clears a threshold, and otherwise says it can't tell. Torn between remembered and partly, it says remembered as soon as that has a fair chance.</p>
             <div className="scroll"><table>
               <thead><tr><th>Idea</th><th>Verdict</th><th className="right">Top score</th><th className="right">Needed</th></tr></thead>
               <tbody>{t.verdicts.map((v) => {

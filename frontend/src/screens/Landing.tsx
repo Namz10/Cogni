@@ -95,7 +95,7 @@ export function Landing({ onSignIn }: { onSignIn: (me: Me, to?: string) => void 
           <div className="stack"><h2 id="back">Every part leaves you with a question</h2>
             <p className="lede">You stop at the end of a part. When you open Cogni again, one question about what comes next is waiting. The answer is a few minutes of reading away.</p>
             <p>Make a guess first, if you like. If the next part settles it, you see the line that does.</p></div>
-          <div className="call"><p><strong>The Cabuliwallah left you a question</strong></p><p>Mini has grown up and forgotten him. What has become of the Cabuliwallah?</p></div>
+          <div className="call"><p><strong>The Cabuliwallah left you a question</strong></p><p>Mini's mother can't stop worrying about the Cabuliwallah. How well do they really know him?</p></div>
         </div>
       </section>
 
@@ -157,8 +157,15 @@ export const NameField = ({ isNew }: { isNew: boolean }) => (
       onChange={(e) => e.target.setCustomValidity(!isNew || !e.target.value.trim() || NAME.test(e.target.value.trim()) ? "" : "Use letters, numbers, spaces, dots and dashes.")} /></Field>
 );
 
+/** A password, with the rule said in Cogni's words and not in the browser's. */
+export const PasswordField = ({ isNew }: { isNew: boolean }) => (
+  <Field label="Password" hint={isNew ? "At least 8 characters. It can't be recovered, so keep it safe." : undefined}>
+    <input name="password" type="password" autoComplete={isNew ? "new-password" : "current-password"} required maxLength={200}
+      onChange={(e) => e.target.setCustomValidity(isNew && e.target.value && e.target.value.length < 8 ? "That's a little short. Use 8 characters or more." : "")} /></Field>
+);
+
 function Join({ form, lang, onLang, onForm, onSignIn }: { form: Form; lang: Lang; onLang: (l: Lang) => void; onForm: (f?: Form) => void; onSignIn: (me: Me) => void }) {
-  const { busy, error, run } = useAction();
+  const { busy, error, run, clear } = useAction();
   const isNew = form === "register";
   const submit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -171,14 +178,14 @@ function Join({ form, lang, onLang, onForm, onSignIn }: { form: Form; lang: Lang
       <div className="card">
         <img src="/logo-small.webp" alt="" width="96" height="96" />
         <h1>{isNew ? "Make your account" : "Welcome back"}</h1>
-        <form className="stack wide" onSubmit={submit}>
+        <form className="stack wide" onSubmit={submit} onInput={clear}>
           <NameField isNew={isNew} />
-          <Field label="Password" hint={isNew ? "At least 8 characters. It can't be recovered, so keep it safe." : undefined}><input name="password" type="password" autoComplete={isNew ? "new-password" : "current-password"} required minLength={isNew ? 8 : 1} maxLength={200} /></Field>
+          <PasswordField isNew={isNew} />
           {isNew && <Field label="Your language" hint="You can still speak in any language."><LanguagePicker value={lang} onChange={onLang} /></Field>}
           <Failure message={error} />
           <button className="primary big" disabled={busy}>{busy ? "One moment…" : isNew ? "Make my account" : "Sign in"}</button>
         </form>
-        <div className="head"><button type="button" className="quiet" onClick={() => onForm(undefined)}><Icon name="back" />Back</button><button type="button" className="quiet" onClick={() => onForm(isNew ? "login" : "register")}>{isNew ? "I have an account" : "I'm new here"}</button></div>
+        <div className="head" style={{ alignItems: "center" }}><button type="button" className="quiet" onClick={() => onForm(undefined)}><Icon name="back" />Back</button><button type="button" className="quiet" onClick={() => onForm(isNew ? "login" : "register")}>{isNew ? "I have an account" : "I'm new here"}</button></div>
       </div>
     </main>
   );

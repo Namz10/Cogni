@@ -35,11 +35,16 @@ class Found:
 def _books() -> list[tuple[int, str, str, int | None, str, str, str, list[str]]]:
     out = []
     for line in gzip.decompress(CATALOGUE.read_bytes()).decode().split("\n"):
-        number, title, people, died, lens = line.split("\t")
-        full, head = plain(title), SUBTITLE.split(title, maxsplit=1)[0]
-        out.append((int(number), title, people, int(died) if died else None, "story" if lens else "absorb", full, full if head == title else plain(head),
-                    [plain(p) for p in people.split("; ")]))
+        number, title, people, died, lens, full, head, writers = line.split("\t")
+        out.append((int(number), title, people, int(died) if died else None, "story" if lens else "absorb", full, head or full, writers.split("; ")))
     return out
+
+
+def searchable(title: str, people: str) -> tuple[str, str, str]:
+    """A title, the title without its subtitle, and the writers, as searches compare them. The catalogue holds them ready, because working them
+    out for 62,000 books made the first search after a quiet hour wait for seconds."""
+    full, head = plain(title), plain(SUBTITLE.split(title, maxsplit=1)[0])
+    return full, "" if head == full else head, "; ".join(plain(p) for p in people.split("; "))
 
 
 @lru_cache(maxsize=1)

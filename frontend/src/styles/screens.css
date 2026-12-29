@@ -4,6 +4,7 @@
 .carry-on .button { padding-inline: 1.25rem; white-space: nowrap; }
 .carry-on > .stack { flex: 1; min-width: 0; gap: 1rem; }
 .carry-on h2 { font-size: clamp(1.75rem, 1.4rem + 1.1vw, 2.25rem); line-height: 1.12; margin-bottom: 0.5rem; }
+@media (max-width: 22.5rem) { .carry-on { flex-wrap: wrap; } .carry-on > .stack { flex-basis: 100%; } .carry-on .button { white-space: normal; } }
 .wonder { font-family: var(--read); font-weight: 600; letter-spacing: -0.02em; } /* a question from a book, in the letters books are printed in */
 .three, .doors { display: grid; gap: 0.875rem; }
 .door { position: relative; display: grid; grid-template-columns: 5.75rem 1fr; gap: 0.25rem 1rem; align-items: center; transition: transform 260ms var(--out); }
@@ -43,7 +44,7 @@ dialog.question[open] { animation: rise 420ms var(--out); }
 .week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 0.375rem; }
 .week li { display: grid; justify-items: center; gap: 0.25rem; font: 600 0.875rem/1 var(--show); color: var(--pencil); }
 .week i { display: grid; place-items: center; width: 100%; max-width: 2.25rem; aspect-ratio: 1; border-radius: var(--small); background: var(--well); color: var(--paper); }
-.week .read i { background: var(--violet); }
+.week .read i { background: var(--violet); } .week .off i { background: var(--field); color: var(--violet); }
 .week .today i { outline: 2px solid var(--violet); outline-offset: 2px; }
 .week .icon { width: 62%; height: 62%; stroke-width: 3; }
 .streak { display: flex; align-items: baseline; gap: 0.5rem; }

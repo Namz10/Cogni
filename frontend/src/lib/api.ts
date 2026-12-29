@@ -34,11 +34,12 @@ export interface ChapterPlace { chapter: string | null; chapter_part: number; ch
 export interface FoundBook { ref: string; title: string; author: string; lang: Lang; source: "cogni" | "gutenberg" | "wikisource" }
 export interface LibraryBook {
   slug: string; title: string; author: string; year: number | null; lang: Lang; lens: Lens; hook: string; sittings: number; words: number; done: number[];
-  added: boolean; next_place: ChapterPlace | null;
+  added: boolean; next_sitting: number; next_place: ChapterPlace | null;
 }
 export interface Sitting {
   slug: string; title: string; author: string; lang: Lang; sitting: number; sittings: number; words: number; page_from: number; pages: string[][];
   place: ChapterPlace | null;
+  chapters?: { name: string; sitting: number }[]; // where each one starts. Missing from pages a browser kept from before
 }
 export type NewBook = Pick<Book, "title" | "author" | "book_lang" | "lens" | "hunt_question"> & { status?: "reading" | "paused" };
 export interface OpenSession { id: string; book_id: string; page_from: number; page_to: number; local_day: string; state: SessionState;
@@ -47,9 +48,9 @@ export interface OpenSession { id: string; book_id: string; page_from: number; p
 export interface Hook { book_id: string; after_page: number; n: number; question: string; pop: boolean; guess: string | null }
 export interface Today {
   local_day: string;
-  streak: { days: number; rest_days: number; pages_today: number; floor_met: boolean; goal_met: boolean };
+  streak: { days: number; rest_days: number; pages_today: number; floor_met: boolean; goal_met: boolean; rested: string[] };
   floor_pages: number; goal_pages: number; active_book: Book | null; next_page: number | null;
-  due_ideas: { id: string; book_id: string; cue: string }[];
+  due_ideas: { id: string; book_id: string; book_title: string; cue: string }[];
   due_actions: { session_id: string; book_id: string; action_line: string; local_day: string }[];
   heat: { day: string; pages: number }[];
   hook: Hook | null; open_session: OpenSession | null; unchecked: OpenSession | null;
@@ -77,6 +78,7 @@ export interface AfterReading {
   id: string; book_id: string; book_title: string; page_from: number; page_to: number; state: SessionState; library: LibraryPlace | null;
   answered: { question: string; guess: string | null; quote: string | null; page_no: number | null; still_open: boolean } | null;
   finished: { days: number; since: string; ideas: number } | null;
+  skipped: boolean; // they jumped ahead to this part, and may take it back
 }
 export interface Trace {
   steps: { agent: string; step: number; tool: string | null; summary: string | null }[];
@@ -183,6 +185,7 @@ export const api = {
 
   logPages: (book_id: string, page_from: number, page_to: number, key: string) => call<{ id: string }>("POST", "/sessions", { book_id, page_from, page_to }, key),
   after: (id: string) => call<AfterReading>("GET", `/sessions/${id}/after`),
+  finishedBook: (id: string) => call<AfterReading["finished"]>("GET", `/books/${id}/finished`),
   undoPages: (id: string) => call<void>("DELETE", `/sessions/${id}`),
   answerAction: (id: string, done: boolean) => call<void>("POST", `/sessions/${id}/action`, { done }),
   check: (id: string, wanted = true) => call<Status>("POST", `/sessions/${id}/check`, { wanted }),

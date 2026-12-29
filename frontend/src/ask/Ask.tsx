@@ -5,6 +5,7 @@ import { type DoubtRoom, type Lang, type Me, api } from "../lib/api";
 import { useAction, useLoad } from "../lib/hooks";
 import { nextPart } from "../lib/plan";
 import { Link, go, smoothly } from "../lib/router";
+import { timing } from "../screens/Companion";
 import { LanguagePicker } from "../screens/Landing";
 import { Pages } from "../session/Pages";
 import { Bones, Failure, Field, Icon, Page, Working, plural } from "../ui";
@@ -76,7 +77,7 @@ export function Ask({ id }: { id: string }) {
       {form && (
         <section className="field-card section">
           <div><h2>{some ? "Add more pages" : "First, show Lumen your pages"}</h2><p>Only ones you've already read. The page you're stuck on is enough.</p></div>
-          <Pages anyPage from={(pages.at(-1) ?? b.last_page ?? 0) + 1} to={20_000} keeps="the page text after a day"
+          <Pages anyPage from={pages.length ? pages.at(-1)! + 1 : (b.last_page ?? 0) + (timing(id) || !b.last_page ? 1 : 0)} to={20_000} keeps="the page text after a day"
             send={async (...sent) => { const next: DoubtRoom = await api.showPages(id, ...sent); smoothly(() => { setAdding(false); setRoom(next); }); }} />
           {some && <div><button type="button" className="quiet" onClick={() => show(false)}>Not now</button></div>}
         </section>

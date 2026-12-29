@@ -99,6 +99,18 @@ async def test_a_correction_survives_judging_again(start, sarvam, query):  # noq
     assert not (await query("SELECT in_queue FROM ideas WHERE id = %s", (c.ideas[1],)))[0]["in_queue"]  # a small idea they had after all
 
 
+async def test_new_words_can_undo_a_correction_that_went_against_the_reader(start, sarvam):  # noqa: F811
+    c = await start([("Idea one", 3)])
+    sarvam.labels = {"Idea one": "absent"}
+    await tell(c)
+    mine = (await report(c))["items"][0]
+    await c.post(f"/verdicts/{mine['verdict_id']}/override", json={"label": "contradicted"})  # "I had that wrong"
+    sarvam.labels = {"Idea one": "recalled"}
+    await c.patch(f"{c.at}/transcript", json={"text": "Now I have it right"})
+    await settle(c)
+    assert [(i["label"], i["source"]) for i in (await report(c))["items"]] == [("recalled", "initial")]
+
+
 async def test_a_guess_belongs_to_its_question(sarvam, new_client, query):  # noqa: F811
     c = await new_client()
     book = (await read(c, 1))["book_id"]

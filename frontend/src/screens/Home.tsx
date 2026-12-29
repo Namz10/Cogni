@@ -55,10 +55,13 @@ const Feature = ({ world, to, name, when, art, children }: { world: string; to: 
   </section>
 );
 
+/** Names are kept in small letters, so that nobody can take "Meera" when there is a "meera". They are still names. */
+export const asName = (handle: string) => handle.replace(/(^|[\s-])\p{Ll}/gu, (c) => c.toUpperCase());
+
 function greeting(me: Me): string {
   const hour = new Date().getHours();
   const hello = hour < 4 ? "Still up" : hour < 12 ? "Good morning" : hour < 17 ? "Good afternoon" : "Good evening";
-  return me.is_demo ? hello : `${hello}, ${me.handle}`;
+  return me.is_demo ? hello : `${hello}, ${asName(me.handle)}`;
 }
 
 /** For someone trying the sample, once there is something to lose. */
@@ -91,9 +94,8 @@ function CarryOn({ t, next: { action, to }, library, hook, onSkip }: { t: Today;
   );
 }
 
-const firstUnread = (b: LibraryBook) => Array.from({ length: b.sittings }, (_, i) => i + 1).find((n) => !b.done.includes(n)) ?? 1;
-/** The chapter a part is in. The shelf only knows it for the first unread one. */
-const placeOf = (b: LibraryBook, n: number) => (n === firstUnread(b) ? b.next_place : null);
+/** The chapter a part is in. The shelf only knows it for the next one. */
+const placeOf = (b: LibraryBook, n: number) => (n === b.next_sitting ? b.next_place : null);
 
 function useSkip(id: string | undefined, onSkip: () => void) {
   const { busy, error, run } = useAction();
@@ -121,7 +123,9 @@ function LeftOpen({ s, onSkip }: { s: OpenSession; onSkip: () => void }) {
 /** What they said they would do, asked once. */
 function Did({ a, onDone }: { a: Today["due_actions"][number]; onDone: () => void }) {
   const { busy, error, run } = useAction();
-  const say = (done: boolean) => run(async () => { await api.answerAction(a.session_id, done); onDone(); });
+  const [kept, setKept] = useState(false);
+  const say = (done: boolean) => run(async () => { await api.answerAction(a.session_id, done); if (done) setKept(true); else onDone(); });
+  if (kept) return <li role="status"><strong>You did it.</strong><span className="pencil">{a.action_line}</span></li>;
   return (
     <li><span>{a.action_line}</span><span className="pencil small">{day(a.local_day)}. Did you?</span>
       <span className="row small"><button type="button" disabled={busy} onClick={() => say(true)}><Icon name="check" />I did</button><button type="button" className="quiet" disabled={busy} onClick={() => say(false)}>Let it go</button></span>
@@ -134,7 +138,7 @@ const lower = (s: string) => s.replace(/^Part /, "part ");
 export function Rail({ books }: { books: LibraryBook[] }) {
   return (
     <ul tabIndex={0} className="rail" aria-label="Books you can read here">{books.map((b) => {
-      const next = firstUnread(b);
+      const next = b.next_sitting;
       return (
         <li key={b.slug}><Link to={`/read/${b.slug}/${next}`} className="book">
           <Cover title={b.title} author={b.author} slug={b.slug} />
@@ -150,22 +154,22 @@ export function Rail({ books }: { books: LibraryBook[] }) {
 
 function Margin({ t, resuming, onSkip }: { t: Today; resuming: boolean; onSkip: () => void }) {
   const read = t.heat.filter((d) => d.pages > 0).length;
-  const days = week(t.heat);
+  const days = week(t.heat), off = (day: string) => t.streak.rested.includes(day);
   const left = t.floor_pages - t.streak.pages_today;
   return (
     <>
       {t.open_session && !resuming && <LeftOpen s={t.open_session} onSkip={onSkip} />}
-      {!t.open_session && t.unchecked && t.unchecked.state === "logged" && !t.unchecked.declined && <section className="card section"><div><h2>Still fresh?</h2><p>Tell Tembo or Axo about what you read last.</p></div><div><Link to={`/after/${t.unchecked.id}`} className="button">Choose one</Link></div></section>}
+      {!t.open_session && t.unchecked && t.unchecked.state === "logged" && !t.unchecked.declined && Date.parse(t.local_day) - Date.parse(t.unchecked.local_day) <= 2 * 864e5 && <section className="card section"><div><h2>Still fresh?</h2><p>Tell Tembo or Axo about what you read last.</p></div><div><Link to={`/after/${t.unchecked.id}`} className="button">Choose one</Link></div></section>}
       {t.due_ideas.length > 0 && (
-        <section className="solid of-tembo section"><div><h2>Tembo has {plural(t.due_ideas.length, "question")}</h2><p>{t.due_ideas[0]!.cue}</p></div><div><Link to="/memory" className="button">Answer from memory</Link></div></section>
+        <section className="solid of-tembo section"><div><h2>Tembo has {plural(t.due_ideas.length, "question")}</h2><p><cite>{t.due_ideas[0]!.book_title}</cite>: {t.due_ideas[0]!.cue}</p></div><div><Link to="/memory" className="button">Answer from memory</Link></div></section>
       )}
       {t.due_actions.length > 0 && (
-        <section className="card section"><h2>You said you would</h2><ul className="lines">{t.due_actions.map((a) => <Did key={a.session_id} a={a} onDone={onSkip} />)}</ul></section>
+        <section className="card section"><h2>What you planned</h2><ul className="lines">{t.due_actions.map((a) => <Did key={a.session_id} a={a} onDone={onSkip} />)}</ul></section>
       )}
       <section className="card section">
         {t.streak.days ? <p className="streak"><b>{t.streak.days}</b> <span>{t.streak.days === 1 ? "day" : "days"} in a row</span></p> : <h2>{read ? "Pick it up again today" : "Your first week"}</h2>}
-        <ol className="week">{days.map((d) => <li key={d.day} className={`${d.pages ? "read" : ""} ${d.today ? "today" : ""} ${d.ahead ? "ahead" : ""}`}><i>{d.pages > 0 && <Icon name="check" />}</i><span aria-hidden="true">{d.letter}</span><span className="sr">{day(d.day)}: {d.ahead ? "still to come" : plural(d.pages, "page")}</span></li>)}</ol>
-        <p className="pencil small num">{t.streak.goal_met ? `${plural(t.streak.pages_today, "page")} today. That's your goal.` : t.streak.floor_met ? `${plural(t.streak.pages_today, "page")} today, so the day counts.` : `${plural(left, t.streak.pages_today ? "more page" : "page")} ${left === 1 ? "keeps" : "keep"} the day.`} {t.streak.rest_days ? `${plural(t.streak.rest_days, "rest day")} saved.` : "Five days of reading earn one off."}</p>
+        <ol className="week">{days.map((d) => <li key={d.day} className={`${d.pages ? "read" : ""} ${d.today ? "today" : ""} ${d.ahead ? "ahead" : ""} ${off(d.day) ? "off" : ""}`} title={off(d.day) ? "A day off" : undefined}><i>{d.pages > 0 ? <Icon name="check" /> : off(d.day) && <Icon name="moon" />}</i><span aria-hidden="true">{d.letter}</span><span className="sr">{day(d.day)}: {d.ahead ? "still to come" : off(d.day) ? "a day off" : plural(d.pages, "page")}</span></li>)}</ol>
+        <p className="pencil small num">{t.streak.goal_met ? `${plural(t.streak.pages_today, "page")} today. That's your goal.` : t.streak.floor_met ? `${plural(t.streak.pages_today, "page")} today, so the day counts.` : `${plural(left, t.streak.pages_today ? "more page" : "page")} ${left === 1 ? "keeps" : "keep"} the day.`} {t.streak.rest_days ? `${plural(t.streak.rest_days, "rest day")} saved.` : days.some((d) => off(d.day)) ? "Your day off kept the count." : "Five days of reading earn one off."}</p>
       </section>
       {read > 1 && (
         <section className="card section"><h2>Twelve weeks</h2>

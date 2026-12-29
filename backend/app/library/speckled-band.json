@@ -180,13 +180,13 @@
      "verify_score": 100.0
     },
     {
-     "text": "Holmes knows she came in a dog-cart from the fresh mud on her sleeve.",
+     "text": "Holmes knows the visitor came in a dog-cart from the fresh mud on her sleeve.",
      "quote": "The left arm of your jacket is spattered with mud in no less than seven places. The marks are perfectly fresh",
      "page_no": 4,
      "kind": "reason",
      "importance": 3,
      "in_queue": true,
-     "cue": "How did Holmes know she had ridden in a dog-cart?",
+     "cue": "How did Holmes know the visitor had ridden in a dog-cart?",
      "answer_terms": [
       "mud",
       "sleeve",
@@ -195,39 +195,39 @@
      "verify_score": 100.0
     },
     {
-     "text": "She feels she will go mad if this goes on.",
+     "text": "The visitor feels she will go mad if this goes on.",
      "quote": "I can stand this strain no longer; I shall go mad if it continues",
      "page_no": 4,
      "kind": "claim",
      "importance": 3,
      "in_queue": true,
-     "cue": "What does she fear will happen to her if nothing changes?",
+     "cue": "What does the visitor fear will happen to her if nothing changes?",
      "answer_terms": [
       "mad"
      ],
      "verify_score": 100.0
     },
     {
-     "text": "Mrs. Farintosh, whom Holmes once helped, told her about him.",
+     "text": "Mrs. Farintosh, whom Holmes once helped, told the visitor about him.",
      "quote": "I have heard of you from Mrs. Farintosh, whom you helped in the hour of her sore need",
      "page_no": 4,
      "kind": "event",
      "importance": 2,
      "in_queue": false,
-     "cue": "How did she come to know of Holmes?",
+     "cue": "How did the visitor come to know of Holmes?",
      "answer_terms": [
       "Farintosh"
      ],
      "verify_score": 100.0
     },
     {
-     "text": "She can't pay Holmes now, but she will be able to once she is married.",
+     "text": "The visitor can't pay Holmes now, but she will be able to once she is married.",
      "quote": "At present it is out of my power to reward you for your services, but in a month or six weeks I shall be married",
      "page_no": 4,
      "kind": "claim",
      "importance": 3,
      "in_queue": true,
-     "cue": "What does she say about paying Holmes?",
+     "cue": "What does the visitor say about paying Holmes?",
      "answer_terms": [
       "married",
       "later"
@@ -279,20 +279,20 @@
      "kind": "claim",
      "importance": 2,
      "in_queue": false,
-     "cue": "What does Holmes say when she worries about his fee?",
+     "cue": "What does Holmes say when the visitor worries about his fee?",
      "answer_terms": [
       "its own reward"
      ],
      "verify_score": 100.0
     },
     {
-     "text": "The man closest to her thinks her fears are only nerves.",
+     "text": "The man closest to the visitor thinks her fears are only nerves.",
      "quote": "looks upon all that I tell him about it as the fancies of a nervous woman",
      "page_no": 5,
      "kind": "event",
      "importance": 3,
      "in_queue": true,
-     "cue": "How do the people around her take her fears?",
+     "cue": "How do the people around the visitor take her fears?",
      "answer_terms": [
       "fancies",
       "nerves"
@@ -300,7 +300,7 @@
      "verify_score": 100.0
     },
     {
-     "text": "Her name is Helen Stoner, and she lives with her stepfather at Stoke Moran.",
+     "text": "The visitor's name is Helen Stoner, and she lives with her stepfather at Stoke Moran.",
      "quote": "I am living with my stepfather, who is the last survivor of one of the oldest Saxon families in England, the Roylotts of Stoke Moran",
      "page_no": 6,
      "kind": "event",
@@ -328,13 +328,13 @@
      "verify_score": 100.0
     },
     {
-     "text": "Her stepfather became a doctor and worked in Calcutta.",
+     "text": "Helen's stepfather became a doctor and worked in Calcutta.",
      "quote": "enabled him to take a medical degree and went out to Calcutta",
      "page_no": 6,
      "kind": "event",
      "importance": 2,
      "in_queue": false,
-     "cue": "What did her stepfather do as a young man?",
+     "cue": "What did Helen's stepfather do as a young man?",
      "answer_terms": [
       "doctor",
       "Calcutta"
@@ -342,13 +342,13 @@
      "verify_score": 100.0
     },
     {
-     "text": "In a rage her stepfather beat his butler to death, and he went to prison for it.",
+     "text": "In a rage Helen's stepfather beat his butler to death, and he went to prison for it.",
      "quote": "he beat his native butler to death and narrowly escaped a capital sentence. As it was, he suffered a long term of imprisonment",
      "page_no": 6,
      "kind": "event",
      "importance": 3,
      "in_queue": true,
-     "cue": "What terrible thing did her stepfather do in India?",
+     "cue": "What terrible thing did Helen's stepfather do in India?",
      "answer_terms": [
       "butler",
       "killed",
@@ -408,7 +408,7 @@
      "verify_score": 100.0
     },
     {
-     "text": "If the sisters marry, each must be given money every year from their mother's fortune.",
+     "text": "If Helen and Julia marry, each must be given money every year from their mother's fortune.",
      "quote": "with a provision that a certain annual sum should be allowed to each of us in the event of our marriage",
      "page_no": 7,
      "kind": "event",
@@ -422,7 +422,7 @@
      "verify_score": 100.0
     },
     {
-     "text": "Their mother was killed in a railway accident.",
+     "text": "Helen and Julia's mother was killed in a railway accident.",
      "quote": "she was killed eight years ago in a railway accident near Crewe",
      "page_no": 7,
      "kind": "event",
@@ -450,7 +450,7 @@
      "verify_score": 100.0
     },
     {
-     "text": "He once threw the village blacksmith over a wall into a stream.",
+     "text": "Dr. Roylott once threw the village blacksmith over a wall into a stream.",
      "quote": "Last week he hurled the local blacksmith over a parapet into a stream",
      "page_no": 8,
      "kind": "event",
@@ -464,7 +464,7 @@
      "verify_score": 100.0
     },
     {
-     "text": "He keeps a cheetah and a baboon that walk freely around the grounds.",
+     "text": "Dr. Roylott keeps a cheetah and a baboon that walk freely around the grounds.",
      "quote": "he has at this moment a cheetah and a baboon, which wander freely over his grounds",
      "page_no": 8,
      "kind": "event",
@@ -636,7 +636,7 @@
    "words": 508,
    "ideas": [
     {
-     "text": "The sisters thought the whistle came from the gipsies camping nearby.",
+     "text": "Helen and Julia thought the whistle came from the gipsies camping nearby.",
      "quote": "It must be those wretched gipsies in the plantation",
      "page_no": 11,
      "kind": "event",
@@ -649,7 +649,7 @@
      "verify_score": 100.0
     },
     {
-     "text": "They locked their doors at night because of the cheetah and the baboon.",
+     "text": "Helen and Julia locked their doors at night because of the cheetah and the baboon.",
      "quote": "the Doctor kept a cheetah and a baboon. We had no feeling of security unless our doors were locked",
      "page_no": 11,
      "kind": "reason",
@@ -777,7 +777,7 @@
      "verify_score": 100.0
     },
     {
-     "text": "The coroner could not find out what killed her.",
+     "text": "The coroner could not find out what killed Julia.",
      "quote": "he was unable to find any satisfactory cause of death",
      "page_no": 13,
      "kind": "event",
@@ -791,7 +791,7 @@
      "verify_score": 100.0
     },
     {
-     "text": "The door was locked from the inside and the windows were barred.",
+     "text": "Julia's door was locked from the inside and the windows were barred.",
      "quote": "the door had been fastened upon the inner side, and the windows were blocked by old-fashioned shutters with broad iron bars",
      "page_no": 13,
      "kind": "event",
@@ -1032,7 +1032,7 @@
    "words": 499,
    "ideas": [
     {
-     "text": "Watson finds it a dark and sinister business.",
+     "text": "Watson finds Helen's story a dark and sinister business.",
      "quote": "It seems to me to be a most dark and sinister business",
      "page_no": 17,
      "kind": "claim",
@@ -1059,7 +1059,7 @@
      "verify_score": 100.0
     },
     {
-     "text": "Holmes first thinks that the gipsies may have something to do with it.",
+     "text": "Holmes first thinks that the gipsies may have something to do with Julia's death.",
      "quote": "the presence of a band of gipsies who are on intimate terms with this old doctor",
      "page_no": 17,
      "kind": "claim",
@@ -1085,7 +1085,7 @@
      "verify_score": 100.0
     },
     {
-     "text": "The man is Dr. Roylott, Helen's stepfather.",
+     "text": "The angry man is Dr. Roylott, Helen's stepfather.",
      "quote": "I am Dr. Grimesby Roylott, of Stoke Moran",
      "page_no": 18,
      "kind": "event",
@@ -1098,7 +1098,7 @@
      "verify_score": 100.0
     },
     {
-     "text": "He has followed Helen and wants to know what she told Holmes.",
+     "text": "Dr. Roylott has followed Helen and wants to know what she told Holmes.",
      "quote": "My stepdaughter has been here. I have traced her. What has she been saying to you?",
      "page_no": 18,
      "kind": "event",
@@ -1296,7 +1296,7 @@
    "words": 409,
    "ideas": [
     {
-     "text": "They go to Stoke Moran by train and then by horse and trap.",
+     "text": "Holmes and Watson go to Stoke Moran by train and then by horse and trap.",
      "quote": "we were fortunate in catching a train for Leatherhead, where we hired a trap at the station inn",
      "page_no": 21,
      "kind": "event",
@@ -1337,13 +1337,13 @@
      "verify_score": 100.0
     },
     {
-     "text": "Helen is waiting for them and is very glad to see them.",
+     "text": "Helen is waiting for Holmes and Watson and is very glad to see them.",
      "quote": "I have been waiting so eagerly for you",
      "page_no": 22,
      "kind": "event",
      "importance": 3,
      "in_queue": true,
-     "cue": "How does Helen greet them?",
+     "cue": "How does Helen greet Holmes and Watson?",
      "answer_terms": [
       "eagerly",
       "glad"
@@ -1432,7 +1432,7 @@
      "verify_score": 100.0
     },
     {
-     "text": "Holmes tells her to lock herself in tonight.",
+     "text": "Holmes tells Helen to lock herself in tonight.",
      "quote": "You must lock yourself up from him to-night",
      "page_no": 23,
      "kind": "event",
@@ -1686,7 +1686,7 @@
      "verify_score": 100.0
     },
     {
-     "text": "A saucer of milk stands on the safe, although they have no cat.",
+     "text": "A saucer of milk stands on the doctor's safe, although there is no cat in the house.",
      "quote": "He took up a small saucer of milk which stood on the top of it. \"No; we don't keep a cat",
      "page_no": 27,
      "kind": "event",
@@ -1822,7 +1822,7 @@
      "verify_score": 100.0
     },
     {
-     "text": "She will put a lamp in the window as a signal.",
+     "text": "Helen will put a lamp in the window as a signal.",
      "quote": "you must open the shutters of your window, undo the hasp, put your lamp there as a signal to us",
      "page_no": 29,
      "kind": "event",
@@ -1850,7 +1850,7 @@
      "verify_score": 100.0
     },
     {
-     "text": "They take rooms at the inn, from where they can see the house.",
+     "text": "Holmes and Watson take rooms at the inn, from where they can see the house.",
      "quote": "from our window we could command a view of the avenue gate, and of the inhabited wing of Stoke Moran Manor House",
      "page_no": 30,
      "kind": "event",
@@ -2060,7 +2060,7 @@
    "words": 500,
    "ideas": [
     {
-     "text": "As they cross the lawn, a strange creature runs out of the bushes.",
+     "text": "As Holmes and Watson cross the lawn, a strange creature runs out of the bushes.",
      "quote": "there darted what seemed to be a hideous and distorted child",
      "page_no": 33,
      "kind": "event",
@@ -2074,39 +2074,39 @@
      "verify_score": 100.0
     },
     {
-     "text": "It was the doctor's baboon.",
+     "text": "The strange creature on the lawn was the doctor's baboon.",
      "quote": "It is a nice household,\" he murmured. \"That is the baboon",
      "page_no": 33,
      "kind": "event",
      "importance": 3,
      "in_queue": true,
-     "cue": "What was the creature they saw?",
+     "cue": "What was the creature Holmes and Watson saw on the lawn?",
      "answer_terms": [
       "baboon"
      ],
      "verify_score": 100.0
     },
     {
-     "text": "They take off their shoes and slip into the bedroom.",
+     "text": "Holmes and Watson take off their shoes and slip into the bedroom.",
      "quote": "slipping off my shoes, I found myself inside the bedroom",
      "page_no": 34,
      "kind": "event",
      "importance": 2,
      "in_queue": false,
-     "cue": "How do they get into the room quietly?",
+     "cue": "How do Holmes and Watson get into the room quietly?",
      "answer_terms": [
       "shoes"
      ],
      "verify_score": 100.0
     },
     {
-     "text": "They must sit in the dark, because the doctor would see a light through the vent.",
+     "text": "Holmes and Watson must sit in the dark, because the doctor would see a light through the vent.",
      "quote": "We must sit without light. He would see it through the ventilator",
      "page_no": 34,
      "kind": "reason",
      "importance": 3,
      "in_queue": true,
-     "cue": "Why can't they keep a lamp on?",
+     "cue": "Why can't Holmes and Watson keep a lamp on?",
      "answer_terms": [
       "see",
       "ventilator"
@@ -2179,13 +2179,13 @@
    "words": 445,
    "ideas": [
     {
-     "text": "They wait silently in the dark until after three.",
+     "text": "Holmes and Watson wait silently in the dark until after three.",
      "quote": "Twelve struck, and one and two and three, and still we sat waiting silently",
      "page_no": 35,
      "kind": "event",
      "importance": 2,
      "in_queue": false,
-     "cue": "How long do they wait?",
+     "cue": "How long do Holmes and Watson wait in the bedroom?",
      "answer_terms": [
       "three"
      ],
@@ -2198,14 +2198,14 @@
      "kind": "event",
      "importance": 2,
      "in_queue": false,
-     "cue": "What do they see near the ventilator?",
+     "cue": "What do Holmes and Watson see near the ventilator?",
      "answer_terms": [
       "light"
      ],
      "verify_score": 100.0
     },
     {
-     "text": "They hear a soft hiss, like steam from a kettle.",
+     "text": "Holmes and Watson hear a soft hiss, like steam from a kettle.",
      "quote": "a very gentle, soothing sound, like that of a small jet of steam escaping continually from a kettle",
      "page_no": 35,
      "kind": "event",
@@ -2248,13 +2248,13 @@
      "verify_score": 100.0
     },
     {
-     "text": "They go to the doctor's room, and nobody answers their knock.",
+     "text": "Holmes and Watson go to the doctor's room, and nobody answers their knock.",
      "quote": "Twice he struck at the chamber door without any reply from within",
      "page_no": 36,
      "kind": "event",
      "importance": 2,
      "in_queue": false,
-     "cue": "What happens when they reach the doctor's door?",
+     "cue": "What happens when Holmes and Watson reach the doctor's door?",
      "answer_terms": [
       "no answer",
       "no reply"
@@ -2302,13 +2302,13 @@
    "words": 620,
    "ideas": [
     {
-     "text": "Dr. Roylott is sitting there dead, staring at the ceiling.",
+     "text": "Dr. Roylott is sitting in his room dead, staring at the ceiling.",
      "quote": "His chin was cocked upward and his eyes were fixed in a dreadful, rigid stare at the corner of the ceiling",
      "page_no": 37,
      "kind": "event",
      "importance": 3,
      "in_queue": true,
-     "cue": "How do they find Dr. Roylott?",
+     "cue": "How do Holmes and Watson find Dr. Roylott?",
      "answer_terms": [
       "dead",
       "staring"
@@ -2316,7 +2316,7 @@
      "verify_score": 100.0
     },
     {
-     "text": "The speckled band is a snake, wrapped around his head.",
+     "text": "The speckled band is a snake, wrapped around the doctor's head.",
      "quote": "there reared itself from among his hair the squat diamond-shaped head and puffed neck of a loathsome serpent",
      "page_no": 37,
      "kind": "event",
@@ -2330,13 +2330,13 @@
      "verify_score": 100.0
     },
     {
-     "text": "It is a swamp adder, the deadliest snake in India.",
+     "text": "The snake is a swamp adder, the deadliest in India.",
      "quote": "It is a swamp adder!\" cried Holmes; \"the deadliest snake in India",
      "page_no": 37,
      "kind": "event",
      "importance": 2,
      "in_queue": false,
-     "cue": "Which animal was it exactly?",
+     "cue": "What kind of snake was the speckled band?",
      "answer_terms": [
       "swamp adder",
       "deadliest"
@@ -2440,7 +2440,7 @@
      "verify_score": 100.0
     },
     {
-     "text": "He whistled to call the snake back before morning.",
+     "text": "The doctor whistled to call the snake back before morning.",
      "quote": "he must recall the snake before the morning light revealed it to the victim",
      "page_no": 39,
      "kind": "reason",
@@ -2455,7 +2455,7 @@
      "verify_score": 100.0
     },
     {
-     "text": "He had trained the snake to come back, probably with milk.",
+     "text": "The doctor had trained the snake to come back, probably with milk.",
      "quote": "He had trained it, probably by the use of the milk which we saw, to return to him when summoned",
      "page_no": 39,
      "kind": "reason",

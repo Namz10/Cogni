@@ -338,3 +338,10 @@ async def test_results_are_kept_even_if_the_reader_just_leaves(start, sarvam):
     assert (await c.get("/vault")).json() == []  # before the retelling this would give the ideas away
     await tell(c)
     assert [i["text"] for i in (await c.get("/vault")).json()] == ["Idea one"]
+
+
+async def test_a_second_telling_is_not_dropped_in_silence(start, sarvam):
+    c = await start()
+    await tell(c)
+    assert (await c.post(f"{c.at}/retell", json={"text": RETELLING})).status_code == 200  # the same words: a double tap
+    assert (await c.post(f"{c.at}/retell", json={"text": "Something else, from another tab"})).json()["error"]["code"] == "already_told"

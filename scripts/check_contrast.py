@@ -9,8 +9,8 @@ PAIRS = r"--(\w+): light-dark\((#\w{6}), (#\w{6})\)"
 TOKENS = {n: v for n, *v in reversed(re.findall(PAIRS, CSS.split("/* Whose screen this is */")[0]))}
 WORLDS = {"home": TOKENS} | {name: TOKENS | {n: v for n, *v in re.findall(PAIRS, block)} for name, block in re.findall(r'data-world="(\w+)"\][^{]*\{(.*?)\n\}', CSS, re.S)}
 FLAT = dict(re.findall(r"--(\w+): (#\w{6});", CSS))
-# Full blocks of colour, the same by day and by night: words on them, and the button with its label.
-SOLID = [("#2f1a4d", FLAT[c]) for c in ("coral", "teal", "marigold")] + [("#ffffff", FLAT["indigo"]), ("#ffffff", FLAT["grape"]), ("#ffffff", "#2f1a4d"), ("#e0d0ff", "#45208f"), ("#2f1a4d", "#fffdf8"), ("#62527a", "#fffdf8")]
+# Full blocks of colour, a little quieter by night: words on them, and the button with its label.
+SOLID = [("#2f1a4d", shade) for c in ("coral", "teal", "marigold") for shade in TOKENS[c]] + [("#ffffff", FLAT["indigo"]), ("#ffffff", FLAT["grape"]), ("#ffffff", "#2f1a4d"), ("#e0d0ff", "#45208f"), ("#2f1a4d", "#fffdf8"), ("#62527a", "#fffdf8")]
 TEXT = [(t, b, 4.5) for b in ("paper", "leaf") for t in ("ink", "pencil", "violet", "kept", "mixed")] + [("ink", "field", 4.5), ("ink", "well", 4.5), ("ink", "mark", 4.5), ("paper", "violet", 4.5)]
 SHAPES = [("edge", "paper", 3.0), ("edge", "leaf", 3.0), ("violet", "field", 3.0), ("violet", "well", 3.0)]  # borders, progress and the microphone
 

@@ -34,13 +34,13 @@
      "verify_score": 100.0
     },
     {
-     "text": "He spent more than half of his property on lawyers.",
+     "text": "Benimadhav Singh spent more than half of his property on lawyers.",
      "quote": "बेनीमाधव सिंह अपनी आधी से अधिक संपत्ति वकीलों की भेंट कर चुके थे",
      "page_no": 1,
      "kind": "reason",
      "importance": 2,
      "in_queue": false,
-     "cue": "Where did much of his property go?",
+     "cue": "Where did much of Benimadhav Singh's property go?",
      "answer_terms": [
       "lawyers"
      ],
@@ -90,7 +90,7 @@
      "verify_score": 100.0
     },
     {
-     "text": "His wife thinks it is better to live apart than to quarrel every day.",
+     "text": "Shrikanth's wife thinks it is better to live apart than to quarrel every day.",
      "quote": "आये दिन की कलह से जीवन को नष्ट करने की अपेक्षा यही उत्तम है, कि अपनी खिचड़ी अलग पकाई जाय",
      "page_no": 2,
      "kind": "claim",
@@ -174,7 +174,7 @@
      "verify_score": 100.0
     },
     {
-     "text": "Her new home is simple, but she soon gets used to it.",
+     "text": "Anandi's new home is simple, but she soon gets used to it.",
      "quote": "आनन्दी ने थोड़े ही दिनों में अपने को इस नई अवस्था के ऐसा अनुकूल बना लिया",
      "page_no": 3,
      "kind": "event",
@@ -202,7 +202,7 @@
      "verify_score": 100.0
     },
     {
-     "text": "Lalbihari makes a nasty remark about her parents' home.",
+     "text": "Lalbihari makes a nasty remark about Anandi's parents' home.",
      "quote": "तनककर बोला-मैके में तो चाहे घी की नदी बहती हो",
      "page_no": 4,
      "kind": "event",
@@ -230,13 +230,13 @@
      "verify_score": 100.0
     },
     {
-     "text": "In anger Lalbihari throws a wooden sandal at her.",
+     "text": "In anger Lalbihari throws a wooden sandal at Anandi.",
      "quote": "उसने खड़ाऊँ उठाकर आनन्दी की ओर जोर से फेंकी",
      "page_no": 4,
      "kind": "event",
      "importance": 3,
      "in_queue": true,
-     "cue": "What does Lalbihari do in his anger?",
+     "cue": "How does the quarrel with Lalbihari turn dangerous?",
      "answer_terms": [
       "sandal",
       "throws"
@@ -302,7 +302,7 @@
    "words": 493,
    "ideas": [
     {
-     "text": "Anandi saves her head but hurts her finger.",
+     "text": "Anandi saves her head from the flying sandal but hurts her finger.",
      "quote": "आनन्दी ने हाथ से खड़ाऊँ रोकी; सिर बच गया; पर उँगली में बड़ी चोट आई",
      "page_no": 5,
      "kind": "event",
@@ -316,7 +316,7 @@
      "verify_score": 100.0
     },
     {
-     "text": "She eats nothing for two days and waits for her husband.",
+     "text": "Anandi eats nothing for two days and waits for her husband.",
      "quote": "दो दिन तक आनन्दी कोप-भवन में रही। न कुछ खाया, न पिया, उनकी बाट देखती रही",
      "page_no": 5,
      "kind": "event",
@@ -330,7 +330,7 @@
      "verify_score": 100.0
     },
     {
-     "text": "Lalbihari complains to Shrikanth about her first.",
+     "text": "Lalbihari complains to Shrikanth about Anandi first.",
      "quote": "भैया, आप ज़रा भाभी को समझा दीजियेगा, कि मुँह सँभालकर बातचीत किया करें",
      "page_no": 5,
      "kind": "event",
@@ -344,7 +344,7 @@
      "verify_score": 100.0
     },
     {
-     "text": "Their father takes Lalbihari's side.",
+     "text": "The brothers' father takes Lalbihari's side.",
      "quote": "बेनीमाधव सिंह ने बेटे की ओर साक्षी दी",
      "page_no": 5,
      "kind": "event",
@@ -451,7 +451,7 @@
      "verify_score": 100.0
     },
     {
-     "text": "It is strange, because he always told others not to break up their families.",
+     "text": "It is strange that Shrikanth wants to leave, because he always told others not to break up their families.",
      "quote": "आज उन्हें स्वयं वे ही बातें अपने मुँह से कहनी पड़ीं! दूसरों को उपदेश देना भी कितना सहज है",
      "page_no": 7,
      "kind": "claim",
@@ -507,7 +507,7 @@
      "verify_score": 100.0
     },
     {
-     "text": "To stop them gloating, the father gives in to Shrikanth.",
+     "text": "To stop the neighbours gloating, the father gives in to Shrikanth.",
      "quote": "उन्होंने निश्चय किया, कि चाहे कुछ ही क्यों न हो, उन द्रोहियों को ताली बजाने का अवसर न दूँगा",
      "page_no": 8,
      "kind": "event",
@@ -578,7 +578,7 @@
      "verify_score": 100.0
     },
     {
-     "text": "The father asks him to forgive his foolish younger brother.",
+     "text": "The father asks Shrikanth to forgive his foolish younger brother.",
      "quote": "उससे जो कुछ भूल हुई, उसे तुम बड़े होकर क्षमा करो",
      "page_no": 9,
      "kind": "event",
@@ -632,7 +632,7 @@
      "verify_score": 100.0
     },
     {
-     "text": "He tells Anandi that he is leaving, and asks her to forgive him.",
+     "text": "Lalbihari tells Anandi that he is leaving, and asks her to forgive him.",
      "quote": "इसलिए मैं अब जाता हूँ, उन्हें फिर मुँह न दिखाऊँगा। मुझसे जो कुछ अपराध हुआ, उसे क्षमा करना",
      "page_no": 10,
      "kind": "event",
@@ -715,7 +715,7 @@
      "verify_score": 100.0
     },
     {
-     "text": "Anandi is sorry that she complained.",
+     "text": "Anandi is sorry that she complained about Lalbihari.",
      "quote": "आनन्दी ने लाल बिहारी की शिकायत तो की थी। लेकिन अब मन में पछता रही थी",
      "page_no": 11,
      "kind": "event",
@@ -729,7 +729,7 @@
      "verify_score": 100.0
     },
     {
-     "text": "She begs her husband to call his brother in, but he refuses.",
+     "text": "Anandi begs her husband to call his brother in, but he refuses.",
      "quote": "भीतर बुला लो। मेरी जीभ में आग लगे! मैंने कहाँ से यह झगड़ा उठाया",
      "page_no": 11,
      "kind": "event",

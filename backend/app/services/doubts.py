@@ -254,7 +254,8 @@ async def _library_pages(user: dict[str, Any], slug: str, question: str, sitting
         about = None
         if sitting and spot:
             about = _up_to(open_part, spot)[1]
-            open_part = _up_to(open_part, max(spot, read_to or spot))[0]
+            if sitting not in done:  # opened again, all of it has been read
+                open_part = _up_to(open_part, max(spot, read_to or spot))[0]
         elif sitting and sitting not in done:
             open_part = []  # opened, but nothing says how much of it was read
         earlier = sorted(done - ({sitting} if sitting else set()))

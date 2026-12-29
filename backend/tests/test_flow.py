@@ -46,7 +46,7 @@ async def test_first_run_to_streak_and_today(new_client, clock):
         clock(T0 + timedelta(days=i))
         r = await log(c, book, 1 + 10 * i, 10 + 10 * i)
         assert r.status_code == 201 and r.json()["state"] == "logged"
-    assert r.json()["streak"] == {"days": 5, "rest_days": 1, "pages_today": 10, "floor_met": True, "goal_met": True}
+    assert r.json()["streak"] == {"days": 5, "rest_days": 1, "pages_today": 10, "floor_met": True, "goal_met": True, "rested": []}
 
     clock(T0 + timedelta(days=6))  # one day missed, paid for with the rest day
     t = (await c.get("/today")).json()
@@ -125,7 +125,7 @@ async def test_a_sample_becomes_an_account_with_everything_in_it(new_client, que
     assert (await back.post("/auth/login", json={"handle": name.replace(" ", "  "), "password": "long enough"})).status_code == 200
 
 
-async def test_wrong_pages_can_be_taken_back_until_something_is_made_of_them(new_client):
+async def test_wrong_pages_can_be_taken_back_until_something_is_made_of_them(new_client, query):
     c, other = await new_client(), await new_client()
     book = await add_book(c)
     wrong = (await log(c, book, 1, 900)).json()["id"]
@@ -135,7 +135,20 @@ async def test_wrong_pages_can_be_taken_back_until_something_is_made_of_them(new
     assert (t["next_page"], t["heat"][-1]["pages"]) == (1, 0)
     right = (await log(c, book, 1, 9)).json()["id"]
     await c.post(f"/sessions/{right}/check", json={"wanted": True})
+    assert (await c.delete(f"/sessions/{right}")).status_code == 204  # the check was opened, and nothing was said yet
+    right = (await log(c, book, 1, 9)).json()["id"]
+    await query("UPDATE reading_sessions SET state = 'capturing' WHERE id = %s", (right,))
     assert (await c.delete(f"/sessions/{right}")).status_code == 409
+
+
+async def test_a_book_of_their_own_is_finished_when_they_say_so(new_client):
+    c, other = await new_client(), await new_client()
+    book = await add_book(c)
+    assert (await c.get(f"/books/{book['id']}/finished")).json() is None  # nothing read yet
+    await log(c, book, 1, 9)
+    done = (await c.get(f"/books/{book['id']}/finished")).json()
+    assert (done["days"], done["ideas"]) == (1, 0)
+    assert (await other.get(f"/books/{book['id']}/finished")).json() is None
 
 
 async def test_a_book_goes_with_everything_done_with_it(new_client, query):

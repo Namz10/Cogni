@@ -5,7 +5,7 @@ import { messageOf } from "../lib/hooks";
 import { SAMPLE, placeName } from "../lib/plan";
 import { sums } from "../lib/results";
 import { Link, smoothly } from "../lib/router";
-import { check } from "../screens/After";
+import { WrongPages, check } from "../screens/After";
 import { Bones, Busy, Failure, Icon, Page } from "../ui";
 import { Pages } from "./Pages";
 import { Report } from "./Report";
@@ -82,6 +82,7 @@ export function Session({ id, me }: { id: string; me: Me }) {
   const telling = !status.retold && ["logged", "capturing", "retelling"].includes(status.state);
   const reported = ["sealing", "sealed"].includes(status.state) && ["sealing", "sealed"].includes(report.state);
 
+  const untouched = status.state === "logged" && !status.clips && !report.library; // nothing was made of these pages yet
   const canAdd = telling && !me.is_demo && !report.library;
   const pages = canAdd && (adding ?? (status.step === "idle" && !status.clips && !sessionStorage.getItem(LATER + id)));
   const show = (on: boolean) => { if (!on) sessionStorage.setItem(LATER + id, "1"); smoothly(() => setAdding(on)); scrollTo({ top: 0, behavior: "instant" }); };
@@ -95,7 +96,7 @@ export function Session({ id, me }: { id: string; me: Me }) {
           <p>Your words will be checked against these.</p>
           {(status.retake_request || status.step === "no_source") && <p><strong>{status.progress_msg}</strong></p>}
           <Pages from={report.page_from} to={report.page_to} retake={status.retake_request} send={async (...sent) => { update(await api.sendPages(id, ...sent)); show(false); }} />
-          <div><button type="button" className="quiet" onClick={() => show(false)}>I'll add them later</button></div>
+          <div className="row" style={{ gap: "1.25rem" }}><button type="button" className="quiet" onClick={() => show(false)}>I'll add them later</button>{untouched && <WrongPages id={id} />}</div>
         </section>
       </Page>
     );
@@ -105,6 +106,7 @@ export function Session({ id, me }: { id: string; me: Me }) {
       {about}
       <Failure message={error ?? (telling ? reportError : undefined)} />
       {telling && <Retell id={id} sample={me.is_demo && report.library?.slug === SAMPLE.slug && report.library.sitting === SAMPLE.part} status={status} onStatus={update} onAddPages={canAdd ? () => show(true) : undefined} />}
+      {untouched && <div><WrongPages id={id} /></div>}
       {!telling && !reported && (
         <div className="field-card waiting" role="status"><Tembo mind="thinking" size={150} /><Busy /><p className="reading">{status.progress_msg}</p><p className="small">You can leave. It carries on when you come back.</p></div>
       )}

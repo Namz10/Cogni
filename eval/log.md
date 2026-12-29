@@ -385,3 +385,8 @@ pages is explained in general. Known limit: "Is the stepfather dangerous?" still
 ### Axo, when someone is in danger
 
 Nine ways to say it, in English, Hindi, Hinglish and Tamil, most of them indirect: 0.88 to 0.96. Twelve sad or violent remarks about a book or a bad day: 0.02 to 0.10. The line between them stays at 0.5.
+
+### Told whole, or half of it?
+
+Readers in the second user test were told "Half of it" for things they had told in full: when "remembered" and "partly" came out nearly even, the check always took "partly". Now it says "remembered" when Prism gives that at least 0.25.
+On the 184 labels, ideas rightly called remembered went from 50 to 58 of 61, with no new mistakes. The ten that were truly half told reach 0.17 at most, typed or spoken. Of 16 "Half of it" from that user test, the 12 undeserved ones are gone and the 4 fair ones stay.

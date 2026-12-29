@@ -14,11 +14,12 @@ export function After({ id }: { id: string }) {
   if (!a) return <Page title="Done reading"><Failure message={error} retry={reload} />{!error && <Bones label="Counting your pages." heights={["3rem", "20rem"]} />}</Page>;
   const l = a.library, over = !!l && l.sitting >= l.sittings;
   return (
-    <Page title={over ? "You finished the book" : l ? `${placeName(l.place, l.sitting, l.sittings).replace(/ of \d+$/, "")}, done` : "Pages done"}>
+    <Page title={over ? (a.finished ? "You finished the book" : "That was the last part") : l ? `${placeName(l.place, l.sitting, l.sittings).replace(/ of \d+$/, "")}, done` : "Pages done"}>
       <p className="pencil"><cite>{a.book_title}</cite>{!l && `, ${a.page_from === a.page_to ? `page ${a.page_from}` : `pages ${a.page_from} to ${a.page_to}`}`}</p>
       {a.finished && <Finished f={a.finished} />}
       {a.answered && <Answered a={a.answered} />}
       {l && !over && <div><Link to={`/read/${l.slug}/${l.sitting + 1}`} className="button primary big">Read part {l.sitting + 1}<Icon name="next" /></Link></div>}
+      {a.skipped && <section className="card stack"><p>You skipped ahead to this part, so next time Cogni goes on from here.</p><div><TakeBack id={a.id} label="Only looking? Take it back" sure="Don't count this part" /></div></section>}
       <Doors a={a} heading="What would you like to do with it?" />
       <div className="row">
         {over && <Link to="/shelf" className="button big">Pick the next book</Link>}
@@ -30,11 +31,11 @@ export function After({ id }: { id: string }) {
 }
 
 /** The last page of the last part. What they did, in numbers that are theirs. */
-const Finished = ({ f }: { f: NonNullable<AfterReading["finished"]> }) => (
+export const Finished = ({ f, own = false }: { f: NonNullable<AfterReading["finished"]>; own?: boolean }) => (
   <section className="solid sun finale">
     <div className="cheer" aria-hidden="true"><Lumen glow="lit" size={110} /><Tembo mind="proud" size={150} /><Axo mood="hello" size={118} /></div>
-    <h2 className="wonder">From the first page to the last.</h2>
-    <p>{f.days === 1 ? "Start to end in one day." : `You began on ${day(f.since)}. It took ${f.days} days of reading.`}{f.ideas > 0 && ` ${plural(f.ideas, "idea")} from it ${f.ideas === 1 ? "is" : "are"} yours now, in your own words.`}</p>
+    <h2 className="wonder">{own ? "Another book you can call read." : "From the first page to the last."}</h2>
+    <p hidden={own && f.days === 1 && !f.ideas}>{f.days === 1 ? (own ? "" : "Start to end in one day.") : `You began on ${day(f.since)}. It took ${f.days} days of reading.`}{f.ideas > 0 && ` ${plural(f.ideas, "idea")} from it ${f.ideas === 1 ? "is" : "are"} yours now.`}</p>
   </section>
 );
 
@@ -47,9 +48,11 @@ const Answered = ({ a }: { a: NonNullable<AfterReading["answered"]> }) => (
 );
 
 /** A slip of the finger shouldn't stay in someone's record for good. */
-function WrongPages({ id }: { id: string }) {
+export const WrongPages = ({ id }: { id: string }) => <TakeBack id={id} label="Wrong pages?" sure="Take these pages back" />;
+
+function TakeBack({ id, label, sure }: { id: string; label: string; sure: string }) {
   const { busy, error, run } = useAction();
-  return <><Confirm label="Wrong pages?" sure="Take these pages back" busy={busy} onConfirm={() => run(async () => { await api.undoPages(id); go("/", { replace: true }); })} /><Failure message={error} /></>;
+  return <><Confirm label={label} sure={sure} busy={busy} onConfirm={() => run(async () => { await api.undoPages(id); go("/", { replace: true }); })} /><Failure message={error} /></>;
 }
 
 /** The questions for this part are usually ready. If they are still being made, wait for them a little longer. */

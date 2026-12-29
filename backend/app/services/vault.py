@@ -23,6 +23,9 @@ from app.services.auth import new_id
 log = logging.getLogger("cogni.vault")
 
 
+SAYS = {"forgot": "could_not_answer", "partly": "partial", "kept": "recalled"}  # the reader's own rating, as a verdict
+
+
 def _day(user: dict[str, Any]) -> tuple[str, int]:
     return user["tz"], user["day_cutoff_hours"]
 
@@ -51,11 +54,20 @@ async def answer(user: dict[str, Any], idea_id: str, key: str | None, text: str 
         if idea is None:
             raise not_found("idea")
         if (seen := await repo.event_by_key(conn, uid, key)) and seen["idea_id"] == idea_id:
-            return _reveal(idea, seen["verdict"], False)
+            if not (self_rating and seen["model"]):
+                return _reveal(idea, seen["verdict"], False)
+            # Tembo judged this answer and the reader says otherwise. They have the last word here too.
+            label, mine = SAYS[self_rating], f"{key}:mine"
+            if await repo.event_by_key(conn, uid, mine) is None:
+                await memory.add_event(conn, idea_id, label, review.SELF_RATINGS[self_rating], mine, at=now, previous=seen["id"], note="self-rated")
+                await memory.rebuild(conn, uid, user["scheduler"], [idea_id])
+            fresh = await repo.idea(conn, uid, idea_id)
+            assert fresh is not None
+            return _reveal(fresh, label, False)
     _still_due(idea, now)
     probabilities, threshold, model = None, None, None
     if self_rating:
-        label, rating = {"forgot": "could_not_answer", "partly": "partial", "kept": "recalled"}[self_rating], review.SELF_RATINGS[self_rating]
+        label, rating = SAYS[self_rating], review.SELF_RATINGS[self_rating]
     elif idea["origin"] == "own_words" or not text:
         return _reveal(idea, None, True)
     else:

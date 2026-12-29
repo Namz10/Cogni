@@ -59,6 +59,15 @@ def spoken_language(s: str, preferred: str) -> str:
     return "mr-IN" if found == "hi-IN" and preferred == "mr-IN" else found
 
 
+# Hindi typed in English letters. Two of these settle it, because a name or an English word can look like one.
+_HINGLISH = re.compile(r"\b(?:hai|hain|hoon|hun|hu|mujhe|mera|meri|mere|mein|mai|nahi|nahin|kya|kyu|kyun|kyon|kaun|kaise|kab|kabhi|kahan|aur|bahut|lagta|lagti|kisi|koi|karna|karta|karti|chahta|chahti"
+                       r"|zindagi|jeena|jina|marna|raha|rahi|gaya|gayi|hota|hoti|hoga|hogi|tha|thi|ka|ki|ko|se|ne|toh|bhi|yeh|woh|wo|kuch|sab|matlab|batao)\b", re.IGNORECASE)
+
+
+def is_hinglish(s: str) -> bool:
+    return script(s) == "LATIN" and len(_HINGLISH.findall(s)) > 1
+
+
 def script(s: str) -> str:
     """Name of the most common script among the letters, for example LATIN or DEVANAGARI."""
     counts: dict[str, int] = {}

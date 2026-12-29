@@ -55,6 +55,23 @@ async def test_review_of_a_proved_idea(start, sarvam, later, query):  # noqa: F8
     assert [e["rating"] for e in await query("SELECT rating FROM review_events WHERE idea_id = %s", (idea,))] == [1]
 
 
+async def test_the_reader_has_the_last_word_in_memory_too(start, sarvam, later, query):  # noqa: F811
+    c = await sealed(start)
+    later(2)
+    idea, key = c.ideas[0], {"Idempotency-Key": "one-answer"}
+    before = len((await c.get("/reviews/due")).json())
+    sarvam.labels = {"Idea one": "absent"}
+    assert (await c.post(f"/reviews/{idea}", json={"text": "she will go crazy"}, headers=key)).json()["label"] == "could_not_answer"
+    mine = [(await c.post(f"/reviews/{idea}", json={"self_rating": "kept"}, headers=key)).json() for _ in range(2)]
+    assert mine[0] == mine[1] and mine[0]["label"] == "recalled"
+    assert [(e["verdict"], bool(e["previous_event_id"])) for e in await query("SELECT * FROM review_events WHERE idea_id = %s ORDER BY previous_event_id NULLS FIRST", (idea,))] == [
+        ("could_not_answer", False), ("recalled", True)]
+    alone = await sealed(start)  # someone who was judged right from the start is asked again on the same day
+    sarvam.labels = {}
+    assert (await alone.post(f"/reviews/{alone.ideas[0]}", json={"text": "she will go mad"})).json()["next_due_at"][:10] == mine[0]["next_due_at"][:10]
+    assert len((await c.get("/reviews/due")).json()) == before - 1
+
+
 async def test_review_easy_and_own_words(start, sarvam, later, query):  # noqa: F811
     c = await sealed(start)
     later(8)

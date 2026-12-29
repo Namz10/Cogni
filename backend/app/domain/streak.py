@@ -17,6 +17,7 @@ class Streak:
     rest_days: int
     pages_today: int
     floor_met: bool
+    rested: tuple[date, ...] = ()  # days off that kept the streak, oldest first
 
 
 def local_day(instant: datetime, tz: str, cutoff_hours: int = 4) -> date:
@@ -36,6 +37,7 @@ def replay(pages_by_day: Mapping[date, int], floor_pages: int, today: date, floo
     pages_today = pages_by_day.get(today, 0)
     logged = [d for d in pages_by_day if d <= today]
     streak = banked = since_reward = 0
+    rested: list[date] = []
     day = min(logged, default=today)
     while day <= today:
         if pages_by_day.get(day, 0) >= floors.get(day, floor_pages):
@@ -47,7 +49,9 @@ def replay(pages_by_day: Mapping[date, int], floor_pages: int, today: date, floo
         elif day < today:  # today isn't over yet
             if banked > 0:
                 banked -= 1  # keeps the streak; a rest day earns nothing itself
+                rested.append(day)
             else:
                 streak = since_reward = 0
+                rested.clear()
         day += timedelta(days=1)
-    return Streak(streak, banked, pages_today, pages_today >= floor_pages)
+    return Streak(streak, banked, pages_today, pages_today >= floor_pages, tuple(rested))

@@ -17,9 +17,12 @@ TAU: dict[str, float] = {
     "recalled": 0.55, "partial": 0.55, "contradicted": 0.70, "absent": 0.55,
     "recalled_after_cue": 0.55, "still_contradicted": 0.70, "could_not_answer": 0.55,
 }
-# Torn between "recalled" and "partial" still means it came up, so the reader gets the smaller credit instead of "can't tell". On the
-# 184 labels this moves 8 of the 10 undecided ideas a reader did tell, and none that they left out (highest sum among those: 0.62).
+# Torn between "recalled" and "partial" still means it came up, so the reader gets credit instead of "can't tell". On the 184 labels this
+# moves 8 of the 10 undecided ideas a reader did tell, and none that they left out (highest sum among those: 0.62).
 CAME_UP = 0.70
+# Which credit. Prism is shy of "recalled" when someone tells it in their own words, yet nearly never considers it for a real half: on the
+# same labels, typed and spoken, the ten true halves reach 0.17 at most, and what was told whole starts at 0.28.
+WHOLE = 0.25
 _RATINGS: dict[str, int] = {
     "recalled": GOOD, "partial": HARD, "recalled_after_cue": HARD,
     "contradicted": AGAIN, "still_contradicted": AGAIN, "could_not_answer": AGAIN,
@@ -36,11 +39,11 @@ class Judgement:
 
 def judge(probabilities: Mapping[str, float]) -> Judgement:
     top = max(probabilities, key=probabilities.__getitem__)
-    p = probabilities[top]
-    if p >= TAU[top]:
-        return Judgement(top, p, TAU[top])
-    came_up = probabilities.get("recalled", 0) + probabilities.get("partial", 0)
-    return Judgement("partial", came_up, CAME_UP) if came_up >= CAME_UP else Judgement("unsure", p, TAU[top])
+    p, recalled = probabilities[top], probabilities.get("recalled", 0)
+    came_up = recalled + probabilities.get("partial", 0)
+    if (came_up >= CAME_UP and p < TAU["recalled"]) or (top == "partial" and p >= TAU[top]):
+        return Judgement("recalled", came_up, CAME_UP) if recalled >= WHOLE else Judgement("partial", came_up, CAME_UP)
+    return Judgement(top, p, TAU[top]) if p >= TAU[top] else Judgement("unsure", p, TAU[top])
 
 
 def rating(label: str, *, gap_days: float = 0, reasoned: bool = False) -> int | None:

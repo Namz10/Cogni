@@ -7,9 +7,11 @@ test("a new reader sees what Cogni does, reads, checks their memory, and is call
   test.setTimeout(120_000); // twelve screens, each checked in both themes
   const clean = watch(page);
   const me = await signUp(page);
+  const story = (await page.getByRole("link", { name: /The Cabuliwallah/ }).boundingBox())!;
+  expect(story.y, "a story to start with is on the first screen").toBeLessThan(isMobile ? 844 : 860);
   for (const name of ["Ask Lumen", "Tell Tembo", "Talk to Axo"]) {
     const box = (await page.getByRole("link", { name }).boundingBox())!;
-    expect(box.y + box.height, `${name} is on the first screen`).toBeLessThan(isMobile ? 2 * 844 : 860); // a phone may need one short scroll
+    expect(box.y + box.height, `${name} is one short scroll away`).toBeLessThan(isMobile ? 2.5 * 844 : 1.25 * 860);
   }
   await sound(page, "home-new");
   await page.getByRole("link", { name: /The Cabuliwallah/ }).click();
@@ -48,7 +50,7 @@ test("a new reader sees what Cogni does, reads, checks their memory, and is call
   await expect(page.locator(".ideas > li").first()).toBeVisible();
   await sound(page, "memory");
   await page.getByLabel("Search your ideas").fill("zzzz");
-  await expect(page.getByText(/^0 of/)).toBeVisible();
+  await expect(page.getByText("Nothing here has those words.")).toBeVisible();
 
   await page.goto("/shelf");
   await expect(page.getByText("Next: part 2 of 6")).toBeVisible();
@@ -73,12 +75,12 @@ test("a new reader sees what Cogni does, reads, checks their memory, and is call
   clean();
 });
 
-test("the sample opens on the pages, and the recorded retelling gets a real report", async ({ page }) => {
+test("the sample opens on the pages, gets a real report, and becomes an account", async ({ page }) => {
   const clean = watch(page);
   await page.goto("/");
   await sound(page, "landing");
-  await page.getByRole("button", { name: "Try it with two pages" }).click();
-  await expect(page.getByRole("heading", { name: "Meditations, Book II" })).toBeVisible();
+  await page.getByRole("button", { name: "Read the first part now" }).click();
+  await expect(page.getByRole("heading", { name: "The Speckled Band" })).toBeVisible();
   await page.getByRole("button", { name: "Close the book" }).click();
   await expect(page.getByRole("button", { name: "Talk to Axo" })).toBeVisible();
   await tellTembo(page);
@@ -86,6 +88,14 @@ test("the sample opens on the pages, and the recorded retelling gets a real repo
   await expect(page.getByRole("heading", { level: 1, name: RESULT })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Before you go" })).toBeVisible(); // nothing stands between the results and the end
   await noAxo(page);
+  await page.goto("/settings#keep");
+  const keep = page.locator("form", { has: page.getByLabel("Password") });
+  await keep.getByLabel("Name").fill(`मीना ${Date.now().toString(36)}`);
+  await keep.getByLabel("Password").fill("a long enough one");
+  await page.getByRole("button", { name: "Keep it" }).click();
+  await expect(page.getByRole("heading", { name: /^Signed in as मीना/ })).toBeVisible();
+  await page.goto("/shelf");
+  await expect(page.locator(".plank")).toContainText("The Speckled Band"); // what was read came along
   clean();
 });
 
@@ -103,7 +113,7 @@ test("speaking works, and the wrong verdict can be put right", async ({ page }) 
   const before = await left.count();
   const kept = page.locator(".results", { has: page.getByRole("heading", { name: /You remembered/ }) }).locator(".pair").first();
   await kept.getByText("Cogni is wrong").click();
-  await kept.getByRole("button", { name: "Didn't come up" }).click();
+  await kept.getByRole("button", { name: "I left it out" }).click();
   await expect(left).toHaveCount(before + 1); // the idea moves to where it belongs
   clean();
 });
@@ -266,11 +276,15 @@ test("the app opens on a question about the next part, takes a guess, and shows 
   await sound(page, "question");
   await box.getByRole("button", { name: "I have a guess" }).click();
   await box.getByLabel("Your guess").fill("Something to do with a coin");
-  await box.getByRole("button", { name: "See if I'm right" }).click();
+  await box.getByRole("button", { name: "Read on and see" }).click();
   await readSitting(page, 2);
   await expect(page.getByRole("heading", { name: question })).toBeVisible();
   await expect(page.getByText("Something to do with a coin")).toBeVisible();
-  await expect(page.locator("main blockquote mark")).toBeVisible();
+  await expect(page.getByText("Not answered yet.")).toBeVisible(); // Cogni knows that its answer comes in part 6, and says so
+  await page.goto("/");
+  await box.getByRole("button", { name: "Find out" }).click();
+  await readSitting(page, 3);
+  await expect(page.locator("main blockquote mark")).toBeVisible(); // this one is answered at once, in the book's own words
   await sound(page, "answered");
   await page.goto("/");
   await box.getByRole("button", { name: "Not now" }).click();

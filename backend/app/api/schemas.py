@@ -161,6 +161,7 @@ class StreakOut(BaseModel):
     pages_today: int
     floor_met: bool
     goal_met: bool
+    rested: list[date]  # the latest days off that kept the streak
 
 
 class SessionOut(BaseModel):
@@ -180,6 +181,7 @@ class SessionOut(BaseModel):
 class DueIdeaOut(BaseModel):
     id: str
     book_id: str
+    book_title: str
     cue: str
 
 
@@ -291,6 +293,11 @@ class Heard(BaseModel):
     lang: str | None
 
 
+class Chapter(BaseModel):
+    name: str
+    sitting: int  # where it starts
+
+
 class ChapterPlace(BaseModel):
     """Where a part sits in a long book. "Chapter 3, part 2 of 5" is kinder than "part 37 of 424"."""
 
@@ -311,6 +318,7 @@ class LibraryBook(BaseModel):
     words: int
     done: list[int]
     added: bool  # this reader asked for it by name
+    next_sitting: int
     next_place: ChapterPlace | None
 
 
@@ -325,6 +333,7 @@ class Sitting(BaseModel):
     page_from: int
     pages: list[list[str]]
     place: ChapterPlace | None
+    chapters: list[Chapter]  # empty when the parts are all there is
 
 
 class FindIn(Request):
@@ -381,7 +390,8 @@ class AfterReading(BaseModel):
     state: SessionState
     library: Place | None
     answered: Answered | None
-    finished: Finished | None  # after the last part
+    finished: Finished | None  # after the last part, if they have read them all
+    skipped: bool  # they jumped ahead to this part, and may take it back
 
 
 class ActionIn(Request):

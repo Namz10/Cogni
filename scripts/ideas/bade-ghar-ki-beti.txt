@@ -1,36 +1,36 @@
 1|1|2|event|Benimadhav Singh's family used to be rich but isn't any more.|कहते हैं, इस दरवाजे पर हाथी झूमता था, अब उसकी जगह एक बूढ़ी भैंस थी|How have things changed for Benimadhav Singh's family?|poor;rich;lost
-1|1|2|reason|He spent more than half of his property on lawyers.|बेनीमाधव सिंह अपनी आधी से अधिक संपत्ति वकीलों की भेंट कर चुके थे|Where did much of his property go?|lawyers
+1|1|2|reason|Benimadhav Singh spent more than half of his property on lawyers.|बेनीमाधव सिंह अपनी आधी से अधिक संपत्ति वकीलों की भेंट कर चुके थे|Where did much of Benimadhav Singh's property go?|lawyers
 1|1|3|event|The elder son, Shrikanth, has a B.A. and works in an office.|उसने बहुत दिनों के परिश्रम और उद्योग के बाद बी॰ ए॰ की डिग्री प्राप्त की थी। अब एक दफ्तर में नौकर था|What does the elder son do?|B.A.;office;degree
 1|1|3|event|The younger son, Lalbihari, is a strong, well-built young man.|छोटा लड़का लालबिहारी सिंह दोहरे बदन का, सजीला जवान था|What is the younger son like?|strong;well-built
 1|2|3|claim|Shrikanth firmly believes that a joint family should stay together.|सम्मिलित कुटुम्ब के तो वह एक-मात्र उपासक थे|What does Shrikanth believe about families?|joint;together
-1|2|3|claim|His wife thinks it is better to live apart than to quarrel every day.|आये दिन की कलह से जीवन को नष्ट करने की अपेक्षा यही उत्तम है, कि अपनी खिचड़ी अलग पकाई जाय|What does Shrikanth's wife think about living together?|apart;separate
+1|2|3|claim|Shrikanth's wife thinks it is better to live apart than to quarrel every day.|आये दिन की कलह से जीवन को नष्ट करने की अपेक्षा यही उत्तम है, कि अपनी खिचड़ी अलग पकाई जाय|What does Shrikanth's wife think about living together?|apart;separate
 2|1|3|event|Anandi comes from a very well-off family.|आनन्दी एक बड़े उच्च कुल की लड़की थी|What kind of home does Anandi come from?|rich;high family;well-off
-2|1|2|event|Her new home is simple, but she soon gets used to it.|आनन्दी ने थोड़े ही दिनों में अपने को इस नई अवस्था के ऐसा अनुकूल बना लिया|How does Anandi get on in her husband's home?|used to it;adapts
+2|1|2|event|Anandi's new home is simple, but she soon gets used to it.|आनन्दी ने थोड़े ही दिनों में अपने को इस नई अवस्था के ऐसा अनुकूल बना लिया|How does Anandi get on in her husband's home?|used to it;adapts
 2|2|3|event|Anandi puts all the ghee in the meat, so there is none for the dal.|उसने सब घी मांस में डाल दिया|What starts the trouble at the meal?|ghee;dal
-2|2|3|event|Lalbihari makes a nasty remark about her parents' home.|तनककर बोला—मैके में तो चाहे घी की नदी बहती हो|What does Lalbihari say that hurts Anandi?|parents;family;home
+2|2|3|event|Lalbihari makes a nasty remark about Anandi's parents' home.|तनककर बोला—मैके में तो चाहे घी की नदी बहती हो|What does Lalbihari say that hurts Anandi?|parents;family;home
 2|2|2|event|Anandi answers back that at her parents' house even the servants eat that much ghee.|वहाँ इतना घी नित्य नाई-कहार खा जाते हैं|How does Anandi answer Lalbihari?|servants
-2|2|3|event|In anger Lalbihari throws a wooden sandal at her.|उसने खड़ाऊँ उठाकर आनन्दी की ओर जोर से फेंकी|What does Lalbihari do in his anger?|sandal;throws
-3|1|3|event|Anandi saves her head but hurts her finger.|आनन्दी ने हाथ से खड़ाऊँ रोकी; सिर बच गया; पर उँगली में बड़ी चोट आई|What happens to Anandi when the sandal is thrown?|finger;hand
-3|1|2|event|She eats nothing for two days and waits for her husband.|दो दिन तक आनन्दी कोप-भवन में रही। न कुछ खाया, न पिया, उनकी बाट देखती रही|What does Anandi do until Shrikanth comes home?|eats nothing;waits
-3|1|3|event|Lalbihari complains to Shrikanth about her first.|भैया, आप ज़रा भाभी को समझा दीजियेगा, कि मुँह सँभालकर बातचीत किया करें|What does Lalbihari tell his brother?|complains;watch her tongue
-3|1|2|event|Their father takes Lalbihari's side.|बेनीमाधव सिंह ने बेटे की ओर साक्षी दी|Whose side does the father take?|Lalbihari
+2|2|3|event|In anger Lalbihari throws a wooden sandal at Anandi.|उसने खड़ाऊँ उठाकर आनन्दी की ओर जोर से फेंकी|How does the quarrel with Lalbihari turn dangerous?|sandal;throws
+3|1|3|event|Anandi saves her head from the flying sandal but hurts her finger.|आनन्दी ने हाथ से खड़ाऊँ रोकी; सिर बच गया; पर उँगली में बड़ी चोट आई|What happens to Anandi when the sandal is thrown?|finger;hand
+3|1|2|event|Anandi eats nothing for two days and waits for her husband.|दो दिन तक आनन्दी कोप-भवन में रही। न कुछ खाया, न पिया, उनकी बाट देखती रही|What does Anandi do until Shrikanth comes home?|eats nothing;waits
+3|1|3|event|Lalbihari complains to Shrikanth about Anandi first.|भैया, आप ज़रा भाभी को समझा दीजियेगा, कि मुँह सँभालकर बातचीत किया करें|What does Lalbihari tell his brother?|complains;watch her tongue
+3|1|2|event|The brothers' father takes Lalbihari's side.|बेनीमाधव सिंह ने बेटे की ओर साक्षी दी|Whose side does the father take?|Lalbihari
 3|2|3|event|Anandi tells her husband how the sandal was thrown at her over so small a thing.|बस, इतनी-सी बात पर इस अन्यायी ने मुझ पर खड़ाऊँ फेंक मारी|What does Anandi tell her husband?|sandal
 3|2|3|event|Shrikanth becomes furious with his brother.|श्रीकंठ की आँखें लाल हो गईं। बोले—यहाँ तक हो गया! इस छोकरे का यह साहस|How does Shrikanth take the news?|furious;angry
 4|1|3|event|Shrikanth tells his father that he can't live in this house any more.|दादा, अब इस घर में मेरा निबाह न होगा|What does Shrikanth tell his father in the morning?|leave;can't live
-4|1|2|claim|It is strange, because he always told others not to break up their families.|आज उन्हें स्वयं वे ही बातें अपने मुँह से कहनी पड़ीं! दूसरों को उपदेश देना भी कितना सहज है|What is ironic about what Shrikanth says?|advice;told others
+4|1|2|claim|It is strange that Shrikanth wants to leave, because he always told others not to break up their families.|आज उन्हें स्वयं वे ही बातें अपने मुँह से कहनी पड़ीं! दूसरों को उपदेश देना भी कितना सहज है|What is ironic about what Shrikanth says?|advice;told others
 4|1|2|claim|The father thinks that women ruin families this way.|स्त्रियाँ इसी तरह घर का नाश कर देती हैं|Whom does the father blame?|women
 4|2|3|event|Shrikanth says that Lalbihari is no longer his brother.|लाल बिहारी को मैं अब अपना भाई नहीं समझता|How far does Shrikanth go in his anger?|no longer;brother
 4|2|3|event|Neighbours come over, happy to watch the family quarrel.|कई स्त्रियों ने जब यह सुना, कि श्रीकंठ पत्नी के पीछे पिता से लड़ने पर तैयार हैं, तो उन्हें बड़ा हर्ष हुआ|How do people in the village take the quarrel?|happy;pleased;enjoy
-4|2|3|event|To stop them gloating, the father gives in to Shrikanth.|उन्होंने निश्चय किया, कि चाहे कुछ ही क्यों न हो, उन द्रोहियों को ताली बजाने का अवसर न दूँगा|Why does the father suddenly speak gently?|gloat;neighbours
+4|2|3|event|To stop the neighbours gloating, the father gives in to Shrikanth.|उन्होंने निश्चय किया, कि चाहे कुछ ही क्यों न हो, उन द्रोहियों को ताली बजाने का अवसर न दूँगा|Why does the father suddenly speak gently?|gloat;neighbours
 5|1|3|event|Shrikanth insists: either Lalbihari leaves the house or he does.|या तो वही घर में रहेगा, या मैं ही|What does Shrikanth demand of his father?|either;leaves
-5|1|2|event|The father asks him to forgive his foolish younger brother.|उससे जो कुछ भूल हुई, उसे तुम बड़े होकर क्षमा करो|What does the father ask of Shrikanth?|forgive
+5|1|2|event|The father asks Shrikanth to forgive his foolish younger brother.|उससे जो कुछ भूल हुई, उसे तुम बड़े होकर क्षमा करो|What does the father ask of Shrikanth?|forgive
 5|2|2|event|Lalbihari hears all of it from the doorway.|लालबिहारीसिंह दरवाज़े की चौखट पर चुपचाप खड़ा बड़े भाई की बातें सुन रहा था|Who was listening to the talk?|Lalbihari
 5|2|3|event|Until now, Shrikanth has always loved his brother.|श्रीकंठ का भी उस पर हार्दिक स्नेह था|How did Shrikanth feel about Lalbihari before all this?|loved;love
 5|2|3|event|Hearing his brother's words, Lalbihari cries and is sorry for what he did.|वह फूट-फूटकर रोने लगा। इसमें सन्देह नहीं, कि वह अपने किये पर पछता रहा था|How does Lalbihari feel when he hears his brother?|sorry;cries
-5|2|3|event|He tells Anandi that he is leaving, and asks her to forgive him.|इसलिए मैं अब जाता हूँ, उन्हें फिर मुँह न दिखाऊँगा। मुझसे जो कुछ अपराध हुआ, उसे क्षमा करना|What does Lalbihari say at Anandi's door?|leaving;forgive
+5|2|3|event|Lalbihari tells Anandi that he is leaving, and asks her to forgive him.|इसलिए मैं अब जाता हूँ, उन्हें फिर मुँह न दिखाऊँगा। मुझसे जो कुछ अपराध हुआ, उसे क्षमा करना|What does Lalbihari say at Anandi's door?|leaving;forgive
 6|1|2|event|Shrikanth turns away from his brother in disgust.|भाई को खड़ा देखा, तो घृणा से आँखें फेर लीं, और कतराकर निकल गये|What does Shrikanth do when he sees his brother at the door?|turns away
-6|1|3|event|Anandi is sorry that she complained.|आनन्दी ने लाल बिहारी की शिकायत तो की थी। लेकिन अब मन में पछता रही थी|How does Anandi feel now about what she started?|sorry;regrets
-6|1|2|event|She begs her husband to call his brother in, but he refuses.|भीतर बुला लो। मेरी जीभ में आग लगे! मैंने कहाँ से यह झगड़ा उठाया|What does Shrikanth answer when Anandi speaks up for his brother?|refuses;won't
+6|1|3|event|Anandi is sorry that she complained about Lalbihari.|आनन्दी ने लाल बिहारी की शिकायत तो की थी। लेकिन अब मन में पछता रही थी|How does Anandi feel now about what she started?|sorry;regrets
+6|1|2|event|Anandi begs her husband to call his brother in, but he refuses.|भीतर बुला लो। मेरी जीभ में आग लगे! मैंने कहाँ से यह झगड़ा उठाया|What does Shrikanth answer when Anandi speaks up for his brother?|refuses;won't
 6|2|3|event|Anandi stops Lalbihari from leaving.|अन्त में आनंदी कमरे से निकली, और उसका हाथ पकड़ लिया|Who keeps Lalbihari from going, and how?|Anandi;hand
 6|2|3|event|Shrikanth's heart melts, and the brothers embrace and weep.|उन्होंने बाहर आकर लालबिहारी को गले लगा लिया। दोनों भाई खूब फूट-फूटकर रोये|How does the quarrel between the brothers end?|embrace;hug;weep
 6|2|3|claim|The father says that daughters of great houses are like this: they mend what is going wrong.|बड़े घर की बेटियाँ ऐसी ही होती हैं। बिगड़ता हुआ काम बना लेती हैं|What are the father's last words about Anandi?|mend;great house

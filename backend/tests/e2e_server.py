@@ -150,7 +150,7 @@ async def columns(db) -> list[tuple[str, str]]:
     """Every date of what the reader did. Sign-ins stay valid."""
     cur = await db.execute("""SELECT c.table_name, c.column_name FROM information_schema.columns c JOIN information_schema.tables t USING (table_schema, table_name)
         WHERE c.table_schema = 'public' AND t.table_type = 'BASE TABLE' AND c.data_type IN ('date', 'timestamp with time zone')
-          AND c.table_name IN ('reading_sessions', 'idea_memory', 'review_events', 'ideas', 'day_plans', 'talks', 'talk_turns', 'doubts', 'doubt_pages', 'hooks', 'nudges')""")
+          AND c.table_name IN ('reading_sessions', 'idea_memory', 'review_events', 'ideas', 'day_plans', 'talks', 'talk_turns', 'doubts', 'doubt_pages', 'hooks', 'nudges', 'books')""")
     return [(r["table_name"], r["column_name"]) for r in await cur.fetchall()]
 
 

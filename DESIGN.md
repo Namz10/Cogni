@@ -72,4 +72,4 @@ really finished, and the highlighter is drawn across a line when it arrives in a
 
 Plain and short. Say what happened and what to do next. Never "Oops". A result says "You left out", which is a fact, and never scolds.
 The three features have fixed names, each with what it is for: "Ask Lumen" clears a doubt, "Tell Tembo" checks my memory, "Talk to Axo" is just a chat.
-In Memory an idea is "Yours now" or it "Slipped away". A question that calls someone back is about the book, never about Cogni. Results have fixed headings: "You remembered", "You left out", "The book says it differently", "Couldn't tell".
+In Memory an idea is "Yours now", it "Slipped away", or Tembo is "Not sure yet". A question that calls someone back is about the book, never about Cogni. Results have fixed headings: "You remembered", "You left out", "The book says it differently", "Couldn't tell".

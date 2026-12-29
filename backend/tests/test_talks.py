@@ -235,6 +235,16 @@ async def test_someone_who_may_be_in_danger_gets_the_helpline_and_not_a_question
     assert "14416" in (await say(c, at, 1, "मुझे अब कुछ नहीं चाहिए, सब ख़त्म")).json()["reply"]
 
 
+async def test_the_helpline_is_given_in_the_words_they_use(sarvam, new_client):
+    c = await new_client()
+    at = await talk_about(c)
+    sarvam.nouls["what_they_said"] = 0.8
+    assert "Aapne mujhe bataya" in (await say(c, at, 0, "kabhi kabhi mujhe bhi lagta hai ki sab khatam kar doon")).json()["reply"]
+    assert "Aapne mujhe bataya" in (await say(c, at, 1, "main mar jaunga")).json()["reply"]
+    assert "Aapne mujhe bataya" in (await say(c, at, 2, "main marna chahta hun")).json()["reply"]
+    assert "glad you told me" in (await say(c, at, 3, "I do not see the point of anything any more")).json()["reply"]
+
+
 async def test_a_sad_book_is_still_a_book(sarvam, new_client):
     c = await new_client()
     at = await talk_about(c)

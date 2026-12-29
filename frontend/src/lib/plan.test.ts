@@ -4,7 +4,7 @@ import { placeName, plan, sittingAt, week } from "./plan";
 
 const book = { id: "b", title: "T", author: null, total_pages: null, book_lang: "en-IN", lens: "story", hunt_question: null, status: "reading", created_at: "", library_slug: null, last_page: null } as const;
 const today = (over: Partial<Today>, pages = 0): Today => ({
-  local_day: "2026-12-26", streak: { days: 0, rest_days: 0, pages_today: pages, floor_met: false, goal_met: false }, floor_pages: 2, goal_pages: 10,
+  local_day: "2026-12-26", streak: { days: 0, rest_days: 0, pages_today: pages, floor_met: false, goal_met: false, rested: [] }, floor_pages: 2, goal_pages: 10,
   active_book: null, next_page: null, due_ideas: [], due_actions: [], heat: [], hook: null, open_session: null, unchecked: null, ...over,
 });
 const session = (step: OpenSession["step"], over: Partial<OpenSession> = {}): OpenSession => ({ id: "s", book_id: "b", book_title: "T", page_from: 1, page_to: 2, local_day: "2026-12-26", state: "retelling", step, declined: false, ...over });

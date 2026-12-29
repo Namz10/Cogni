@@ -114,7 +114,7 @@ async def test_find_open_read_and_check_a_free_book(sarvam, mirror, new_client):
     assert len(sarvam.chats) == asked and len(mirror["asked"]) == 1  # fetched once, prepared once, shared by all
 
     mine = next(b for b in (await c.get("/library")).json() if b["slug"] == ref)
-    assert mine["added"] and mine["done"] == [1] and mine["next_place"] == {"chapter": "Chapter I", "chapter_part": 2, "chapter_parts": 2}
+    assert mine["added"] and mine["done"] == [1] and mine["next_sitting"] == 2 and mine["next_place"] == {"chapter": "Chapter I", "chapter_part": 2, "chapter_parts": 2}
     assert (await c.get("/today")).json()["next_page"] == 3
 
 

@@ -5,9 +5,9 @@ from typing import Annotated, Any
 from fastapi import APIRouter, Header, Response
 
 from app.api.deps import Conn, Reader, User, changes
-from app.api.schemas import Book, BookIn, BookPatch, FindIn, FoundBook, FoundBooks, LibraryBook, OpenIn, SessionIn, SessionOut, Sitting, Today
+from app.api.schemas import Book, BookIn, BookPatch, FindIn, Finished, FoundBook, FoundBooks, LibraryBook, OpenIn, SessionIn, SessionOut, Sitting, Today
 from app.db.pool import transaction
-from app.db.repos import books
+from app.db.repos import books, reading
 from app.errors import AppError, not_found
 from app.services import habit, hooks, library, nudges, vault
 from app.services.auth import new_id
@@ -38,6 +38,12 @@ async def patch_book(book_id: str, body: BookPatch, user: User, conn: Conn) -> d
     if updated is None:
         raise not_found("book")
     return updated
+
+
+@router.get("/books/{book_id}/finished", response_model=Finished | None)
+async def finished_book(book_id: str, user: User, conn: Conn) -> dict[str, Any] | None:
+    """What reading it came to, for a book only the reader can say is over."""
+    return await reading.whole_book(conn, user["id"], book_id)
 
 
 @router.delete("/books/{book_id}", status_code=204)

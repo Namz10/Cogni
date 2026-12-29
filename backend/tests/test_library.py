@@ -64,7 +64,7 @@ async def test_a_new_reader_can_read_retell_and_seal_without_a_book(sarvam, new_
     first = await c.post("/library/kabuliwala/1/finish", headers={"Idempotency-Key": "close-the-book"})
     again = await c.post("/library/kabuliwala/1/finish", headers={"Idempotency-Key": "close-the-book"})
     assert (first.status_code, again.status_code) == (201, 200) and first.json()["id"] == again.json()["id"]
-    assert first.json()["streak"] == {"days": 1, "rest_days": 0, "pages_today": 2, "floor_met": True, "goal_met": False}
+    assert first.json()["streak"] == {"days": 1, "rest_days": 0, "pages_today": 2, "floor_met": True, "goal_met": False, "rested": []}
     assert sarvam.parse_calls == 0 and not sarvam.chats and not sarvam.decisions  # closing the book costs nothing
 
     at = f"/sessions/{first.json()['id']}"

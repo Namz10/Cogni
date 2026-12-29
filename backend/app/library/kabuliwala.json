@@ -39,7 +39,7 @@
      "verify_score": 100.0
     },
     {
-     "text": "Her father likes her chatter and can't bear it when she is quiet.",
+     "text": "Mini's father likes her chatter and can't bear it when she is quiet.",
      "quote": "To see Mini quiet is unnatural, and I cannot bear it long",
      "page_no": 1,
      "kind": "claim",
@@ -82,7 +82,7 @@
      "verify_score": 100.0
     },
     {
-     "text": "When he looks up at her, she gets scared and runs away.",
+     "text": "When the Cabuliwallah looks up at Mini, she gets scared and runs away.",
      "quote": "When she saw this, overcome by terror, she fled to her mother's protection",
      "page_no": 2,
      "kind": "event",
@@ -97,7 +97,7 @@
      "verify_score": 100.0
     },
     {
-     "text": "Mini believes there are children like her in his bag.",
+     "text": "Mini believes there are children like her in the Cabuliwallah's bag.",
      "quote": "inside the bag, which the big man carried, there were perhaps two or three other children like herself",
      "page_no": 2,
      "kind": "claim",
@@ -156,7 +156,7 @@
    "words": 460,
    "ideas": [
     {
-     "text": "At first Mini won't take his nuts and raisins and holds on to her father.",
+     "text": "At first Mini won't take the Cabuliwallah's nuts and raisins and holds on to her father.",
      "quote": "He offered her nuts and raisins, but she would not be tempted, and only clung the closer to me",
      "page_no": 3,
      "kind": "event",
@@ -170,7 +170,7 @@
      "verify_score": 100.0
     },
     {
-     "text": "A few days later Mini is laughing and talking with him.",
+     "text": "Soon Mini is laughing and talking with the Cabuliwallah.",
      "quote": "I was startled to find Mini, seated on a bench near the door, laughing and talking, with the great Cabuliwallah at her feet",
      "page_no": 3,
      "kind": "event",
@@ -184,7 +184,7 @@
      "verify_score": 100.0
     },
     {
-     "text": "Mini's father pays him for the nuts, but he gives the money to Mini.",
+     "text": "Mini's father pays for the nuts, but the Cabuliwallah gives the money to Mini.",
      "quote": "For the Cabuliwallah had given it to Mini",
      "page_no": 3,
      "kind": "event",
@@ -198,7 +198,7 @@
      "verify_score": 100.0
     },
     {
-     "text": "Mini's mother is shocked that she took money from him.",
+     "text": "Mini's mother is shocked that Mini took money from the Cabuliwallah.",
      "quote": "The Cabuliwallah gave it you!\" cried her mother much shocked. \"Oh, Mini! how could you take it from him?",
      "page_no": 4,
      "kind": "event",
@@ -212,7 +212,7 @@
      "verify_score": 100.0
     },
     {
-     "text": "He won Mini over with nuts and almonds, and they became great friends.",
+     "text": "The Cabuliwallah won Mini over with nuts and almonds, and they became great friends.",
      "quote": "The Cabuliwallah had overcome the child's first terror by a judicious bribery of nuts and almonds, and the two were now great friends",
      "page_no": 4,
      "kind": "event",
@@ -226,13 +226,13 @@
      "verify_score": 100.0
     },
     {
-     "text": "Their favourite joke is that he has an elephant in his bag.",
+     "text": "Mini and the Cabuliwallah's favourite joke is that he has an elephant in his bag.",
      "quote": "O Cabuliwallah, Cabuliwallah, what have you got in your bag?\" And he would reply, in the nasal accents of the mountaineer: \"An elephant!",
      "page_no": 4,
      "kind": "event",
      "importance": 3,
      "in_queue": true,
-     "cue": "What is their joke about the bag?",
+     "cue": "What do Mini and the Cabuliwallah joke is in his bag?",
      "answer_terms": [
       "elephant"
      ],
@@ -282,7 +282,7 @@
    "words": 566,
    "ideas": [
     {
-     "text": "For men like him, \"father-in-law's house\" is another way of saying jail.",
+     "text": "For men like the Cabuliwallah, \"father-in-law's house\" is another way of saying jail.",
      "quote": "It is a euphemism for jail, the place where we are well cared for, at no expense to ourselves",
      "page_no": 5,
      "kind": "definition",
@@ -325,7 +325,7 @@
      "verify_score": 100.0
     },
     {
-     "text": "She is afraid that the Cabuliwallah could kidnap Mini.",
+     "text": "Mini's mother is afraid that the Cabuliwallah could kidnap Mini.",
      "quote": "Was it so very absurd that this big man should be able to carry off a tiny child?",
      "page_no": 6,
      "kind": "event",
@@ -353,7 +353,7 @@
      "verify_score": 100.0
     },
     {
-     "text": "Even when he is busy, he always finds time to see Mini.",
+     "text": "Even when Rahmun is busy, he always finds time to see Mini.",
      "quote": "This year, however, he could always find time to come and see Mini",
      "page_no": 6,
      "kind": "event",
@@ -424,7 +424,7 @@
      "verify_score": 100.0
     },
     {
-     "text": "He had struck a man who bought a shawl and then lied about it.",
+     "text": "Rahmun had struck a man who bought a shawl and then lied about it.",
      "quote": "had falsely denied having bought it, and that in the course of the quarrel, Rahmun had struck him",
      "page_no": 7,
      "kind": "reason",
@@ -439,7 +439,7 @@
      "verify_score": 100.0
     },
     {
-     "text": "When Mini asks if he is going to his father-in-law's house, he laughs and says yes.",
+     "text": "When Mini asks if Rahmun is going to his father-in-law's house, he laughs and says yes.",
      "quote": "Rahmun laughed and said: \"Just where I am going, little one!",
      "page_no": 8,
      "kind": "event",
@@ -467,7 +467,7 @@
      "verify_score": 100.0
     },
     {
-     "text": "Mini forgets her old friend as she grows up.",
+     "text": "Mini forgets her old friend Rahmun as she grows up.",
      "quote": "Even my light-hearted Mini, I am ashamed to say, forgot her old friend. New companions filled her life",
      "page_no": 8,
      "kind": "event",
@@ -573,7 +573,7 @@
      "verify_score": 100.0
     },
     {
-     "text": "He has changed so much that the father doesn't recognise him at first.",
+     "text": "Rahmun has changed so much that Mini's father doesn't recognise him at first.",
      "quote": "At first I did not recognise him. He had no bag, nor the long hair, nor the same vigour that he used to have",
      "page_no": 9,
      "kind": "event",
@@ -600,7 +600,7 @@
      "verify_score": 100.0
     },
     {
-     "text": "He thinks Mini is still the little girl he knew.",
+     "text": "Rahmun thinks Mini is still the little girl he knew.",
      "quote": "It was his belief that Mini was still the same",
      "page_no": 10,
      "kind": "claim",
@@ -614,7 +614,7 @@
      "verify_score": 100.0
     },
     {
-     "text": "Turned away at the door, he comes back to leave a few things for Mini.",
+     "text": "Turned away at the door, Rahmun comes back to leave a few things for Mini.",
      "quote": "I brought these few things, sir, for the little one. Will you give them to her?",
      "page_no": 10,
      "kind": "event",
@@ -676,7 +676,7 @@
    "words": 528,
    "ideas": [
     {
-     "text": "He won't take money: he brings the fruit because Mini reminds him of his own daughter.",
+     "text": "Rahmun won't take money: he brings the fruit because Mini reminds him of his own daughter.",
      "quote": "You have a little girl, I too have one like her in my own home. I think of her, and bring fruits to your child",
      "page_no": 11,
      "kind": "reason",
@@ -689,7 +689,7 @@
      "verify_score": 100.0
     },
     {
-     "text": "He carries a paper with the print of his little daughter's hand.",
+     "text": "Rahmun carries a paper with the print of his little daughter's hand.",
      "quote": "The impression of an ink-smeared hand laid flat on the paper. This touch of his own little daughter had been always on his heart",
      "page_no": 11,
      "kind": "event",
@@ -716,13 +716,13 @@
      "verify_score": 100.0
     },
     {
-     "text": "Mini comes as a bride and is too shy to answer his old joke.",
+     "text": "Mini comes as a bride and is too shy to answer Rahmun's old joke.",
      "quote": "She flushed up at the question, and stood before him with her bride-like face turned down",
      "page_no": 12,
      "kind": "event",
      "importance": 2,
      "in_queue": false,
-     "cue": "What happens when Mini and Rahmun meet again?",
+     "cue": "How does the last meeting between Mini and Rahmun go?",
      "answer_terms": [
       "shy",
       "blushes",
@@ -745,7 +745,7 @@
      "verify_score": 100.0
     },
     {
-     "text": "The father gives him money to go home to his daughter.",
+     "text": "Mini's father gives Rahmun money to go home to his daughter.",
      "quote": "I took out a bank-note, and gave it to him, saying: \"Go back to your own daughter, Rahmun, in your own country",
      "page_no": 12,
      "kind": "event",

@@ -18,7 +18,7 @@ interface Props { me: Me; report: ReportData; status: Status; onReport: (r: Repo
 const GROUPS: { name: string; labels: Label[]; about?: string }[] = [
   { name: "You remembered", labels: ["recalled", "recalled_after_cue", "partial"] },
   { name: "The book says it differently", labels: ["contradicted", "still_contradicted"] },
-  { name: "You left out", labels: ["absent", "could_not_answer"], about: "These are on your pages, and you didn't mention them. They come back as questions in Memory." },
+  { name: "You left out", labels: ["absent", "could_not_answer"], about: "Tembo didn't find these in what you said. They come back as questions in Memory." },
   { name: "Couldn't tell", labels: ["unsure"], about: "You came near these, but not clearly enough for Cogni to judge." },
 ];
 
@@ -33,7 +33,7 @@ export function Report({ me, report, status, onReport, onStatus }: Props) {
   ));
   const { came, cheer, detail } = sums(items.map((i) => i.label));
   const checked = items.length > 0 && <div className="solid of-tembo meet"><Tembo mind={came * 2 >= items.length ? "proud" : "hello"} size={110} />
-    <div className="stack"><h2>{cheer}</h2><p>{detail}Tembo compares your words with the main {items.length === 1 ? "idea" : "ideas"} of {verified === logged ? (logged === 1 ? "your page" : "these pages") : `${verified} of the ${logged} pages you read`}, and nothing else. What more you said isn't marked.</p></div></div>;
+    <div className="stack"><h2>{cheer}</h2><p>{detail}Tembo compares your words with the main {items.length === 1 ? "idea" : "ideas"} of {verified === logged ? (logged === 1 ? "your page" : "these pages") : `${verified} of the ${logged} pages you read`}, and nothing else. Anything else you said isn't marked, and Tembo can miss a mistake.</p></div></div>;
   const heard = report.transcript && <Transcript report={report} onStatus={onStatus} />;
   return (
     <>
@@ -52,6 +52,7 @@ export function Report({ me, report, status, onReport, onStatus }: Props) {
         {results}
         <Seal report={report} onSealed={onReport} />
         <Asked report={report} />
+        {verified > 0 && !report.library && <p>A line you still can't follow? <Link to={`/ask/${report.book_id}`}>Ask Lumen now</Link>, while your pages are here. Cogni deletes them when you're done.</p>}
         {heard}
       </>}
       <div><button type="button" onClick={() => setShowing(true)}>Show the working</button></div>
@@ -83,7 +84,7 @@ function Finished({ report }: { report: ReportData }) {
       )}
       <section className="card next-up">
         {report.open_question && <div><p className="pencil small">Still open</p><h2 className="wonder">{report.open_question}</h2><Link to={`/ask/${report.book_id}?q=${encodeURIComponent(report.open_question)}`}>Ask Lumen about it</Link></div>}
-        {report.action_line && <p><span className="pencil">You said you'd</span> {report.action_line}</p>}
+        {report.action_line && <p><span className="pencil">Your plan:</span> {report.action_line}</p>}
         <div className="row" style={{ flexWrap: "wrap" }}>
           {next && <Link to={`/read/${library!.slug}/${next}`} className="button primary big">Read part {next}</Link>}
           {library && !next && <Link to="/shelf" className="button primary big">You finished it. Pick the next one</Link>}

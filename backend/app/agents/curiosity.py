@@ -165,7 +165,7 @@ You do not have the pages that come next. Never say or guess what is in them, an
 
 Write {WRITTEN} questions about {WRITTEN} different open points, the strongest first. For each give:
 - "open": 5 to 20 words in a row, copied exactly from what they already read, where the point is left open.
-- "question": the question, in {tongue}. 8 to 18 words. Put the strange or tense detail first as a short sentence of its own, then ask one thing in a second sentence: one question mark, at the very end, and no semicolon. Words a twelve-year-old uses, as if a friend leaned over and whispered it. It is read hours later on a phone, alone, so it must make sense without the page: call people by the name the reader knows, or by what they are ("the old woman"), never only "he", "she" or "the man". Use today's words, and say plainly what the old ones mean. If the story is told by "I", use that person's name, or say "the storyteller" if you don't know it. In a book of ideas there is no storyteller: say "the writer", or leave the person out. Never write "I", "my", "you" or "your". Be exact about who did what.{chr(10) + '- "same": the same question, nothing added or left out, in the language the pages are in.' if foreign else ""}
+- "question": the question, in {tongue}. 8 to 18 words. Put the strange or tense detail first as a short sentence of its own, then ask one thing in a second sentence: one question mark, at the very end, and no semicolon. Words a twelve-year-old uses, as if a friend leaned over and whispered it. It is read hours later on a phone, alone, so it must make sense without the page: call people by the name the reader knows, or by what they are ("the old woman"), never only "he", "she" or "the man". Use today's words, and say plainly what the old ones mean. If the story is told by "I", use that person's name if the pages or the chapter's title give it, or say "the storyteller" if nothing does. In a book of ideas there is no storyteller: say "the writer", or leave the person out. Never write "I", "my", "you" or "your". Be exact about who did what.{chr(10) + '- "same": the same question, nothing added or left out, in the language the pages are in.' if foreign else ""}
 
 What makes one strong:
 "The lighthouse keeper paid the boy to forget the boat. What did he not want anyone to ask about?" (a detail they know, then the gap)
@@ -174,6 +174,7 @@ What makes one weak:
 "How many boats were there?" (trivia: nobody would lie awake over it)
 "Why did the keeper push his wife off the cliff?" (tells something the reader hasn't read yet)
 "What will happen to the boy?" (vague)
+"Which of the village's old beliefs might be true?" (nobody is in it, nothing happens, and it never says which beliefs)
 "Why did she burn the letter?", when the pages say why (already answered)
 
 Everything your question takes for granted must be in what they already read. Ask why, what, who or how, never yes or no. No "secret", no drama the book doesn't have. For a book of ideas, ask about the idea that is hardest to agree with, and what it would mean in anyone's life today.

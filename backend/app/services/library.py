@@ -106,20 +106,27 @@ async def shelf(conn: capture.Conn, user: dict[str, Any]) -> list[dict[str, Any]
     done: dict[str, set[int]] = {}
     for r in await books.library_pages(conn, user["id"]):
         done.setdefault(r["library_slug"], set()).add(r["page_to"] // PAGES_PER_SITTING)
-    own = await works.many(conn, [s for b in await books.list_all(conn, user["id"]) if (s := b["library_slug"]) and s not in _works()])
-    nexts = {w["slug"]: next((n for n in range(1, w["sittings"] + 1) if n not in done.get(w["slug"], set())), 1) for w in own}
+    furthest = {b["library_slug"]: b["last_page"] or 0 for b in await books.list_all(conn, user["id"]) if b["library_slug"]}
+    own = await works.many(conn, [s for s in furthest if s not in _works()])
+
+    def after(slug: str, sittings: int) -> int:
+        """The part after the furthest one, as on Home: whoever skips ahead goes on from there."""
+        n = furthest.get(slug, 0) // PAGES_PER_SITTING + 1
+        return n if n <= sittings else 1
+    nexts = {w["slug"]: after(w["slug"], w["sittings"]) for w in own}
     places = await works.places(conn, list(nexts.items())) if own else {}
     return [
         *({**{k: w[k] for k in ("title", "author", "lang", "lens")}, "slug": w["slug"], "sittings": w["sittings"], "words": w["words"], "year": None, "hook": "",
-           "done": sorted(done.get(w["slug"], set())), "added": True, "next_place": _place(places[w["slug"]]) if w["slug"] in places else None} for w in own),
+           "done": sorted(done.get(w["slug"], set())), "added": True, "next_sitting": nexts[w["slug"]], "next_place": _place(places[w["slug"]]) if w["slug"] in places else None} for w in own),
         *({**{k: w[k] for k in ("title", "author", "year", "lang", "lens", "hook")}, "slug": slug, "sittings": len(w["parts"]),
-           "words": sum(p["words"] for p in w["parts"]), "done": sorted(done.get(slug, set())), "added": False, "next_place": None} for slug, w in _works().items())]
+           "words": sum(p["words"] for p in w["parts"]), "done": sorted(done.get(slug, set())), "added": False, "next_sitting": after(slug, len(w["parts"])), "next_place": None} for slug, w in _works().items())]
 
 
 async def read(conn: capture.Conn, slug: str, sitting: int) -> dict[str, Any]:
     work, now = await about(conn, slug), await part(conn, slug, sitting)
     return {"slug": slug, "title": work["title"], "author": work["author"], "lang": work["lang"], "sitting": sitting, "sittings": work["sittings"],
-            "words": now["words"], "page_from": pages_of(sitting)[0], "pages": now["pages"], "place": now["place"]}
+            "words": now["words"], "page_from": pages_of(sitting)[0], "pages": now["pages"], "place": now["place"],
+            "chapters": [] if slug in _works() else await works.chapters(conn, slug)}
 
 
 # Finding and opening a book ------------------------------------------------------------------------------------------------------------
@@ -238,9 +245,9 @@ async def _prepare_one(user: dict[str, Any], slug: str, n: int) -> None:
     keyterms: list[str] = []
     rejected, trace, error = 0, [], None
     for _ in range(2):  # the model has thin days: a second look, told what it already has
-        ctx = archivist.Context(Caller(user["id"], user["is_demo"]), pages, work["lens"], None, terms, can_ask_retake=False, known=[i.text for i in ideas])
+        ctx = archivist.Context(Caller(user["id"], user["is_demo"]), pages, work["lens"], None, terms, can_ask_retake=False, known=[i.text for i in ideas], known_quotes=[i.quote for i in ideas])
         try:
-            await archivist.extract(ctx, work["title"])
+            await archivist.extract(ctx, f"{work['title']}, {row['chapter']}" if row["chapter"] else work["title"])  # "Jonathan Harker's Journal" says who "I" is
         except AppError as e:
             error = e
         except asyncio.CancelledError:  # whoever asked stopped waiting. The next one must be able to start at once

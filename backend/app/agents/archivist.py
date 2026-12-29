@@ -94,6 +94,7 @@ class Context:
     book_terms: list[str]
     can_ask_retake: bool = True
     known: list[str] = field(default_factory=list)  # ideas already saved for this session
+    known_quotes: list[str] = field(default_factory=list)  # and the lines they stand on
     accepted: list[Idea] = field(default_factory=list)
     keyterms: list[str] = field(default_factory=list)
     retake: dict[str, Any] | None = None
@@ -177,7 +178,7 @@ async def _propose(ctx: Context, args: ProposeArgs) -> dict[str, Any]:
             reject(idea, kind, reason)
             continue
         others = [*ctx.known, *(a.text for a in ctx.accepted)]
-        if any(fuzz.partial_ratio(normalise(a.quote), normalise(ok.quote)) >= SAME_IDEA for a in ctx.accepted) or any(fuzz.token_sort_ratio(normalise(ok.text), normalise(o)) >= SAME_IDEA for o in others):
+        if any(fuzz.partial_ratio(normalise(q), normalise(ok.quote)) >= SAME_IDEA for q in (*ctx.known_quotes, *(a.quote for a in ctx.accepted))) or any(fuzz.token_sort_ratio(normalise(ok.text), normalise(o)) >= SAME_IDEA for o in others):
             reject(idea, "duplicate", REPEATED)
         elif len(ctx.accepted) >= max_ideas:
             reject(idea, "over_limit", f"only {max_ideas} ideas are allowed for these pages")
@@ -227,8 +228,8 @@ _LENS = {
     "hunt": "The reader is reading for one question, given below. Propose ONLY ideas that help answer it. "
             "If the pages do not answer it, propose nothing and call commit_ideas.",
     "story": "This is a story or a life. First think how a friend would tell someone these pages in five sentences: who comes or acts, what they do or find out, "
-             "what they want or fear, what changes. Those are the core ideas, from the beginning, the middle and the end. Clothes, food, furniture, sums of money "
-             "and passing remarks are never core. Call people by the names the pages give them, not 'the narrator' or 'the woman'. Use only what these pages say. "
+             "what they want or fear, what changes. Those are the core ideas, from the beginning, the middle and the end. Clothes, food, furniture, scenery, roads, sums of money "
+             "and passing remarks are never core. If a strange word, sign or warning is explained, what it means is. Call people by the names the pages give them, not 'the narrator' or 'the woman'. Use only what these pages say. "
              "Never mention, hint at or guess what happens later, even if you know the book.",
 }
 
@@ -267,9 +268,10 @@ Call propose_ideas. If some are rejected, propose replacements with different qu
 
 _TELL = {
     "story": """- Tell what matters most: who does what to whom, and why; what someone wants, fears, decides, finds out or admits; what changes; the surprise or the joke people repeat afterwards.
-- Name people. If the story is told by "I", use that person's name if you are given it, or say "the narrator".
+- Name people. If the story is told by "I", use that person's name if the pages or the chapter's title give it ("Anne's Diary"). Only if nothing does, say "the narrator".
 - Be exact about who speaks and who acts. In dialogue, follow the turns: check who is answering whom before you write "says" or "wants".
-- Leave out clothes, food, furniture, streets, numbers and the weather, unless the story turns on them.""",
+- What something MEANS comes before what is done with the hands. If a word, a sign, a gift or a warning is explained here, or frightens people, tell what it means and why it matters.
+- Leave out journeys, scenery, clothes, food, furniture, numbers, the weather and small movements, unless the story turns on them.""",
     "absorb": """- Tell what matters most: what the writer claims, the reason given for it, the example that makes it stick, and what it asks of the reader. State each point itself. Not "the writer talks about anger", but what is said about anger.
 - Say "the writer" only when it is needed. If the pages tell a story instead, tell who does what to whom, and why.
 - Leave out what is only said in passing.""",
@@ -286,7 +288,7 @@ async def _tell(ctx: Context, book_title: str) -> ProposeArgs | None:
     system = f"""Someone read these pages of a book today. A friend asks: "So what was in it?" Write what they would say, as {many} separate sentences, or fewer if there is less to tell.
 
 {_TELL[ctx.lens]}
-- Each sentence is one thing, complete on its own, at most 20 words. In the order of the pages, from their beginning to their end.
+- Each sentence is one thing, complete on its own, at most 20 words. It says who it is about, never only "he", "she" or "they". In the order of the pages, from their beginning to their end.
 - Only what these pages say. Never what happens later, even if you know the book.
 - Plain English in your own words, whatever language the pages are in.
 
