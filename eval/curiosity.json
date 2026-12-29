@@ -3,7 +3,7 @@
   "book": "The Speckled Band",
   "read": 1,
   "lang": "en-IN",
-  "seconds": 3.7,
+  "seconds": 0.0,
   "question": "What could bring a young lady in a black veil to a stranger's door before breakfast?",
   "answered_by": "It is fear, Mr. Holmes. It is terror"
  },
@@ -11,7 +11,7 @@
   "book": "The Speckled Band",
   "read": 2,
   "lang": "en-IN",
-  "seconds": 0.5,
+  "seconds": 0.0,
   "question": "The lady in the veil says she will go mad if this goes on. What is frightening her so much?",
   "answered_by": null
  },
@@ -19,15 +19,23 @@
   "book": "The Speckled Band",
   "read": 3,
   "lang": "hi-IN",
-  "seconds": 0.6,
+  "seconds": 0.0,
   "question": "हेलेन ऐसे आदमी के साथ रहती है जिसने अपने नौकर को पीट-पीटकर मार डाला था। उस घर में ज़िंदगी कैसी होगी?",
   "answered_by": "until at last he became the terror of the village, and the folks would fly at his approach"
  },
  {
   "book": "The Speckled Band",
+  "read": 4,
+  "lang": "en-IN",
+  "seconds": 0.0,
+  "question": "The whole village runs from Dr. Roylott. What finally made Helen go to Sherlock Holmes?",
+  "answered_by": "She died just two years ago, and it is of her death that I wish to speak to you"
+ },
+ {
+  "book": "The Speckled Band",
   "read": 5,
   "lang": "en-IN",
-  "seconds": 0.3,
+  "seconds": 0.0,
   "question": "Where did that low, clear whistle come from at three in the morning?",
   "answered_by": null
  },
@@ -35,7 +43,7 @@
   "book": "The Cabuliwallah",
   "read": 1,
   "lang": "en-IN",
-  "seconds": 0.3,
+  "seconds": 0.0,
   "question": "Mini ran away from the Cabuliwallah, and he still asks where she is. What does he want with her?",
   "answered_by": null
  },
@@ -43,23 +51,31 @@
   "book": "The Cabuliwallah",
   "read": 3,
   "lang": "bn-IN",
-  "seconds": 6.2,
-  "question": "কাবুলিওয়ালা ওই আট আনা পয়সা মিনিকে দিয়েছিল। কেন একজন অপরিচিত মানুষ ছোট মেয়েকে টাকা দেবে?",
+  "seconds": 5.3,
+  "question": "রাহমুন আর মিনির মধ্যে যেন কোনো গোপন আঁতাত চলছে। একজন বড় মানুষ আর ছোট মেয়ের বন্ধুত্বের কারণ কী?",
   "answered_by": null
  },
  {
   "book": "बड़े घर की बेटी",
   "read": 2,
   "lang": "hi-IN",
-  "seconds": 0.3,
+  "seconds": 0.0,
   "question": "लालबिहारी ने अपनी भाभी पर खड़ाऊँ फेंक मारी। श्रीकंठ को पता चलेगा तो वह क्या करेंगे?",
   "answered_by": null
+ },
+ {
+  "book": "बड़े घर की बेटी",
+  "read": 3,
+  "lang": "en-IN",
+  "seconds": 0.0,
+  "question": "Shrikanth always told others to keep the family together. What will he say now that his own wife has been hurt?",
+  "answered_by": "दादा, अब इस घर में मेरा निबाह न होगा"
  },
  {
   "book": "Meditations, Book II",
   "read": 2,
   "lang": "en-IN",
-  "seconds": 0.2,
+  "seconds": 0.0,
   "question": "Marcus says to do everything as if it were the last thing you do. How could anyone live like that every day?",
   "answered_by": "Since it is possible that thou mayest depart from life this very moment, regulate every act and thought accordingly"
  },
@@ -67,80 +83,80 @@
   "book": "Pride and Prejudice",
   "read": 4,
   "lang": "en-IN",
-  "seconds": 5.5,
-  "question": "Mr. Bennet lied to his wife about visiting Mr. Bingley. Why did he hide it?",
+  "seconds": 3.1,
+  "question": "Mary reads great books to be sensible. Why can she not speak her mind?",
   "answered_by": null
  },
  {
   "book": "Pride and Prejudice",
   "read": 9,
   "lang": "ta-IN",
-  "seconds": 6.7,
-  "question": "ஜேனால் யாருடைய குறையையும் பார்க்க முடியவில்லை. அவர் ஏன் மற்றவர்கள் செய்யும் தவறுகளைக் கண்டு கொள்ளாமல் எப்போதும் நல்லதாகவே நினைக்கிறார்?",
+  "seconds": 3.6,
+  "question": "மிஸ்டர் டார்சி எலிசபெத்தை ஒதுக்கிவிட்டார். அந்த மனிதன் ஏன் இவ்வளவு கடுமையாக நடந்துகொண்டான்?",
   "answered_by": null
  },
  {
   "book": "Crime and Punishment",
   "read": 3,
   "lang": "en-IN",
-  "seconds": 5.4,
-  "question": "He is doing a rehearsal. What exactly is he practicing at the old woman's house?",
+  "seconds": 4.3,
+  "question": "The old woman does not trust the young man. Why is he visiting her tonight?",
   "answered_by": null
  },
  {
   "book": "Frankenstein",
   "read": 5,
   "lang": "en-IN",
-  "seconds": 8.8,
-  "question": "The trip is delayed by winter. What is the goal of the voyage Robert Walton planned?",
+  "seconds": 5.8,
+  "question": "Robert Walton admits he is too impatient. How might that ruin his dangerous trip?",
   "answered_by": null
  },
  {
   "book": "The strange case of Dr. Jekyll and Mr. Hyde",
   "read": 3,
   "lang": "en-IN",
-  "seconds": 10.3,
-  "question": "The man stepped on a child without stopping. Why did he feel no guilt?",
+  "seconds": 3.5,
+  "question": "The man stepped on a child without stopping. Why was he so calm about it?",
   "answered_by": null
  },
  {
   "book": "Dracula",
   "read": 5,
   "lang": "hi-IN",
-  "seconds": 12.6,
-  "question": "लोग शैतान और वैम्पायर जैसे शब्दों का इस्तेमाल कर रहे थे। ये शब्द जोनाथन हारकर के लिए क्यों बोले जा रहे थे?",
+  "seconds": 12.3,
+  "question": "काउन्ट ड्रैकुला का नाम सुनते ही होटल मालिक डर गया। वह आदमी इस व्यक्ति के बारे में क्या छिपा रहा था?",
   "answered_by": null
  },
  {
   "book": "Dracula",
   "read": 8,
   "lang": "en-IN",
-  "seconds": 6.7,
-  "question": "The driver warned about fierce dogs. What exactly is the storyteller supposed to face before sleep?",
+  "seconds": 3.9,
+  "question": "Something exciting was expected. What were the passengers looking for in the dark?",
   "answered_by": null
  },
  {
   "book": "Jane Eyre",
   "read": 4,
   "lang": "en-IN",
-  "seconds": 12.5,
-  "question": "The storyteller fought back in a frenzy. What did the child do to make John scream?",
+  "seconds": 16.8,
+  "question": "Mrs. Reed ignores the abuse. Why does she protect John Reed while hating the storyteller?",
   "answered_by": null
  },
  {
   "book": "The Great Gatsby",
   "read": 6,
   "lang": "en-IN",
-  "seconds": 9.2,
-  "question": "Nick calls them old friends but barely knows them. Why does Nick use that word?",
+  "seconds": 14.1,
+  "question": "Daisy mentions a three year old daughter. Why has Nick never heard about this child?",
   "answered_by": null
  },
  {
   "book": "Great Expectations",
   "read": 3,
   "lang": "en-IN",
-  "seconds": 8.9,
-  "question": "The man is an angel compared to his partner. What does that other man do?",
+  "seconds": 3.2,
+  "question": "The man describes a companion who hunts boys. Is this person real or a lie?",
   "answered_by": null
  }
 ]
