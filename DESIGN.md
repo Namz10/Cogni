@@ -54,7 +54,7 @@ Phones get a bottom bar and one column. From 1060 px, a dark side rail carries t
 
 All three are drawn in code, in the same 5 px aubergine line, and follow what is happening. None of them is ever disappointed.
 
-**Lumen, the firefly** (`frontend/src/lumen.tsx`). Drawn from above like a plate in a field guide, with no face. Ask Lumen, and beside a line you tap while reading. Its light is the only sign it gives: a soft glow when it's ready, a pulse while it looks through your
+**Lumen, the firefly** (`frontend/src/lumen.tsx`). Drawn from above like a plate in a field guide, with no face. Ask Lumen, and beside what you pick while reading: a tap picks the line, a selection picks exactly those words, and a small bar offers Word, Line or Paragraph and one-tap questions. The pick is painted in the page's own lilac; yellow stays for quotes. Its light is the only sign it gives: a soft glow when it's ready, a pulse while it looks through your
 pages, bright when it found an answer, dim when your pages don't have one. It answers once and stops. It isn't a chat, so it has no bubbles.
 
 **Tembo, the elephant** (`frontend/src/tembo.tsx`), Swahili for elephant. Tell Tembo and Memory. An elephant never forgets. A grown animal in profile, with tusks. It moves its ears while

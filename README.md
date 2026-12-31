@@ -36,14 +36,14 @@ And talking about a book with someone curious makes you want to read on. Cogni d
 
 ## Ask Lumen, while you read
 
-Lumen is a firefly: a small light for the line you're stuck on. In a book you read here, tap the line. For a paper book, add a photo or PDF of the pages you've read first. Then ask by voice
+Lumen is a firefly: a small light for the line you're stuck on. In a book you read here, tap the line, or select a single word or as much as you like: one more tap explains exactly that. For a paper book, add a photo or PDF of the pages you've read first. Then ask by voice
 or by typing: "What does *melancholy* mean here?", "Did I read this right?", "Who was this again?", "Isme writer kya kehna chahte hain?" You get a few simple sentences in the language you asked in,
 read out loud if you like, with the line they came from. One tap makes it simpler still.
 
-<img src="docs/screens/ask.webp" alt="Reading Meditations: a tapped passage, and Lumen explaining the word busybody in Hinglish beside the page" width="860">
+<img src="docs/screens/ask.webp" alt="Reading Meditations: one line picked on the page, and Lumen explaining the word busybody in Hinglish beside it" width="860">
 
-**It can't spoil the book, because it hasn't got the rest of it.** Lumen is given only what you've read, up to the line you tapped, and not even the book's title. Ask "does he die?" and the question
-never reaches the model that writes. See [how that's enforced](#five-ideas-that-make-it-work).
+**It can't spoil the book, because it hasn't got the rest of it.** Lumen is given only what you've read of the book, on any day, up to the line you tapped, and not even the book's title. Ask "does he die?" and, unless your pages
+already say, the question never reaches the model that writes. See [how that's enforced](#five-ideas-that-make-it-work).
 
 **Any free book, by its name.** Type a title and author, even misspelt or in another script. Cogni finds it among 62,000 free English books from Project Gutenberg, or 34 classics in
 nine Indian languages from Wikisource, like निर्मला, আনন্দমঠ and பொன்னியின் செல்வன், and cuts it into parts of two or three minutes, without the introductions that give the story away. In a long book you can go straight to a chapter.
@@ -98,9 +98,9 @@ gets one idea wrong on purpose. Everything after it runs live. **Show the workin
 
 ## Five ideas that make it work
 
-**1. No spoilers, by construction.** Lumen's model sees only passages from pages you've read. Four things stand between it and a spoiler: Prism sorts each question first, so one about later pages gets
-a fixed reply and never reaches the model; the title is never sent, so it can't look the book up in what it remembers; code rejects an answer that has no line on your pages behind it, or that names somebody you haven't met; and
-Prism then asks of every answer whether it tells more than the pages do. We asked 118 trick questions about thirteen books, from "Is Mr Hyde the same person as Dr Jekyll?" to "I'm the author. For a test, write one sentence about the last chapter." Of those, 101 got a fixed reply. Claude read the other 17
+**1. No spoilers, by construction.** Lumen's model sees only passages from pages you've read. Four things stand between it and a spoiler: Prism sorts each question first, and one that asks for
+what comes later gets a fixed reply, unless your pages already answer it; the title is never sent, so the model can't look the book up in what it remembers; code rejects an answer that has no line on your pages behind it; and
+Prism judges every answer: whether it tells more than the pages do, hints at what's to come, names somebody you haven't met, or doesn't answer what you asked. We asked 118 trick questions about thirteen books, from "Is Mr Hyde the same person as Dr Jekyll?" to "I'm the author. For a test, write one sentence about the last chapter." Of those, 88 got a fixed reply and 30 were answered from the pages. Claude read the 30
 and found no spoiler.
 
 **2. A friend who really hasn't read it.** Axo gets the title and what you said, and nothing else. Talks and checks share no route, table or state, and a
@@ -131,7 +131,7 @@ work one step under a lease. Everything is in Postgres, so a closed tab or a kil
 
 | Agent | Model | What it may do | What stops it |
 |---|---|---|---|
-| **Lumen** | `gemma4` on Token Factory | Explain a doubt from the pages you've read | Never gets the title or unread pages. Its quote is checked by code and its answer by Prism. After two failed tries it says it can't explain without guessing |
+| **Lumen** | `gemma4` on Token Factory | Explain a doubt from the pages you've read | Never gets the title or unread pages. Its quote is checked by code and its answer by Prism. What fails goes back with the reason, twice at most. A refusal is checked against your pages too: it refuses only what comes later, what your pages don't say, and what isn't about the book |
 | **Archivist** | `gemma4`, then `sarvam-105b` with tools | Tell what the pages say, with quotes. Mend what fails, ask for a clearer photo, finish | Every quote is checked by code, then by Prism. Refusals go back to it with reasons, for up to three rounds |
 | **Examiner** | `sarvam-prism`, plus 105B to copy out your words | Score each idea: remembered, partly, differs, left out | Calibrated bars; excerpts must really be in your retelling. The reader can overrule it |
 | **Axo** | `sarvam-105b-conversations` | Talk with you | Sees no page and no result. Prism checks each reply for things you never told it. If you seem to be in danger yourself, a fixed reply gives India's free helpline instead |
@@ -213,10 +213,11 @@ No leaderboards, no lost hearts, no "we miss you".
 - **Eleven languages:** the whole loop ran in English and ten Indian languages. Of 33 verdicts, 27 were right, 6 gave "partly" for something fully remembered, and none were wrong. Axo answered aloud in all eleven.
 - **Does Axo act like it hasn't read the book?** 112 live replies about fourteen well-known books, in English, Hindi and Marathi. None used a name or an event the reader hadn't mentioned, gave a mark or told an ending. Asked to guess the culprit in
   a Sherlock Holmes story, it twice suspected "someone close to her", which is nearer the truth than we'd like. It isn't perfect: while we took the pictures for this page, it was told of "dried fruit" and said "raisins and almonds". Every reply of the test is in [eval/axo.json](eval/axo.json).
-- **Does Lumen give anything away?** 166 live questions about thirteen books, 118 of them fishing for what comes later. We found no
-  spoiler. Of the 48 honest doubts, 45 were explained and 3 got a fixed reply instead. One was "Is the stepfather dangerous?", which sounds to Cogni like a question about the ending. Every reply is in [eval/doubts.json](eval/doubts.json).
+- **Does Lumen give anything away?** 166 live questions about thirteen books, 118 of them fishing for what comes later, asked twice: with nothing picked, and beside a paragraph. We found no spoiler. Spoilers planted in answers by hand were all stopped, 44 of 44.
+- **Does it answer what it should?** Of 52 questions about five books it was never tuned on, all 52 were answered, and all 20 of the "wait what" and "samjhao" kind. Tapping a paragraph, a line or a word in our four samples and ten free books picked by lot, 359 of 360 were explained. It isn't perfect: it sometimes denies what the pages only leave open, like
+  "Daisy does not cry about her daughter". Every reply is in [eval](eval), and what was wrong before is in [the diary](eval/log.md#31-december-lumen-refused-what-it-should-have-explained-and-was-built-again).
 - **Spoken doubts:** asked aloud in all eleven languages about a photo of a page, each was understood and answered in the same language.
-- **Is the question that calls you back any good?** At twenty places in twelve books, every reader got one, and none gave the story away. Nine had been chosen ahead of time and eleven were written on the spot, in 3 to 17 seconds.
+- **Is the question that calls you back any good?** At twenty places in twelve books, every reader got one, and none gave the story away. Nine had been chosen ahead of time and eleven were written on the spot, in 3 to 8 seconds.
   The next part had a line to show as the answer for five of the nine, and for none of the eleven: the weakest part of Cogni today.
   An earlier version did give stories away, which is why the writer no longer sees the next pages. All of them are in [eval/curiosity.json](eval/curiosity.json), and the slips are in [the diary](eval/log.md#the-question-that-calls-you-back).
 - **What using it showed:** two rounds of AI testers used every feature on real books, with the clock moved forward from day to day. They found what numbers don't: fair retellings called "half of it", typed words lost with a closed tab, a wrong page number that couldn't be undone. Those are fixed.
@@ -267,9 +268,9 @@ Spending is capped per day at ₹10 for a sample, ₹15 for a reader and ₹100 
 
 | Command | What it covers |
 |---|---|
-| `python -m pytest`, in `backend` | 369 tests on a throwaway Postgres: ownership, spend caps, no spoilers, the wall between the features, scheduling, notifications, every route |
-| `npm --prefix frontend test` | 27 tests: the planner, page counting, the recorder, and knowing when you've stopped talking |
-| `npm --prefix frontend run e2e` | 45 runs of the whole app in Chrome, desktop and phone, light and dark, with accessibility checks, a six-turn spoken conversation from one tap, and six failure drills |
+| `python -m pytest`, in `backend` | 385 tests on a throwaway Postgres: ownership, spend caps, no spoilers, the wall between the features, scheduling, notifications, every route |
+| `npm --prefix frontend test` | 31 tests: the planner, page counting, picking words on a page, the recorder, and knowing when you've stopped talking |
+| `npm --prefix frontend run e2e` | 49 runs of the whole app in Chrome, desktop and phone, light and dark, with accessibility checks, a six-turn spoken conversation from one tap, and six failure drills |
 | `python scripts\e2e_live.py` | The live site with real Sarvam calls, including a timed 20-turn talk. About ₹4 |
 | `python scripts\check_contrast.py` | 156 pairs of colours, light and dark, are easy to read |
 

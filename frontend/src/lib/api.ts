@@ -99,7 +99,7 @@ export interface TalkTurn { n: number; said: string; reply: string | null }
 export interface Talk { id: string; title: string; book_id: string | null; updated_at: string; turns: TalkTurn[] }
 export interface TalkLine { id: string; title: string; book_id: string | null; updated_at: string; turns: number; last_said: string }
 export interface Doubt {
-  id: string; book_id: string; question: string; answer: string; found: boolean; quote: string | null; page_no: number | null; sitting: number | null; created_at: string;
+  id: string; book_id: string; question: string; words: string | null; answer: string; found: boolean; quote: string | null; page_no: number | null; sitting: number | null; created_at: string;
 }
 export interface DoubtRoom { book: Book; parts_read: number; pages: number[]; reading: number; unreadable: number[]; doubts: Doubt[] }
 export type SelfRating = "forgot" | "partly" | "kept";
@@ -221,7 +221,7 @@ export const api = {
     place?.spot.forEach((n) => form.append("spot", String(n)));
     return call<{ text: string }>("POST", `/books/${bookId}/doubts/hear`, form);
   },
-  ask: (bookId: string, question: string, place?: { sitting: number; spot: [number, number]; read_to?: [number, number] }) => call<Doubt>("POST", `/books/${bookId}/doubts`, { question, ...place }),
+  ask: (bookId: string, question: string, place?: { sitting: number; spot: [number, number]; read_to?: [number, number]; words?: string }) => call<Doubt>("POST", `/books/${bookId}/doubts`, { question, ...place }),
   simpler: (id: string) => call<Doubt>("POST", `/doubts/${id}/simpler`),
   forgetDoubt: (id: string) => call<void>("DELETE", `/doubts/${id}`),
 

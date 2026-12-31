@@ -8,13 +8,13 @@ from typing import Any
 from psycopg import AsyncConnection
 
 Conn = AsyncConnection[dict[str, Any]]
-_DOUBT = "id, book_id, kind, question, answer, found, quote, page_no, sitting, spot, created_at"
+_DOUBT = "id, book_id, kind, question, words, answer, found, quote, page_no, sitting, spot, created_at"
 
 
 async def add(conn: Conn, user_id: str, doubt: dict[str, Any]) -> dict[str, Any]:
     row = await (await conn.execute(
-        f"""INSERT INTO doubts (id, user_id, book_id, kind, question, answer, found, quote, page_no, sitting, spot)
-            VALUES (%(id)s, %(user_id)s, %(book_id)s, %(kind)s, %(question)s, %(answer)s, %(found)s, %(quote)s, %(page_no)s, %(sitting)s, %(spot)s) RETURNING {_DOUBT}""",
+        f"""INSERT INTO doubts (id, user_id, book_id, kind, question, words, answer, found, quote, page_no, sitting, spot)
+            VALUES (%(id)s, %(user_id)s, %(book_id)s, %(kind)s, %(question)s, %(words)s, %(answer)s, %(found)s, %(quote)s, %(page_no)s, %(sitting)s, %(spot)s) RETURNING {_DOUBT}""",
         {**doubt, "user_id": user_id})).fetchone()
     assert row is not None
     return row

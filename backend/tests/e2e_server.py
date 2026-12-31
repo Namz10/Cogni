@@ -88,7 +88,7 @@ def fresh() -> Sarvam:
     fake = Sarvam({n: PAGE for n in range(1, 7)})
     fake.heard = {b"": SAID}
     fake.axo = lambda _: REPLIES[(len(fake.axo_requests) - 1) % 3]
-    fake.doubt = lambda body: {"found": True, "answer": "Like a small lamp in a dark room, it helps you see one thing at a time. Here it means the work is shared.",
+    fake.doubt = lambda body: {"status": "answer", "answer": "Like a small lamp in a dark room, it helps you see one thing at a time. Here it means the work is shared.",
                                "quote": " ".join((re.search(r"stuck on:\n(.+)", body["messages"][1]["content"]) or re.search(r"<page[^>]*>\n(.+)", body["messages"][1]["content"]))[1].split()[:12])}
     fake.doubt_kinds = {"in the end": "ahead"}
     fake.recap = "Mini talked to everyone, and was afraid of the Cabuliwallah until he made her laugh."

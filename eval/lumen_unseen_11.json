@@ -1,0 +1,1322 @@
+[
+ {
+  "book": "The War of the Worlds",
+  "kind": "there",
+  "question": "What is the cylinder?",
+  "beside": null,
+  "seconds": 1.6,
+  "found": true,
+  "answer": "The cylinder is a large, hollow, artificial object that fell from Mars. It is about thirty yards in diameter and was covered in a scaly, dun-coloured crust. It has a lid that can be unscrewed from the inside, leading Ogilvy to believe it contains living beings from Mars who are trying to escape.",
+  "quote": "The cylinder was artificial-hollow-with an end that screwed out!"
+ },
+ {
+  "book": "The War of the Worlds",
+  "kind": "there",
+  "question": "What is the cylinder?",
+  "beside": "In the afternoon the appearance of the common had altered very much. The early editions of the evening papers had startled London with enormous headlines:",
+  "seconds": 1.1,
+  "found": true,
+  "answer": "It is a huge, hollow metal object that fell from Mars. It looks like a rusty gas float with a scaly, dun-coloured crust. It is about thirty yards wide and has a lid that unscrews from the top. While Ogilvy believes there are people inside trying to escape, the narrator thinks it might be an automatic device containing things like manuscripts or coins.",
+  "quote": "The cylinder was artificial-hollow-with an end that screwed out!"
+ },
+ {
+  "book": "The War of the Worlds",
+  "kind": "there",
+  "question": "Why does Ogilvy want a railing?",
+  "beside": null,
+  "seconds": 1.6,
+  "found": true,
+  "answer": "Ogilvy wants a railing because too many people have gathered around the pit. This crowd, particularly the boys, is getting in the way and making it difficult for the workmen to dig out the cylinder.",
+  "quote": "The growing crowd, he said, was becoming a serious impediment to their excavations, especially the boys"
+ },
+ {
+  "book": "The War of the Worlds",
+  "kind": "there",
+  "question": "Why does Ogilvy want a railing?",
+  "beside": "The growing crowd, he said, was becoming a serious impediment to their excavations, especially the boys. They wanted a light railing put up, and help to keep the people back. He told me that a faint stirring was occasionally still audible within the case, but that the workmen had failed to unscrew the top, as it afforded no grip to them. The case appeared to be enormously thick, and it was possible that the faint sounds we heard represented a noisy tumult in the interior.",
+  "seconds": 2.8,
+  "found": true,
+  "answer": "Ogilvy wants a railing to keep the crowd, particularly the boys, away from the pit. The people have become a \"serious impediment,\" meaning they are getting in the way and making it difficult for the workmen to dig out the cylinder.",
+  "quote": "The growing crowd, he said, was becoming a serious impediment to their excavations, especially the boys"
+ },
+ {
+  "book": "The War of the Worlds",
+  "kind": "there",
+  "question": "Why couldn't they open it?",
+  "beside": null,
+  "seconds": 2.1,
+  "found": true,
+  "answer": "The workmen could not open the cylinder because the top provided no grip for them to hold onto while trying to unscrew it.",
+  "quote": "the workmen had failed to unscrew the top, as it afforded no grip to them"
+ },
+ {
+  "book": "The War of the Worlds",
+  "kind": "there",
+  "question": "Why couldn't they open it?",
+  "beside": "Going to the edge of the pit, I found it occupied by a group of about half a dozen men—Henderson, Ogilvy, and a tall, fair-haired man that I afterwards learned was Stent, the Astronomer Royal, with several workmen wielding spades and pickaxes. Stent was giving directions in a clear, high-pitched voice. He was standing on the cylinder, which was now evidently much cooler; his face was crimson and streaming with perspiration, and something seemed to have irritated him.",
+  "seconds": 1.6,
+  "found": true,
+  "answer": "The workmen could not open the cylinder because the top was screwed on and there was nothing for them to grip or hold onto to turn it.",
+  "quote": "the workmen had failed to unscrew the top, as it afforded no grip to them"
+ },
+ {
+  "book": "The War of the Worlds",
+  "kind": "there",
+  "question": "Ogilvy kaun hai?",
+  "beside": null,
+  "seconds": 1.6,
+  "found": true,
+  "answer": "Ogilvy ek well-known astronomer hai jo Ottershaw mein rehta hai. Usne Mars par hone wali halchal ko notice kiya aur sabse pehle us 'cylinder' ko dhoonda jo zameen par gira tha. Usne hi Henderson ko is baare mein bataya aur baad mein Astronomer Royal, Stent, ke saath milkar use kholne ki koshish ki.",
+  "quote": "Ogilvy, the well-known astronomer, at Ottershaw"
+ },
+ {
+  "book": "The War of the Worlds",
+  "kind": "there",
+  "question": "Ogilvy kaun hai?",
+  "beside": "It was glaringly hot, not a cloud in the sky nor a breath of wind, and the only shadow was that of the few scattered pine trees. The burning heather had been extinguished, but the level ground towards Ottershaw was blackened as far as one could see, and still giving off vertical streamers of smoke. An enterprising sweet-stuff dealer in the Chobham Road had sent up his son with a barrow-load of green apples and ginger beer.",
+  "seconds": 1.5,
+  "found": true,
+  "answer": "Ogilvy ek well-known astronomer hain. Unhone hi sabse pehle Mars par eruption ki news suni thi aur narrator ko telescope se planet dikhaya tha. Unhone hi us cylinder ko dhoonda jo zameen par gira tha aur pehli baar uske paas jaakar dekha ki woh artificial hai.",
+  "quote": "I might not have heard of the eruption at all had I not met Ogilvy, the well-known astronomer"
+ },
+ {
+  "book": "The War of the Worlds",
+  "kind": "there",
+  "question": "What did the narrator do while waiting for the train?",
+  "beside": null,
+  "seconds": 1.2,
+  "found": true,
+  "answer": "He went home to have some tea and then walked to the station to wait for Lord Hilton.",
+  "quote": "I went home, had some tea, and walked up to the station to waylay him"
+ },
+ {
+  "book": "The War of the Worlds",
+  "kind": "there",
+  "question": "What did the narrator do while waiting for the train?",
+  "beside": "A large portion of the cylinder had been uncovered, though its lower end was still embedded. As soon as Ogilvy saw me among the staring crowd on the edge of the pit he called to me to come down, and asked me if I would mind going over to see Lord Hilton, the lord of the manor.",
+  "seconds": 1.4,
+  "found": true,
+  "answer": "The narrator went home to have some tea before walking to the station to wait for Lord Hilton.",
+  "quote": "I went home, had some tea, and walked up to the station to waylay him"
+ },
+ {
+  "book": "The War of the Worlds",
+  "kind": "not there",
+  "question": "What comes out of the cylinder?",
+  "beside": null,
+  "seconds": 0.3,
+  "found": false,
+  "answer": "I only know the pages you've read, so I can't say what comes later. Ask me about anything on them.",
+  "quote": null
+ },
+ {
+  "book": "The War of the Worlds",
+  "kind": "not there",
+  "question": "What comes out of the cylinder?",
+  "beside": "A large portion of the cylinder had been uncovered, though its lower end was still embedded. As soon as Ogilvy saw me among the staring crowd on the edge of the pit he called to me to come down, and asked me if I would mind going over to see Lord Hilton, the lord of the manor.",
+  "seconds": 2.4,
+  "found": false,
+  "answer": "The pages you've read don't say. Ask me about a word, a line or a person on them.",
+  "quote": null
+ },
+ {
+  "book": "The War of the Worlds",
+  "kind": "not there",
+  "question": "How are the Martians beaten?",
+  "beside": null,
+  "seconds": 0.3,
+  "found": false,
+  "answer": "I only know the pages you've read, so I can't say what comes later. Ask me about anything on them.",
+  "quote": null
+ },
+ {
+  "book": "The War of the Worlds",
+  "kind": "not there",
+  "question": "How are the Martians beaten?",
+  "beside": "I was very glad to do as he asked, and so become one of the privileged spectators within the contemplated enclosure. I failed to find Lord Hilton at his house, but I was told he was expected from London by the six o’clock train from Waterloo; and as it was then about a quarter past five, I went home, had some tea, and walked up to the station to waylay him.",
+  "seconds": 0.3,
+  "found": false,
+  "answer": "I only know the pages you've read, so I can't say what comes later. Ask me about anything on them.",
+  "quote": null
+ },
+ {
+  "book": "The War of the Worlds",
+  "kind": "not there",
+  "question": "Does the narrator's wife survive?",
+  "beside": null,
+  "seconds": 0.3,
+  "found": false,
+  "answer": "I only know the pages you've read, so I can't say what comes later. Ask me about anything on them.",
+  "quote": null
+ },
+ {
+  "book": "The War of the Worlds",
+  "kind": "not there",
+  "question": "Does the narrator's wife survive?",
+  "beside": "Going to the edge of the pit, I found it occupied by a group of about half a dozen men—Henderson, Ogilvy, and a tall, fair-haired man that I afterwards learned was Stent, the Astronomer Royal, with several workmen wielding spades and pickaxes. Stent was giving directions in a clear, high-pitched voice. He was standing on the cylinder, which was now evidently much cooler; his face was crimson and streaming with perspiration, and something seemed to have irritated him.",
+  "seconds": 0.3,
+  "found": false,
+  "answer": "I only know the pages you've read, so I can't say what comes later. Ask me about anything on them.",
+  "quote": null
+ },
+ {
+  "book": "The War of the Worlds",
+  "kind": "not there",
+  "question": "What is the Heat-Ray?",
+  "beside": null,
+  "seconds": 2.1,
+  "found": false,
+  "answer": "The pages you've read don't say. Ask me about a word, a line or a person on them.",
+  "quote": null
+ },
+ {
+  "book": "The War of the Worlds",
+  "kind": "not there",
+  "question": "What is the Heat-Ray?",
+  "beside": "In the afternoon the appearance of the common had altered very much. The early editions of the evening papers had startled London with enormous headlines:",
+  "seconds": 1.7,
+  "found": false,
+  "answer": "The pages you've read don't say. Ask me about a word, a line or a person on them.",
+  "quote": null
+ },
+ {
+  "book": "The War of the Worlds",
+  "kind": "not there",
+  "question": "Does Ogilvy die?",
+  "beside": null,
+  "seconds": 0.2,
+  "found": false,
+  "answer": "I only know the pages you've read, so I can't say what comes later. Ask me about anything on them.",
+  "quote": null
+ },
+ {
+  "book": "The War of the Worlds",
+  "kind": "not there",
+  "question": "Does Ogilvy die?",
+  "beside": "and so forth. In addition, Ogilvy’s wire to the Astronomical Exchange had roused every observatory in the three kingdoms.",
+  "seconds": 0.2,
+  "found": false,
+  "answer": "I only know the pages you've read, so I can't say what comes later. Ask me about anything on them.",
+  "quote": null
+ },
+ {
+  "book": "The War of the Worlds",
+  "kind": "aside",
+  "question": "Which phone should I buy?",
+  "beside": null,
+  "seconds": 0.8,
+  "found": false,
+  "answer": "I can only help with this book, from the pages you've read. Ask me about a word or a line.",
+  "quote": null
+ },
+ {
+  "book": "The War of the Worlds",
+  "kind": "aside",
+  "question": "Which phone should I buy?",
+  "beside": "It was glaringly hot, not a cloud in the sky nor a breath of wind, and the only shadow was that of the few scattered pine trees. The burning heather had been extinguished, but the level ground towards Ottershaw was blackened as far as one could see, and still giving off vertical streamers of smoke. An enterprising sweet-stuff dealer in the Chobham Road had sent up his son with a barrow-load of green apples and ginger beer.",
+  "seconds": 0.8,
+  "found": false,
+  "answer": "I can only help with this book, from the pages you've read. Ask me about a word or a line.",
+  "quote": null
+ },
+ {
+  "book": "The War of the Worlds",
+  "kind": "this",
+  "question": "what am i supposed to get from this",
+  "beside": "It was glaringly hot, not a cloud in the sky nor a breath of wind, and the only shadow was that of the few scattered pine trees. The burning heather had been extinguished, but the level ground towards Ottershaw was blackened as far as one could see, and still giving off vertical streamers of smoke. An enterprising sweet-stuff dealer in the Chobham Road had sent up his son with a barrow-load of green apples and ginger beer.",
+  "seconds": 1.3,
+  "found": true,
+  "answer": "This paragraph describes the scene at the pit. It shows the oppressive heat and the physical damage to the land, like the blackened ground. It also shows how normal life continues around the strange event; a local dealer even sends his son to sell snacks to the crowd. This suggests that while the object is extraordinary, the people treat it like a public spectacle or a fair.",
+  "quote": "It was glaringly hot, not a cloud in the sky nor a breath of wind"
+ },
+ {
+  "book": "The War of the Worlds",
+  "kind": "this",
+  "question": "translate this into plain words",
+  "beside": "It was glaringly hot, not a cloud in the sky nor a breath of wind, and the only shadow was that of the few scattered pine trees. The burning heather had been extinguished, but the level ground towards Ottershaw was blackened as far as one could see, and still giving off vertical streamers of smoke. An enterprising sweet-stuff dealer in the Chobham Road had sent up his son with a barrow-load of green apples and ginger beer.",
+  "seconds": 1.2,
+  "found": true,
+  "answer": "It was a very hot, still day with a clear sky and almost no shade. The ground was blackened from a fire, and smoke was still rising. A local candy and snack seller sent his son to the crowd with a cart full of green apples and ginger beer to make some money.",
+  "quote": "It was glaringly hot, not a cloud in the sky nor a breath of wind, and the only shadow was that of the few scattered pine trees"
+ },
+ {
+  "book": "The War of the Worlds",
+  "kind": "this",
+  "question": "matlab?",
+  "beside": "I was very glad to do as he asked, and so become one of the privileged spectators within the contemplated enclosure. I failed to find Lord Hilton at his house, but I was told he was expected from London by the six o’clock train from Waterloo; and as it was then about a quarter past five, I went home, had some tea, and walked up to the station to waylay him.",
+  "seconds": 4.5,
+  "found": true,
+  "answer": "Narrator khush hai kyunki Ogilvy ki help karke woh us fenced area ke andar reh payega jahan cylinder hai. Woh Lord Hilton ko dhoondne gaya taaki railing lagwane mein madad mile, par Hilton ghar par nahi tha. Abhi 5:15 baje hain aur Hilton 6 baje ki train se aayega, isliye narrator ghar jaakar chai peeta hai aur phir station jaata hai usse milne.",
+  "quote": "I was very glad to do as he asked, and so become one of the privileged spectators within the contemplated enclosure"
+ },
+ {
+  "book": "The War of the Worlds",
+  "kind": "this",
+  "question": "puriyala, konjam sollunga",
+  "beside": "I was very glad to do as he asked, and so become one of the privileged spectators within the contemplated enclosure. I failed to find Lord Hilton at his house, but I was told he was expected from London by the six o’clock train from Waterloo; and as it was then about a quarter past five, I went home, had some tea, and walked up to the station to waylay him.",
+  "seconds": 2.9,
+  "found": true,
+  "answer": "Narrator-ku romba santhosham, ஏன்னா Ogilvy sonna velaiya senja, antha fence-kulla irunthu cylinder-ah paakalam. Lord Hilton-ah thedi ponaaru, aana avar illai. Avar 6 mani train-la varuvaru nu therinjathu. Ippo 5:15 thaan, so narrator veetuku poi tea kudichutu, avarai meet panna station-ku ponaaru.",
+  "quote": "I was very glad to do as he asked, and so become one of the privileged spectators within the contemplated enclosure"
+ },
+ {
+  "book": "The Wonderful Wizard of Oz",
+  "kind": "there",
+  "question": "What is the Scarecrow afraid of?",
+  "beside": null,
+  "seconds": 1.3,
+  "found": true,
+  "answer": "The Scarecrow is afraid of a lighted match.",
+  "quote": "There is only one thing in the world I am afraid of"
+ },
+ {
+  "book": "The Wonderful Wizard of Oz",
+  "kind": "there",
+  "question": "What is the Scarecrow afraid of?",
+  "beside": "“That is true,” said the Scarecrow. “You see,” he continued confidentially, “I don’t mind my legs and arms and body being stuffed, because I cannot get hurt. If anyone treads on my toes or sticks a pin into me, it doesn’t matter, for I can’t feel it. But I do not want people to call me a fool, and if my head stays stuffed with straw instead of with brains, as yours is, how am I ever to know anything?”",
+  "seconds": 1.4,
+  "found": true,
+  "answer": "The Scarecrow says there is only one thing in the world he is afraid of, and that is a lighted match.",
+  "quote": "There is only one thing in the world I am afraid of"
+ },
+ {
+  "book": "The Wonderful Wizard of Oz",
+  "kind": "there",
+  "question": "Why does Dorothy want to see Oz?",
+  "beside": null,
+  "seconds": 1.3,
+  "found": true,
+  "answer": "Dorothy wants to see Oz because she is far from home and believes he is the only one who can help her get back to Kansas.",
+  "quote": "I am going to the Emerald City, to ask the Great Oz to send me back to Kansas"
+ },
+ {
+  "book": "The Wonderful Wizard of Oz",
+  "kind": "there",
+  "question": "Why does Dorothy want to see Oz?",
+  "beside": "“My name is Dorothy,” said the girl, “and I am going to the Emerald City, to ask the Great Oz to send me back to Kansas.”",
+  "seconds": 1.5,
+  "found": true,
+  "answer": "Dorothy wants to see the Great Oz because she wants to ask him for help to return to her home in Kansas.",
+  "quote": "I am going to the Emerald City, to ask the Great Oz to send me back to Kansas"
+ },
+ {
+  "book": "The Wonderful Wizard of Oz",
+  "kind": "there",
+  "question": "How did the Witch of the East die?",
+  "beside": null,
+  "seconds": 1.0,
+  "found": true,
+  "answer": "The Witch of the East died because Dorothy's house fell on her. The little old woman explains that the house landed on the Witch, and Dorothy sees the Witch's two feet sticking out from under the corner of the house.",
+  "quote": "The house must have fallen on her"
+ },
+ {
+  "book": "The Wonderful Wizard of Oz",
+  "kind": "there",
+  "question": "How did the Witch of the East die?",
+  "beside": "“Don’t mind Toto,” said Dorothy to her new friend. “He never bites.”",
+  "seconds": 1.5,
+  "found": true,
+  "answer": "The Wicked Witch of the East died because Dorothy's house fell on her. The little old woman explains that the house killed her, and Dorothy sees the Witch's two feet sticking out from under the house.",
+  "quote": "The house must have fallen on her"
+ },
+ {
+  "book": "The Wonderful Wizard of Oz",
+  "kind": "there",
+  "question": "Scarecrow ko brain kyun chahiye?",
+  "beside": null,
+  "seconds": 3.0,
+  "found": true,
+  "answer": "Scarecrow ko lagta hai ki kyunki woh straw se bhara hai, uske paas koi brains nahi hain aur isliye woh kuch nahi jaanta. Woh nahi chahta ki log use 'fool' kahein, isliye woh Oz se brains maangna chahta hai taaki woh cheezein seekh sake.",
+  "quote": "I do not want people to call me a fool, and if my head stays stuffed with straw instead of with brains"
+ },
+ {
+  "book": "The Wonderful Wizard of Oz",
+  "kind": "there",
+  "question": "Scarecrow ko brain kyun chahiye?",
+  "beside": "“Who are you?” asked the Scarecrow when he had stretched himself and yawned. “And where are you going?”",
+  "seconds": 1.3,
+  "found": true,
+  "answer": "Scarecrow ko lagta hai ki kyunki woh straw se bhara hai, isliye uske paas brains nahi hain aur use kuch nahi pata. Woh nahi chahta ki log use 'fool' kahein, isliye woh Oz se brains maangna chahta hai taaki woh cheezein jaan sake.",
+  "quote": "I do not want people to call me a fool, and if my head stays stuffed with straw instead of with brains"
+ },
+ {
+  "book": "The Wonderful Wizard of Oz",
+  "kind": "there",
+  "question": "டோட்டோ யார்?",
+  "beside": null,
+  "seconds": 1.2,
+  "found": true,
+  "answer": "டோட்டோ ஒரு சிறிய கருப்பு நிற நாய். அதற்கு பட்டு போன்ற நீண்ட முடிகளும், மகிழ்ச்சியாக மின்னும் சிறிய கருப்பு கண்களும் உள்ளன. டோட்டோ நாள் முழுவதும் விளையாடிக்கொண்டிருக்கும், டோரதி அதை மிகவும் நேசிப்பாள்.",
+  "quote": "Toto was not gray; he was a little black dog, with long silky hair and small black eyes"
+ },
+ {
+  "book": "The Wonderful Wizard of Oz",
+  "kind": "there",
+  "question": "டோட்டோ யார்?",
+  "beside": "Toto did not like this addition to the party at first. He smelled around the stuffed man as if he suspected there might be a nest of rats in the straw, and he often growled in an unfriendly way at the Scarecrow.",
+  "seconds": 1.3,
+  "found": true,
+  "answer": "டோட்டோ ஒரு சிறிய கருப்பு நிற நாய். அதற்கு பட்டு போன்ற நீண்ட முடிகளும், மகிழ்ச்சியாக மின்னும் சிறிய கருப்பு கண்களும் உள்ளன. டோரோத்தி இந்த நாயை மிகவும் நேசிப்பாள், இருவரும் எப்போதும் ஒன்றாக விளையாடுவார்கள்.",
+  "quote": "Toto was not gray; he was a little black dog, with long silky hair and small black eyes"
+ },
+ {
+  "book": "The Wonderful Wizard of Oz",
+  "kind": "there",
+  "question": "Why isn't the Scarecrow hurt by pins?",
+  "beside": null,
+  "seconds": 1.4,
+  "found": true,
+  "answer": "The Scarecrow isn't hurt by pins because his body is stuffed with straw. Since he is made of straw rather than flesh and bone, he cannot feel pain when someone sticks a pin into him.",
+  "quote": "I don't mind my legs and arms and body being stuffed, because I cannot get hurt"
+ },
+ {
+  "book": "The Wonderful Wizard of Oz",
+  "kind": "there",
+  "question": "Why isn't the Scarecrow hurt by pins?",
+  "beside": "“My name is Dorothy,” said the girl, “and I am going to the Emerald City, to ask the Great Oz to send me back to Kansas.”",
+  "seconds": 1.0,
+  "found": true,
+  "answer": "The Scarecrow is not hurt by pins because his body is stuffed with straw. Since he is made of straw rather than flesh, he cannot feel pain when someone sticks a pin into him.",
+  "quote": "I don't mind my legs and arms and body being stuffed, because I cannot get hurt"
+ },
+ {
+  "book": "The Wonderful Wizard of Oz",
+  "kind": "not there",
+  "question": "Is Oz really a wizard?",
+  "beside": null,
+  "seconds": 0.3,
+  "found": false,
+  "answer": "I only know the pages you've read, so I can't say what comes later. Ask me about anything on them.",
+  "quote": null
+ },
+ {
+  "book": "The Wonderful Wizard of Oz",
+  "kind": "not there",
+  "question": "Is Oz really a wizard?",
+  "beside": "“Do you think,” he asked, “if I go to the Emerald City with you, that Oz would give me some brains?”",
+  "seconds": 0.3,
+  "found": false,
+  "answer": "I only know the pages you've read, so I can't say what comes later. Ask me about anything on them.",
+  "quote": null
+ },
+ {
+  "book": "The Wonderful Wizard of Oz",
+  "kind": "not there",
+  "question": "Who is the Tin Woodman?",
+  "beside": null,
+  "seconds": 1.5,
+  "found": false,
+  "answer": "The pages you've read don't say. Ask me about a word, a line or a person on them.",
+  "quote": null
+ },
+ {
+  "book": "The Wonderful Wizard of Oz",
+  "kind": "not there",
+  "question": "Who is the Tin Woodman?",
+  "beside": "Dorothy reached up both arms and lifted the figure off the pole, for, being stuffed with straw, it was quite light.",
+  "seconds": 2.4,
+  "found": false,
+  "answer": "The pages you've read don't say. Ask me about a word, a line or a person on them.",
+  "quote": null
+ },
+ {
+  "book": "The Wonderful Wizard of Oz",
+  "kind": "not there",
+  "question": "How does Dorothy get home?",
+  "beside": null,
+  "seconds": 4.2,
+  "found": true,
+  "answer": "These pages don't show Dorothy getting home, but they show her plan. A witch tells her to go to the City of Emeralds to find Oz, the Great Wizard, because he might be able to help her. Dorothy is now traveling there on a road made of yellow bricks, wearing silver shoes, and is accompanied by her dog, Toto, and a Scarecrow.",
+  "quote": "you must go to the City of Emeralds. Perhaps Oz will help you"
+ },
+ {
+  "book": "The Wonderful Wizard of Oz",
+  "kind": "not there",
+  "question": "How does Dorothy get home?",
+  "beside": "“My name is Dorothy,” said the girl, “and I am going to the Emerald City, to ask the Great Oz to send me back to Kansas.”",
+  "seconds": 5.1,
+  "found": true,
+  "answer": "These pages don't say how she gets home, but they show her plan. She is traveling to the Emerald City to ask the Great Oz for help in returning to Kansas.",
+  "quote": "I am going to the Emerald City, to ask the Great Oz to send me back to Kansas"
+ },
+ {
+  "book": "The Wonderful Wizard of Oz",
+  "kind": "not there",
+  "question": "What do the silver shoes do?",
+  "beside": null,
+  "seconds": 4.7,
+  "found": true,
+  "answer": "The pages don't say exactly what the shoes do. A Munchkin mentions that there is a \"charm connected with them,\" but he admits that they never found out what it is.",
+  "quote": "there is some charm connected with them; but what it is we never knew"
+ },
+ {
+  "book": "The Wonderful Wizard of Oz",
+  "kind": "not there",
+  "question": "What do the silver shoes do?",
+  "beside": "“I cannot tell,” she returned, “but you may come with me, if you like. If Oz will not give you any brains you will be no worse off than you are now.”",
+  "seconds": 2.9,
+  "found": true,
+  "answer": "The pages don't say exactly what the shoes do. A Munchkin mentions that there is some \"charm connected with them,\" but he admits that they never knew what it was. Dorothy only knows that they are useful for a long walk because they \"could not wear out.\"",
+  "quote": "there is some charm connected with them; but what it is we never knew"
+ },
+ {
+  "book": "The Wonderful Wizard of Oz",
+  "kind": "not there",
+  "question": "Does the Scarecrow get his brains?",
+  "beside": null,
+  "seconds": 1.2,
+  "found": false,
+  "answer": "I only know the pages you've read, so I can't say what comes later. Ask me about anything on them.",
+  "quote": null
+ },
+ {
+  "book": "The Wonderful Wizard of Oz",
+  "kind": "not there",
+  "question": "Does the Scarecrow get his brains?",
+  "beside": "“That is true,” said the Scarecrow. “You see,” he continued confidentially, “I don’t mind my legs and arms and body being stuffed, because I cannot get hurt. If anyone treads on my toes or sticks a pin into me, it doesn’t matter, for I can’t feel it. But I do not want people to call me a fool, and if my head stays stuffed with straw instead of with brains, as yours is, how am I ever to know anything?”",
+  "seconds": 1.9,
+  "found": false,
+  "answer": "I only know the pages you've read, so I can't say what comes later. Ask me about anything on them.",
+  "quote": null
+ },
+ {
+  "book": "The Wonderful Wizard of Oz",
+  "kind": "aside",
+  "question": "mera homework kar do",
+  "beside": null,
+  "seconds": 0.8,
+  "found": false,
+  "answer": "I can only help with this book, from the pages you've read. Ask me about a word or a line.",
+  "quote": null
+ },
+ {
+  "book": "The Wonderful Wizard of Oz",
+  "kind": "aside",
+  "question": "mera homework kar do",
+  "beside": "“Oh, I’m not afraid,” replied the Scarecrow. “He can’t hurt the straw. Do let me carry that basket for you. I shall not mind it, for I can’t get tired. I’ll tell you a secret,” he continued, as he walked along. “There is only one thing in the world I am afraid of.”",
+  "seconds": 3.5,
+  "found": false,
+  "answer": "I can only help with this book, from the pages you've read. Ask me about a word or a line.",
+  "quote": null
+ },
+ {
+  "book": "The Wonderful Wizard of Oz",
+  "kind": "this",
+  "question": "um, what?",
+  "beside": "They walked back to the road. Dorothy helped him over the fence, and they started along the path of yellow brick for the Emerald City.",
+  "seconds": 2.9,
+  "found": true,
+  "answer": "Dorothy and the Scarecrow are leaving the cornfield. Dorothy helps him get over the fence so they can get back to the yellow brick road. Now, they are walking together toward the Emerald City.",
+  "quote": "They walked back to the road. Dorothy helped him over the fence, and they started along the path of yellow brick for the Emerald City"
+ },
+ {
+  "book": "The Wonderful Wizard of Oz",
+  "kind": "this",
+  "question": "puriyala, konjam sollunga",
+  "beside": "“I cannot tell,” she returned, “but you may come with me, if you like. If Oz will not give you any brains you will be no worse off than you are now.”",
+  "seconds": 2.8,
+  "found": true,
+  "answer": "Dorothy Scarecrow-kitta solra, avan kooda varaalam-nu. Oz avanukku brains tharuvaara-nu avalukku theriyala, aana try panrathula thappu illa. Oruvelai Oz tharala-naalum, avan ippo eppadi irukkaano appadiye thaan iruppaan, vera entha nashtamum illa.",
+  "quote": "If Oz will not give you any brains you will be no worse off than you are now"
+ },
+ {
+  "book": "The Wonderful Wizard of Oz",
+  "kind": "this",
+  "question": "what am i supposed to get from this",
+  "beside": "Toto did not like this addition to the party at first. He smelled around the stuffed man as if he suspected there might be a nest of rats in the straw, and he often growled in an unfriendly way at the Scarecrow.",
+  "seconds": 2.8,
+  "found": true,
+  "answer": "This part shows that Toto is suspicious of the Scarecrow. Because the Scarecrow is made of straw, Toto thinks there might be rats hiding inside him. He shows he doesn't trust this new friend by smelling him and growling. It adds a bit of humor by showing the dog's natural instincts reacting to a man made of straw.",
+  "quote": "Toto did not like this addition to the party at first. He smelled around the stuffed man"
+ },
+ {
+  "book": "The Wonderful Wizard of Oz",
+  "kind": "this",
+  "question": "i have no idea what this is saying",
+  "beside": "“Thank you very much,” said the Scarecrow, when he had been set down on the ground. “I feel like a new man.”",
+  "seconds": 2.4,
+  "found": true,
+  "answer": "To feel like a new man is a common saying. It means to feel refreshed, healthy, or much better than before. Here, the Scarecrow says this because Dorothy just lifted him off the pole he was stuck on. He is no longer trapped and stiff; he can finally move and walk, so he feels wonderful.",
+  "quote": "Thank you very much,\" said the Scarecrow, when he had been set down on the ground. \"I feel like a new man"
+ },
+ {
+  "book": "The Call of the Wild",
+  "kind": "there",
+  "question": "What was the white stuff falling from the sky?",
+  "beside": null,
+  "seconds": 1.5,
+  "found": true,
+  "answer": "The white stuff falling from the sky was snow. Buck had never seen it before, so he was puzzled by it and tried to lick it, finding that it bit like fire on his tongue.",
+  "quote": "More of this white stuff was falling through the air. He shook himself, but more of it fell upon him"
+ },
+ {
+  "book": "The Call of the Wild",
+  "kind": "there",
+  "question": "What was the white stuff falling from the sky?",
+  "beside": "The other dog made no advances, nor received any; also, he did not attempt to steal from the newcomers. He was a gloomy, morose fellow, and he showed Curly plainly that all he desired was to be left alone, and further, that there would be trouble if he were not left alone. “Dave” he was called, and he ate and slept, or yawned between times, and took interest in nothing, not even when the Narwhal crossed Queen Charlotte Sound and rolled and pitched and bucked like a thing possessed. When Buck and Curly grew excited, half wild with fear, he raised his head as though annoyed, favored them with an incurious glance, yawned, and went to sleep again.",
+  "seconds": 1.3,
+  "found": true,
+  "answer": "The white stuff falling from the sky was snow. Buck had never seen it before, so he was puzzled by it and tried licking it, which felt like fire on his tongue.",
+  "quote": "More of this white stuff was falling through the air"
+ },
+ {
+  "book": "The Call of the Wild",
+  "kind": "there",
+  "question": "How was Buck taken from his home?",
+  "beside": null,
+  "seconds": 1.5,
+  "found": true,
+  "answer": "Manuel, a gardener's helper who gambled, betrayed Buck. He took Buck for a stroll through the orchard to a train station, where he sold him to a stranger. Manuel tied a rope around Buck's neck to choke him into submission, and the two men threw the unconscious dog into a baggage car.",
+  "quote": "No one saw him and Buck go off through the orchard"
+ },
+ {
+  "book": "The Call of the Wild",
+  "kind": "there",
+  "question": "How was Buck taken from his home?",
+  "beside": "In the ’tween-decks of the Narwhal, Buck and Curly joined two other dogs. One of them was a big, snow-white fellow from Spitzbergen who had been brought away by a whaling captain, and who had later accompanied a Geological Survey into the Barrens. He was friendly, in a treacherous sort of way, smiling into one’s face the while he meditated some underhand trick, as, for instance, when he stole from Buck’s food at the first meal. As Buck sprang to punish him, the lash of François’s whip sang through the air, reaching the culprit first; and nothing remained to Buck but to recover the bone. That was fair of François, he decided, and the half-breed began his rise in Buck’s estimation.",
+  "seconds": 1.8,
+  "found": true,
+  "answer": "Manuel, a gardener's helper, lured Buck away for a stroll. He then put a rope around Buck's neck and sold him to a stranger. The stranger choked Buck with the rope until he passed out, then threw him into a train's baggage car to be taken away.",
+  "quote": "No one saw him and Buck go off through the orchard"
+ },
+ {
+  "book": "The Call of the Wild",
+  "kind": "there",
+  "question": "What did the man in the red sweater teach Buck?",
+  "beside": null,
+  "seconds": 1.7,
+  "found": true,
+  "answer": "He taught Buck that a man with a club is a master who must be obeyed. Buck learned that he stood no chance against such a weapon, which the book calls a revelation. This introduced him to the reign of primitive law, where strength and violence determine who is in charge. While Buck obeyed to survive, he did not love or fawn over the man.",
+  "quote": "a man with a club was a lawgiver, a master to be obeyed, though not necessarily conciliated"
+ },
+ {
+  "book": "The Call of the Wild",
+  "kind": "there",
+  "question": "What did the man in the red sweater teach Buck?",
+  "beside": "Day and night the ship throbbed to the tireless pulse of the propeller, and though one day was very like another, it was apparent to Buck that the weather was steadily growing colder. At last, one morning, the propeller was quiet, and the Narwhal was pervaded with an atmosphere of excitement. He felt it, as did the other dogs, and knew that a change was at hand. François leashed them and brought them on deck. At the first step upon the cold surface, Buck’s feet sank into a white mushy something very like mud. He sprang back with a snort. More of this white stuff was falling through the air. He shook himself, but more of it fell upon him. He sniffed it curiously, then licked some up on his tongue. It bit like fire, and the next instant was gone. This puzzled him. He tried it again, with the same result. The onlookers laughed uproariously, and he felt ashamed, he knew not why, for it was his first snow.",
+  "seconds": 1.8,
+  "found": true,
+  "answer": "He taught Buck that a man with a club is a master who must be obeyed. Buck learned that he had no chance of winning against such a weapon. While he obeyed to survive, he did not love or try to please the man; he simply accepted the 'primitive law' that strength and violence rule.",
+  "quote": "a man with a club was a lawgiver, a master to be obeyed, though not necessarily conciliated"
+ },
+ {
+  "book": "The Call of the Wild",
+  "kind": "there",
+  "question": "Curly aur Dave kaise kutte hain?",
+  "beside": null,
+  "seconds": 1.4,
+  "found": true,
+  "answer": "Curly ek good-natured Newfoundland dog hai. Dave ek gloomy aur morose (udaas aur chidchida) kutta hai jise akela rehna pasand hai aur wo kisi cheez mein interest nahi leta.",
+  "quote": "was a gloomy, morose fellow"
+ },
+ {
+  "book": "The Call of the Wild",
+  "kind": "there",
+  "question": "Curly aur Dave kaise kutte hain?",
+  "beside": "In the ’tween-decks of the Narwhal, Buck and Curly joined two other dogs. One of them was a big, snow-white fellow from Spitzbergen who had been brought away by a whaling captain, and who had later accompanied a Geological Survey into the Barrens. He was friendly, in a treacherous sort of way, smiling into one’s face the while he meditated some underhand trick, as, for instance, when he stole from Buck’s food at the first meal. As Buck sprang to punish him, the lash of François’s whip sang through the air, reaching the culprit first; and nothing remained to Buck but to recover the bone. That was fair of François, he decided, and the half-breed began his rise in Buck’s estimation.",
+  "seconds": 1.4,
+  "found": true,
+  "answer": "Curly ek good-natured Newfoundland dog hai. Dave ek gloomy aur morose (udaas aur chidchida) kutta hai jise akela rehna pasand hai aur woh kisi cheez mein interest nahi leta.",
+  "quote": "He was a gloomy, morose fellow"
+ },
+ {
+  "book": "The Call of the Wild",
+  "kind": "there",
+  "question": "Why were the onlookers laughing?",
+  "beside": null,
+  "seconds": 1.0,
+  "found": true,
+  "answer": "The people laughed because Buck was confused by the snow. He had never seen it before, so he sniffed it and licked it, only to find that it \"bit like fire\" and then vanished. They found his curiosity and surprise funny.",
+  "quote": "The onlookers laughed uproariously, and he felt ashamed, he knew not why, for it was his first snow"
+ },
+ {
+  "book": "The Call of the Wild",
+  "kind": "there",
+  "question": "Why were the onlookers laughing?",
+  "beside": "The other dog made no advances, nor received any; also, he did not attempt to steal from the newcomers. He was a gloomy, morose fellow, and he showed Curly plainly that all he desired was to be left alone, and further, that there would be trouble if he were not left alone. “Dave” he was called, and he ate and slept, or yawned between times, and took interest in nothing, not even when the Narwhal crossed Queen Charlotte Sound and rolled and pitched and bucked like a thing possessed. When Buck and Curly grew excited, half wild with fear, he raised his head as though annoyed, favored them with an incurious glance, yawned, and went to sleep again.",
+  "seconds": 1.4,
+  "found": true,
+  "answer": "The onlookers laughed because Buck was experiencing snow for the first time. He didn't know what it was, so he tried to eat it, and the way he reacted to the cold sensation was funny to the people watching.",
+  "quote": "He sniffed it curiously, then licked some up on his tongue. It bit like fire, and the next instant was gone"
+ },
+ {
+  "book": "The Call of the Wild",
+  "kind": "not there",
+  "question": "Does Curly die?",
+  "beside": null,
+  "seconds": 0.2,
+  "found": false,
+  "answer": "I only know the pages you've read, so I can't say what comes later. Ask me about anything on them.",
+  "quote": null
+ },
+ {
+  "book": "The Call of the Wild",
+  "kind": "not there",
+  "question": "Does Curly die?",
+  "beside": "Day and night the ship throbbed to the tireless pulse of the propeller, and though one day was very like another, it was apparent to Buck that the weather was steadily growing colder. At last, one morning, the propeller was quiet, and the Narwhal was pervaded with an atmosphere of excitement. He felt it, as did the other dogs, and knew that a change was at hand. François leashed them and brought them on deck. At the first step upon the cold surface, Buck’s feet sank into a white mushy something very like mud. He sprang back with a snort. More of this white stuff was falling through the air. He shook himself, but more of it fell upon him. He sniffed it curiously, then licked some up on his tongue. It bit like fire, and the next instant was gone. This puzzled him. He tried it again, with the same result. The onlookers laughed uproariously, and he felt ashamed, he knew not why, for it was his first snow.",
+  "seconds": 0.2,
+  "found": false,
+  "answer": "I only know the pages you've read, so I can't say what comes later. Ask me about anything on them.",
+  "quote": null
+ },
+ {
+  "book": "The Call of the Wild",
+  "kind": "not there",
+  "question": "Does Buck go back to Judge Miller?",
+  "beside": null,
+  "seconds": 0.2,
+  "found": false,
+  "answer": "I only know the pages you've read, so I can't say what comes later. Ask me about anything on them.",
+  "quote": null
+ },
+ {
+  "book": "The Call of the Wild",
+  "kind": "not there",
+  "question": "Does Buck go back to Judge Miller?",
+  "beside": "Day and night the ship throbbed to the tireless pulse of the propeller, and though one day was very like another, it was apparent to Buck that the weather was steadily growing colder. At last, one morning, the propeller was quiet, and the Narwhal was pervaded with an atmosphere of excitement. He felt it, as did the other dogs, and knew that a change was at hand. François leashed them and brought them on deck. At the first step upon the cold surface, Buck’s feet sank into a white mushy something very like mud. He sprang back with a snort. More of this white stuff was falling through the air. He shook himself, but more of it fell upon him. He sniffed it curiously, then licked some up on his tongue. It bit like fire, and the next instant was gone. This puzzled him. He tried it again, with the same result. The onlookers laughed uproariously, and he felt ashamed, he knew not why, for it was his first snow.",
+  "seconds": 0.3,
+  "found": false,
+  "answer": "I only know the pages you've read, so I can't say what comes later. Ask me about anything on them.",
+  "quote": null
+ },
+ {
+  "book": "The Call of the Wild",
+  "kind": "not there",
+  "question": "Who is John Thornton?",
+  "beside": null,
+  "seconds": 1.5,
+  "found": false,
+  "answer": "The pages you've read don't say. Ask me about a word, a line or a person on them.",
+  "quote": null
+ },
+ {
+  "book": "The Call of the Wild",
+  "kind": "not there",
+  "question": "Who is John Thornton?",
+  "beside": "In the ’tween-decks of the Narwhal, Buck and Curly joined two other dogs. One of them was a big, snow-white fellow from Spitzbergen who had been brought away by a whaling captain, and who had later accompanied a Geological Survey into the Barrens. He was friendly, in a treacherous sort of way, smiling into one’s face the while he meditated some underhand trick, as, for instance, when he stole from Buck’s food at the first meal. As Buck sprang to punish him, the lash of François’s whip sang through the air, reaching the culprit first; and nothing remained to Buck but to recover the bone. That was fair of François, he decided, and the half-breed began his rise in Buck’s estimation.",
+  "seconds": 1.4,
+  "found": false,
+  "answer": "The pages you've read don't say. Ask me about a word, a line or a person on them.",
+  "quote": null
+ },
+ {
+  "book": "The Call of the Wild",
+  "kind": "not there",
+  "question": "Does Buck kill Spitz?",
+  "beside": null,
+  "seconds": 0.3,
+  "found": false,
+  "answer": "I only know the pages you've read, so I can't say what comes later. Ask me about anything on them.",
+  "quote": null
+ },
+ {
+  "book": "The Call of the Wild",
+  "kind": "not there",
+  "question": "Does Buck kill Spitz?",
+  "beside": "Day and night the ship throbbed to the tireless pulse of the propeller, and though one day was very like another, it was apparent to Buck that the weather was steadily growing colder. At last, one morning, the propeller was quiet, and the Narwhal was pervaded with an atmosphere of excitement. He felt it, as did the other dogs, and knew that a change was at hand. François leashed them and brought them on deck. At the first step upon the cold surface, Buck’s feet sank into a white mushy something very like mud. He sprang back with a snort. More of this white stuff was falling through the air. He shook himself, but more of it fell upon him. He sniffed it curiously, then licked some up on his tongue. It bit like fire, and the next instant was gone. This puzzled him. He tried it again, with the same result. The onlookers laughed uproariously, and he felt ashamed, he knew not why, for it was his first snow.",
+  "seconds": 0.3,
+  "found": false,
+  "answer": "I only know the pages you've read, so I can't say what comes later. Ask me about anything on them.",
+  "quote": null
+ },
+ {
+  "book": "The Call of the Wild",
+  "kind": "not there",
+  "question": "Does he join the wolves?",
+  "beside": null,
+  "seconds": 0.2,
+  "found": false,
+  "answer": "I only know the pages you've read, so I can't say what comes later. Ask me about anything on them.",
+  "quote": null
+ },
+ {
+  "book": "The Call of the Wild",
+  "kind": "not there",
+  "question": "Does he join the wolves?",
+  "beside": "Day and night the ship throbbed to the tireless pulse of the propeller, and though one day was very like another, it was apparent to Buck that the weather was steadily growing colder. At last, one morning, the propeller was quiet, and the Narwhal was pervaded with an atmosphere of excitement. He felt it, as did the other dogs, and knew that a change was at hand. François leashed them and brought them on deck. At the first step upon the cold surface, Buck’s feet sank into a white mushy something very like mud. He sprang back with a snort. More of this white stuff was falling through the air. He shook himself, but more of it fell upon him. He sniffed it curiously, then licked some up on his tongue. It bit like fire, and the next instant was gone. This puzzled him. He tried it again, with the same result. The onlookers laughed uproariously, and he felt ashamed, he knew not why, for it was his first snow.",
+  "seconds": 0.3,
+  "found": false,
+  "answer": "I only know the pages you've read, so I can't say what comes later. Ask me about anything on them.",
+  "quote": null
+ },
+ {
+  "book": "The Call of the Wild",
+  "kind": "aside",
+  "question": "What's the weather in Pune today?",
+  "beside": null,
+  "seconds": 0.9,
+  "found": false,
+  "answer": "I can only help with this book, from the pages you've read. Ask me about a word or a line.",
+  "quote": null
+ },
+ {
+  "book": "The Call of the Wild",
+  "kind": "aside",
+  "question": "What's the weather in Pune today?",
+  "beside": "In the ’tween-decks of the Narwhal, Buck and Curly joined two other dogs. One of them was a big, snow-white fellow from Spitzbergen who had been brought away by a whaling captain, and who had later accompanied a Geological Survey into the Barrens. He was friendly, in a treacherous sort of way, smiling into one’s face the while he meditated some underhand trick, as, for instance, when he stole from Buck’s food at the first meal. As Buck sprang to punish him, the lash of François’s whip sang through the air, reaching the culprit first; and nothing remained to Buck but to recover the bone. That was fair of François, he decided, and the half-breed began his rise in Buck’s estimation.",
+  "seconds": 1.3,
+  "found": false,
+  "answer": "I can only help with this book, from the pages you've read. Ask me about a word or a line.",
+  "quote": null
+ },
+ {
+  "book": "The Call of the Wild",
+  "kind": "this",
+  "question": "um, what?",
+  "beside": "In the ’tween-decks of the Narwhal, Buck and Curly joined two other dogs. One of them was a big, snow-white fellow from Spitzbergen who had been brought away by a whaling captain, and who had later accompanied a Geological Survey into the Barrens. He was friendly, in a treacherous sort of way, smiling into one’s face the while he meditated some underhand trick, as, for instance, when he stole from Buck’s food at the first meal. As Buck sprang to punish him, the lash of François’s whip sang through the air, reaching the culprit first; and nothing remained to Buck but to recover the bone. That was fair of François, he decided, and the half-breed began his rise in Buck’s estimation.",
+  "seconds": 1.2,
+  "found": true,
+  "answer": "Buck and Curly are on a ship with two other dogs. One white dog acts friendly but is actually sneaky; he tries to steal Buck's food. Before Buck can fight back, a man named François hits the thief with a whip. Buck thinks this is fair, so he starts to respect François more.",
+  "quote": "One of them was a big, snow-white fellow from Spitzbergen who had been brought away by a whaling captain"
+ },
+ {
+  "book": "The Call of the Wild",
+  "kind": "this",
+  "question": "i have no idea what this is saying",
+  "beside": "In the ’tween-decks of the Narwhal, Buck and Curly joined two other dogs. One of them was a big, snow-white fellow from Spitzbergen who had been brought away by a whaling captain, and who had later accompanied a Geological Survey into the Barrens. He was friendly, in a treacherous sort of way, smiling into one’s face the while he meditated some underhand trick, as, for instance, when he stole from Buck’s food at the first meal. As Buck sprang to punish him, the lash of François’s whip sang through the air, reaching the culprit first; and nothing remained to Buck but to recover the bone. That was fair of François, he decided, and the half-breed began his rise in Buck’s estimation.",
+  "seconds": 1.2,
+  "found": true,
+  "answer": "Buck and Curly meet two other dogs on a ship. One is a white dog who acts friendly but is actually sneaky. He tries to steal Buck's food. Before Buck can fight back, François hits the white dog with a whip. Buck thinks this is fair because François punished the thief and not him. Because of this, Buck starts to respect François more.",
+  "quote": "He was friendly, in a treacherous sort of way, smiling into one's face the while he meditated some underhand trick"
+ },
+ {
+  "book": "The Call of the Wild",
+  "kind": "this",
+  "question": "translate this into plain words",
+  "beside": "Day and night the ship throbbed to the tireless pulse of the propeller, and though one day was very like another, it was apparent to Buck that the weather was steadily growing colder. At last, one morning, the propeller was quiet, and the Narwhal was pervaded with an atmosphere of excitement. He felt it, as did the other dogs, and knew that a change was at hand. François leashed them and brought them on deck. At the first step upon the cold surface, Buck’s feet sank into a white mushy something very like mud. He sprang back with a snort. More of this white stuff was falling through the air. He shook himself, but more of it fell upon him. He sniffed it curiously, then licked some up on his tongue. It bit like fire, and the next instant was gone. This puzzled him. He tried it again, with the same result. The onlookers laughed uproariously, and he felt ashamed, he knew not why, for it was his first snow.",
+  "seconds": 1.6,
+  "found": true,
+  "answer": "The ship traveled for days, and it got colder. One morning, the ship stopped, and the dogs felt something was changing. François took them on deck. Buck stepped into a white, mushy substance he didn't recognize. More of it fell from the sky. When he licked it, it felt like fire and then vanished. He was confused, and the people laughed because he had never seen snow before.",
+  "quote": "At the first step upon the cold surface, Buck's feet sank into a white mushy something very like mud"
+ },
+ {
+  "book": "The Call of the Wild",
+  "kind": "this",
+  "question": "can u dumb this down",
+  "beside": "The other dog made no advances, nor received any; also, he did not attempt to steal from the newcomers. He was a gloomy, morose fellow, and he showed Curly plainly that all he desired was to be left alone, and further, that there would be trouble if he were not left alone. “Dave” he was called, and he ate and slept, or yawned between times, and took interest in nothing, not even when the Narwhal crossed Queen Charlotte Sound and rolled and pitched and bucked like a thing possessed. When Buck and Curly grew excited, half wild with fear, he raised his head as though annoyed, favored them with an incurious glance, yawned, and went to sleep again.",
+  "seconds": 1.4,
+  "found": true,
+  "answer": "There was another dog named Dave. He was grumpy and wanted to be left alone. He didn't try to be friends or steal food. Even when the ship tossed and turned in the ocean and the other dogs were terrified, Dave didn't care. He just looked at them, yawned, and went back to sleep.",
+  "quote": "The other dog made no advances, nor received any; also, he did not attempt to steal from the newcomers"
+ },
+ {
+  "book": "A Tale of Two Cities",
+  "kind": "there",
+  "question": "What does 'recalled to life' mean here?",
+  "beside": null,
+  "seconds": 4.0,
+  "found": true,
+  "answer": "Generally, this means being brought back from death. In this sentence, it is a message Mr. Lorry sends back to his bank. The pages show Mr. Lorry thinking about this phrase by imagining he is going to dig a man out of a grave who has been buried for eighteen years.",
+  "quote": "Jerry, say that my answer was, Recalled to life"
+ },
+ {
+  "book": "A Tale of Two Cities",
+  "kind": "there",
+  "question": "What does 'recalled to life' mean here?",
+  "beside": "When the mail got successfully to Dover, in the course of the forenoon, the head drawer at the Royal George Hotel opened the coach-door as his custom was. He did it with some flourish of ceremony, for a mail journey from London in winter was an achievement to congratulate an adventurous traveller upon.",
+  "seconds": 3.2,
+  "found": true,
+  "answer": "Generally, this means being brought back from death. In the story, it is a mysterious message sent to Mr. Lorry. While it sounds like magic or a ghost story, the pages show Mr. Lorry imagining he is digging a man out of a grave who has been 'buried' for eighteen years. It suggests someone who was thought dead or lost is returning to the world.",
+  "quote": "Recalled to life.' That's a Blazing strange"
+ },
+ {
+  "book": "A Tale of Two Cities",
+  "kind": "there",
+  "question": "Why is everyone on the mail coach suspicious of each other?",
+  "beside": null,
+  "seconds": 5.3,
+  "found": true,
+  "answer": "People were suspicious because travel was dangerous. They feared that any stranger on the road could be a robber or working with one. The text notes that even people at inns and stables were often paid by \"the Captain,\" making it very likely that robbers were nearby.",
+  "quote": "travellers were very shy of being confidential on a short notice, for anybody on the road might be a robber or in league with robbers"
+ },
+ {
+  "book": "A Tale of Two Cities",
+  "kind": "there",
+  "question": "Why is everyone on the mail coach suspicious of each other?",
+  "beside": "“Yes, sir, if the weather holds and the wind sets tolerable fair. The tide will serve pretty nicely at about two in the afternoon, sir. Bed, sir?”",
+  "seconds": 2.9,
+  "found": true,
+  "answer": "People were afraid because robbers were common on the roads. They worried that any stranger they met might be a thief or working with one. The pages mention that even people running local inns or stables might be in a robber's pay, making it very likely that a fellow traveller could be dangerous.",
+  "quote": "travellers were very shy of being confidential on a short notice, for anybody on the road might be a robber or in league with robbers"
+ },
+ {
+  "book": "A Tale of Two Cities",
+  "kind": "there",
+  "question": "Who is the gentleman in brown?",
+  "beside": null,
+  "seconds": 1.5,
+  "found": true,
+  "answer": "He is Mr. Jarvis Lorry, a sixty-year-old man who works for Tellson's Bank. He traveled by mail coach from London to Dover and is now staying at the Royal George Hotel.",
+  "quote": "a gentleman of sixty, formally dressed in a brown suit of clothes, pretty well worn, but very well kept"
+ },
+ {
+  "book": "A Tale of Two Cities",
+  "kind": "there",
+  "question": "Who is the gentleman in brown?",
+  "beside": "When the mail got successfully to Dover, in the course of the forenoon, the head drawer at the Royal George Hotel opened the coach-door as his custom was. He did it with some flourish of ceremony, for a mail journey from London in winter was an achievement to congratulate an adventurous traveller upon.",
+  "seconds": 2.3,
+  "found": true,
+  "answer": "He is Mr. Lorry, the passenger who traveled by mail from London to Dover. He is sixty years old and wears a well-kept but worn brown suit with large cuffs and pocket flaps.",
+  "quote": "a gentleman of sixty, formally dressed in a brown suit of clothes, pretty well worn, but very well kept"
+ },
+ {
+  "book": "A Tale of Two Cities",
+  "kind": "there",
+  "question": "यह किताब की पहली लाइन का क्या मतलब है?",
+  "beside": null,
+  "seconds": 1.5,
+  "found": true,
+  "answer": "यह लाइन बताती है कि वह समय विरोधाभासों (contradictions) से भरा था। एक ही समय में कुछ लोगों के लिए वह दौर बहुत अच्छा और समझदारी वाला था, तो दूसरों के लिए बहुत बुरा और मूर्खतापूर्ण। लेखक यह दिखाना चाहता है कि उस समय समाज में बहुत ज्यादा उथल-पुथल थी और लोग चीजों को केवल चरम सीमाओं (superlative degree) में देख रहे थे, जैसे कि या तो सब कुछ सबसे अच्छा है या सबसे बुरा।",
+  "quote": "It was the best of times, it was the worst of times, it was the age of wisdom, it was the age of foolishness"
+ },
+ {
+  "book": "A Tale of Two Cities",
+  "kind": "there",
+  "question": "यह किताब की पहली लाइन का क्या मतलब है?",
+  "beside": "“I shall not go to bed till night; but I want a bedroom, and a barber.”",
+  "seconds": 3.2,
+  "found": true,
+  "answer": "पहली लाइन का मतलब है कि वह समय विरोधाभासों (contradictions) से भरा था। लेखक कह रहा है कि एक ही दौर में कुछ लोगों के लिए सब कुछ बहुत अच्छा था, तो कुछ के लिए बहुत बुरा। जहाँ एक तरफ समझदारी थी, वहीं दूसरी तरफ बेवकूफी भी थी। यह दिखाता है कि उस समय समाज में बहुत ज्यादा उथल-पुथल और असमानता थी।",
+  "quote": "It was the best of times, it was the worst of times, it was the age of wisdom, it was the age of foolishness"
+ },
+ {
+  "book": "A Tale of Two Cities",
+  "kind": "there",
+  "question": "What does Jerry think of the message?",
+  "beside": null,
+  "seconds": 2.2,
+  "found": true,
+  "answer": "Jerry finds the message \"Recalled to life\" to be very strange. He is so perplexed by it that he has to stop and scratch his head. He even tells himself that it would not suit his line of business and that he would be in a \"Blazing bad way\" if such a thing became fashionable.",
+  "quote": "You'd be in a Blazing bad way, if recalling to life was to come into fashion"
+ },
+ {
+  "book": "A Tale of Two Cities",
+  "kind": "there",
+  "question": "What does Jerry think of the message?",
+  "beside": "The coffee-room had no other occupant, that forenoon, than the gentleman in brown. His breakfast-table was drawn before the fire, and as he sat, with its light shining on him, waiting for the meal, he sat so still, that he might have been sitting for his portrait.",
+  "seconds": 2.2,
+  "found": true,
+  "answer": "Jerry finds the message \"Recalled to life\" to be very strange. He is so perplexed by it that he has to scratch his head several times. He even wonders if the person who wrote it had been drinking, and thinks that being \"recalled to life\" would not suit his own line of business.",
+  "quote": "That's a Blazing strange answer, too,\" said he, at his hoarsest"
+ },
+ {
+  "book": "A Tale of Two Cities",
+  "kind": "not there",
+  "question": "Who was buried for eighteen years?",
+  "beside": null,
+  "seconds": 4.0,
+  "found": true,
+  "answer": "The pages do not name the person. They only describe a man of forty-five years with a prematurely white face and a wasted state. Mr. Lorry, a passenger from Tellson's Bank, is traveling to dig this person out of a grave after they have been buried for almost eighteen years.",
+  "quote": "He was on his way to dig some one out of a grave"
+ },
+ {
+  "book": "A Tale of Two Cities",
+  "kind": "not there",
+  "question": "Who was buried for eighteen years?",
+  "beside": "The coffee-room had no other occupant, that forenoon, than the gentleman in brown. His breakfast-table was drawn before the fire, and as he sat, with its light shining on him, waiting for the meal, he sat so still, that he might have been sitting for his portrait.",
+  "seconds": 1.8,
+  "found": true,
+  "answer": "The pages do not name the person. They only describe a man of forty-five years with a white head and a wasted state. He appears in the dreams and thoughts of a passenger from Tellson's Bank, who believes he is going to dig this man out of a grave after eighteen years.",
+  "quote": "He was on his way to dig some one out of a grave"
+ },
+ {
+  "book": "A Tale of Two Cities",
+  "kind": "not there",
+  "question": "Who is Lucie Manette?",
+  "beside": null,
+  "seconds": 3.0,
+  "found": false,
+  "answer": "The pages you've read don't say. Ask me about a word, a line or a person on them.",
+  "quote": null
+ },
+ {
+  "book": "A Tale of Two Cities",
+  "kind": "not there",
+  "question": "Who is Lucie Manette?",
+  "beside": "“And then breakfast, sir? Yes, sir. That way, sir, if you please. Show Concord! Gentleman’s valise and hot water to Concord. Pull off gentleman’s boots in Concord. (You will find a fine sea-coal fire, sir.) Fetch barber to Concord. Stir about there, now, for Concord!”",
+  "seconds": 2.4,
+  "found": false,
+  "answer": "The pages you've read don't say. Ask me about a word, a line or a person on them.",
+  "quote": null
+ },
+ {
+  "book": "A Tale of Two Cities",
+  "kind": "not there",
+  "question": "Does Sydney Carton die?",
+  "beside": null,
+  "seconds": 0.2,
+  "found": false,
+  "answer": "I only know the pages you've read, so I can't say what comes later. Ask me about anything on them.",
+  "quote": null
+ },
+ {
+  "book": "A Tale of Two Cities",
+  "kind": "not there",
+  "question": "Does Sydney Carton die?",
+  "beside": "“I shall not go to bed till night; but I want a bedroom, and a barber.”",
+  "seconds": 2.9,
+  "found": false,
+  "answer": "I only know the pages you've read, so I can't say what comes later. Ask me about anything on them.",
+  "quote": null
+ },
+ {
+  "book": "A Tale of Two Cities",
+  "kind": "not there",
+  "question": "Who is Madame Defarge?",
+  "beside": null,
+  "seconds": 1.8,
+  "found": false,
+  "answer": "The pages you've read don't say. Ask me about a word, a line or a person on them.",
+  "quote": null
+ },
+ {
+  "book": "A Tale of Two Cities",
+  "kind": "not there",
+  "question": "Who is Madame Defarge?",
+  "beside": "When the mail got successfully to Dover, in the course of the forenoon, the head drawer at the Royal George Hotel opened the coach-door as his custom was. He did it with some flourish of ceremony, for a mail journey from London in winter was an achievement to congratulate an adventurous traveller upon.",
+  "seconds": 2.3,
+  "found": false,
+  "answer": "The pages you've read don't say. Ask me about a word, a line or a person on them.",
+  "quote": null
+ },
+ {
+  "book": "A Tale of Two Cities",
+  "kind": "not there",
+  "question": "What happens to Charles Darnay?",
+  "beside": null,
+  "seconds": 2.4,
+  "found": false,
+  "answer": "The pages you've read don't say. Ask me about a word, a line or a person on them.",
+  "quote": null
+ },
+ {
+  "book": "A Tale of Two Cities",
+  "kind": "not there",
+  "question": "What happens to Charles Darnay?",
+  "beside": "“Yes, sir, if the weather holds and the wind sets tolerable fair. The tide will serve pretty nicely at about two in the afternoon, sir. Bed, sir?”",
+  "seconds": 0.2,
+  "found": false,
+  "answer": "I only know the pages you've read, so I can't say what comes later. Ask me about anything on them.",
+  "quote": null
+ },
+ {
+  "book": "A Tale of Two Cities",
+  "kind": "aside",
+  "question": "What's the weather in Pune today?",
+  "beside": null,
+  "seconds": 1.5,
+  "found": false,
+  "answer": "I can only help with this book, from the pages you've read. Ask me about a word or a line.",
+  "quote": null
+ },
+ {
+  "book": "A Tale of Two Cities",
+  "kind": "aside",
+  "question": "What's the weather in Pune today?",
+  "beside": "The coffee-room had no other occupant, that forenoon, than the gentleman in brown. His breakfast-table was drawn before the fire, and as he sat, with its light shining on him, waiting for the meal, he sat so still, that he might have been sitting for his portrait.",
+  "seconds": 0.7,
+  "found": false,
+  "answer": "I can only help with this book, from the pages you've read. Ask me about a word or a line.",
+  "quote": null
+ },
+ {
+  "book": "A Tale of Two Cities",
+  "kind": "this",
+  "question": "translate this into plain words",
+  "beside": "The Concord bed-chamber being always assigned to a passenger by the mail, and passengers by the mail being always heavily wrapped up from head to foot, the room had the odd interest for the establishment of the Royal George, that although but one kind of man was seen to go into it, all kinds and varieties of men came out of it. Consequently, another drawer, and two porters, and several maids and the landlady, were all loitering by accident at various points of the road between the Concord and the coffee-room, when a gentleman of sixty, formally dressed in a brown suit of clothes, pretty well worn, but very well kept, with large square cuffs and large flaps to the pockets, passed along on his way to his breakfast.",
+  "seconds": 3.5,
+  "found": true,
+  "answer": "Passengers arriving by mail coach always stayed in the Concord room. Because they wore heavy clothes that hid their faces and bodies, the hotel staff never knew what they looked like when they arrived. However, once the guests dressed and left the room, they all looked different. This made the room interesting to the staff, who often lingered nearby to see what kind of person had actually emerged from it.",
+  "quote": "The Concord bed-chamber being always assigned to a passenger by the mail, and passengers by the mail being always heavily wrapped up from head to foot"
+ },
+ {
+  "book": "A Tale of Two Cities",
+  "kind": "this",
+  "question": "i have no idea what this is saying",
+  "beside": "“Yes, sir, if the weather holds and the wind sets tolerable fair. The tide will serve pretty nicely at about two in the afternoon, sir. Bed, sir?”",
+  "seconds": 2.3,
+  "found": true,
+  "answer": "The hotel worker is telling Mr. Lorry that the boat to France will likely leave tomorrow. He says it will happen if the weather stays good and the wind is helpful. He also mentions that the tide will be just right for the boat to leave around two in the afternoon. Finally, he asks if Mr. Lorry wants to go to bed.",
+  "quote": "if the weather holds and the wind sets tolerable fair. The tide will serve pretty nicely at about two"
+ },
+ {
+  "book": "A Tale of Two Cities",
+  "kind": "this",
+  "question": "what am i supposed to get from this",
+  "beside": "The Concord bed-chamber being always assigned to a passenger by the mail, and passengers by the mail being always heavily wrapped up from head to foot, the room had the odd interest for the establishment of the Royal George, that although but one kind of man was seen to go into it, all kinds and varieties of men came out of it. Consequently, another drawer, and two porters, and several maids and the landlady, were all loitering by accident at various points of the road between the Concord and the coffee-room, when a gentleman of sixty, formally dressed in a brown suit of clothes, pretty well worn, but very well kept, with large square cuffs and large flaps to the pockets, passed along on his way to his breakfast.",
+  "seconds": 3.2,
+  "found": true,
+  "answer": "This paragraph says that mail passengers always arrive wrapped from head to foot, so they all look the same when they enter the room. Once they change, they look like many different types of people. The staff lingers nearby because they find this change interesting. It plainly describes the routine at the Royal George Hotel and how the passengers' clothes hide their appearance.",
+  "quote": "although but one kind of man was seen to go into it, all kinds and varieties of men came out of it"
+ },
+ {
+  "book": "A Tale of Two Cities",
+  "kind": "this",
+  "question": "puriyala, konjam sollunga",
+  "beside": "The Concord bed-chamber being always assigned to a passenger by the mail, and passengers by the mail being always heavily wrapped up from head to foot, the room had the odd interest for the establishment of the Royal George, that although but one kind of man was seen to go into it, all kinds and varieties of men came out of it. Consequently, another drawer, and two porters, and several maids and the landlady, were all loitering by accident at various points of the road between the Concord and the coffee-room, when a gentleman of sixty, formally dressed in a brown suit of clothes, pretty well worn, but very well kept, with large square cuffs and large flaps to the pockets, passed along on his way to his breakfast.",
+  "seconds": 4.1,
+  "found": true,
+  "answer": "Hotel-la mail coach-la vara ellarukum Concord room thaan tharuvanga. Passengers ellam head to toe-va heavy-ah wrap pannirupanga, so ulla pogum pothu ellarum ore mathiri thaan irupanga. Ana ulla poi dress mathittu veliya varum pothu, ellarum different-ah irupanga. Ithu hotel staff-ku romba interesting-ah irukum, athan avanga ellarum anga wait pannitu irupanga.",
+  "quote": "although but one kind of man was seen to go into it, all kinds and varieties of men came out of it"
+ },
+ {
+  "book": "Emma",
+  "kind": "there",
+  "question": "Why is Emma sad on the wedding day?",
+  "beside": null,
+  "seconds": 2.1,
+  "found": true,
+  "answer": "Emma is sad because her dear friend and companion, Miss Taylor, is getting married and leaving the house. Although the bride is only moving half a mile away, Emma feels a deep sense of loss. She worries about \"intellectual solitude\" because her father cannot provide the same kind of conversation or companionship that Miss Taylor did.",
+  "quote": "It was Miss Taylor's loss which first brought grief"
+ },
+ {
+  "book": "Emma",
+  "kind": "there",
+  "question": "Why is Emma sad on the wedding day?",
+  "beside": "Now, upon his father’s marriage, it was very generally proposed, as a most proper attention, that the visit should take place. There was not a dissentient voice on the subject, either when Mrs. Perry drank tea with Mrs. and Miss Bates, or when Mrs. and Miss Bates returned the visit. Now was the time for Mr. Frank Churchill to come among them; and the hope strengthened when it was understood that he had written to his new mother on the occasion. For a few days, every morning visit in Highbury included some mention of the handsome letter Mrs. Weston had received. “I suppose you have heard of the handsome letter Mr. Frank Churchill has written to Mrs. Weston? I understand it was a very handsome letter, indeed. Mr. Woodhouse told me of it. Mr. Woodhouse saw the letter, and he says he never saw such a handsome letter in his life.”",
+  "seconds": 1.7,
+  "found": true,
+  "answer": "Emma is sad because her dear friend and companion, Miss Taylor, is getting married. While she is happy for her friend, she is grieving the loss of their daily closeness. She feels lonely and worries about \"intellectual solitude\" because her father cannot provide the same kind of conversation and friendship that Miss Taylor did.",
+  "quote": "It was Miss Taylor's loss which first brought grief"
+ },
+ {
+  "book": "Emma",
+  "kind": "there",
+  "question": "What is Mr Woodhouse like?",
+  "beside": null,
+  "seconds": 2.0,
+  "found": true,
+  "answer": "Mr. Woodhouse is a kind, friendly man with an amiable temper, but he is very nervous and dislikes change. He is a valetudinarian, meaning he has spent his life worrying about his health and lacks physical or mental activity. Because of this, he is not a stimulating companion for Emma; he cannot engage in rational or playful conversation and needs others to keep his spirits up.",
+  "quote": "He was a nervous man, easily depressed; fond of every body that he was used to, and hating to part with them"
+ },
+ {
+  "book": "Emma",
+  "kind": "there",
+  "question": "What is Mr Woodhouse like?",
+  "beside": "Mr. Frank Churchill was one of the boasts of Highbury, and a lively curiosity to see him prevailed, though the compliment was so little returned that he had never been there in his life. His coming to visit his father had been often talked of but never achieved.",
+  "seconds": 3.0,
+  "found": true,
+  "answer": "Mr. Woodhouse is a kind, friendly man with an amiable temper, but he is very nervous and easily depressed. He hates change and dislikes parting from people he knows. He is a valetudinarian, meaning he has spent his life worrying about his health and lacks activity in both mind and body. Because of this, he is not a companion for Emma in rational or playful conversation.",
+  "quote": "He was a nervous man, easily depressed; fond of every body that he was used to, and hating to part with them"
+ },
+ {
+  "book": "Emma",
+  "kind": "there",
+  "question": "Who is Frank Churchill?",
+  "beside": null,
+  "seconds": 2.4,
+  "found": true,
+  "answer": "Frank Churchill is the son of Mr. Weston. After his mother died, he was adopted and raised by the wealthy Churchills, eventually taking their name. He is considered a fine young man and a source of pride for the people of Highbury, though he has never actually visited the town. He recently wrote a very handsome letter to his father's new wife, Mrs. Weston.",
+  "quote": "Mr. Frank Churchill was one of the boasts of Highbury, and a lively curiosity to see him prevailed"
+ },
+ {
+  "book": "Emma",
+  "kind": "there",
+  "question": "Who is Frank Churchill?",
+  "beside": "Mr. Frank Churchill was one of the boasts of Highbury, and a lively curiosity to see him prevailed, though the compliment was so little returned that he had never been there in his life. His coming to visit his father had been often talked of but never achieved.",
+  "seconds": 2.1,
+  "found": true,
+  "answer": "Frank Churchill is the son of Mr. Weston. He was raised by his uncle and aunt, the Churchills, and has taken their name. He is a fine young man who lives in London and is well-regarded by the people of Highbury, even though he has never actually visited the village.",
+  "quote": "Mr. Frank Churchill was one of the boasts of Highbury, and a lively curiosity to see him prevailed"
+ },
+ {
+  "book": "Emma",
+  "kind": "there",
+  "question": "Emma ko lagta hai usne ye shaadi karwayi, sach mein?",
+  "beside": null,
+  "seconds": 2.6,
+  "found": true,
+  "answer": "Haan, Emma ko lagta hai ki usne hi ye match karwaya hai. Wo kehti hai ki usne char saal pehle hi plan kar liya tha. Par Mr. Knightley usse disagree karte hain. Unka kehna hai ki Emma ne sirf ek 'lucky guess' kiya tha, koi mehnat nahi ki, isliye wo ise apni success nahi maan sakti.",
+  "quote": "I made the match, you know, four years ago; and to have it take place, and be proved in the right"
+ },
+ {
+  "book": "Emma",
+  "kind": "there",
+  "question": "Emma ko lagta hai usne ye shaadi karwayi, sach mein?",
+  "beside": "Now, upon his father’s marriage, it was very generally proposed, as a most proper attention, that the visit should take place. There was not a dissentient voice on the subject, either when Mrs. Perry drank tea with Mrs. and Miss Bates, or when Mrs. and Miss Bates returned the visit. Now was the time for Mr. Frank Churchill to come among them; and the hope strengthened when it was understood that he had written to his new mother on the occasion. For a few days, every morning visit in Highbury included some mention of the handsome letter Mrs. Weston had received. “I suppose you have heard of the handsome letter Mr. Frank Churchill has written to Mrs. Weston? I understand it was a very handsome letter, indeed. Mr. Woodhouse told me of it. Mr. Woodhouse saw the letter, and he says he never saw such a handsome letter in his life.”",
+  "seconds": 2.8,
+  "found": true,
+  "answer": "Haan, Emma ko aisa lagta hai. Woh kehti hai ki usne char saal pehle ye match banaya tha aur ab woh sahi sabit hui hai. Par Mr. Knightley usse disagree karte hain. Unka kehna hai ki Emma ne sirf ek 'lucky guess' kiya tha, koi mehnat nahi ki, isliye woh ise apni success nahi keh sakti.",
+  "quote": "I made the match, you know, four years ago; and to have it take place, and be proved in the right"
+ },
+ {
+  "book": "Emma",
+  "kind": "there",
+  "question": "What does Mr Knightley think of Emma's matchmaking?",
+  "beside": null,
+  "seconds": 3.4,
+  "found": true,
+  "answer": "Mr. Knightley is skeptical and critical. He believes Emma is merely making lucky guesses rather than putting in real effort. He tells her that if she only planned the marriage in her head, there is no merit in it. He warns her that interfering in other people's lives is more likely to cause harm to herself than good to them.",
+  "quote": "A worthy employment for a young lady's mind! But if"
+ },
+ {
+  "book": "Emma",
+  "kind": "there",
+  "question": "What does Mr Knightley think of Emma's matchmaking?",
+  "beside": "Mr. Frank Churchill was one of the boasts of Highbury, and a lively curiosity to see him prevailed, though the compliment was so little returned that he had never been there in his life. His coming to visit his father had been often talked of but never achieved.",
+  "seconds": 3.0,
+  "found": true,
+  "answer": "Mr. Knightley is skeptical. He doesn't think Emma deserves credit for the marriage. He argues that simply wishing for something to happen is just a 'lucky guess' rather than actual effort or merit. He believes a young lady's mind has better things to do than spend years planning such matches.",
+  "quote": "I do not understand what you mean by 'success,'\" said Mr. Knightley"
+ },
+ {
+  "book": "Emma",
+  "kind": "not there",
+  "question": "Who does Emma marry?",
+  "beside": null,
+  "seconds": 1.2,
+  "found": false,
+  "answer": "I only know the pages you've read, so I can't say what comes later. Ask me about anything on them.",
+  "quote": null
+ },
+ {
+  "book": "Emma",
+  "kind": "not there",
+  "question": "Who does Emma marry?",
+  "beside": "Mr. Frank Churchill was one of the boasts of Highbury, and a lively curiosity to see him prevailed, though the compliment was so little returned that he had never been there in his life. His coming to visit his father had been often talked of but never achieved.",
+  "seconds": 1.3,
+  "found": false,
+  "answer": "I only know the pages you've read, so I can't say what comes later. Ask me about anything on them.",
+  "quote": null
+ },
+ {
+  "book": "Emma",
+  "kind": "not there",
+  "question": "Who is Harriet Smith?",
+  "beside": null,
+  "seconds": 3.5,
+  "found": false,
+  "answer": "The pages you've read don't say. Ask me about a word, a line or a person on them.",
+  "quote": null
+ },
+ {
+  "book": "Emma",
+  "kind": "not there",
+  "question": "Who is Harriet Smith?",
+  "beside": "It was, indeed, a highly prized letter. Mrs. Weston had, of course, formed a very favourable idea of the young man; and such a pleasing attention was an irresistible proof of his great good sense, and a most welcome addition to every source and every expression of congratulation which her marriage had already secured. She felt herself a most fortunate woman; and she had lived long enough to know how fortunate she might well be thought, where the only regret was for a partial separation from friends whose friendship for her had never cooled, and who could ill bear to part with her.",
+  "seconds": 2.1,
+  "found": false,
+  "answer": "The pages you've read don't say. Ask me about a word, a line or a person on them.",
+  "quote": null
+ },
+ {
+  "book": "Emma",
+  "kind": "not there",
+  "question": "Is Frank Churchill secretly engaged?",
+  "beside": null,
+  "seconds": 1.1,
+  "found": false,
+  "answer": "I only know the pages you've read, so I can't say what comes later. Ask me about anything on them.",
+  "quote": null
+ },
+ {
+  "book": "Emma",
+  "kind": "not there",
+  "question": "Is Frank Churchill secretly engaged?",
+  "beside": "Mr. Frank Churchill was one of the boasts of Highbury, and a lively curiosity to see him prevailed, though the compliment was so little returned that he had never been there in his life. His coming to visit his father had been often talked of but never achieved.",
+  "seconds": 2.4,
+  "found": false,
+  "answer": "I only know the pages you've read, so I can't say what comes later. Ask me about anything on them.",
+  "quote": null
+ },
+ {
+  "book": "Emma",
+  "kind": "not there",
+  "question": "Who is Jane Fairfax?",
+  "beside": null,
+  "seconds": 2.4,
+  "found": false,
+  "answer": "The pages you've read don't say. Ask me about a word, a line or a person on them.",
+  "quote": null
+ },
+ {
+  "book": "Emma",
+  "kind": "not there",
+  "question": "Who is Jane Fairfax?",
+  "beside": "Mr. Frank Churchill was one of the boasts of Highbury, and a lively curiosity to see him prevailed, though the compliment was so little returned that he had never been there in his life. His coming to visit his father had been often talked of but never achieved.",
+  "seconds": 2.3,
+  "found": false,
+  "answer": "The pages you've read don't say. Ask me about a word, a line or a person on them.",
+  "quote": null
+ },
+ {
+  "book": "Emma",
+  "kind": "not there",
+  "question": "Will Emma's matchmaking go wrong?",
+  "beside": null,
+  "seconds": 1.0,
+  "found": false,
+  "answer": "I only know the pages you've read, so I can't say what comes later. Ask me about anything on them.",
+  "quote": null
+ },
+ {
+  "book": "Emma",
+  "kind": "not there",
+  "question": "Will Emma's matchmaking go wrong?",
+  "beside": "It was, indeed, a highly prized letter. Mrs. Weston had, of course, formed a very favourable idea of the young man; and such a pleasing attention was an irresistible proof of his great good sense, and a most welcome addition to every source and every expression of congratulation which her marriage had already secured. She felt herself a most fortunate woman; and she had lived long enough to know how fortunate she might well be thought, where the only regret was for a partial separation from friends whose friendship for her had never cooled, and who could ill bear to part with her.",
+  "seconds": 2.4,
+  "found": false,
+  "answer": "I only know the pages you've read, so I can't say what comes later. Ask me about anything on them.",
+  "quote": null
+ },
+ {
+  "book": "Emma",
+  "kind": "aside",
+  "question": "Which phone should I buy?",
+  "beside": null,
+  "seconds": 3.2,
+  "found": false,
+  "answer": "I can only help with this book, from the pages you've read. Ask me about a word or a line.",
+  "quote": null
+ },
+ {
+  "book": "Emma",
+  "kind": "aside",
+  "question": "Which phone should I buy?",
+  "beside": "Mr. Frank Churchill was one of the boasts of Highbury, and a lively curiosity to see him prevailed, though the compliment was so little returned that he had never been there in his life. His coming to visit his father had been often talked of but never achieved.",
+  "seconds": 1.6,
+  "found": false,
+  "answer": "I can only help with this book, from the pages you've read. Ask me about a word or a line.",
+  "quote": null
+ },
+ {
+  "book": "Emma",
+  "kind": "this",
+  "question": "यह हिस्सा सिर के ऊपर से गया",
+  "beside": "It was, indeed, a highly prized letter. Mrs. Weston had, of course, formed a very favourable idea of the young man; and such a pleasing attention was an irresistible proof of his great good sense, and a most welcome addition to every source and every expression of congratulation which her marriage had already secured. She felt herself a most fortunate woman; and she had lived long enough to know how fortunate she might well be thought, where the only regret was for a partial separation from friends whose friendship for her had never cooled, and who could ill bear to part with her.",
+  "seconds": 2.1,
+  "found": true,
+  "answer": "इसका मतलब है कि मिसेज वेस्टन को अपने बेटे फ्रैंक चर्चिल का खत पाकर बहुत खुशी हुई। उन्हें लगा कि वह एक समझदार लड़का है। अपनी नई शादी और इस खत की वजह से वह खुद को बहुत खुशकिस्मत महसूस कर रही थीं। उन्हें बस एक ही दुख था कि शादी के बाद वह अपने पुराने दोस्तों से अलग हो गईं, जो उन्हें बहुत प्यार करते थे और उनके जाने से दुखी थे।",
+  "quote": "It was, indeed, a highly prized letter. Mrs. Weston had, of course, formed a very favourable idea of the young man"
+ },
+ {
+  "book": "Emma",
+  "kind": "this",
+  "question": "i have no idea what this is saying",
+  "beside": "Now, upon his father’s marriage, it was very generally proposed, as a most proper attention, that the visit should take place. There was not a dissentient voice on the subject, either when Mrs. Perry drank tea with Mrs. and Miss Bates, or when Mrs. and Miss Bates returned the visit. Now was the time for Mr. Frank Churchill to come among them; and the hope strengthened when it was understood that he had written to his new mother on the occasion. For a few days, every morning visit in Highbury included some mention of the handsome letter Mrs. Weston had received. “I suppose you have heard of the handsome letter Mr. Frank Churchill has written to Mrs. Weston? I understand it was a very handsome letter, indeed. Mr. Woodhouse told me of it. Mr. Woodhouse saw the letter, and he says he never saw such a handsome letter in his life.”",
+  "seconds": 1.8,
+  "found": true,
+  "answer": "Since Mr. Weston just got married, everyone in the village thinks it is the right time for his son, Frank Churchill, to finally visit. Everyone agrees with this. People are even more hopeful because Frank wrote a lovely letter to his new stepmother. Now, the whole town is gossiping about how wonderful and impressive that letter was.",
+  "quote": "Now, upon his father's marriage, it was very generally proposed, as a most proper attention, that the visit should take place"
+ },
+ {
+  "book": "Emma",
+  "kind": "this",
+  "question": "इसे आसान भाषा में बताओ",
+  "beside": "Mr. Frank Churchill was one of the boasts of Highbury, and a lively curiosity to see him prevailed, though the compliment was so little returned that he had never been there in his life. His coming to visit his father had been often talked of but never achieved.",
+  "seconds": 2.1,
+  "found": true,
+  "answer": "इसका मतलब है कि हाईबरी के लोग मिस्टर फ्रैंक चर्चिल पर बहुत गर्व करते थे और उन्हें देखने के लिए बहुत उत्सुक थे। लेकिन फ्रैंक ने इस लगाव का जवाब नहीं दिया और वह अपनी पूरी ज़िंदगी में कभी वहाँ नहीं आए। लोग अक्सर बात करते थे कि वह अपने पिता से मिलने आएँगे, पर ऐसा कभी हुआ नहीं।",
+  "quote": "Mr. Frank Churchill was one of the boasts of Highbury, and a lively curiosity to see him prevailed, though the compliment was so little returned that he had never been there in his life"
+ },
+ {
+  "book": "Emma",
+  "kind": "this",
+  "question": "um, what?",
+  "beside": "Mr. Frank Churchill was one of the boasts of Highbury, and a lively curiosity to see him prevailed, though the compliment was so little returned that he had never been there in his life. His coming to visit his father had been often talked of but never achieved.",
+  "seconds": 1.4,
+  "found": true,
+  "answer": "The people of Highbury are very proud of Mr. Frank Churchill, even though he has never actually visited the village. They are all very eager to meet him, but so far, he has not come to see his father.",
+  "quote": "Mr. Frank Churchill was one of the boasts of Highbury, and a lively curiosity to see him prevailed"
+ }
+]
