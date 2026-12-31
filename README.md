@@ -118,7 +118,7 @@ And silence isn't forgetting: an idea you leave out comes back as a question lat
 
 ## How it's built
 
-<img src="docs/diagrams/architecture.png" alt="Cogni's architecture. The browser asks how work is going. On Vercel, routes and session steps save to Neon Postgres and run five agents: Lumen for doubts, Archivist and Examiner for the check, Curiosity for the question that calls readers back, and Axo apart from them. Models propose, code decides, and one gateway makes every call to ten Sarvam products.">
+<img src="docs/diagrams/how-it-works.png" alt="How Cogni works. The reader asks, and one of four AIs answers, each seeing only what its job needs: Lumen, Tembo, Axo or Curiosity. A model proposes, a check decides, and what isn't good enough goes back with the reason. Every step of a memory check is saved in a database, and one gateway makes every call to ten Sarvam products, listed below with their jobs.">
 
 **The technical version:** [the main steps, models, limits and tables on one sheet](docs/diagrams/system.png), also as a [PDF](docs/diagrams/system.pdf) to print.
 

@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1150" width="1600" height="1150" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif"><title>How Cogni works</title><defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 .8L9.5 5L0 9.2z" fill="#14171c"/></marker><marker id="b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 .8L9.5 5L0 9.2z" fill="#1f4fd8"/></marker></defs><rect width="1600" height="1150" fill="#fff"/><text x="50" y="66" font-size="40" fill="#14171c" font-weight="700" text-anchor="start">How Cogni works</text>
+<text x="50" y="100" font-size="19" fill="#565d68" font-weight="400" text-anchor="start">A reading companion built to keep spoilers out, and to back up what it says about the book.</text>
+<rect x="50" y="200" width="200" height="290" rx="8" fill="#fff" stroke="#14171c" stroke-width="2.2"/>
+<text x="150" y="318" font-size="26" fill="#14171c" font-weight="700" text-anchor="middle">Reader</text>
+<text x="150" y="350" font-size="17" fill="#565d68" font-weight="400" text-anchor="middle" data-max="180">speaks, types or</text>
+<text x="150" y="373" font-size="17" fill="#565d68" font-weight="400" text-anchor="middle" data-max="180">photographs pages,</text>
+<text x="150" y="396" font-size="17" fill="#565d68" font-weight="400" text-anchor="middle" data-max="180">in 11 languages</text>
+<rect x="320" y="200" width="410" height="290" rx="8" fill="#eef0f3" stroke="#eef0f3" stroke-width="1.5"/>
+<circle cx="334" cy="176" r="14" fill="#1f4fd8"/>
+<text x="334" y="181.5" font-size="16" fill="#fff" font-weight="700" text-anchor="middle">1</text>
+<text x="358" y="182" font-size="19" fill="#14171c" font-weight="700" text-anchor="start" data-max="372">Each AI sees only what its job needs</text>
+<rect x="332" y="212" width="386" height="60" rx="8" fill="#fff" stroke="#9aa1ab" stroke-width="1.5"/>
+<text x="348" y="237" font-size="18" fill="#14171c" font-weight="700" text-anchor="start">Lumen</text>
+<text x="702" y="237" font-size="16" fill="#565d68" font-weight="400" text-anchor="end">explains a hard line</text>
+<text x="348" y="259" font-size="16" fill="#14171c" font-weight="400" text-anchor="start" data-max="360">sees only the pages you&#x27;ve read</text>
+<rect x="332" y="280" width="386" height="60" rx="8" fill="#fff" stroke="#9aa1ab" stroke-width="1.5"/>
+<text x="348" y="305" font-size="18" fill="#14171c" font-weight="700" text-anchor="start">Tembo</text>
+<text x="702" y="305" font-size="16" fill="#565d68" font-weight="400" text-anchor="end">checks what you remember</text>
+<text x="348" y="327" font-size="16" fill="#14171c" font-weight="400" text-anchor="start" data-max="360">sees those pages and your retelling</text>
+<rect x="332" y="348" width="386" height="60" rx="8" fill="#fff" stroke="#9aa1ab" stroke-width="1.5"/>
+<text x="348" y="373" font-size="18" fill="#14171c" font-weight="700" text-anchor="start">Axo</text>
+<text x="702" y="373" font-size="16" fill="#565d68" font-weight="400" text-anchor="end">a friend to talk it over with</text>
+<text x="348" y="395" font-size="16" fill="#14171c" font-weight="400" text-anchor="start" data-max="360">sees the title and your words, no pages</text>
+<rect x="332" y="416" width="386" height="60" rx="8" fill="#fff" stroke="#9aa1ab" stroke-width="1.5"/>
+<text x="348" y="441" font-size="18" fill="#14171c" font-weight="700" text-anchor="start">Curiosity</text>
+<text x="702" y="441" font-size="16" fill="#565d68" font-weight="400" text-anchor="end">the question that brings you back</text>
+<text x="348" y="463" font-size="16" fill="#14171c" font-weight="400" text-anchor="start" data-max="360">writes without seeing the next pages</text>
+<rect x="820" y="240" width="270" height="180" rx="8" fill="#eef0f3" stroke="#9aa1ab" stroke-width="1.5"/>
+<text x="842" y="280" font-size="23" fill="#14171c" font-weight="700" text-anchor="start" data-max="230">A model proposes</text>
+<text x="842" y="312" font-size="17" fill="#14171c" font-weight="400" text-anchor="start" data-max="236">It drafts the answer. For</text>
+<text x="842" y="336" font-size="17" fill="#14171c" font-weight="400" text-anchor="start" data-max="236">what the book says, it must</text>
+<text x="842" y="360" font-size="17" fill="#14171c" font-weight="400" text-anchor="start" data-max="236">also copy the line that</text>
+<text x="842" y="384" font-size="17" fill="#14171c" font-weight="400" text-anchor="start" data-max="236">proves it.</text>
+<rect x="1180" y="240" width="370" height="180" rx="8" fill="#fff" stroke="#1f4fd8" stroke-width="3.5"/>
+<text x="1202" y="280" font-size="23" fill="#14171c" font-weight="700" text-anchor="start">A check decides</text>
+<circle cx="1486" cy="272" r="14" fill="#1f4fd8"/>
+<text x="1486" y="277.5" font-size="16" fill="#fff" font-weight="700" text-anchor="middle">2</text>
+<circle cx="1520" cy="272" r="14" fill="#1f4fd8"/>
+<text x="1520" y="277.5" font-size="16" fill="#fff" font-weight="700" text-anchor="middle">3</text>
+<text x="1202" y="312" font-size="17" fill="#14171c" font-weight="400" text-anchor="start" data-max="334">Code looks for that line on the page.</text>
+<text x="1202" y="336" font-size="17" fill="#14171c" font-weight="400" text-anchor="start" data-max="334">A separate judge model scores the rest:</text>
+<text x="1202" y="360" font-size="17" fill="#14171c" font-weight="400" text-anchor="start" data-max="334">is it supported, does it spoil, does it</text>
+<text x="1202" y="384" font-size="17" fill="#14171c" font-weight="400" text-anchor="start" data-max="334">say more than it should?</text>
+<path d="M250 330 L316 330" fill="none" stroke="#14171c" stroke-width="2.2" marker-end="url(#a)"/>
+<path d="M730 330 L816 330" fill="none" stroke="#14171c" stroke-width="2.2" marker-end="url(#a)"/>
+<path d="M1090 330 L1175 330" fill="none" stroke="#14171c" stroke-width="2.2" marker-end="url(#a)"/>
+<path d="M1365 238 L1365 140 L150 140 L150 196" fill="none" stroke="#14171c" stroke-width="2.2" marker-end="url(#a)"/>
+<text x="1080" y="131" font-size="17" fill="#565d68" font-weight="400" text-anchor="middle">the checked answer</text>
+<path d="M1290 422 L1290 456 L1000 456 L1000 425" fill="none" stroke="#1f4fd8" stroke-width="2.2" marker-end="url(#b)"/>
+<text x="1145" y="479" font-size="16.5" fill="#1f4fd8" font-weight="400" text-anchor="middle">not good enough: back with the reason</text>
+<rect x="320" y="560" width="410" height="84" rx="8" fill="#fff" stroke="#9aa1ab" stroke-width="1.5"/>
+<text x="342" y="594" font-size="20" fill="#14171c" font-weight="700" text-anchor="start">Database</text>
+<circle cx="704" cy="588" r="14" fill="#1f4fd8"/>
+<text x="704" y="593.5" font-size="16" fill="#fff" font-weight="700" text-anchor="middle">4</text>
+<text x="342" y="622" font-size="17" fill="#14171c" font-weight="400" text-anchor="start" data-max="370">every step of a check is saved</text>
+<path d="M525 494 L525 556" fill="none" stroke="#14171c" stroke-width="2.2" marker-end="url(#a)" marker-start="url(#a)"/>
+<rect x="820" y="560" width="270" height="84" rx="8" fill="#fff" stroke="#9aa1ab" stroke-width="1.5"/>
+<text x="842" y="594" font-size="20" fill="#14171c" font-weight="700" text-anchor="start">One gateway</text>
+<text x="842" y="622" font-size="17" fill="#14171c" font-weight="400" text-anchor="start" data-max="236">checks the budget first</text>
+<rect x="1180" y="560" width="370" height="84" rx="8" fill="#eef0f3" stroke="#14171c" stroke-width="2.2"/>
+<text x="1202" y="594" font-size="20" fill="#14171c" font-weight="700" text-anchor="start">Sarvam AI</text>
+<text x="1202" y="622" font-size="17" fill="#14171c" font-weight="400" text-anchor="start" data-max="334">ten products, listed below</text>
+<path d="M880 420 L880 556" fill="none" stroke="#14171c" stroke-width="2.2" marker-end="url(#a)"/>
+<path d="M1470 422 L1470 516 L1030 516 L1030 556" fill="none" stroke="#14171c" stroke-width="2.2" marker-end="url(#a)"/>
+<path d="M1094 602 L1176 602" fill="none" stroke="#14171c" stroke-width="2.2" marker-end="url(#a)" marker-start="url(#a)"/>
+<path d="M50 694H1550" stroke="#14171c" stroke-width="2.2"/>
+<text x="50" y="730" font-size="23" fill="#14171c" font-weight="700" text-anchor="start">The thinking behind it</text>
+<circle cx="64" cy="768" r="14" fill="#1f4fd8"/>
+<text x="64" y="773.5" font-size="16" fill="#fff" font-weight="700" text-anchor="middle">1</text>
+<text x="88" y="774" font-size="19" fill="#14171c" font-weight="700" text-anchor="start" data-max="315">Spoiler-safe by design</text>
+<text x="88" y="803" font-size="17" fill="#14171c" font-weight="400" text-anchor="start" data-max="310">We don&#x27;t ask the AI to keep a</text>
+<text x="88" y="827" font-size="17" fill="#14171c" font-weight="400" text-anchor="start" data-max="310">secret. The one that writes to you</text>
+<text x="88" y="851" font-size="17" fill="#14171c" font-weight="400" text-anchor="start" data-max="310">never gets the pages still ahead.</text>
+<circle cx="447" cy="768" r="14" fill="#1f4fd8"/>
+<text x="447" y="773.5" font-size="16" fill="#fff" font-weight="700" text-anchor="middle">2</text>
+<text x="471" y="774" font-size="19" fill="#14171c" font-weight="700" text-anchor="start" data-max="315">Models propose, code decides</text>
+<text x="471" y="803" font-size="17" fill="#14171c" font-weight="400" text-anchor="start" data-max="310">An idea from the book counts</text>
+<text x="471" y="827" font-size="17" fill="#14171c" font-weight="400" text-anchor="start" data-max="310">only if its quote is found on</text>
+<text x="471" y="851" font-size="17" fill="#14171c" font-weight="400" text-anchor="start" data-max="310">the page.</text>
+<circle cx="830" cy="768" r="14" fill="#1f4fd8"/>
+<text x="830" y="773.5" font-size="16" fill="#fff" font-weight="700" text-anchor="middle">3</text>
+<text x="854" y="774" font-size="19" fill="#14171c" font-weight="700" text-anchor="start" data-max="315">Allowed to say &quot;can&#x27;t tell&quot;</text>
+<text x="854" y="803" font-size="17" fill="#14171c" font-weight="400" text-anchor="start" data-max="310">Weak scores give no verdict,</text>
+<text x="854" y="827" font-size="17" fill="#14171c" font-weight="400" text-anchor="start" data-max="310">and telling you you&#x27;re wrong</text>
+<text x="854" y="851" font-size="17" fill="#14171c" font-weight="400" text-anchor="start" data-max="310">takes the strongest evidence.</text>
+<circle cx="1213" cy="768" r="14" fill="#1f4fd8"/>
+<text x="1213" y="773.5" font-size="16" fill="#fff" font-weight="700" text-anchor="middle">4</text>
+<text x="1237" y="774" font-size="19" fill="#14171c" font-weight="700" text-anchor="start" data-max="315">Nothing gets lost</text>
+<text x="1237" y="803" font-size="17" fill="#14171c" font-weight="400" text-anchor="start" data-max="310">A memory check moves in small</text>
+<text x="1237" y="827" font-size="17" fill="#14171c" font-weight="400" text-anchor="start" data-max="310">saved steps, so a closed tab</text>
+<text x="1237" y="851" font-size="17" fill="#14171c" font-weight="400" text-anchor="start" data-max="310">carries on where it stopped.</text>
+<path d="M50 896H1550" stroke="#14171c" stroke-width="2.2"/>
+<text x="50" y="932" font-size="23" fill="#14171c" font-weight="700" text-anchor="start">Ten Sarvam products, each with a job</text>
+<rect x="50" y="954" width="288" height="74" rx="8" fill="#eef0f3" stroke="#eef0f3" stroke-width="1.5"/>
+<text x="68" y="985" font-size="18.5" fill="#14171c" font-weight="700" text-anchor="start" data-max="252">Document AI</text>
+<text x="68" y="1010" font-size="17" fill="#14171c" font-weight="400" text-anchor="start" data-max="256">reads photos of pages</text>
+<rect x="353" y="954" width="288" height="74" rx="8" fill="#eef0f3" stroke="#eef0f3" stroke-width="1.5"/>
+<text x="371" y="985" font-size="18.5" fill="#14171c" font-weight="700" text-anchor="start" data-max="252">Saaras v4</text>
+<text x="371" y="1010" font-size="17" fill="#14171c" font-weight="400" text-anchor="start" data-max="256">hears retellings and talks</text>
+<rect x="656" y="954" width="288" height="74" rx="8" fill="#eef0f3" stroke="#eef0f3" stroke-width="1.5"/>
+<text x="674" y="985" font-size="18.5" fill="#14171c" font-weight="700" text-anchor="start" data-max="252">Dictate</text>
+<text x="674" y="1010" font-size="17" fill="#14171c" font-weight="400" text-anchor="start" data-max="256">hears questions to Lumen</text>
+<rect x="959" y="954" width="288" height="74" rx="8" fill="#eef0f3" stroke="#eef0f3" stroke-width="1.5"/>
+<text x="977" y="985" font-size="18.5" fill="#14171c" font-weight="700" text-anchor="start" data-max="252">Prism</text>
+<text x="977" y="1010" font-size="17" fill="#14171c" font-weight="400" text-anchor="start" data-max="256">the judge: scores and vetoes</text>
+<rect x="1262" y="954" width="288" height="74" rx="8" fill="#eef0f3" stroke="#eef0f3" stroke-width="1.5"/>
+<text x="1280" y="985" font-size="18.5" fill="#14171c" font-weight="700" text-anchor="start" data-max="252">Gemma 4</text>
+<text x="1280" y="1010" font-size="17" fill="#14171c" font-weight="400" text-anchor="start" data-max="256">Lumen, ideas, Curiosity</text>
+<rect x="50" y="1040" width="288" height="74" rx="8" fill="#eef0f3" stroke="#eef0f3" stroke-width="1.5"/>
+<text x="68" y="1071" font-size="18.5" fill="#14171c" font-weight="700" text-anchor="start" data-max="252">EmbeddingGemma 2</text>
+<text x="68" y="1096" font-size="17" fill="#14171c" font-weight="400" text-anchor="start" data-max="256">finds the right passages</text>
+<rect x="353" y="1040" width="288" height="74" rx="8" fill="#eef0f3" stroke="#eef0f3" stroke-width="1.5"/>
+<text x="371" y="1071" font-size="18.5" fill="#14171c" font-weight="700" text-anchor="start" data-max="252">Sarvam 105B</text>
+<text x="371" y="1096" font-size="17" fill="#14171c" font-weight="400" text-anchor="start" data-max="256">mends ideas, finds words</text>
+<rect x="656" y="1040" width="288" height="74" rx="8" fill="#eef0f3" stroke="#eef0f3" stroke-width="1.5"/>
+<text x="674" y="1071" font-size="18.5" fill="#14171c" font-weight="700" text-anchor="start" data-max="252">105B Conversations</text>
+<text x="674" y="1096" font-size="17" fill="#14171c" font-weight="400" text-anchor="start" data-max="256">is Axo</text>
+<rect x="959" y="1040" width="288" height="74" rx="8" fill="#eef0f3" stroke="#eef0f3" stroke-width="1.5"/>
+<text x="977" y="1071" font-size="18.5" fill="#14171c" font-weight="700" text-anchor="start" data-max="252">Bulbul v4 and v3</text>
+<text x="977" y="1096" font-size="17" fill="#14171c" font-weight="400" text-anchor="start" data-max="256">speaks the answers</text>
+<rect x="1262" y="1040" width="288" height="74" rx="8" fill="#eef0f3" stroke="#eef0f3" stroke-width="1.5"/>
+<text x="1280" y="1071" font-size="18.5" fill="#14171c" font-weight="700" text-anchor="start" data-max="252">Sarvam Translate</text>
+<text x="1280" y="1096" font-size="17" fill="#14171c" font-weight="400" text-anchor="start" data-max="256">the backup translator</text></svg>
