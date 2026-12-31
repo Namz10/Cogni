@@ -600,11 +600,14 @@ class DoubtIn(Request):
     sitting: Annotated[int, Field(ge=1, le=20_000)] | None = None  # the part that is open, when asking while reading
     spot: Spot | None = None  # what was tapped, or is in the middle of the screen
     read_to: Spot | None = None  # the last one on the screen, so what they have in front of them isn't called unknown
+    words: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=4_000)] | None = None  # the word or line that was picked. Without it, the whole paragraph
 
     @model_validator(mode="after")
     def _spot_needs_a_part(self) -> DoubtIn:
         if self.spot is not None and self.sitting is None:
             raise ValueError("spot needs a sitting")
+        if self.words is not None and self.spot is None:
+            raise ValueError("words need a spot")
         return self
 
 
@@ -612,6 +615,7 @@ class Doubt(BaseModel):
     id: str
     book_id: str
     question: str
+    words: str | None  # what was picked on the page
     answer: str
     found: bool  # false for a fixed reply: nothing on the pages answers it
     quote: str | None

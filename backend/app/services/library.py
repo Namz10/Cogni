@@ -21,6 +21,7 @@ from app.clock import utcnow
 from app.db.pool import transaction
 from app.db.repos import books, capture, works
 from app.domain.bookcut import Part
+from app.domain.passages import lines_with
 from app.domain.sittings import PAGES_PER_SITTING, pages_of, sitting_at
 from app.domain.text import tidy
 from app.domain.titles import AUTHOR_MATCH, TITLE_MATCH, author_score, plain, title_score
@@ -85,16 +86,21 @@ async def text_up_to(conn: capture.Conn, slug: str, sitting: int) -> str:
     return "\n".join(p for n in sorted(found) for page in found[n] for p in page)
 
 
-async def named_later(conn: capture.Conn, slug: str, finished: Sequence[int], names: set[str]) -> bool:
-    """Whether any of these names is first met after the finished parts, and isn't just an ordinary word with a capital."""
-    if slug not in _works():
-        return await works.named_later(conn, slug, finished, sorted(names))
-    text = {n: "\n".join(p for page in part["pages"] for p in page) for n, part in enumerate(parts_of(slug), 1)}
+async def met_later(conn: capture.Conn, slug: str, finished: Sequence[int], found: set[str]) -> dict[str, list[str]]:
+    """Which of these words turn up only in parts they haven't finished, each with a few of the lines it is in there.
 
-    def there(word: str, parts: Collection[int]) -> bool:
-        return any(re.search(rf"\b{re.escape(word)}\b", text[n]) for n in parts)
-    known = set(finished)
-    return any(there(name, text.keys() - known) and not there(name, known & text.keys()) and not there(name.lower(), text) for name in names)
+    That alone doesn't make it a name: a short book may print "Since" just once, on a later page. What it is can only be told from the lines."""
+    if not found:
+        return {}
+    if slug in _works():
+        text = {n: "\n".join(p for page in part["pages"] for p in page) for n, part in enumerate(parts_of(slug), 1)}
+        read = "\n".join(text[n] for n in set(finished) & text.keys())
+        later = "\n".join(text[n] for n in sorted(text.keys() - set(finished)))
+        lines = {w: lines_with(w, later) for w in found if not re.search(rf"\b{re.escape(w)}\b", read)}
+    else:
+        parts = await works.first_met_later(conn, slug, finished, sorted(found))
+        lines = {w: lines_with(w, "\n".join(p for pages in several for page in pages for p in page)) for w, several in parts.items()}
+    return {w: some for w, some in sorted(lines.items()) if some}
 
 
 def _place(row: dict[str, Any]) -> dict[str, Any]:

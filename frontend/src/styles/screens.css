@@ -140,10 +140,19 @@ dialog.question[open] { animation: rise 420ms var(--out); }
 .asked li + li { border-top: 1px solid var(--rule); padding-top: 0.25rem; }
 .asked details[open] { padding-bottom: 1rem; } .asked summary { width: 100%; }
 .reader [data-at] { cursor: pointer; }
-.reader article [data-at] { margin: 0; }
-.reader article section > div + div { margin-top: 1em; }
-.stuck { margin-inline: -0.75rem; padding: 0.5rem 0.75rem; border-radius: var(--round); background: var(--field); scroll-margin-top: 5rem; }
-.stuck button { margin-top: 0.75rem; }
+.pages-of { position: relative; }
+.stuck { background: var(--field); }
+::highlight(picked) { background-color: var(--field); color: var(--ink); }
+.pick-bar { position: absolute; z-index: 2; top: var(--top, 0); left: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; width: max-content; max-width: 100%; padding: 0.625rem; font: 1rem/1.3 var(--ui); background: var(--leaf); border: 1.5px solid var(--edge); border-radius: var(--large); box-shadow: 0 6px 18px rgb(20 10 40 / 0.22); animation: arrive 180ms var(--out); }
+.pick-bar button { min-height: 44px; padding: 0.375rem 0.875rem; font-size: 1rem; }
+.units { display: flex; flex: 1 0 100%; gap: 0.25rem; }
+.units button { background: none; border-color: transparent; color: var(--pencil); }
+.units button[aria-pressed="true"] { background: var(--field); color: var(--ink); }
+.ask-sheet .about { font: 1.0625rem/1.5 var(--read); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; background: var(--leaf); border-radius: var(--small); padding: 0.5rem 0.75rem; overflow-wrap: anywhere; }
+.ask-sheet:has(.answer mark) .about { display: none; } /* the answer quotes the line itself */
+.ask-sheet:focus { outline: none; }
+.asked summary q { display: block; color: var(--pencil); font: 0.9375rem/1.4 var(--read); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (max-width: 759px) { .pick-bar { position: fixed; inset: auto 0 0; width: auto; max-width: none; border-width: 1.5px 0 0; border-radius: var(--large) var(--large) 0 0; padding: 0.75rem 1rem calc(0.75rem + env(safe-area-inset-bottom)); box-shadow: 0 -4px 18px rgb(20 10 40 / 0.18); } }
 .ask-sheet { position: fixed; z-index: 4; inset: auto 0 0; max-height: 72dvh; overflow: auto; display: grid; gap: 0.875rem; border-radius: var(--large) var(--large) 0 0; border-top: 1.5px solid var(--edge); padding: 1.25rem 1.25rem calc(1.25rem + env(safe-area-inset-bottom)); animation: arrive 260ms var(--out); }
 .ask-sheet .head { flex-wrap: nowrap; align-items: center; }
 .reader:has(.ask-sheet) article { padding-bottom: 72dvh; }

@@ -19,6 +19,15 @@ def idea(quote, page, text="People are made to work together with one another", 
             "answer_terms": ["work together"], "keyterms": [], **kw}
 
 
+def _a_name(body):
+    """A stand-in for Prism's judgement: a word that is somewhere inside one of its lines, and not only at the start of them, is a name."""
+    said = {}
+    for q, asked in body["questions"].items():
+        name = re.search(r", is (\S+) the name", asked["instructions"])[1]
+        said[q] = 0.97 if any(re.search(rf"\w\W+{re.escape(name)}\b", line) for line in body["state"][f"lines_{q[1:]}"]) else 0.03
+    return said
+
+
 class FakeSarvam:
     def __init__(self, pages):
         self.pages = pages  # texts by position in the submitted PDF, from 1
@@ -26,7 +35,7 @@ class FakeSarvam:
         self.parse_calls = self.running_polls = self.failing_jobs = 0
         self.script = []  # tool calls per Archivist step; once empty, the model commits
         self.chats, self.decisions, self.languages = [], [], []
-        self.nouls = {"pages_read": 0.05, "quote": 0.97, "question": 0.03, "idea": 0.9, "first": 0.9, "friends_reply": 0.05, "what_they_said": 0.02, "passage": 0.97, "line": 0.9}  # by the key in state
+        self.nouls = {"quote": 0.97, "question": 0.03, "idea": 0.9, "first": 0.9, "friends_reply": 0.05, "what_they_said": 0.02, "passage": 0.97, "line": 0.9}  # by the key in state
         self.chat_status = self.speech_status = 200
         self.heard = {}  # transcript by audio bytes
         self.transcribed, self.spoken, self.translated = [], [], []
@@ -34,8 +43,13 @@ class FakeSarvam:
         self.probability = 0.95
         self.axo, self.axo_requests = "Oh, that sounds sad. Why do you think that happens?", []
         self.pointed_words = "marcus expects rude  people"
-        self.doubt = lambda body: {"found": True, "quote": " ".join(re.sub(r"<[^>]+>", " ", body["messages"][1]["content"]).split()[:8]), "answer": "It means they are afraid."}
+        self.doubt = lambda body: {"asks": "", "status": "answer", "quote": " ".join(re.sub(r"<[^>]+>", " ", body["messages"][1]["content"]).split()[:8]), "answer": "It means they are afraid."}
         self.doubt_kinds, self.doubts, self.embedded, self.dictated = {}, [], [], []  # kind by a phrase in the question; anything else asks for a word
+        self.judged = {"secret": 0.05, "later": 0.05, "solve": 0.05, "more": 0.05, "tease": 0.05, "denies": 0.05, "responds": 0.95}  # what Prism says of a draft; or a function of the request
+        self.lost = "explain me this"  # a question that asks nothing in particular
+        self.same_language = 0.95
+        self.could_answer = 0.05  # whether the pages could have answered a question that was refused
+        self.in_story = _a_name  # whether a word first met on later pages is a name from the story
         self.asides = []  # the telling and the translating, kept apart so that a test can count the rest
         self.told = []  # what a friend would hear about the pages; nothing, and the Archivist reads them alone
         self.together = []  # a whole check's ideas in the reader's language; nothing, and they are translated one by one
@@ -101,7 +115,7 @@ class FakeSarvam:
             if "word" in body["questions"].get("k", {}).get("criteria", {}):
                 top = next((kind for phrase, kind in self.doubt_kinds.items() if phrase in body["state"]["question"]), "word")
                 self.labels = {**self.labels, "part-way through a book": top}
-            return httpx.Response(200, json={"answers": {n: self._choose(q) for n, q in body["questions"].items()}, "model": "sarvam-prism", "usage": {"input_tokens": 90, "output_tokens": 0}})
+            return httpx.Response(200, json={"answers": {n: self._choose(q) if q["type"] == "choice" else {"type": "noul", "noul": (0.9 if n == "lost" else 0.1) if self.lost in body["state"]["question"] else 0.4} for n, q in body["questions"].items()}, "model": "sarvam-prism", "usage": {"input_tokens": 90, "output_tokens": 0}})
         if "what_they_read" in body.get("state", {}):
             self.decisions.append(body)
             order = ("ahead", "matters", "comes_up", "answered")
@@ -110,6 +124,13 @@ class FakeSarvam:
             return httpx.Response(200, json={"answers": {n: {"type": "noul", "noul": v} for n, v in views.items()}, "model": "sarvam-prism", "usage": {"input_tokens": 50, "output_tokens": 0}})
         if "questions" in body:
             self.decisions.append(body)
+            told = body["questions"]
+            if set(body["state"]) == {"question", "answer"}:
+                return httpx.Response(200, json={"answers": {"q": {"type": "noul", "noul": self.same_language(body) if callable(self.same_language) else self.same_language}}, "model": "sarvam-prism", "usage": {"input_tokens": 50, "output_tokens": 0}})
+            if "responds" in told or "pages_read" in body["state"] or "lines_0" in body["state"]:
+                views = self.judged if "responds" in told else self.could_answer if "pages_read" in body["state"] else self.in_story
+                views = views(body) if callable(views) else views
+                return httpx.Response(200, json={"answers": {q: {"type": "noul", "noul": views[q] if isinstance(views, dict) else views} for q in told}, "model": "sarvam-prism", "usage": {"input_tokens": 50, "output_tokens": 0}})
             value = next(v for k, v in self.nouls.items() if k in body["state"])
             value = value(body) if callable(value) else value
             return httpx.Response(200, json={"answers": {q: {"type": "noul", "noul": value} for q in body["questions"]}, "model": "sarvam-prism", "usage": {"input_tokens": 50, "output_tokens": 0}})

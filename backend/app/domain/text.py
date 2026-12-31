@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import re
+from difflib import SequenceMatcher
 import unicodedata
 
 from rapidfuzz import fuzz
@@ -43,6 +44,15 @@ def find_span(copy: str, text: str) -> str | None:
     hit = fuzz.partial_ratio_alignment(wanted, fold(text), score_cutoff=90)
     inside = [m for m in WORD.finditer(text) if hit and m.end() > hit.dest_start + 1 and m.start() < hit.dest_end - 1] if len(wanted) <= len(text) + 5 else []
     return text[inside[0].start():inside[-1].end()] if inside else None
+
+
+def longest_run(copy: str, text: str) -> str:
+    """The longest stretch of `text` whose words also stand in a row in `copy`."""
+    text = tidy(text)
+    spans = [m for m in WORD.finditer(text)]
+    a, b = words(normalise(copy)), [normalise(m[0]) for m in spans]
+    hit = SequenceMatcher(None, a, b, autojunk=False).find_longest_match()
+    return text[spans[hit.b].start():spans[hit.b + hit.size - 1].end()] if hit.size else ""
 
 
 _SCRIPT_LANGUAGE = {"LATIN": "en-IN", "DEVANAGARI": "hi-IN", "BENGALI": "bn-IN", "GUJARATI": "gu-IN", "GURMUKHI": "pa-IN", "KANNADA": "kn-IN",

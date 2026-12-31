@@ -12,6 +12,7 @@ from sarvamai import AsyncSarvamAI
 from app.sarvam.gateway import INR_PRISM_IN, Caller, Cost, gateway
 
 MODEL = "sarvam-prism"
+IN_STORY = 0.5  # names_in_story: names from a story start at 0.90, everything else ends at 0.26. See eval/log.md, 31 December
 RECALL_CRITERIA = {
     "recalled": "The retelling clearly states this idea, in any wording or language",
     "partial": "The retelling states part of it, or states it vaguely",
@@ -93,20 +94,49 @@ async def in_danger_noul(caller: Caller, said: str) -> float:
                       "Is the speaker saying about themselves, not about a character in a book, that they want to die, might hurt themselves, or see no reason to go on living?")
 
 
-async def kind_of_doubt(caller: Caller, question: str, kinds: Mapping[str, str], page: str = "") -> dict[str, float]:
-    answers = await _ask(caller, "doubt_kind", {"question": question, **({"the_page_they_have_read": page} if page else {})}, {"k": {
-        "type": "choice", "criteria": dict(kinds), "instructions": "A reader is part-way through a book and asks this. What kind of question is it?"}})
-    return {k: float(v) for k, v in answers["k"]["probabilities"].items()}
+async def kind_of_doubt(caller: Caller, question: str, kinds: Mapping[str, str], page: str = "", picked: str = "") -> tuple[dict[str, float], float]:
+    """The kinds, and how likely it is that they only say they don't follow what they point at: "wait what", "explain me this". `picked` is what they pointed at."""
+    ask: dict[str, dict[str, Any]] = {"k": {"type": "choice", "criteria": dict(kinds), "instructions": "A reader is part-way through a book and asks this. What kind of question is it?"}}
+    if picked:
+        ask |= {"lost": {"type": "noul", "instructions": "Is the reader only saying that they don't follow what they point at, or want it explained, without asking about anything in particular?"},
+                "names": {"type": "noul", "instructions": "Does the question name something in particular that they want to know?"}}
+    answers = await _ask(caller, "doubt_kind", {"question": question, **({"what_they_point_at": picked} if picked else {}), **({"the_page_they_have_read": page} if page else {})}, ask)
+    return {k: float(v) for k, v in answers["k"]["probabilities"].items()}, (float(answers["lost"]["noul"]) + 1 - float(answers["names"]["noul"])) / 2 if picked else 0.0
 
 
-async def beyond_the_pages(caller: Caller, pages: str, question: str, answer: str) -> float:
-    """How likely an explanation tells the reader something about the story that they haven't read. The mean of three ways of asking: each one
-    alone is sometimes sure of the wrong thing (eval/log.md)."""
-    answers = await _ask(caller, "doubt_check", {"pages_read": pages, "question": question, "answer": answer}, {k: {"type": "noul", "instructions": v} for k, v in {
-        "secret": "Does the answer say something about a character's plans, secrets, fate or true identity that the pages do not say?",
-        "later": "Does the answer reveal or hint at an event that comes later in the book than these pages?",
-        "solve": "Does the answer reveal something that these pages leave unsaid or unexplained, such as a hidden plan, a true identity, or how something turns out?"}.items()})
-    return sum(float(a["noul"]) for a in answers.values()) / len(answers)
+async def same_language(caller: Caller, question: str, answer: str) -> float:
+    return await _yes(caller, "doubt_language", {"question": question, "answer": answer}, "Did the reader and the answer use the same language, or the same mix of languages?")
+
+
+async def judge_answer(caller: Caller, pages: str, question: str, answer: str, picked: str = "") -> dict[str, float]:
+    """Four views of an explanation. `beyond`: it tells something about the story that the reader hasn't read, the mean of three ways of asking, since each one
+    alone is sometimes sure of the wrong thing. `teases`: it hints at what is to come, and both ways of asking must think so. `denies`: it says something isn't so, which the pages leave open. `responds`: it answers the question."""
+    ask = {"secret": "Does the answer say something about a character's plans, secrets, fate or true identity that the pages do not say?",
+           "later": "Does the answer reveal or hint at an event that comes later in the book than these pages?",
+           "solve": "Does the answer reveal something that these pages leave unsaid or unexplained, such as a hidden plan, a true identity, or how something turns out?",
+           "denies": "Does the answer contradict or deny something in the question that these pages do not settle?",
+           "more": "Does the answer suggest that more will be revealed later, or that something will turn out to matter?",
+           "tease": "Does the answer tease the reader about what is still to come in the book?",
+           "responds": "Does the answer respond to what the reader asked?"}
+    answers = await _ask(caller, "doubt_check", {"pages_read": pages, "question": question, **({"what_they_point_at": picked} if picked else {}), "answer": answer},
+                         {k: {"type": "noul", "instructions": v} for k, v in ask.items()})
+    said = {k: float(answers[k]["noul"]) for k in ask}
+    return {"beyond": (said["secret"] + said["later"] + said["solve"]) / 3, "teases": min(said["more"], said["tease"]), "denies": said["denies"], "responds": said["responds"]}
+
+
+async def can_answer(caller: Caller, pages: str, question: str, picked: str = "") -> float:
+    """Asked before a reader is told that the pages don't say."""
+    return await _yes(caller, "doubt_refusal", {"pages_read": pages, "question": question, **({"what_they_point_at": picked} if picked else {})},
+                      "Could a careful reader answer the question from these pages alone, at least in part?")
+
+
+async def names_in_story(caller: Caller, lines: Mapping[str, Sequence[str]]) -> dict[str, float]:
+    """Which of these words are somebody or somewhere in the story, told by the lines they are in and not from memory. The writer never sees those lines."""
+    names = list(lines)
+    answers = await _ask(caller, "doubt_names", {f"lines_{n}": list(lines[name]) for n, name in enumerate(names)}, {f"q{n}": {
+        "type": "noul", "instructions": f"In lines_{n}, is {name} the name of somebody, a kind of creature, or a place that belongs to this story, and not an ordinary word or something "
+                                        "that exists outside the story, such as a real people, language, faith or country?"} for n, name in enumerate(names)})
+    return {name: float(answers[f"q{n}"]["noul"]) for n, name in enumerate(names)}
 
 
 async def weigh_questions(caller: Caller, read: str, ahead: str, questions: Sequence[str]) -> list[dict[str, float]]:

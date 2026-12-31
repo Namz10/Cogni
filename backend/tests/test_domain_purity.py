@@ -4,7 +4,7 @@ import ast
 from pathlib import Path
 
 DOMAIN = Path(__file__).parents[1] / "app" / "domain"
-ALLOWED = {"__future__", "collections", "dataclasses", "datetime", "html", "re", "typing", "unicodedata", "zoneinfo", "rapidfuzz", "fsrs", "app"}
+ALLOWED = {"__future__", "collections", "dataclasses", "datetime", "html", "difflib", "re", "typing", "unicodedata", "zoneinfo", "rapidfuzz", "fsrs", "math", "app"}
 
 
 def test_domain_imports_only_pure_modules():

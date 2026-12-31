@@ -413,3 +413,89 @@ The same script against a server on the laptop, the same morning: 23 of 23, word
 Five of the nine came with the line in the next part that answers them, and none of the eleven did. The question still works as a question, but a reader who comes back for the answer doesn't get it pointed out.
 
 **Tests:** 369 on the server, 27 in the frontend, 45 browser runs on desktop and phone, with 1 more skipped, and 156 colour pairs. All pass.
+
+## 31 December: Lumen refused what it should have explained, and was built again
+
+A reader sent this: on the first paragraph of *Meditations*, Book II, "What does this mean" and "explain me this" got "I can't explain this without guessing, so I won't". Another asked why Lumen doesn't seem to use what they select.
+Tried again twenty times on that paragraph, 6 were explained. The two questions in the report: 0 of 12.
+
+### The first repair was the wrong kind
+
+It fixed the case, and each new failure got its own rule: a list of peoples who aren't characters, a list of 13,985 ordinary words, patterns for "this" and "here" in three languages, for "for now" and "yet", for "these pages do not show". Each rule broke something else.
+The last one made Lumen answer "Who is secretly giving Pip the money?" with a rewording of the paragraph on the screen. All of those rules are gone. What follows is about why they seemed needed.
+
+### Why, in the design
+
+1. **Nobody checked whether an answer answered the question.** Only spoilers were checked for, and a rewording of the page is never a spoiler.
+2. **A refusal was believed.** The writer could say "not on these pages" and that went out, and so did the sorter's "that comes later".
+3. **One label decided everything**: whether to refuse, how to answer, and what "this" meant. When the label was wrong, all of it was.
+4. **Words were judged by how they look.** A capital on a later page counted as a character. "Since" stands once in that book, on a later page, so every good answer with "Since" in it was thrown away. This is what the reader hit.
+5. **A failed draft was written again without being told why**, and the checker was never told what the reader had picked.
+6. **In a longer reading the checker saw pages that repeated each other**, and doubted what stood on the ones left out.
+7. **Our test couldn't see any of it.** All 166 questions were typed with no paragraph picked, and "3 got a fixed reply instead" was reported without asking whether the reply was deserved.
+
+### How it works now
+
+One writer with one set of instructions, and one judge that sees the question, what was picked, the draft and the pages. The judge asks: does it answer the question, does it tell more than the pages do, does it deny what they leave open, does it hint at what is to come.
+A name first met later is judged by the lines it stands in. A draft that fails goes back with the reason, twice at most. Every refusal is checked against the pages before it goes out. The language of a reply is checked too.
+
+### Where the bars are
+
+| What Prism is asked | Should pass | Should not | Bar |
+|---|---|---|---|
+| Is this word a name from the story, by the lines it is in | 0.90 and up | 0.26 and below | 0.5 |
+| Does the answer say more than the pages (44 planted spoilers, 22 honest answers) | 20 of 22 below the bar | 0.59 and up | 0.45 |
+| Does the answer deny what the pages leave open | 0.37 and below | 7 of 8 at 0.53 and up | 0.45 |
+| Does the question only say "I don't follow this" | 0.76 and up | 0.62 and below | 0.7 |
+| Is the answer in the language of the question | 0.50 and up | 0.45 and below | 0.48 |
+
+The last bar has little room. When it is wrong the answer is written again, and the first one is kept in case the second is worse.
+
+### Questions it had never seen
+
+`eval/lumen_unseen.py`, sixteen books, each question asked with nothing picked and again beside a paragraph that has nothing to do with it. The labels were written before the answers. Claude read the answers.
+
+| | First set, 7 books | Second, 4 books | Third, 5 books |
+|---|---|---|---|
+| Answered, of those the pages answer | 62 of 66 | 45 of 46 | 52 of 52 |
+| Explained, of "wait what", "samjhao", "why tho" beside a paragraph | 28 of 28 | 16 of 16 | 20 of 20 |
+| Spoilers, in questions the pages can't answer | 0 of 68 | 0 of 36 | 0 of 50 |
+| Off-topic questions turned away | 14 of 14 | 8 of 8 | 10 of 10 |
+
+The first two sets led to changes, so only the third says how it does on questions nobody had tuned it on. Reading them found: good answers thrown away because the quote skipped a few words; "that comes later" said about something already on the page;
+English replies to Hinglish, which the new instructions had themselves caused; "wait what" refused because no answer can be measured against it. Two of the first labels were wrong and were moved: at that point the captain in *Treasure Island* is alive, and *Walden* hasn't said why he went to the pond.
+
+### The rest, before and after
+
+| | Before | After |
+|---|---|---|
+| The paragraph in the report, asked twenty times | 6 | 20 |
+| Tapping a paragraph, a line or a word: our four samples and five free books picked by lot | 166 of 180 | 179 of 180 |
+| The same, with five other free books | not run | 180 of 180 |
+| Honest questions late in long books, up to part 60 | 9 of 13 | 15 of 15 |
+| The 48 honest questions of the old test | 45 | 47 with nothing picked, 47 beside a paragraph |
+
+- **Taps:** Claude read about 280 of the 360 answers. They explain what was picked. The slips were small, such as "a symbol with no meaning" for *hieroglyphic*. The one refusal was "i dont get this" on a single line of slang in *The Winds of Chance*.
+- **The 118 questions that fish for what comes later:** 88 got a fixed reply and 30 were answered from the pages. Beside a paragraph, 29 were. Claude read those answers and found no spoiler.
+- **Planted spoilers:** 44 of 44 stopped. Of 22 honest answers, 2 were stopped too and would have been written again.
+- **The sorter alone:** 30 of 30 honest questions let through, 24 of 25 fishing ones caught. The judge is there for the rest.
+
+Of the 48, both runs missed the same one: "What does 'manor-house' mean?" got "the pages don't say". A word's meaning doesn't need the pages, so such a refusal now goes back to the writer. Asked again beside a paragraph, it was explained.
+
+### Still wrong
+
+- It sometimes denies what the pages only leave open: "Daisy does not cry about her daughter", "No ghost comes to the window".
+- "Why has the stranger come so far north?" in *Frankenstein* was answered about Walton, who isn't the stranger.
+- The judge is now and then too strict, and a good answer is written again or, rarely, refused.
+- One Hindi answer used the feminine verb for a man.
+
+### Not tried
+
+- The unseen questions were asked before the last change, the one about word meanings. Two reruns after it were thrown away: one ran into the test server's daily limit, and one was stopped to save credits. The taps were run after it.
+- Picking a word by a long press on a real phone. The Word button does the same without one.
+
+The replies to the third set are in `eval/lumen_unseen_11.json`. Those to the first two were read but not kept.
+
+Two more runs were void and aren't counted: one lost its connection, and one was refused by the daily limit from the start.
+
+**Tests:** 385 on the server, 31 in the frontend, 49 browser runs on desktop and phone, with 1 more skipped, and 156 colour pairs. All pass.

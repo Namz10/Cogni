@@ -60,37 +60,119 @@ test("your own book: show the page, ask, hear it, ask for simpler words, and fin
   clean();
 });
 
-test("while reading: tap the line, ask beside it, and carry on from the same place", async ({ page }) => {
+const painted = (page: import("@playwright/test").Page) => page.evaluate(() => [...(CSS.highlights.get("picked") ?? [])].map((r) => r.toString()).join(""));
+type Sent = { question: string; sitting: number; spot: [number, number]; words?: string };
+const nextQuestion = async (page: import("@playwright/test").Page) => (await page.waitForRequest((r) => r.method() === "POST" && r.url().endsWith("/doubts"))).postDataJSON() as Sent;
+
+test("while reading: tap a line, one more tap explains it, and carry on from the same place", async ({ page }) => {
+  test.setTimeout(90_000);
   const clean = watch(page);
   await signUp(page);
   await page.goto("/read/speckled-band/1");
-  const line = page.locator("[data-at]").nth(2);
+  const line = page.locator("[data-at]").nth(2), whole = (await line.innerText()).trim();
   await line.click();
+  const bar = page.getByRole("toolbar", { name: "Ask Lumen about what you picked" }), sheet = page.getByRole("dialog", { name: "Ask Lumen" });
+  await expect(bar.getByRole("button", { name: "Line", exact: true })).toHaveAttribute("aria-pressed", "true");
+  const sentence = await painted(page);
+  expect(whole).toContain(sentence);
   await sound(page, "reader-line");
-  await page.getByRole("button", { name: "Ask Lumen about this", exact: true }).click();
-  const sheet = page.getByRole("dialog", { name: "Ask Lumen" });
-  await expect(sheet.getByLabel("What are you stuck on?")).toBeFocused();
-  await sound(page, "reader-ask");
-  const asked = page.waitForRequest((r) => r.method() === "POST" && r.url().endsWith("/doubts"));
-  await sheet.getByLabel("What are you stuck on?").fill("यह लाइन समझ नहीं आई");
-  await sheet.getByRole("button", { name: "Ask Lumen" }).click();
-  const sent = (await asked).postDataJSON() as { sitting: number; spot: [number, number] };
-  expect(sent.sitting).toBe(1);
-  expect(await line.getAttribute("data-at")).toBe(sent.spot.join(","));
+  await bar.getByRole("button", { name: "Word", exact: true }).click();
+  await expect.poll(() => painted(page)).toMatch(/^[\w’'-]+$/);
+  expect(sentence).toContain(await painted(page));
+  await bar.getByRole("button", { name: "Paragraph", exact: true }).click();
+  await expect.poll(() => painted(page)).toBe(whole);
+  let sent = nextQuestion(page);
+  await bar.getByRole("button", { name: "What does this mean?" }).click(); // asked at once, with nothing to type
+  const all = await sent;
+  expect([all.question, all.words, all.sitting, all.spot.join(",")]).toEqual(["What does this mean?", undefined, 1, await line.getAttribute("data-at")]);
   await expect(sheet.locator(".told")).toBeVisible();
-  await expect(line).toContainText((await sheet.locator("mark").innerText()).slice(0, 30));
-  await sound(page, "reader-answer");
+  await sheet.getByRole("button", { name: "Ask something else" }).click();
+  sent = nextQuestion(page);
+  await sheet.getByRole("button", { name: "Say it simply" }).click();
+  expect((await sent).question).toBe("Say this simply.");
+  await expect(sheet.locator(".told")).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(sheet).toHaveCount(0);
   await expect(line).toBeInViewport();
+  expect(await painted(page)).toBe("");
 
-  // The same from the bar, for a keyboard or a screen reader; and a selected word starts the question.
-  await page.evaluate(() => { const p = document.querySelectorAll("[data-at]")[4]!; const r = document.createRange(); r.setStart(p.firstChild!, 0); r.setEnd(p.firstChild!, 6); getSelection()!.removeAllRanges(); getSelection()!.addRange(r); p.scrollIntoView({ block: "center" }); });
-  await page.getByRole("button", { name: "Ask Lumen about this page" }).dispatchEvent("pointerdown");
-  await page.getByRole("button", { name: "Ask Lumen about this page" }).dispatchEvent("click");
-  await expect(sheet.getByLabel("What are you stuck on?")).toHaveValue(/^What does “.+” mean here\?$/);
+  // Their own question, about just the line.
+  await line.click();
+  const now = await painted(page);
+  await bar.getByRole("button", { name: "Ask my own question" }).click();
+  await expect(sheet.getByLabel("What are you stuck on?")).toBeFocused();
+  await expect(sheet.locator(".about")).toHaveText(now);
+  await sound(page, "reader-ask");
+  await sheet.getByLabel("What are you stuck on?").fill("यह लाइन समझ नहीं आई");
+  sent = nextQuestion(page);
+  await sheet.getByRole("button", { name: "Ask Lumen" }).click();
+  const own = await sent;
+  expect(now === whole ? undefined : now).toBe(own.words);
+  await expect(sheet.locator(".told")).toBeVisible();
+  await sound(page, "reader-answer");
   await noAxo(page);
   clean();
+});
+
+test("while reading: exactly the words they select, with half a word made whole", async ({ page }) => {
+  const clean = watch(page);
+  await signUp(page);
+  await page.goto("/read/meditations-2/1");
+  await page.locator("[data-at]").first().waitFor();
+  const choose = (from: [number, string, number], to: [number, string, number]) => page.evaluate(([[a, x, i], [b, y, j]]) => {
+    const all = document.querySelectorAll("[data-at]"), first = all[a]!.firstChild!, last = all[b]!.firstChild!, r = document.createRange();
+    r.setStart(first, first.textContent!.indexOf(x) + i);
+    r.setEnd(last, last.textContent!.indexOf(y) + j);
+    getSelection()!.removeAllRanges();
+    getSelection()!.addRange(r);
+    all[a]!.scrollIntoView({ block: "center" });
+  }, [from, to] as const);
+  await choose([0, "ungrateful", 2], [0, "deceitful", 4]);
+  await expect.poll(() => painted(page)).toBe("ungrateful, arrogant, deceitful");
+  const bar = page.getByRole("toolbar", { name: "Ask Lumen about what you picked" }), sheet = page.getByRole("dialog", { name: "Ask Lumen" });
+  let sent = nextQuestion(page);
+  await bar.getByRole("button", { name: "What does this mean?" }).click();
+  expect((await sent).words).toBe("ungrateful, arrogant, deceitful");
+  await expect(sheet.locator(".told")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(sheet).toHaveCount(0);
+
+  await choose([0, "turn away", 0], [1, "Whatever this is", 13]); // over the end of a paragraph, and of a page
+  await expect.poll(() => painted(page)).toContain("turn away.");
+  sent = nextQuestion(page);
+  await bar.getByRole("button", { name: "Say it simply" }).click();
+  const over = await sent;
+  expect(over.words).toBe("turn away. 2. Whatever this");
+  await expect(sheet.locator(".told")).toBeVisible(); // the server found the words on pages that were read
+  await page.keyboard.press("Escape");
+  await noAxo(page);
+  clean();
+});
+
+test("while reading: all of it from the keyboard, and from the bar with nothing picked", async ({ page }) => {
+  await signUp(page);
+  await page.goto("/read/meditations-2/1");
+  const text = page.getByRole("group", { name: /^The page\./ }), sheet = page.getByRole("dialog", { name: "Ask Lumen" });
+  await text.focus();
+  await page.keyboard.press("ArrowDown");
+  const paragraph = await painted(page);
+  await page.keyboard.press("ArrowRight");
+  const first = await painted(page);
+  await page.keyboard.press("ArrowRight");
+  const second = await painted(page);
+  expect(first && second && first !== second && paragraph.includes(first) && paragraph.includes(second)).toBeTruthy();
+  await page.keyboard.press("Enter");
+  await expect(sheet.getByLabel("What are you stuck on?")).toBeFocused();
+  await expect(sheet.locator(".about")).toHaveText(second);
+  await page.keyboard.press("Escape");
+  await expect(sheet).toHaveCount(0);
+  await page.getByRole("button", { name: "Ask Lumen about this page" }).click();
+  await expect(sheet.getByRole("button", { name: "What does this mean?" })).toBeVisible();
+  await expect(sheet.getByRole("button", { name: "Ask Lumen" })).toBeDisabled();
+  await sheet.getByRole("button", { name: "Did I get it right?" }).click();
+  await expect(sheet.getByRole("button", { name: "Ask Lumen" })).toBeDisabled(); // only the beginning of a question
+  await page.keyboard.type("he is angry");
+  await expect(sheet.getByRole("button", { name: "Ask Lumen" })).toBeEnabled();
 });
 
 test("a spoken doubt lands in the box, and a book not started yet opens instead", async ({ page }) => {

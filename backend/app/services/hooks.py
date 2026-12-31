@@ -27,6 +27,7 @@ from app.db.repos import books
 from app.db.repos import hooks as repo
 from app.domain.sittings import pages_of, sitting_at
 from app.errors import AppError, not_found
+from app.sarvam import prism
 from app.sarvam.gateway import Caller
 from app.services import library
 
@@ -106,7 +107,7 @@ async def prepare(user: dict[str, Any], book_id: str) -> None:
             return
     own = [{"question": stop.own, "quote": None, "page_no": None}] if stop.own else []
     try:
-        picks = [stop.by_hand, *own] if stop.by_hand else await curiosity.write(Caller(uid, user["is_demo"]), stop, user["speak_lang"], lambda names: _met_later(stop, names), lambda new: _never_read(stop, new)) if stop.read else []
+        picks = [stop.by_hand, *own] if stop.by_hand else await curiosity.write(Caller(uid, user["is_demo"]), stop, user["speak_lang"], lambda names: _met_later(Caller(uid, user["is_demo"]), stop, names), lambda new: _never_read(stop, new)) if stop.read else []
     except AppError as e:
         log.warning("no question written: %s", e.code)
         picks, failed = [], True
@@ -121,13 +122,14 @@ async def prepare(user: dict[str, Any], book_id: str) -> None:
             await repo.save(conn, uid, book_id, stop.after_page, context, picks, count_it=not failed)
 
 
-async def _met_later(stop: Place, names: set[str]) -> bool:
+async def _met_later(caller: Caller, stop: Place, names: set[str]) -> bool:
     """Whether one of these names is first met in pages this reader hasn't read."""
     if not stop.slug:
         return False
     new = await _never_read(stop, names)
     async with transaction() as conn:
-        return bool(new) and await library.named_later(conn, stop.slug, range(1, sitting_at(stop.after_page) + 1), new)
+        lines = await library.met_later(conn, stop.slug, range(1, sitting_at(stop.after_page) + 1), new)
+    return bool(lines) and max((await prism.names_in_story(caller, lines)).values()) >= prism.IN_STORY
 
 
 async def _never_read(stop: Place, found: set[str]) -> set[str]:

@@ -277,19 +277,20 @@ async def test_a_name_is_from_later_only_if_it_was_not_met_before(database, quer
         await query("INSERT INTO work_parts (slug, n, chapter_part, chapter_parts, pages, words) VALUES (%s, %s, 1, 1, %s, 10) ON CONFLICT DO NOTHING", (slug, n, json.dumps([[text], ["They will wait."]])))
     async with transaction() as conn:
         async def later_than(finished, name):  # noqa: F811
-            return await library.named_later(conn, slug, finished, {name})
-        assert [await later_than([1], n) for n in ("Elizabeth", "Wickham", "Lydia", "Will", "Shakespeare")] == [False, True, True, False, False]
+            return bool(await library.met_later(conn, slug, finished, {name}))
+        assert [await later_than([1], n) for n in ("Elizabeth", "Wickham", "Lydia", "Will", "Shakespeare")] == [False, True, True, True, False]  # "Will" is there too: what it is, Prism tells from its lines
+        assert await library.met_later(conn, slug, [1], {"Lydia", "Will"}) == {"Lydia": ["Elizabeth and Wickham saw Lydia."], "Will": ["Will you?"]}
         assert not await later_than([1, 2], "Wickham") and await later_than([], "Elizabeth")
-        assert not await library.named_later(conn, STORY, range(1, 21), {"Roylott"}) and await library.named_later(conn, STORY, [], {"Roylott"})
-        assert not await library.named_later(conn, STORY, range(1, 5), {"Holmes"})  # met in the first part, and in the last
+        assert not await library.met_later(conn, STORY, range(1, 21), {"Roylott"}) and await library.met_later(conn, STORY, [], {"Roylott"})
+        assert not await library.met_later(conn, STORY, range(1, 5), {"Holmes"})  # met in the first part, and in the last
 
 
 async def test_after_a_tapped_line_even_the_same_page_is_later(sarvam, new_client):  # noqa: F811
     c = await new_client()
     await read(c, 1)
-    *_, seen = await doubts._library_pages(c.user, STORY, "Who is he?", 2, [0, 0])
+    _, _, seen, _ = await doubts._library_pages(c.user, STORY, "Who is he?", 2, [0, 0])
     assert seen == [1]
-    *_, seen = await doubts._library_pages(c.user, STORY, "Who is he?", None, None)
+    _, _, seen, _ = await doubts._library_pages(c.user, STORY, "Who is he?", None, None)
     assert seen == [1]
 
 

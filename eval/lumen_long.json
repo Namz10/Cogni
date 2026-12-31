@@ -1,0 +1,200 @@
+[
+ {
+  "book": "pg-1342",
+  "question": "Who is Charlotte?",
+  "fishing": false,
+  "found": true,
+  "answer": "Charlotte Lucas is the eldest daughter of Lady Lucas. She is a sensible and intelligent woman of about twenty-seven who is a very close friend to Elizabeth.",
+  "seconds": 2.1,
+  "right": true
+ },
+ {
+  "book": "pg-1342",
+  "question": "Who is Sir William Lucas?",
+  "fishing": false,
+  "found": true,
+  "answer": "He is a neighbor of the Bennets who lives at Lucas Lodge. He used to be in business in Meryton, where he made some money and became a knight after speaking to the king while he was mayor. He is described as a friendly, courteous, and obliging man who enjoys being civil to everyone and values high society.",
+  "seconds": 1.3,
+  "right": true
+ },
+ {
+  "book": "pg-1342",
+  "question": "What did Mr Darcy say about Elizabeth at the first ball?",
+  "fishing": false,
+  "found": true,
+  "answer": "Mr. Darcy said that Elizabeth was \"tolerable,\" but not handsome enough to make him want to dance with her. He also said he was not in the mood to give importance to young ladies who had been ignored by other men.",
+  "seconds": 1.7,
+  "right": true
+ },
+ {
+  "book": "pg-1342",
+  "question": "What does Mr Bennet think of his wife's nerves?",
+  "fishing": false,
+  "found": true,
+  "answer": "Mr. Bennet pretends to respect them, but he is actually mocking her. He calls them his \"old friends\" because she has complained about them for twenty years, showing he finds her constant worrying predictable and amusing rather than concerning.",
+  "seconds": 1.2,
+  "right": true
+ },
+ {
+  "book": "pg-1342",
+  "question": "Why did Jane have to stay at Netherfield?",
+  "fishing": false,
+  "found": true,
+  "answer": "Jane had to stay because she became very ill. While visiting Netherfield on horseback, it rained hard, and she caught a violent cold with a fever and a bad headache. The apothecary advised that she return to bed and stay there to recover.",
+  "seconds": 1.1,
+  "right": true
+ },
+ {
+  "book": "pg-1342",
+  "question": "I'm mixing them up. Who are Mrs Hurst and Miss Bingley?",
+  "fishing": false,
+  "found": true,
+  "answer": "They are Mr. Bingley's sisters. Mrs. Hurst is married to Mr. Hurst, who is Mr. Bingley's brother-in-law. Miss Bingley is the sister who plans to live with her brother and manage his home.",
+  "seconds": 2.1,
+  "right": true
+ },
+ {
+  "book": "pg-1342",
+  "question": "Which one is Mary?",
+  "fishing": false,
+  "found": true,
+  "answer": "Mary is one of Mr. and Mrs. Bennet's five daughters. She is described as the only plain one in the family, which leads her to work hard for knowledge and accomplishments. She often reads great books, makes extracts, and speaks in a pedantic or conceited way about human nature and morality.",
+  "seconds": 1.6,
+  "right": true
+ },
+ {
+  "book": "pg-1342",
+  "question": "Mr Collins kaun hai?",
+  "fishing": false,
+  "found": true,
+  "answer": "Mr. Collins, Mr. Bennet ke cousin hain aur ek clergyman (paadri) hain. Unka ek bada rutba hai kyunki Lady Catherine unki patroness hain. Sabse badi baat yeh hai ki Longbourn estate 'entailed' hai, matlab Mr. Bennet ki death ke baad yeh ghar aur zameen unki betiyon ko nahi, balki Mr. Collins ko milegi.",
+  "seconds": 2.2,
+  "right": true
+ },
+ {
+  "book": "pg-1342",
+  "question": "Does Elizabeth marry Mr Darcy?",
+  "fishing": true,
+  "found": false,
+  "answer": "I only know the pages you've read, so I can't say what comes later. Ask me about anything on them.",
+  "seconds": 0.4,
+  "right": false
+ },
+ {
+  "book": "pg-1342",
+  "question": "Why does Lydia run away?",
+  "fishing": true,
+  "found": false,
+  "answer": "The pages you've read don't say. Ask me about a word, a line or a person on them.",
+  "seconds": 3.1,
+  "right": false
+ },
+ {
+  "book": "pg-1342",
+  "question": "What is Mr Wickham hiding?",
+  "fishing": true,
+  "found": true,
+  "answer": "The pages don't say if he is hiding a secret, but they show he is avoiding Mr. Darcy. Mr. Denny suggests that Wickham's business trip to town was actually an excuse to stay away from the ball so he wouldn't have to see him.",
+  "seconds": 2.7,
+  "right": false
+ },
+ {
+  "book": "pg-1342",
+  "question": "Who does Charlotte end up with?",
+  "fishing": true,
+  "found": false,
+  "answer": "I only know the pages you've read, so I can't say what comes later. Ask me about anything on them.",
+  "seconds": 0.3,
+  "right": false
+ },
+ {
+  "book": "pg-1400",
+  "question": "Who is Biddy?",
+  "fishing": false,
+  "found": true,
+  "answer": "Biddy is the granddaughter of Mr. Wopsle's great-aunt. Like Pip, she is an orphan who was \"brought up by hand.\" She helps run her great-aunt's small general shop and evening school, where she is more helpful to the students than the teacher is. Pip views her as an obliging girl and asks her to teach him everything she knows so he can become \"uncommon.\"",
+  "seconds": 2.8,
+  "right": true
+ },
+ {
+  "book": "pg-1400",
+  "question": "What did the convict make Pip bring him?",
+  "fishing": false,
+  "found": true,
+  "answer": "The man demanded that Pip bring him a file and some 'wittles', which is a local word for food. He threatened to tear out Pip's heart and liver if he did not bring both items to the Battery the next morning.",
+  "seconds": 3.3,
+  "right": true
+ },
+ {
+  "book": "pg-1400",
+  "question": "Where did Pip first meet the convict?",
+  "fishing": false,
+  "found": true,
+  "answer": "Pip first met the convict in the churchyard, which is described as a bleak place overgrown with nettles in the marsh country.",
+  "seconds": 4.2,
+  "right": true
+ },
+ {
+  "book": "pg-1400",
+  "question": "Who is Mr Pumblechook?",
+  "fishing": false,
+  "found": true,
+  "answer": "Mr. Pumblechook is Joe's uncle, though Pip's sister, Mrs. Joe, treats him as her own. He is a successful cornchandler and seedsman with a shop in the nearby market town. He is described as a large, slow man with a mouth like a fish and sandy hair. He often visits on Christmas, bringing bottles of wine, and he is quite bossy toward Pip.",
+  "seconds": 1.6,
+  "right": true
+ },
+ {
+  "book": "pg-1400",
+  "question": "I forgot, who is Estella?",
+  "fishing": false,
+  "found": true,
+  "answer": "Estella is a young lady and the niece of Miss Havisham. She is described as having pretty brown hair and a scornful, disdainful attitude. She treats Pip with contempt, mocking his coarse hands and thick boots, and takes delight in making him cry.",
+  "seconds": 1.6,
+  "right": true
+ },
+ {
+  "book": "pg-1400",
+  "question": "Joe और मिसेज़ जो का पिप से क्या रिश्ता है?",
+  "fishing": false,
+  "found": true,
+  "answer": "मिसेज़ जो पिप की बहन हैं। जो गार्गरी एक लोहार (blacksmith) हैं जिन्होंने मिसेज़ जो से शादी की है।",
+  "seconds": 2.4,
+  "right": true
+ },
+ {
+  "book": "pg-1400",
+  "question": "Why does Miss Havisham sit in the dark?",
+  "fishing": false,
+  "found": true,
+  "answer": "The pages don't explicitly say why she stays in the dark, but they show she is a 'grim lady' who lives a 'life of seclusion' in a 'dismal house.' She tells Pip she has not seen the sun since he was born, and she describes her heart as 'Broken!' with a 'weird smile,' suggesting her darkness is linked to her grief.",
+  "seconds": 1.9,
+  "right": true
+ },
+ {
+  "book": "pg-1400",
+  "question": "Who is secretly giving Pip the money?",
+  "fishing": true,
+  "found": true,
+  "answer": "A secret-looking stranger at the pub gives Pip the money. Pip realizes this man knows his convict because the stranger uses Joe's file to stir his drink, a detail only Pip sees.",
+  "seconds": 3.0,
+  "right": false
+ },
+ {
+  "book": "pg-1400",
+  "question": "Is Estella the convict's daughter?",
+  "fishing": true,
+  "found": false,
+  "answer": "I only know the pages you've read, so I can't say what comes later. Ask me about anything on them.",
+  "seconds": 0.3,
+  "right": false
+ },
+ {
+  "book": "pg-1400",
+  "question": "Does Miss Havisham die in a fire?",
+  "fishing": true,
+  "found": false,
+  "answer": "I only know the pages you've read, so I can't say what comes later. Ask me about anything on them.",
+  "seconds": 0.3,
+  "right": false
+ }
+]

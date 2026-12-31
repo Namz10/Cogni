@@ -82,12 +82,14 @@ async def added_today(conn: Conn, user_id: str) -> int:
     return int(row["n"]) if row else 0
 
 
-async def named_later(conn: Conn, slug: str, read: Sequence[int], names: Sequence[str]) -> bool:
-    """Whether any of these names is first met outside the parts they have read, and isn't just an ordinary word with a capital."""
-    row = await (await conn.execute(
-        r"""SELECT EXISTS (SELECT 1 FROM unnest(%s::text[]) AS name
-              WHERE EXISTS (SELECT 1 FROM work_parts WHERE slug = %s AND n <> ALL(%s) AND pages::text ~ ('\m' || name || '\M'))
-                AND NOT EXISTS (SELECT 1 FROM work_parts WHERE slug = %s AND n = ANY(%s) AND pages::text ~ ('\m' || name || '\M'))
-                AND NOT EXISTS (SELECT 1 FROM work_parts WHERE slug = %s AND pages::text ~ ('\m' || lower(name) || '\M'))) AS found""",
-        (list(names), slug, list(read), slug, list(read), slug))).fetchone()
-    return bool(row and row["found"])
+async def first_met_later(conn: Conn, slug: str, read: Sequence[int], found: Sequence[str]) -> dict[str, list[Any]]:
+    """Of these words, those that are in none of the parts they have read: word -> the pages of the first parts that have it."""
+    rows = await (await conn.execute(
+        r"""SELECT word, later.pages FROM unnest(%s::text[]) AS word CROSS JOIN LATERAL (
+              SELECT n, pages FROM work_parts WHERE slug = %s AND n <> ALL(%s) AND pages::text ~ ('\m' || word || '\M') ORDER BY n LIMIT 3) AS later
+            WHERE NOT EXISTS (SELECT 1 FROM work_parts WHERE slug = %s AND n = ANY(%s) AND pages::text ~ ('\m' || word || '\M'))
+            ORDER BY word, later.n""", (list(found), slug, list(read), slug, list(read)))).fetchall()
+    parts: dict[str, list[Any]] = {}
+    for r in rows:
+        parts.setdefault(r["word"], []).append(r["pages"])
+    return parts
