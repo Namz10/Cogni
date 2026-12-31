@@ -11,7 +11,9 @@
 **Talk to Axo:** a curious friend who has never read your book. Explain it, get asked questions, see it from another side. Nothing is checked.<br>
 **And your book calls you back,** with one question about the part that comes next.
 
-**[Try it live](https://cogni-tau-six.vercel.app)** · no sign-up · [How it's built](#how-its-built) · [How well it works](#how-well-it-works) · [Run it yourself](#run-it-yourself)
+**Built on research:** nine ideas from learning science, from the Feynman technique to the Ovsiankina effect. [See where each one is used](#the-research-behind-cogni).
+
+**[Try it live](https://cogni-tau-six.vercel.app)** · no sign-up · [The research](#the-research-behind-cogni) · [How it's built](#how-its-built) · [How well it works](#how-well-it-works) · [Run it yourself](#run-it-yourself)
 
 ![Status](https://img.shields.io/badge/status-live-74479C)
 ![Sarvam products](https://img.shields.io/badge/Sarvam_products-10-74479C)
@@ -118,7 +120,17 @@ And silence isn't forgetting: an idea you leave out comes back as a question lat
 
 ## How it's built
 
-<img src="docs/diagrams/architecture.png" alt="Cogni's architecture. The browser asks how work is going. On Vercel, routes and session steps save to Neon Postgres and run five agents: Lumen for doubts, Archivist and Examiner for the check, Curiosity for the question that calls readers back, and Axo apart from them. Models propose, code decides, and one gateway makes every call to ten Sarvam products.">
+<img src="docs/diagrams/how-it-works.png" alt="How Cogni works. The reader asks, and one of four AIs answers, each seeing only what its job needs: Lumen, Tembo, Axo or Curiosity. A model proposes, a check decides, and what isn't good enough goes back with the reason. Every step of a memory check is saved in a database, and one gateway makes every call to ten Sarvam products, listed below with their jobs.">
+
+**The technical version:** [the main steps, models, limits and tables on one sheet](docs/diagrams/system.png), also as a [PDF](docs/diagrams/system.pdf) to print.
+
+### The research behind Cogni
+
+Cogni's main features each start from a known idea about how people learn, remember or get curious.
+
+<img src="docs/diagrams/research.png" alt="The research behind Cogni: nine ideas, what each means and where the app uses it. To make it stick: the Feynman technique and the testing effect with Tembo, the protégé effect with Axo. To keep it for longer: the spacing effect and the forgetting curve in reviews, metacognitive monitoring in the results and Memory. To want to read on: information gap theory, the Ovsiankina effect and the prediction effect in the question your book leaves you with.">
+
+These ideas shaped the design. Whether Cogni itself helps people remember more [hasn't been tested yet](#how-well-it-works).
 
 ### A check never gets lost
 

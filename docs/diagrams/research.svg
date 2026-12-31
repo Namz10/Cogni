@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1174" width="1600" height="1174" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif"><title>The research behind Cogni</title><rect width="1600" height="1174" fill="#fff"/><text x="50" y="70" font-size="42" fill="#14171c" font-weight="700" text-anchor="start">The research behind Cogni</text>
+<text x="50" y="108" font-size="21" fill="#565d68" font-weight="400" text-anchor="start">Nine ideas from learning science, and the place in the app where each one works.</text>
+<text x="50" y="164" font-size="19" fill="#565d68" font-weight="600" text-anchor="start">The idea</text>
+<text x="500" y="164" font-size="19" fill="#565d68" font-weight="600" text-anchor="start">What it means</text>
+<text x="940" y="164" font-size="19" fill="#565d68" font-weight="600" text-anchor="start">Where Cogni uses it</text>
+<rect x="50" y="180" width="1500" height="46" fill="#eef0f3"/>
+<text x="66" y="211" font-size="21" fill="#14171c" font-weight="700" text-anchor="start">Make it stick</text>
+<circle cx="66" cy="260" r="14" fill="#1f4fd8"/>
+<text x="66" y="265.5" font-size="16" fill="#fff" font-weight="700" text-anchor="middle">1</text>
+<text x="94" y="267" font-size="24" fill="#14171c" font-weight="700" text-anchor="start" data-max="390">Feynman technique</text>
+<text x="94" y="294" font-size="17" fill="#565d68" font-weight="400" text-anchor="start" data-max="390">after Richard Feynman</text>
+<text x="500" y="264" font-size="21" fill="#14171c" font-weight="400" text-anchor="start" data-max="420">Explain it in your own words.</text>
+<text x="940" y="264" font-size="21" fill="#14171c" font-weight="400" text-anchor="start" data-max="610">Tell Tembo: say what you remember,</text>
+<text x="500" y="292" font-size="21" fill="#14171c" font-weight="400" text-anchor="start" data-max="420">Where you get stuck is the gap.</text>
+<text x="940" y="292" font-size="21" fill="#14171c" font-weight="400" text-anchor="start" data-max="610">your way, and see what you left out.</text>
+<path d="M94 316H1550" stroke="#d5d8dd" stroke-width="1.2"/>
+<circle cx="66" cy="350" r="14" fill="#1f4fd8"/>
+<text x="66" y="355.5" font-size="16" fill="#fff" font-weight="700" text-anchor="middle">2</text>
+<text x="94" y="357" font-size="24" fill="#14171c" font-weight="700" text-anchor="start" data-max="390">Protégé effect</text>
+<text x="94" y="384" font-size="17" fill="#565d68" font-weight="400" text-anchor="start" data-max="390">Chase et al., 2009</text>
+<text x="500" y="354" font-size="21" fill="#14171c" font-weight="400" text-anchor="start" data-max="420">You learn something better by</text>
+<text x="940" y="354" font-size="21" fill="#14171c" font-weight="400" text-anchor="start" data-max="610">Talk to Axo: a curious friend who has</text>
+<text x="500" y="382" font-size="21" fill="#14171c" font-weight="400" text-anchor="start" data-max="420">teaching it to someone else.</text>
+<text x="940" y="382" font-size="21" fill="#14171c" font-weight="400" text-anchor="start" data-max="610">never read your book, so you explain it.</text>
+<path d="M94 406H1550" stroke="#d5d8dd" stroke-width="1.2"/>
+<circle cx="66" cy="440" r="14" fill="#1f4fd8"/>
+<text x="66" y="445.5" font-size="16" fill="#fff" font-weight="700" text-anchor="middle">3</text>
+<text x="94" y="447" font-size="24" fill="#14171c" font-weight="700" text-anchor="start" data-max="390">Testing effect</text>
+<text x="94" y="474" font-size="17" fill="#565d68" font-weight="400" text-anchor="start" data-max="390">Roediger and Karpicke, 2006</text>
+<text x="500" y="444" font-size="21" fill="#14171c" font-weight="400" text-anchor="start" data-max="420">Pulling it out of memory beats</text>
+<text x="940" y="444" font-size="21" fill="#14171c" font-weight="400" text-anchor="start" data-max="610">Tembo asks with the book closed, and</text>
+<text x="500" y="472" font-size="21" fill="#14171c" font-weight="400" text-anchor="start" data-max="420">reading it again.</text>
+<text x="940" y="472" font-size="21" fill="#14171c" font-weight="400" text-anchor="start" data-max="610">again in every later review.</text>
+<rect x="50" y="504" width="1500" height="46" fill="#eef0f3"/>
+<text x="66" y="535" font-size="21" fill="#14171c" font-weight="700" text-anchor="start">Keep it for longer</text>
+<circle cx="66" cy="584" r="14" fill="#1f4fd8"/>
+<text x="66" y="589.5" font-size="16" fill="#fff" font-weight="700" text-anchor="middle">4</text>
+<text x="94" y="591" font-size="24" fill="#14171c" font-weight="700" text-anchor="start" data-max="390">Spacing effect</text>
+<text x="94" y="618" font-size="17" fill="#565d68" font-weight="400" text-anchor="start" data-max="390">Latimier et al., 2021</text>
+<text x="500" y="588" font-size="21" fill="#14171c" font-weight="400" text-anchor="start" data-max="420">Practice spread over days lasts</text>
+<text x="940" y="588" font-size="21" fill="#14171c" font-weight="400" text-anchor="start" data-max="610">Ideas come back as single questions,</text>
+<text x="500" y="616" font-size="21" fill="#14171c" font-weight="400" text-anchor="start" data-max="420">longer than practice in one go.</text>
+<text x="940" y="616" font-size="21" fill="#14171c" font-weight="400" text-anchor="start" data-max="610">a day or more later.</text>
+<path d="M94 640H1550" stroke="#d5d8dd" stroke-width="1.2"/>
+<circle cx="66" cy="674" r="14" fill="#1f4fd8"/>
+<text x="66" y="679.5" font-size="16" fill="#fff" font-weight="700" text-anchor="middle">5</text>
+<text x="94" y="681" font-size="24" fill="#14171c" font-weight="700" text-anchor="start" data-max="390">Forgetting curve</text>
+<text x="94" y="708" font-size="17" fill="#565d68" font-weight="400" text-anchor="start" data-max="390">Ebbinghaus, 1885</text>
+<text x="500" y="678" font-size="21" fill="#14171c" font-weight="400" text-anchor="start" data-max="420">Memories fade, fast at first,</text>
+<text x="940" y="678" font-size="21" fill="#14171c" font-weight="400" text-anchor="start" data-max="610">The FSRS scheduler estimates the fading</text>
+<text x="500" y="706" font-size="21" fill="#14171c" font-weight="400" text-anchor="start" data-max="420">unless you bring them back.</text>
+<text x="940" y="706" font-size="21" fill="#14171c" font-weight="400" text-anchor="start" data-max="610">and picks the day each idea returns.</text>
+<path d="M94 730H1550" stroke="#d5d8dd" stroke-width="1.2"/>
+<circle cx="66" cy="764" r="14" fill="#1f4fd8"/>
+<text x="66" y="769.5" font-size="16" fill="#fff" font-weight="700" text-anchor="middle">6</text>
+<text x="94" y="771" font-size="24" fill="#14171c" font-weight="700" text-anchor="start" data-max="390">Metacognitive monitoring</text>
+<text x="94" y="798" font-size="17" fill="#565d68" font-weight="400" text-anchor="start" data-max="390">Flavell, 1979</text>
+<text x="500" y="768" font-size="21" fill="#14171c" font-weight="400" text-anchor="start" data-max="420">Telling what you know from what</text>
+<text x="940" y="768" font-size="21" fill="#14171c" font-weight="400" text-anchor="start" data-max="610">Results put your words beside the book&#x27;s</text>
+<text x="500" y="796" font-size="21" fill="#14171c" font-weight="400" text-anchor="start" data-max="420">you only think you know.</text>
+<text x="940" y="796" font-size="21" fill="#14171c" font-weight="400" text-anchor="start" data-max="610">line. Memory shows what is yours now.</text>
+<rect x="50" y="828" width="1500" height="46" fill="#eef0f3"/>
+<text x="66" y="859" font-size="21" fill="#14171c" font-weight="700" text-anchor="start">Want to read on</text>
+<circle cx="66" cy="908" r="14" fill="#1f4fd8"/>
+<text x="66" y="913.5" font-size="16" fill="#fff" font-weight="700" text-anchor="middle">7</text>
+<text x="94" y="915" font-size="24" fill="#14171c" font-weight="700" text-anchor="start" data-max="390">Information gap theory</text>
+<text x="94" y="942" font-size="17" fill="#565d68" font-weight="400" text-anchor="start" data-max="390">Loewenstein, 1994</text>
+<text x="500" y="912" font-size="21" fill="#14171c" font-weight="400" text-anchor="start" data-max="420">Curiosity starts when you know</text>
+<text x="940" y="912" font-size="21" fill="#14171c" font-weight="400" text-anchor="start" data-max="610">Your book&#x27;s question to you starts from</text>
+<text x="500" y="940" font-size="21" fill="#14171c" font-weight="400" text-anchor="start" data-max="420">enough to notice what&#x27;s missing.</text>
+<text x="940" y="940" font-size="21" fill="#14171c" font-weight="400" text-anchor="start" data-max="610">something you have already read.</text>
+<path d="M94 964H1550" stroke="#d5d8dd" stroke-width="1.2"/>
+<circle cx="66" cy="998" r="14" fill="#1f4fd8"/>
+<text x="66" y="1003.5" font-size="16" fill="#fff" font-weight="700" text-anchor="middle">8</text>
+<text x="94" y="1005" font-size="24" fill="#14171c" font-weight="700" text-anchor="start" data-max="390">Ovsiankina effect</text>
+<text x="94" y="1032" font-size="17" fill="#565d68" font-weight="400" text-anchor="start" data-max="390">Ovsiankina, 1928</text>
+<text x="500" y="1002" font-size="21" fill="#14171c" font-weight="400" text-anchor="start" data-max="420">People tend to go back to what</text>
+<text x="940" y="1002" font-size="21" fill="#14171c" font-weight="400" text-anchor="start" data-max="610">That question stays open. The way to</text>
+<text x="500" y="1030" font-size="21" fill="#14171c" font-weight="400" text-anchor="start" data-max="420">they left unfinished.</text>
+<text x="940" y="1030" font-size="21" fill="#14171c" font-weight="400" text-anchor="start" data-max="610">answer it is to read the next part.</text>
+<path d="M94 1054H1550" stroke="#d5d8dd" stroke-width="1.2"/>
+<circle cx="66" cy="1088" r="14" fill="#1f4fd8"/>
+<text x="66" y="1093.5" font-size="16" fill="#fff" font-weight="700" text-anchor="middle">9</text>
+<text x="94" y="1095" font-size="24" fill="#14171c" font-weight="700" text-anchor="start" data-max="390">Prediction effect</text>
+<text x="94" y="1122" font-size="17" fill="#565d68" font-weight="400" text-anchor="start" data-max="390">Brod and Breitwieser, 2019</text>
+<text x="500" y="1092" font-size="21" fill="#14171c" font-weight="400" text-anchor="start" data-max="420">Guessing first makes you more</text>
+<text x="940" y="1092" font-size="21" fill="#14171c" font-weight="400" text-anchor="start" data-max="610">Tap &quot;I have a guess&quot;, then read on</text>
+<text x="500" y="1120" font-size="21" fill="#14171c" font-weight="400" text-anchor="start" data-max="420">curious about the answer.</text>
+<text x="940" y="1120" font-size="21" fill="#14171c" font-weight="400" text-anchor="start" data-max="610">to find out.</text></svg>
