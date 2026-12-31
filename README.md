@@ -120,6 +120,8 @@ And silence isn't forgetting: an idea you leave out comes back as a question lat
 
 <img src="docs/diagrams/architecture.png" alt="Cogni's architecture. The browser asks how work is going. On Vercel, routes and session steps save to Neon Postgres and run five agents: Lumen for doubts, Archivist and Examiner for the check, Curiosity for the question that calls readers back, and Axo apart from them. Models propose, code decides, and one gateway makes every call to ten Sarvam products.">
 
+**The technical version:** [the main steps, models, limits and tables on one sheet](docs/diagrams/system.png), also as a [PDF](docs/diagrams/system.pdf) to print.
+
 ### A check never gets lost
 
 Serverless functions stop when they've replied, so nothing keeps running in the background. (A schedule wakes the server every 15 minutes, only to send notifications.) The browser asks "how is it going?", and each question moves the
